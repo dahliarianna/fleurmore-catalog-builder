@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { products, filterTabs, ProductCard, PageHeader } from "@/components/shop-data";
+import { products, filterTabs, ProductCard, PageHeader, categoryGroups } from "@/components/shop-data";
 
 export const Route = createFileRoute("/flowers")({
   head: () => ({
@@ -15,14 +15,6 @@ export const Route = createFileRoute("/flowers")({
   }),
   component: Flowers,
 });
-
-const groups: [string, string, string[]][] = [
-  ["Bridal", "For the walk down the aisle", ["Bridal Bouquets", "Petite Bouquets", "Cascade Bouquets", "Hand-tied Bouquets"]],
-  ["Wedding Party", "For everyone standing with you", ["Bridesmaid Bouquets", "Flower Girl Posies", "Boutonnieres", "Corsages & Wristlets"]],
-  ["Ceremony", "For the aisle and altar", ["Arch Florals", "Aisle Markers", "Altar Arrangements", "Chuppah Pieces"]],
-  ["Reception", "For every table and detail", ["Centerpieces", "Sweetheart Swags", "Bar Florals", "Welcome Signs"]],
-  ["Cake & Extras", "For the little finishing touches", ["Cake Florals", "Toss Petals", "Bud Vases", "Ribbons & Greenery"]],
-];
 
 function Flowers() {
   const [filter, setFilter] = useState<string>("All");
@@ -38,16 +30,23 @@ function Flowers() {
 
       <section className="max-w-[1440px] mx-auto px-6 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6 mb-16">
-          {groups.map(([title, sub, items]) => (
-            <div key={title} className="border border-border p-6 bg-card">
-              <h3 className="serif text-2xl mb-1">{title}</h3>
-              <p className="text-xs uppercase tracking-widest text-muted-foreground mb-4">{sub}</p>
+          {categoryGroups.map((g) => (
+            <div key={g.title} className="border border-border p-6 bg-card">
+              <h3 className="serif text-2xl mb-1">{g.title}</h3>
+              <p className="text-xs uppercase tracking-widest text-muted-foreground mb-4">{g.sub}</p>
               <ul className="space-y-1.5 text-sm">
-                {items.map((i) => <li key={i}><a href="#" className="hover:text-bordeaux">{i} →</a></li>)}
+                {g.items.map((i) => (
+                  <li key={i.slug}>
+                    <Link to="/flowers/category/$slug" params={{ slug: i.slug }} className="hover:text-bordeaux">
+                      {i.label} →
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
         </div>
+
 
         <div className="flex flex-wrap gap-1 border-b border-border mb-8">
           {filterTabs.map((t) => (
