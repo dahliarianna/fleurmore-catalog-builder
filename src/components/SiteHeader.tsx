@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Search, ShoppingBag, User, Heart, ChevronDown, MapPin, Menu, X } from "lucide-react";
+import { useCart } from "@/components/cart";
 
 type NavChild = { label: string; desc: string; to: string; slug?: string };
 export const primaryNav: { label: string; to: string; children?: NavChild[] }[] = [
@@ -68,6 +69,7 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
 export function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
+  const { count, setOpen } = useCart();
   return (
     <>
       <div className="bg-primary text-primary-foreground text-[11px] tracking-[0.18em] uppercase">
@@ -94,7 +96,7 @@ export function SiteHeader() {
               <a href="#" className="hidden md:flex items-center gap-1.5 hover:opacity-70"><MapPin className="w-4 h-4" /> Ship to US</a>
               <a href="#" className="hidden md:flex items-center gap-1.5 hover:opacity-70"><User className="w-4 h-4" /> Sign in</a>
               <a href="#" className="hover:opacity-70"><Heart className="w-4 h-4" /></a>
-              <a href="#" className="flex items-center gap-1.5 hover:opacity-70"><ShoppingBag className="w-4 h-4" /><span className="text-xs">(0)</span></a>
+              <button onClick={() => setOpen(true)} className="flex items-center gap-1.5 hover:opacity-70" aria-label="Open cart"><ShoppingBag className="w-4 h-4" /><span className="text-xs">({count})</span></button>
             </div>
           </div>
           <nav className="hidden lg:flex items-center justify-center gap-8 h-11 border-t border-border/60 text-[13px] tracking-[0.14em] uppercase">
