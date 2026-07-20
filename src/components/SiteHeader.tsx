@@ -1,0 +1,137 @@
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { Search, ShoppingBag, User, Heart, ChevronDown, MapPin, Menu, X } from "lucide-react";
+
+export const primaryNav: {
+  label: string;
+  to: string;
+  children?: { label: string; desc: string; to: string }[];
+}[] = [
+  {
+    label: "Flowers",
+    to: "/flowers",
+    children: [
+      { label: "Shop All Florals", desc: "Every stem in one place", to: "/flowers" },
+      { label: "Bridal Bouquets", desc: "Cascading, hand-tied, petite", to: "/flowers" },
+      { label: "Bridesmaid Bouquets", desc: "Coordinated for the party", to: "/flowers" },
+      { label: "Boutonnieres & Corsages", desc: "Lapel pieces & wristlets", to: "/flowers" },
+      { label: "Ceremony Florals", desc: "Arches, aisle markers, altar", to: "/flowers" },
+      { label: "Centerpieces", desc: "Vaseless, tall, low, bud vases", to: "/flowers" },
+      { label: "Reception Decor", desc: "Sweetheart swags, bars, welcome", to: "/flowers" },
+      { label: "Cake Florals", desc: "Toppers & tiers", to: "/flowers" },
+      { label: "Petals & Extras", desc: "Toss petals, greenery, ribbons", to: "/flowers" },
+    ],
+  },
+  {
+    label: "Collections",
+    to: "/collections",
+    children: [
+      { label: "Spring '26 Lookbook", desc: "Airy, ivory, garden picked", to: "/collections" },
+      { label: "Fall / Winter Lookbook", desc: "Moody bordeaux & burnt orange", to: "/collections" },
+      { label: "Everlast Editorial", desc: "Signature designer palettes", to: "/collections" },
+      { label: "Build Your Own Palette", desc: "Mix and match by color", to: "/collections" },
+    ],
+  },
+  {
+    label: "Shop by Color",
+    to: "/shop-by-color",
+    children: [
+      { label: "Blush & Ivory", desc: "The classic Fleurmore palette", to: "/shop-by-color" },
+      { label: "Bordeaux & Wine", desc: "Deep, moody, romantic", to: "/shop-by-color" },
+      { label: "Terracotta & Sage", desc: "Warm, earthy, boho", to: "/shop-by-color" },
+      { label: "White & Green", desc: "Timeless minimalist", to: "/shop-by-color" },
+      { label: "Sunset Pastels", desc: "Peach, coral, buttercream", to: "/shop-by-color" },
+    ],
+  },
+  {
+    label: "How It Works",
+    to: "/how-it-works",
+    children: [
+      { label: "The Process", desc: "Six steps, zero stress", to: "/how-it-works" },
+      { label: "Shipping & Returns", desc: "Door to door, both ways", to: "/how-it-works" },
+      { label: "Rental Timeline", desc: "When to reserve, when to send back", to: "/how-it-works" },
+      { label: "FAQ", desc: "Everything couples ask us", to: "/how-it-works" },
+    ],
+  },
+  {
+    label: "The Journal",
+    to: "/journal",
+    children: [
+      { label: "Planning Guides", desc: "Timelines, checklists, budgets", to: "/journal" },
+      { label: "Real Weddings", desc: "Fleurmore in the wild", to: "/journal" },
+      { label: "Styling Tips", desc: "From our design studio", to: "/journal" },
+      { label: "Press", desc: "Where we've been featured", to: "/journal" },
+    ],
+  },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
+];
+
+export function SiteHeader() {
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobile, setMobile] = useState(false);
+  return (
+    <>
+      <div className="bg-primary text-primary-foreground text-[11px] tracking-[0.18em] uppercase">
+        <div className="max-w-[1440px] mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
+          <span className="hidden md:inline opacity-75">Free carbon-neutral shipping on rentals over $250</span>
+          <span className="mx-auto md:mx-0">Planning a Fall wedding? Reserve now — Spring dates closing soon</span>
+          <span className="hidden md:inline opacity-75">Trusted by 41,000+ couples</span>
+        </div>
+      </div>
+      <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
+        <div className="max-w-[1440px] mx-auto px-6">
+          <div className="flex items-center justify-between h-16">
+            <div className="flex items-center gap-6 flex-1">
+              <button className="lg:hidden" onClick={() => setMobile(!mobile)} aria-label="Menu">
+                {mobile ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+              <div className="hidden lg:flex items-center gap-1 text-sm text-muted-foreground">
+                <Search className="w-4 h-4 mr-1" />
+                <input className="bg-transparent outline-none placeholder:text-muted-foreground/60 w-48" placeholder="Search bouquets, palettes…" />
+              </div>
+            </div>
+            <Link to="/" className="serif text-3xl tracking-[0.02em]">Fleurmore</Link>
+            <div className="flex items-center gap-5 flex-1 justify-end text-sm">
+              <a href="#" className="hidden md:flex items-center gap-1.5 hover:opacity-70"><MapPin className="w-4 h-4" /> Ship to US</a>
+              <a href="#" className="hidden md:flex items-center gap-1.5 hover:opacity-70"><User className="w-4 h-4" /> Sign in</a>
+              <a href="#" className="hover:opacity-70"><Heart className="w-4 h-4" /></a>
+              <a href="#" className="flex items-center gap-1.5 hover:opacity-70"><ShoppingBag className="w-4 h-4" /><span className="text-xs">(0)</span></a>
+            </div>
+          </div>
+          <nav className="hidden lg:flex items-center justify-center gap-8 h-11 border-t border-border/60 text-[13px] tracking-[0.14em] uppercase">
+            {primaryNav.map((item) => (
+              <div key={item.label} className="relative h-full flex items-center"
+                onMouseEnter={() => item.children && setOpenMenu(item.label)}
+                onMouseLeave={() => setOpenMenu(null)}>
+                <Link to={item.to} className="flex items-center gap-1 hover:text-bordeaux transition-colors" activeProps={{ className: "text-bordeaux" }}>
+                  {item.label}
+                  {item.children && <ChevronDown className="w-3 h-3" />}
+                </Link>
+                {item.children && openMenu === item.label && (
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 w-[520px] bg-card border border-border shadow-xl">
+                    <div className="grid grid-cols-2 gap-x-6 gap-y-1 p-6">
+                      {item.children.map((c) => (
+                        <Link key={c.label} to={c.to} className="group py-2 border-b border-border/40 last:border-0">
+                          <div className="text-sm normal-case tracking-normal font-medium group-hover:text-bordeaux">{c.label}</div>
+                          <div className="text-xs text-muted-foreground normal-case tracking-normal mt-0.5">{c.desc}</div>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </nav>
+        </div>
+        {mobile && (
+          <div className="lg:hidden border-t border-border bg-card">
+            {primaryNav.map((i) => (
+              <Link key={i.label} to={i.to} onClick={() => setMobile(false)} className="block px-6 py-3 border-b border-border text-sm uppercase tracking-widest">{i.label}</Link>
+            ))}
+          </div>
+        )}
+      </header>
+    </>
+  );
+}
