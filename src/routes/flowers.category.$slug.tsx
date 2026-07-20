@@ -1,0 +1,105 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { products, ProductCard, subcatMeta, categoryGroups, PageHeader } from "@/components/shop-data";
+
+export const Route = createFileRoute("/flowers/category/$slug")({
+  loader: ({ params }) => {
+    const meta = subcatMeta[params.slug];
+    if (!meta) throw notFound();
+    return { meta, slug: params.slug };
+  },
+  head: ({ loaderData }) => ({
+    meta: loaderData
+      ? [
+          { title: `${loaderData.meta.label} | Fleurmore` },
+          { name: "description", content: `Rent ${loaderData.meta.label.toLowerCase()} from Fleurmore — ${loaderData.meta.blurb.toLowerCase()}.` },
+          { property: "og:title", content: `${loaderData.meta.label} | Fleurmore` },
+          { property: "og:description", content: loaderData.meta.blurb },
+        ]
+      : [{ title: "Not found | Fleurmore" }, { name: "robots", content: "noindex" }],
+  }),
+  notFoundComponent: CategoryNotFound,
+  errorComponent: ({ error, reset }) => (
+    <div className="min-h-screen grid place-items-center p-8 text-center">
+      <div>
+        <h1 className="serif text-3xl mb-3">Something went wrong</h1>
+        <p className="text-muted-foreground mb-6">{error.message}</p>
+        <button onClick={reset} className="border border-primary px-6 py-2 text-sm uppercase tracking-widest">Try again</button>
+      </div>
+    </div>
+  ),
+  component: CategoryPage,
+});
+
+function CategoryNotFound() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <SiteHeader />
+      <div className="max-w-3xl mx-auto px-6 py-32 text-center">
+        <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">404</span>
+        <h1 className="serif text-5xl mt-4">Category not found.</h1>
+        <Link to="/flowers" className="inline-block mt-8 border border-primary px-8 py-3 text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors">
+          Back to the shop
+        </Link>
+      </div>
+      <SiteFooter />
+    </div>
+  );
+}
+
+function CategoryPage() {
+  const { meta, slug } = Route.useLoaderData();
+  const items = products.filter((p) => p.sub === slug);
+  const siblings = categoryGroups.find((g) => g.title === meta.group)?.items ?? [];
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <SiteHeader />
+      <PageHeader eyebrow={meta.group} title={meta.label} sub={meta.blurb} />
+
+      <section className="max-w-[1440px] mx-auto px-6 py-12">
+        <div className="text-xs uppercase tracking-widest text-muted-foreground mb-8">
+          <Link to="/" className="hover:text-bordeaux">Home</Link>
+          <span className="mx-2">/</span>
+          <Link to="/flowers" className="hover:text-bordeaux">Flowers</Link>
+          <span className="mx-2">/</span>
+          <span className="text-foreground">{meta.label}</span>
+        </div>
+
+        <div className="flex flex-wrap gap-1 border-b border-border mb-10">
+          {siblings.map((s) => (
+            <Link
+              key={s.slug}
+              to="/flowers/category/$slug"
+              params={{ slug: s.slug }}
+              className={`px-5 py-3 text-sm tracking-wider uppercase transition-colors border-b-2 -mb-px ${
+                s.slug === slug ? "border-bordeaux text-bordeaux" : "border-transparent text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {s.label}
+            </Link>
+          ))}
+          <div className="ml-auto flex items-center text-xs text-muted-foreground py-3">
+            <span>{items.length} pieces</span>
+          </div>
+        </div>
+
+        {items.length === 0 ? (
+          <p className="text-muted-foreground py-16 text-center">New pieces arriving soon — check back for {meta.label.toLowerCase()}.</p>
+        ) : (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+            {items.map((p) => <ProductCard key={p.slug} p={p} />)}
+          </div>
+        )}
+
+        <div className="text-center mt-16">
+          <Link to="/flowers" className="inline-block border border-primary px-8 py-3 text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors">
+            Browse the full shop
+          </Link>
+        </div>
+      </section>
+      <SiteFooter />
+    </div>
+  );
+}
