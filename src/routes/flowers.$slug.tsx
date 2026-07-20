@@ -80,7 +80,7 @@ function ProductPage() {
 
           {product.details && (
             <ul className="mt-8 space-y-2 border-t border-border pt-6">
-              {product.details.map((d) => (
+              {product.details.map((d: string) => (
                 <li key={d} className="flex gap-3 text-sm">
                   <span className="text-bordeaux">•</span>
                   <span>{d}</span>
