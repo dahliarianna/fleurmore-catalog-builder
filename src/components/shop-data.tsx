@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import hero from "@/assets/hero-bride.jpg";
 import prodBridal from "@/assets/prod-bridal.jpg";
 import prodBridesmaid from "@/assets/prod-bridesmaid.jpg";
