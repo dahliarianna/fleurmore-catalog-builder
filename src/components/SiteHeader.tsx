@@ -2,24 +2,22 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Search, ShoppingBag, User, Heart, ChevronDown, MapPin, Menu, X } from "lucide-react";
 
-export const primaryNav: {
-  label: string;
-  to: string;
-  children?: { label: string; desc: string; to: string }[];
-}[] = [
+type NavChild = { label: string; desc: string; to: string; slug?: string };
+export const primaryNav: { label: string; to: string; children?: NavChild[] }[] = [
   {
     label: "Flowers",
     to: "/flowers",
     children: [
       { label: "Shop All Florals", desc: "Every stem in one place", to: "/flowers" },
-      { label: "Bridal Bouquets", desc: "Cascading, hand-tied, petite", to: "/flowers" },
-      { label: "Bridesmaid Bouquets", desc: "Coordinated for the party", to: "/flowers" },
-      { label: "Boutonnieres & Corsages", desc: "Lapel pieces & wristlets", to: "/flowers" },
-      { label: "Ceremony Florals", desc: "Arches, aisle markers, altar", to: "/flowers" },
-      { label: "Centerpieces", desc: "Vaseless, tall, low, bud vases", to: "/flowers" },
-      { label: "Reception Decor", desc: "Sweetheart swags, bars, welcome", to: "/flowers" },
-      { label: "Cake Florals", desc: "Toppers & tiers", to: "/flowers" },
-      { label: "Petals & Extras", desc: "Toss petals, greenery, ribbons", to: "/flowers" },
+      { label: "Bridal Bouquets", desc: "Cascading, hand-tied, petite", to: "/flowers/category/$slug", slug: "bridal-bouquets" },
+      { label: "Bridesmaid Bouquets", desc: "Coordinated for the party", to: "/flowers/category/$slug", slug: "bridesmaid-bouquets" },
+      { label: "Boutonnieres", desc: "Lapel pieces & pins", to: "/flowers/category/$slug", slug: "boutonnieres" },
+      { label: "Corsages & Wristlets", desc: "For mothers & honored guests", to: "/flowers/category/$slug", slug: "corsages-wristlets" },
+      { label: "Arch Florals", desc: "Ceremony backdrops", to: "/flowers/category/$slug", slug: "arch-florals" },
+      { label: "Centerpieces", desc: "Vaseless, tall, low, garland", to: "/flowers/category/$slug", slug: "centerpieces" },
+      { label: "Sweetheart Swags", desc: "For the head table", to: "/flowers/category/$slug", slug: "sweetheart-swags" },
+      { label: "Cake Florals", desc: "Toppers & tiers", to: "/flowers/category/$slug", slug: "cake-florals" },
+      { label: "Toss Petals & Ribbons", desc: "Send-offs & extras", to: "/flowers/category/$slug", slug: "toss-petals" },
     ],
   },
   {
@@ -112,7 +110,12 @@ export function SiteHeader() {
                   <div className="absolute top-full left-1/2 -translate-x-1/2 w-[520px] bg-card border border-border shadow-xl">
                     <div className="grid grid-cols-2 gap-x-6 gap-y-1 p-6">
                       {item.children.map((c) => (
-                        <Link key={c.label} to={c.to} className="group py-2 border-b border-border/40 last:border-0">
+                        <Link
+                          key={c.label}
+                          to={c.to as any}
+                          params={c.slug ? ({ slug: c.slug } as any) : undefined}
+                          className="group py-2 border-b border-border/40 last:border-0"
+                        >
                           <div className="text-sm normal-case tracking-normal font-medium group-hover:text-bordeaux">{c.label}</div>
                           <div className="text-xs text-muted-foreground normal-case tracking-normal mt-0.5">{c.desc}</div>
                         </Link>
