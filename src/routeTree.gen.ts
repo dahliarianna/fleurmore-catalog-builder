@@ -17,6 +17,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FlowersSlugRouteImport } from './routes/flowers.$slug'
 
 const ShopByColorRoute = ShopByColorRouteImport.update({
   id: '/shop-by-color',
@@ -58,26 +59,33 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FlowersSlugRoute = FlowersSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => FlowersRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
-  '/flowers': typeof FlowersRoute
+  '/flowers': typeof FlowersRouteWithChildren
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRoute
   '/shop-by-color': typeof ShopByColorRoute
+  '/flowers/$slug': typeof FlowersSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
-  '/flowers': typeof FlowersRoute
+  '/flowers': typeof FlowersRouteWithChildren
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRoute
   '/shop-by-color': typeof ShopByColorRoute
+  '/flowers/$slug': typeof FlowersSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -85,10 +93,11 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
-  '/flowers': typeof FlowersRoute
+  '/flowers': typeof FlowersRouteWithChildren
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRoute
   '/shop-by-color': typeof ShopByColorRoute
+  '/flowers/$slug': typeof FlowersSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/journal'
     | '/shop-by-color'
+    | '/flowers/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/journal'
     | '/shop-by-color'
+    | '/flowers/$slug'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/journal'
     | '/shop-by-color'
+    | '/flowers/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -128,7 +140,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CollectionsRoute: typeof CollectionsRoute
   ContactRoute: typeof ContactRoute
-  FlowersRoute: typeof FlowersRoute
+  FlowersRoute: typeof FlowersRouteWithChildren
   HowItWorksRoute: typeof HowItWorksRoute
   JournalRoute: typeof JournalRoute
   ShopByColorRoute: typeof ShopByColorRoute
@@ -192,15 +204,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/flowers/$slug': {
+      id: '/flowers/$slug'
+      path: '/$slug'
+      fullPath: '/flowers/$slug'
+      preLoaderRoute: typeof FlowersSlugRouteImport
+      parentRoute: typeof FlowersRoute
+    }
   }
 }
+
+interface FlowersRouteChildren {
+  FlowersSlugRoute: typeof FlowersSlugRoute
+}
+
+const FlowersRouteChildren: FlowersRouteChildren = {
+  FlowersSlugRoute: FlowersSlugRoute,
+}
+
+const FlowersRouteWithChildren =
+  FlowersRoute._addFileChildren(FlowersRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   CollectionsRoute: CollectionsRoute,
   ContactRoute: ContactRoute,
-  FlowersRoute: FlowersRoute,
+  FlowersRoute: FlowersRouteWithChildren,
   HowItWorksRoute: HowItWorksRoute,
   JournalRoute: JournalRoute,
   ShopByColorRoute: ShopByColorRoute,
