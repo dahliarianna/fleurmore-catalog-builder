@@ -70,7 +70,10 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
 export function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
+  const [q, setQ] = useState("");
+  const navigate = useNavigate();
   const { count, setOpen } = useCart();
+  const { count: favCount } = useFavorites();
   return (
     <>
       <div className="bg-primary text-primary-foreground text-[11px] tracking-[0.18em] uppercase">
