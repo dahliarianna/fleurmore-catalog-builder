@@ -1,4 +1,7 @@
 import { Link } from "@tanstack/react-router";
+import { Heart, ShoppingBag } from "lucide-react";
+import { useCart } from "@/components/cart";
+import { useFavorites } from "@/components/favorites";
 import hero from "@/assets/hero-bride.jpg";
 import prodBridal from "@/assets/prod-bridal.jpg";
 import prodBridesmaid from "@/assets/prod-bridesmaid.jpg";
@@ -167,14 +170,12 @@ export function galleryFor(p: Product): string[] {
   return [p.img, ...extras, p.img];
 }
 
-import { useFavorites } from "@/components/favorites";
-import { Heart } from "lucide-react";
-
 export function ProductCard({ p }: { p: Product }) {
   const { isFav, toggle } = useFavorites();
+  const { add } = useCart();
   const fav = isFav(p.slug);
   return (
-    <div className="group block relative">
+    <div className="group relative flex h-full flex-col">
       <button
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggle(p.slug); }}
         aria-label={fav ? "Remove from favorites" : "Add to favorites"}
@@ -182,7 +183,7 @@ export function ProductCard({ p }: { p: Product }) {
       >
         <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : "text-foreground"}`} />
       </button>
-      <Link to="/flowers/$slug" params={{ slug: p.slug }} className="block">
+      <Link to="/flowers/$slug" params={{ slug: p.slug }} className="block flex-1" preload="intent">
         <div className="relative aspect-[4/5] bg-muted overflow-hidden mb-4">
           <img src={p.img} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
           <span className="absolute top-3 left-3 bg-background/90 backdrop-blur px-2.5 py-1 text-[10px] tracking-widest uppercase">{p.tag}</span>
@@ -192,7 +193,15 @@ export function ProductCard({ p }: { p: Product }) {
           <span className="text-sm text-muted-foreground shrink-0">{p.price}</span>
         </div>
         <span className="text-xs text-muted-foreground uppercase tracking-wider">{p.cat}</span>
+        <span className="mt-3 inline-block text-[11px] uppercase tracking-widest text-bordeaux">View details →</span>
       </Link>
+      <button
+        type="button"
+        onClick={() => add({ slug: p.slug, name: p.name, price: p.price, img: p.img }, 1)}
+        className="mt-4 inline-flex items-center justify-center gap-2 border border-primary px-4 py-3 text-xs uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors"
+      >
+        <ShoppingBag className="w-3.5 h-3.5" /> Add to Cart
+      </button>
     </div>
   );
 }
