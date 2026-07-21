@@ -1,10 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { Minus, Plus, ShoppingBag } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Heart, Truck, RotateCcw, Flower2, Star } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { products, ProductCard } from "@/components/shop-data";
+import { products, ProductCard, galleryFor } from "@/components/shop-data";
 import { useCart } from "@/components/cart";
+import { useFavorites } from "@/components/favorites";
 
 export const Route = createFileRoute("/flowers/$slug")({
   loader: ({ params }) => {
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/flowers/$slug")({
           { name: "description", content: loaderData.product.blurb ?? "Rent designer wedding florals from Fleurmore." },
           { property: "og:title", content: `${loaderData.product.name} | Fleurmore` },
           { property: "og:description", content: loaderData.product.blurb ?? "" },
+          { property: "og:image", content: loaderData.product.img },
         ]
       : [{ title: "Not found | Fleurmore" }, { name: "robots", content: "noindex" }],
   }),
@@ -55,7 +57,12 @@ function ProductNotFound() {
 function ProductPage() {
   const { product } = Route.useLoaderData();
   const [qty, setQty] = useState(1);
+  const [activeImg, setActiveImg] = useState(0);
+  const [tab, setTab] = useState<"details" | "care" | "shipping">("details");
   const { add } = useCart();
+  const { isFav, toggle } = useFavorites();
+  const fav = isFav(product.slug);
+  const gallery = galleryFor(product);
   const related = products.filter((p) => p.cat === product.cat && p.slug !== product.slug).slice(0, 4);
 
   return (
@@ -71,30 +78,55 @@ function ProductPage() {
       </div>
 
       <section className="max-w-[1440px] mx-auto px-6 py-12 grid lg:grid-cols-2 gap-12 lg:gap-20">
-        <div className="relative aspect-[4/5] bg-muted overflow-hidden">
-          <img src={product.img} alt={product.name} className="w-full h-full object-cover" />
-          <span className="absolute top-4 left-4 bg-background/90 backdrop-blur px-3 py-1.5 text-[10px] tracking-widest uppercase">{product.tag}</span>
+        <div className="flex gap-4">
+          <div className="hidden md:flex flex-col gap-3 w-20 shrink-0">
+            {gallery.map((src, i) => (
+              <button
+                key={i}
+                onClick={() => setActiveImg(i)}
+                className={`aspect-square bg-muted overflow-hidden border-2 transition-colors ${i === activeImg ? "border-bordeaux" : "border-transparent hover:border-border"}`}
+                aria-label={`View image ${i + 1}`}
+              >
+                <img src={src} alt="" className="w-full h-full object-cover" />
+              </button>
+            ))}
+          </div>
+          <div className="flex-1">
+            <div className="relative aspect-[4/5] bg-muted overflow-hidden">
+              <img src={gallery[activeImg]} alt={product.name} className="w-full h-full object-cover" />
+              <span className="absolute top-4 left-4 bg-background/90 backdrop-blur px-3 py-1.5 text-[10px] tracking-widest uppercase">{product.tag}</span>
+              <button
+                onClick={() => toggle(product.slug)}
+                className="absolute top-4 right-4 w-10 h-10 grid place-items-center bg-background/90 backdrop-blur rounded-full hover:bg-background"
+                aria-label={fav ? "Remove favorite" : "Add favorite"}
+              >
+                <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : ""}`} />
+              </button>
+            </div>
+            <div className="md:hidden mt-3 flex gap-2 overflow-x-auto">
+              {gallery.map((src, i) => (
+                <button key={i} onClick={() => setActiveImg(i)} className={`w-16 h-16 shrink-0 bg-muted overflow-hidden border-2 ${i === activeImg ? "border-bordeaux" : "border-transparent"}`}>
+                  <img src={src} alt="" className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="lg:pt-8">
+        <div className="lg:pt-4">
           <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">{product.cat}</span>
           <h1 className="serif text-4xl lg:text-5xl mt-3">{product.name}</h1>
-          <p className="text-2xl serif text-muted-foreground mt-4">{product.price}</p>
+          <div className="flex items-center gap-3 mt-3 text-sm text-muted-foreground">
+            <div className="flex gap-0.5">
+              {[1,2,3,4,5].map((i) => <Star key={i} className="w-3.5 h-3.5 fill-bordeaux text-bordeaux" />)}
+            </div>
+            <span>4.9 (218 reviews)</span>
+          </div>
+          <p className="text-2xl serif text-muted-foreground mt-5">{product.price}</p>
 
-          {product.blurb && <p className="mt-8 text-base leading-relaxed">{product.blurb}</p>}
+          {product.blurb && <p className="mt-6 text-base leading-relaxed">{product.blurb}</p>}
 
-          {product.details && (
-            <ul className="mt-8 space-y-2 border-t border-border pt-6">
-              {product.details.map((d: string) => (
-                <li key={d} className="flex gap-3 text-sm">
-                  <span className="text-bordeaux">•</span>
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <div className="mt-10 space-y-4">
+          <div className="mt-8 space-y-4">
             <div className="flex items-center gap-4">
               <span className="text-[11px] tracking-[0.24em] uppercase text-muted-foreground">Quantity</span>
               <div className="inline-flex items-center border border-primary">
@@ -117,16 +149,65 @@ function ProductPage() {
               >
                 <ShoppingBag className="w-4 h-4" /> Add to Cart
               </button>
-              <Link to="/how-it-works" className="flex-1 text-center border border-primary px-8 py-4 text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors">
-                How rental works
-              </Link>
+              <button
+                onClick={() => toggle(product.slug)}
+                className="inline-flex items-center justify-center gap-2 border border-primary px-6 py-4 text-sm uppercase tracking-widest hover:bg-muted transition-colors"
+              >
+                <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : ""}`} />
+                {fav ? "Saved" : "Save"}
+              </button>
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-3 gap-6 border-t border-border pt-8 text-xs uppercase tracking-widest text-muted-foreground">
-            <div><div className="text-foreground serif normal-case tracking-normal text-base mb-1">Ships nationwide</div>2 days before</div>
-            <div><div className="text-foreground serif normal-case tracking-normal text-base mb-1">One box return</div>Prepaid label</div>
-            <div><div className="text-foreground serif normal-case tracking-normal text-base mb-1">Real florals</div>Rebloomed after</div>
+          <div className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-6 text-xs">
+            <div className="flex flex-col items-start gap-2">
+              <Truck className="w-4 h-4 text-bordeaux" />
+              <div><div className="serif text-base">Ships nationwide</div><span className="text-muted-foreground">2 days before</span></div>
+            </div>
+            <div className="flex flex-col items-start gap-2">
+              <RotateCcw className="w-4 h-4 text-bordeaux" />
+              <div><div className="serif text-base">One box return</div><span className="text-muted-foreground">Prepaid label</span></div>
+            </div>
+            <div className="flex flex-col items-start gap-2">
+              <Flower2 className="w-4 h-4 text-bordeaux" />
+              <div><div className="serif text-base">Real florals</div><span className="text-muted-foreground">Rebloomed after</span></div>
+            </div>
+          </div>
+
+          <div className="mt-10 border-t border-border pt-6">
+            <div className="flex gap-6 text-xs uppercase tracking-widest border-b border-border">
+              {(["details","care","shipping"] as const).map((t) => (
+                <button
+                  key={t}
+                  onClick={() => setTab(t)}
+                  className={`pb-3 border-b-2 -mb-px ${tab === t ? "border-bordeaux text-bordeaux" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+                >
+                  {t === "details" ? "Details" : t === "care" ? "Care" : "Shipping & Returns"}
+                </button>
+              ))}
+            </div>
+            <div className="pt-5 text-sm leading-relaxed">
+              {tab === "details" && (
+                <ul className="space-y-2">
+                  {(product.details ?? []).map((d) => (
+                    <li key={d} className="flex gap-3"><span className="text-bordeaux">•</span><span>{d}</span></li>
+                  ))}
+                </ul>
+              )}
+              {tab === "care" && (
+                <p className="text-muted-foreground">
+                  On arrival, gently mist the florals and store in a cool room away from direct sunlight until your ceremony.
+                  Keep stems hydrated in the enclosed water tubes. After the wedding, place everything back in the original box —
+                  we'll take care of the rest.
+                </p>
+              )}
+              {tab === "shipping" && (
+                <p className="text-muted-foreground">
+                  Your order arrives via carbon-neutral express two days before your event date. When you're ready, drop the return
+                  box at any carrier location using the prepaid label included. No trips to a florist, no last-minute stress.
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </section>
