@@ -20,6 +20,7 @@ import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FlowersIndexRouteImport } from './routes/flowers.index'
 import { Route as FlowersSlugRouteImport } from './routes/flowers.$slug'
 import { Route as FlowersCategorySlugRouteImport } from './routes/flowers.category.$slug'
 
@@ -78,6 +79,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FlowersIndexRoute = FlowersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => FlowersRoute,
+} as any)
 const FlowersSlugRoute = FlowersSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/flowers/$slug': typeof FlowersSlugRoute
+  '/flowers/': typeof FlowersIndexRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
 }
 export interface FileRoutesByTo {
@@ -111,12 +118,12 @@ export interface FileRoutesByTo {
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
   '/favorites': typeof FavoritesRoute
-  '/flowers': typeof FlowersRouteWithChildren
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/flowers/$slug': typeof FlowersSlugRoute
+  '/flowers': typeof FlowersIndexRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
 }
 export interface FileRoutesById {
@@ -133,6 +140,7 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/flowers/$slug': typeof FlowersSlugRoute
+  '/flowers/': typeof FlowersIndexRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
 }
 export interface FileRouteTypes {
@@ -150,6 +158,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/shop-by-color'
     | '/flowers/$slug'
+    | '/flowers/'
     | '/flowers/category/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -159,12 +168,12 @@ export interface FileRouteTypes {
     | '/collections'
     | '/contact'
     | '/favorites'
-    | '/flowers'
     | '/how-it-works'
     | '/journal'
     | '/search'
     | '/shop-by-color'
     | '/flowers/$slug'
+    | '/flowers'
     | '/flowers/category/$slug'
   id:
     | '__root__'
@@ -180,6 +189,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/shop-by-color'
     | '/flowers/$slug'
+    | '/flowers/'
     | '/flowers/category/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -276,6 +286,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/flowers/': {
+      id: '/flowers/'
+      path: '/'
+      fullPath: '/flowers/'
+      preLoaderRoute: typeof FlowersIndexRouteImport
+      parentRoute: typeof FlowersRoute
+    }
     '/flowers/$slug': {
       id: '/flowers/$slug'
       path: '/$slug'
@@ -295,11 +312,13 @@ declare module '@tanstack/react-router' {
 
 interface FlowersRouteChildren {
   FlowersSlugRoute: typeof FlowersSlugRoute
+  FlowersIndexRoute: typeof FlowersIndexRoute
   FlowersCategorySlugRoute: typeof FlowersCategorySlugRoute
 }
 
 const FlowersRouteChildren: FlowersRouteChildren = {
   FlowersSlugRoute: FlowersSlugRoute,
+  FlowersIndexRoute: FlowersIndexRoute,
   FlowersCategorySlugRoute: FlowersCategorySlugRoute,
 }
 
