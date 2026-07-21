@@ -1,6 +1,6 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
-import { Minus, Plus, ShoppingBag, Heart, Truck, RotateCcw, Flower2, Star } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Heart, Truck, RotateCcw, Flower2, Star, ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { products, ProductCard, galleryFor } from "@/components/shop-data";
@@ -56,6 +56,7 @@ function ProductNotFound() {
 
 function ProductPage() {
   const { product } = Route.useLoaderData();
+  const router = useRouter();
   const [qty, setQty] = useState(1);
   const [activeImg, setActiveImg] = useState(0);
   const [tab, setTab] = useState<"details" | "care" | "shipping">("details");
@@ -65,16 +66,32 @@ function ProductPage() {
   const gallery = galleryFor(product);
   const related = products.filter((p) => p.cat === product.cat && p.slug !== product.slug).slice(0, 4);
 
+  const handleBack = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      router.history.back();
+    } else {
+      router.navigate({ to: "/flowers" });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
 
-      <div className="max-w-[1440px] mx-auto px-6 pt-8 text-xs uppercase tracking-widest text-muted-foreground">
-        <Link to="/" className="hover:text-bordeaux">Home</Link>
-        <span className="mx-2">/</span>
-        <Link to="/flowers" className="hover:text-bordeaux">Flowers</Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">{product.name}</span>
+      <div className="max-w-[1440px] mx-auto px-6 pt-8">
+        <button
+          onClick={handleBack}
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-foreground hover:text-bordeaux transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" /> Back
+        </button>
+        <div className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">
+          <Link to="/" className="hover:text-bordeaux">Home</Link>
+          <span className="mx-2">/</span>
+          <Link to="/flowers" className="hover:text-bordeaux">Flowers</Link>
+          <span className="mx-2">/</span>
+          <span className="text-foreground">{product.name}</span>
+        </div>
       </div>
 
       <section className="max-w-[1440px] mx-auto px-6 py-12 grid lg:grid-cols-2 gap-12 lg:gap-20">

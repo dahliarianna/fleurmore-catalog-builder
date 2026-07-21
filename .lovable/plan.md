@@ -1,23 +1,21 @@
-## Plan
+## Changes
 
-1. **Fix product card click behavior**
-   - Make each product card route reliably to its product detail page.
-   - Keep the heart button clickable without blocking the rest of the card.
-   - Add a clear visible “View details” affordance so it’s obvious each item opens a page.
+### 1. Simpler, smaller Add to Cart on product cards
+In `src/components/shop-data.tsx` `ProductCard`:
+- Replace the full-width rectangular "Add to Cart" button with a compact icon-style button (small pill with a shopping bag icon + "Add" label, or icon-only) sized ~32px tall, sitting inline next to the price.
+- Remove the separate "View details →" text link since the whole card is already clickable.
+- Keep the heart favorite as-is (icon button, top-right of image).
 
-2. **Ensure every product detail page has shopping controls**
-   - Verify `/flowers/$slug` displays the product description, image gallery, quantity selector, heart/favorite controls, and Add to Cart.
-   - If the detail route is failing because of route nesting or product links, correct the routing structure so product URLs open directly.
+Resulting card footer layout:
+```
+[Name]                    ♡
+[Category · $price]  [+ Add]
+```
 
-3. **Add quick shopping controls on product cards**
-   - Add an Add to Cart button on each product card.
-   - Keep quantity selection on the individual product page, where it applies to that specific product.
+### 2. Easy "Back" navigation on product detail page
+In `src/routes/flowers.$slug.tsx`:
+- Add a prominent "← Back" button at the top of the page (above the breadcrumb), using `router.history.back()` so it returns to wherever the user came from (shop index, category page, search results, favorites, home).
+- Fallback: if there's no history entry (direct load), link back to `/flowers`.
+- Keep the existing breadcrumb underneath for context.
 
-4. **Verify in the browser**
-   - Click a product from `/flowers` and confirm it lands on the matching product page.
-   - Click heart and Add to Cart and confirm the header badges/cart drawer update.
-
-## Technical details
-
-- `src/components/shop-data.tsx` currently renders product cards as TanStack `Link`s to `/flowers/$slug`, and the route exists in `src/routes/flowers.$slug.tsx`.
-- The route tree also contains `/flowers/$slug`, so the likely fix is in the card interaction/overlay behavior and final browser verification, not creating a new route from scratch.
+No other files change. No business-logic or data changes.
