@@ -192,16 +192,18 @@ export function ProductCard({ p }: { p: Product }) {
           <h3 className="serif text-lg leading-snug">{p.name}</h3>
           <span className="text-sm text-muted-foreground shrink-0">{p.price}</span>
         </div>
-        <span className="text-xs text-muted-foreground uppercase tracking-wider">{p.cat}</span>
-        <span className="mt-3 inline-block text-[11px] uppercase tracking-widest text-bordeaux">View details →</span>
+        <div className="mt-1 flex items-center justify-between gap-3">
+          <span className="text-xs text-muted-foreground uppercase tracking-wider">{p.cat}</span>
+          <button
+            type="button"
+            onClick={(e) => { e.preventDefault(); e.stopPropagation(); add({ slug: p.slug, name: p.name, price: p.price, img: p.img }, 1); }}
+            aria-label={`Add ${p.name} to cart`}
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary px-3 py-1.5 text-[11px] uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors"
+          >
+            <ShoppingBag className="w-3 h-3" /> Add
+          </button>
+        </div>
       </Link>
-      <button
-        type="button"
-        onClick={() => add({ slug: p.slug, name: p.name, price: p.price, img: p.img }, 1)}
-        className="mt-4 inline-flex items-center justify-center gap-2 border border-primary px-4 py-3 text-xs uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors"
-      >
-        <ShoppingBag className="w-3.5 h-3.5" /> Add to Cart
-      </button>
     </div>
   );
 }
