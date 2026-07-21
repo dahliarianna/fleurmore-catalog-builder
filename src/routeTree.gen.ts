@@ -10,11 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ShopByColorRouteImport } from './routes/shop-by-color'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as FlowersRouteImport } from './routes/flowers'
+import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CollectionsRouteImport } from './routes/collections'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FlowersSlugRouteImport } from './routes/flowers.$slug'
@@ -23,6 +26,11 @@ import { Route as FlowersCategorySlugRouteImport } from './routes/flowers.catego
 const ShopByColorRoute = ShopByColorRouteImport.update({
   id: '/shop-by-color',
   path: '/shop-by-color',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalRoute = JournalRouteImport.update({
@@ -40,6 +48,11 @@ const FlowersRoute = FlowersRouteImport.update({
   path: '/flowers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FavoritesRoute = FavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -48,6 +61,11 @@ const ContactRoute = ContactRouteImport.update({
 const CollectionsRoute = CollectionsRouteImport.update({
   id: '/collections',
   path: '/collections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -74,11 +92,14 @@ const FlowersCategorySlugRoute = FlowersCategorySlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/checkout': typeof CheckoutRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
+  '/favorites': typeof FavoritesRoute
   '/flowers': typeof FlowersRouteWithChildren
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRoute
+  '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
@@ -86,11 +107,14 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/checkout': typeof CheckoutRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
+  '/favorites': typeof FavoritesRoute
   '/flowers': typeof FlowersRouteWithChildren
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRoute
+  '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
@@ -99,11 +123,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/checkout': typeof CheckoutRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
+  '/favorites': typeof FavoritesRoute
   '/flowers': typeof FlowersRouteWithChildren
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRoute
+  '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
@@ -113,11 +140,14 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/checkout'
     | '/collections'
     | '/contact'
+    | '/favorites'
     | '/flowers'
     | '/how-it-works'
     | '/journal'
+    | '/search'
     | '/shop-by-color'
     | '/flowers/$slug'
     | '/flowers/category/$slug'
@@ -125,11 +155,14 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/checkout'
     | '/collections'
     | '/contact'
+    | '/favorites'
     | '/flowers'
     | '/how-it-works'
     | '/journal'
+    | '/search'
     | '/shop-by-color'
     | '/flowers/$slug'
     | '/flowers/category/$slug'
@@ -137,11 +170,14 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/checkout'
     | '/collections'
     | '/contact'
+    | '/favorites'
     | '/flowers'
     | '/how-it-works'
     | '/journal'
+    | '/search'
     | '/shop-by-color'
     | '/flowers/$slug'
     | '/flowers/category/$slug'
@@ -150,11 +186,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  CheckoutRoute: typeof CheckoutRoute
   CollectionsRoute: typeof CollectionsRoute
   ContactRoute: typeof ContactRoute
+  FavoritesRoute: typeof FavoritesRoute
   FlowersRoute: typeof FlowersRouteWithChildren
   HowItWorksRoute: typeof HowItWorksRoute
   JournalRoute: typeof JournalRoute
+  SearchRoute: typeof SearchRoute
   ShopByColorRoute: typeof ShopByColorRoute
 }
 
@@ -165,6 +204,13 @@ declare module '@tanstack/react-router' {
       path: '/shop-by-color'
       fullPath: '/shop-by-color'
       preLoaderRoute: typeof ShopByColorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal': {
@@ -188,6 +234,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FlowersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/favorites': {
+      id: '/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -200,6 +253,13 @@ declare module '@tanstack/react-router' {
       path: '/collections'
       fullPath: '/collections'
       preLoaderRoute: typeof CollectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -249,11 +309,14 @@ const FlowersRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  CheckoutRoute: CheckoutRoute,
   CollectionsRoute: CollectionsRoute,
   ContactRoute: ContactRoute,
+  FavoritesRoute: FavoritesRoute,
   FlowersRoute: FlowersRouteWithChildren,
   HowItWorksRoute: HowItWorksRoute,
   JournalRoute: JournalRoute,
+  SearchRoute: SearchRoute,
   ShopByColorRoute: ShopByColorRoute,
 }
 export const routeTree = rootRouteImport
