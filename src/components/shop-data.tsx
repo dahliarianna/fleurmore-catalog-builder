@@ -156,19 +156,44 @@ export const products: Product[] = rawProducts.map((p) => ({ ...p, slug: slugify
 
 export const filterTabs = ["All", "Bridal", "Wedding Party", "Ceremony", "Reception", "Cake & Extras"];
 
+export function priceLow(p: string): number {
+  const m = p.match(/\$(\d+(?:\.\d+)?)/);
+  return m ? parseFloat(m[1]) : 0;
+}
+
+export function galleryFor(p: Product): string[] {
+  const pool = products.filter((x) => x.cat === p.cat && x.img !== p.img).map((x) => x.img);
+  const extras = Array.from(new Set(pool)).slice(0, 3);
+  return [p.img, ...extras, p.img];
+}
+
+import { useFavorites } from "@/components/favorites";
+import { Heart } from "lucide-react";
+
 export function ProductCard({ p }: { p: Product }) {
+  const { isFav, toggle } = useFavorites();
+  const fav = isFav(p.slug);
   return (
-    <Link to="/flowers/$slug" params={{ slug: p.slug }} className="group block">
-      <div className="relative aspect-[4/5] bg-muted overflow-hidden mb-4">
-        <img src={p.img} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-        <span className="absolute top-3 left-3 bg-background/90 backdrop-blur px-2.5 py-1 text-[10px] tracking-widest uppercase">{p.tag}</span>
-      </div>
-      <div className="flex items-start justify-between gap-4">
-        <h3 className="serif text-lg leading-snug">{p.name}</h3>
-        <span className="text-sm text-muted-foreground shrink-0">{p.price}</span>
-      </div>
-      <span className="text-xs text-muted-foreground uppercase tracking-wider">{p.cat}</span>
-    </Link>
+    <div className="group block relative">
+      <button
+        onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggle(p.slug); }}
+        aria-label={fav ? "Remove from favorites" : "Add to favorites"}
+        className="absolute top-3 right-3 z-10 w-9 h-9 grid place-items-center bg-background/90 backdrop-blur rounded-full hover:bg-background transition-colors"
+      >
+        <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : "text-foreground"}`} />
+      </button>
+      <Link to="/flowers/$slug" params={{ slug: p.slug }} className="block">
+        <div className="relative aspect-[4/5] bg-muted overflow-hidden mb-4">
+          <img src={p.img} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <span className="absolute top-3 left-3 bg-background/90 backdrop-blur px-2.5 py-1 text-[10px] tracking-widest uppercase">{p.tag}</span>
+        </div>
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="serif text-lg leading-snug">{p.name}</h3>
+          <span className="text-sm text-muted-foreground shrink-0">{p.price}</span>
+        </div>
+        <span className="text-xs text-muted-foreground uppercase tracking-wider">{p.cat}</span>
+      </Link>
+    </div>
   );
 }
 
