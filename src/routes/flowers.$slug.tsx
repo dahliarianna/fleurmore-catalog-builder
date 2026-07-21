@@ -1,7 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useState } from "react";
+import { Minus, Plus, ShoppingBag } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { products, ProductCard } from "@/components/shop-data";
+import { useCart } from "@/components/cart";
 
 export const Route = createFileRoute("/flowers/$slug")({
   loader: ({ params }) => {
@@ -51,6 +54,8 @@ function ProductNotFound() {
 
 function ProductPage() {
   const { product } = Route.useLoaderData();
+  const [qty, setQty] = useState(1);
+  const { add } = useCart();
   const related = products.filter((p) => p.cat === product.cat && p.slug !== product.slug).slice(0, 4);
 
   return (
@@ -89,13 +94,33 @@ function ProductPage() {
             </ul>
           )}
 
-          <div className="mt-10 flex flex-col sm:flex-row gap-3">
-            <Link to="/contact" className="flex-1 text-center bg-bordeaux text-primary-foreground px-8 py-4 text-sm uppercase tracking-widest hover:opacity-90 transition-opacity">
-              Reserve this piece
-            </Link>
-            <Link to="/how-it-works" className="flex-1 text-center border border-primary px-8 py-4 text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors">
-              How rental works
-            </Link>
+          <div className="mt-10 space-y-4">
+            <div className="flex items-center gap-4">
+              <span className="text-[11px] tracking-[0.24em] uppercase text-muted-foreground">Quantity</span>
+              <div className="inline-flex items-center border border-primary">
+                <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-10 h-11 grid place-items-center hover:bg-muted" aria-label="Decrease quantity"><Minus className="w-3.5 h-3.5" /></button>
+                <input
+                  type="number"
+                  min={1}
+                  value={qty}
+                  onChange={(e) => setQty(Math.max(1, parseInt(e.target.value) || 1))}
+                  className="w-14 h-11 text-center bg-transparent outline-none text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                />
+                <button onClick={() => setQty(qty + 1)} className="w-10 h-11 grid place-items-center hover:bg-muted" aria-label="Increase quantity"><Plus className="w-3.5 h-3.5" /></button>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                onClick={() => add({ slug: product.slug, name: product.name, price: product.price, img: product.img }, qty)}
+                className="flex-1 inline-flex items-center justify-center gap-2 bg-bordeaux text-primary-foreground px-8 py-4 text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
+              >
+                <ShoppingBag className="w-4 h-4" /> Add to Cart
+              </button>
+              <Link to="/how-it-works" className="flex-1 text-center border border-primary px-8 py-4 text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors">
+                How rental works
+              </Link>
+            </div>
           </div>
 
           <div className="mt-10 grid grid-cols-3 gap-6 border-t border-border pt-8 text-xs uppercase tracking-widest text-muted-foreground">
