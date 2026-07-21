@@ -189,7 +189,7 @@ function ProductPage() {
             <div className="pt-5 text-sm leading-relaxed">
               {tab === "details" && (
                 <ul className="space-y-2">
-                  {(product.details ?? []).map((d) => (
+                  {(product.details ?? []).map((d: string) => (
                     <li key={d} className="flex gap-3"><span className="text-bordeaux">•</span><span>{d}</span></li>
                   ))}
                 </ul>
