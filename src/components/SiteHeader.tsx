@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Search, ShoppingBag, User, Heart, ChevronDown, MapPin, Menu, X } from "lucide-react";
 import { useCart } from "@/components/cart";
+import { useFavorites } from "@/components/favorites";
 
 type NavChild = { label: string; desc: string; to: string; slug?: string };
 export const primaryNav: { label: string; to: string; children?: NavChild[] }[] = [
@@ -69,7 +70,10 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
 export function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
+  const [q, setQ] = useState("");
+  const navigate = useNavigate();
   const { count, setOpen } = useCart();
+  const { count: favCount } = useFavorites();
   return (
     <>
       <div className="bg-primary text-primary-foreground text-[11px] tracking-[0.18em] uppercase">
@@ -86,16 +90,28 @@ export function SiteHeader() {
               <button className="lg:hidden" onClick={() => setMobile(!mobile)} aria-label="Menu">
                 {mobile ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
-              <div className="hidden lg:flex items-center gap-1 text-sm text-muted-foreground">
-                <Search className="w-4 h-4 mr-1" />
-                <input className="bg-transparent outline-none placeholder:text-muted-foreground/60 w-48" placeholder="Search bouquets, palettes…" />
-              </div>
+              <form
+                onSubmit={(e) => { e.preventDefault(); navigate({ to: "/search" }); }}
+                className="hidden lg:flex items-center gap-1 text-sm text-muted-foreground"
+              >
+                <button type="submit" aria-label="Search"><Search className="w-4 h-4 mr-1" /></button>
+                <input
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  className="bg-transparent outline-none placeholder:text-muted-foreground/60 w-48"
+                  placeholder="Search bouquets, palettes…"
+                />
+              </form>
             </div>
             <Link to="/" className="serif text-3xl tracking-[0.02em]">Fleurmore</Link>
             <div className="flex items-center gap-5 flex-1 justify-end text-sm">
+              <Link to="/search" className="md:hidden hover:opacity-70" aria-label="Search"><Search className="w-4 h-4" /></Link>
               <a href="#" className="hidden md:flex items-center gap-1.5 hover:opacity-70"><MapPin className="w-4 h-4" /> Ship to US</a>
               <a href="#" className="hidden md:flex items-center gap-1.5 hover:opacity-70"><User className="w-4 h-4" /> Sign in</a>
-              <a href="#" className="hover:opacity-70"><Heart className="w-4 h-4" /></a>
+              <Link to="/favorites" className="flex items-center gap-1 hover:opacity-70" aria-label="Favorites">
+                <Heart className="w-4 h-4" />
+                {favCount > 0 && <span className="text-xs">({favCount})</span>}
+              </Link>
               <button onClick={() => setOpen(true)} className="flex items-center gap-1.5 hover:opacity-70" aria-label="Open cart"><ShoppingBag className="w-4 h-4" /><span className="text-xs">({count})</span></button>
             </div>
           </div>
