@@ -146,8 +146,8 @@ function CartDrawer() {
               <span className="serif text-xl">${subtotal.toFixed(2)}</span>
             </div>
             <p className="text-[11px] text-muted-foreground">Rental deposit, shipping, and taxes calculated at checkout.</p>
-            <Link to="/contact" onClick={() => setOpen(false)} className="block text-center bg-bordeaux text-primary-foreground px-6 py-4 text-sm uppercase tracking-widest hover:opacity-90 transition-opacity">
-              Reserve & Checkout
+            <Link to="/checkout" onClick={() => setOpen(false)} className="block text-center bg-bordeaux text-primary-foreground px-6 py-4 text-sm uppercase tracking-widest hover:opacity-90 transition-opacity">
+              Checkout
             </Link>
             <button onClick={() => setOpen(false)} className="block w-full text-center text-xs uppercase tracking-widest text-muted-foreground hover:text-bordeaux">
               Continue shopping
