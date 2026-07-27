@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Minus, Plus, ShoppingBag, Heart, Truck, RotateCcw, Flower2, Star, ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { products, ProductCard, galleryFor } from "@/components/shop-data";
+import { products, ProductCard, galleryFor, buyPriceLabel } from "@/components/shop-data";
 import { useCart } from "@/components/cart";
 import { useFavorites } from "@/components/favorites";
 
@@ -159,21 +159,31 @@ function ProductPage() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="grid sm:grid-cols-2 gap-3">
               <button
-                onClick={() => add({ slug: product.slug, name: product.name, price: product.price, img: product.img }, qty)}
-                className="flex-1 inline-flex items-center justify-center gap-2 bg-bordeaux text-primary-foreground px-8 py-4 text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
+                onClick={() => add({ slug: product.slug, name: product.name, price: product.price, img: product.img }, qty, "rent")}
+                className="inline-flex flex-col items-center justify-center gap-0.5 border border-primary px-8 py-3.5 text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors"
               >
-                <ShoppingBag className="w-4 h-4" /> Add to Cart
+                <span className="inline-flex items-center gap-2"><ShoppingBag className="w-4 h-4" /> Rent this piece</span>
+                <span className="text-[10px] tracking-wider opacity-70 normal-case">{product.price} rental</span>
               </button>
               <button
-                onClick={() => toggle(product.slug)}
-                className="inline-flex items-center justify-center gap-2 border border-primary px-6 py-4 text-sm uppercase tracking-widest hover:bg-muted transition-colors"
+                onClick={() => add({ slug: product.slug, name: product.name, price: buyPriceLabel(product.price), img: product.img }, qty, "buy")}
+                className="inline-flex flex-col items-center justify-center gap-0.5 bg-bordeaux text-primary-foreground px-8 py-3.5 text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
               >
-                <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : ""}`} />
-                {fav ? "Saved" : "Save"}
+                <span>Buy now</span>
+                <span className="text-[10px] tracking-wider opacity-80 normal-case">{buyPriceLabel(product.price)} to keep</span>
               </button>
             </div>
+
+            <button
+              onClick={() => toggle(product.slug)}
+              className="w-full inline-flex items-center justify-center gap-2 border border-border px-6 py-3 text-xs uppercase tracking-widest hover:bg-muted transition-colors"
+            >
+              <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : ""}`} />
+              {fav ? "Saved to favorites" : "Save to favorites"}
+            </button>
+
           </div>
 
           <div className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-6 text-xs">
