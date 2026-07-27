@@ -49,24 +49,27 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items, hydrated]);
 
-  const add: CartCtx["add"] = (item, qty = 1) => {
+  const add: CartCtx["add"] = (item, qty = 1, mode = "rent") => {
     setItems((prev) => {
-      const existing = prev.find((p) => p.slug === item.slug);
+      const existing = prev.find((p) => p.slug === item.slug && (p.mode ?? "rent") === mode);
       if (existing) {
-        return prev.map((p) => p.slug === item.slug ? { ...p, qty: p.qty + qty } : p);
+        return prev.map((p) => p.slug === item.slug && (p.mode ?? "rent") === mode ? { ...p, qty: p.qty + qty } : p);
       }
-      return [...prev, { ...item, qty }];
+      return [...prev, { ...item, qty, mode }];
     });
     setOpen(true);
   };
 
-  const setQty: CartCtx["setQty"] = (slug, qty) => {
+  const match = (p: CartItem, slug: string, mode: PurchaseMode) => p.slug === slug && (p.mode ?? "rent") === mode;
+
+  const setQty: CartCtx["setQty"] = (slug, qty, mode = "rent") => {
     setItems((prev) => qty <= 0
-      ? prev.filter((p) => p.slug !== slug)
-      : prev.map((p) => p.slug === slug ? { ...p, qty } : p));
+      ? prev.filter((p) => !match(p, slug, mode))
+      : prev.map((p) => match(p, slug, mode) ? { ...p, qty } : p));
   };
 
-  const remove: CartCtx["remove"] = (slug) => setItems((prev) => prev.filter((p) => p.slug !== slug));
+  const remove: CartCtx["remove"] = (slug, mode = "rent") => setItems((prev) => prev.filter((p) => !match(p, slug, mode)));
+
   const clear = () => setItems([]);
 
   const count = items.reduce((n, i) => n + i.qty, 0);
