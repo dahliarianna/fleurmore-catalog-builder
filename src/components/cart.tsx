@@ -2,24 +2,30 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { Link } from "@tanstack/react-router";
 import { X, Minus, Plus, ShoppingBag } from "lucide-react";
 
+export type PurchaseMode = "rent" | "buy";
+
 export type CartItem = {
   slug: string;
   name: string;
   price: string;
   img: string;
   qty: number;
+  mode: PurchaseMode;
 };
+
+export const itemKey = (slug: string, mode: PurchaseMode) => `${slug}:${mode}`;
 
 type CartCtx = {
   items: CartItem[];
   count: number;
-  add: (item: Omit<CartItem, "qty">, qty?: number) => void;
-  setQty: (slug: string, qty: number) => void;
-  remove: (slug: string) => void;
+  add: (item: Omit<CartItem, "qty" | "mode">, qty?: number, mode?: PurchaseMode) => void;
+  setQty: (slug: string, qty: number, mode?: PurchaseMode) => void;
+  remove: (slug: string, mode?: PurchaseMode) => void;
   clear: () => void;
   open: boolean;
   setOpen: (v: boolean) => void;
 };
+
 
 const Ctx = createContext<CartCtx | null>(null);
 const KEY = "fleurmore-cart-v1";
