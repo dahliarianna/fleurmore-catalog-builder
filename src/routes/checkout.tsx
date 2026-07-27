@@ -129,12 +129,15 @@ function CheckoutPage() {
             </div>
             <ul className="divide-y divide-border max-h-80 overflow-y-auto">
               {items.map((i) => (
-                <li key={i.slug} className="p-4 flex gap-3">
+                <li key={`${i.slug}:${i.mode ?? "rent"}`} className="p-4 flex gap-3">
                   <img src={i.img} alt={i.name} className="w-16 h-20 object-cover bg-muted" />
                   <div className="flex-1 min-w-0">
                     <div className="serif text-sm leading-snug">{i.name}</div>
-                    <div className="text-xs text-muted-foreground mt-1">Qty {i.qty}</div>
+                    <div className="text-xs text-muted-foreground mt-1">
+                      {(i.mode ?? "rent") === "buy" ? "Purchase" : "Rental"} · Qty {i.qty}
+                    </div>
                   </div>
+
                   <div className="text-sm">{i.price}</div>
                 </li>
               ))}
