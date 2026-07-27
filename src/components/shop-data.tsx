@@ -164,6 +164,16 @@ export function priceLow(p: string): number {
   return m ? parseFloat(m[1]) : 0;
 }
 
+/** Purchase price — keeping a piece is priced at roughly 2.5x the rental. */
+export function buyPriceValue(p: string): number {
+  return Math.round(priceLow(p) * 2.5);
+}
+
+export function buyPriceLabel(p: string): string {
+  return `$${buyPriceValue(p)}${/–|-/.test(p) ? "+" : ""}`;
+}
+
+
 export function galleryFor(p: Product): string[] {
   const pool = products.filter((x) => x.cat === p.cat && x.img !== p.img).map((x) => x.img);
   const extras = Array.from(new Set(pool)).slice(0, 3);
