@@ -124,7 +124,7 @@ function CartDrawer() {
           ) : (
             <ul className="divide-y divide-border">
               {items.map((i) => (
-                <li key={i.slug} className="p-4 flex gap-4">
+                <li key={itemKey(i.slug, i.mode ?? "rent")} className="p-4 flex gap-4">
                   <Link to="/flowers/$slug" params={{ slug: i.slug }} onClick={() => setOpen(false)} className="shrink-0">
                     <img src={i.img} alt={i.name} className="w-20 h-24 object-cover bg-muted" />
                   </Link>
@@ -132,18 +132,24 @@ function CartDrawer() {
                     <Link to="/flowers/$slug" params={{ slug: i.slug }} onClick={() => setOpen(false)} className="serif text-base leading-snug hover:text-bordeaux block">
                       {i.name}
                     </Link>
-                    <div className="text-xs text-muted-foreground mt-1">{i.price}</div>
+                    <div className="mt-1 flex items-center gap-2">
+                      <span className="border border-border px-2 py-0.5 text-[10px] uppercase tracking-widest text-muted-foreground">
+                        {(i.mode ?? "rent") === "buy" ? "Buy" : "Rent"}
+                      </span>
+                      <span className="text-xs text-muted-foreground">{i.price}</span>
+                    </div>
                     <div className="mt-3 flex items-center justify-between">
                       <div className="inline-flex items-center border border-border">
-                        <button onClick={() => setQty(i.slug, i.qty - 1)} className="w-8 h-8 grid place-items-center hover:bg-muted" aria-label="Decrease"><Minus className="w-3 h-3" /></button>
+                        <button onClick={() => setQty(i.slug, i.qty - 1, i.mode ?? "rent")} className="w-8 h-8 grid place-items-center hover:bg-muted" aria-label="Decrease"><Minus className="w-3 h-3" /></button>
                         <span className="w-8 text-center text-sm">{i.qty}</span>
-                        <button onClick={() => setQty(i.slug, i.qty + 1)} className="w-8 h-8 grid place-items-center hover:bg-muted" aria-label="Increase"><Plus className="w-3 h-3" /></button>
+                        <button onClick={() => setQty(i.slug, i.qty + 1, i.mode ?? "rent")} className="w-8 h-8 grid place-items-center hover:bg-muted" aria-label="Increase"><Plus className="w-3 h-3" /></button>
                       </div>
-                      <button onClick={() => remove(i.slug)} className="text-xs uppercase tracking-widest text-muted-foreground hover:text-bordeaux">Remove</button>
+                      <button onClick={() => remove(i.slug, i.mode ?? "rent")} className="text-xs uppercase tracking-widest text-muted-foreground hover:text-bordeaux">Remove</button>
                     </div>
                   </div>
                 </li>
               ))}
+
             </ul>
           )}
         </div>
