@@ -22,8 +22,13 @@ function CheckoutPage() {
   const [placed, setPlaced] = useState(false);
 
   const subtotal = useMemo(() => items.reduce((s, i) => s + priceLow(i.price) * i.qty, 0), [items]);
+  const rentalSubtotal = useMemo(
+    () => items.filter((i) => (i.mode ?? "rent") === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0),
+    [items],
+  );
   const shipping = items.length ? 45 : 0;
-  const deposit = Math.round(subtotal * 0.15);
+  const deposit = Math.round(rentalSubtotal * 0.15);
+
   const total = subtotal + shipping + deposit;
 
   if (placed) {
