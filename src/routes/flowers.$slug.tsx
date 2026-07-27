@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Minus, Plus, ShoppingBag, Heart, Truck, RotateCcw, Flower2, Star, ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { products, ProductCard, galleryFor } from "@/components/shop-data";
+import { products, ProductCard, galleryFor, buyPriceLabel } from "@/components/shop-data";
 import { useCart } from "@/components/cart";
 import { useFavorites } from "@/components/favorites";
 
