@@ -6,6 +6,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { products, ProductCard, galleryFor, buyPriceLabel } from "@/components/shop-data";
 import { useCart } from "@/components/cart";
 import { useFavorites } from "@/components/favorites";
+import { EventDatePicker, useEventDate } from "@/components/event-date";
+import { ZoomImage } from "@/components/zoom-image";
 
 export const Route = createFileRoute("/flowers/$slug")({
   loader: ({ params }) => {
