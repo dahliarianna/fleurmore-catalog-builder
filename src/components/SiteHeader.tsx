@@ -153,8 +153,12 @@ export function SiteHeader() {
             {primaryNav.map((i) => (
               <Link key={i.label} to={i.to} onClick={() => setMobile(false)} className="block px-6 py-3 border-b border-border text-sm uppercase tracking-widest">{i.label}</Link>
             ))}
+            <div className="px-6 py-4 border-b border-border">
+              <EventDateButton className="text-sm" />
+            </div>
           </div>
         )}
+
       </header>
     </>
   );

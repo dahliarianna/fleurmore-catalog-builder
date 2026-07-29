@@ -6,6 +6,7 @@ import {
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { products, filterTabs, images, ProductCard } from "@/components/shop-data";
+import heroVideo from "@/assets/hero-video.mp4.asset.json";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -31,8 +32,20 @@ function Home() {
       <section className="relative">
         <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2 gap-0">
           <div className="relative aspect-[4/5] lg:aspect-auto lg:min-h-[640px] bg-muted overflow-hidden">
-            <img src={images.hero} alt="Bride with Fleurmore cascading bouquet" className="absolute inset-0 w-full h-full object-cover" width={1600} height={1800} />
+            <video
+              className="absolute inset-0 w-full h-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={images.hero}
+              aria-label="Bride with Fleurmore cascading bouquet"
+            >
+              <source src={heroVideo.url} type="video/mp4" />
+            </video>
           </div>
+
           <div className="flex flex-col justify-center px-8 lg:px-16 py-16 lg:py-24 bg-ivory">
             <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux mb-6">Spring / Summer 2026 Lookbook</span>
             <h1 className="serif text-5xl lg:text-7xl leading-[1.02] mb-6">
