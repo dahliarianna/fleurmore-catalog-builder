@@ -59,17 +59,21 @@ export function useEventDate() {
 
 /** Header / inline trigger — mirrors the "Add Event Date" affordance. */
 export function EventDateButton({ className = "" }: { className?: string }) {
-  const { label, setOpen } = useEventDate();
+  const { label, date, setOpen } = useEventDate();
+  const short = date ? formatEventDate(date).replace(/,? \d{4}$/, "") : "";
   return (
     <button
       onClick={() => setOpen(true)}
-      className={`inline-flex items-center gap-2 hover:opacity-70 transition-opacity ${className}`}
+      aria-label={label ? `Event date ${label}` : "Add event date"}
+      className={`inline-flex items-center gap-1.5 md:gap-2 hover:opacity-70 transition-opacity ${className}`}
     >
-      <CalendarDays className="w-4 h-4" />
-      <span className="border-b border-foreground pb-0.5">{label || "Add Event Date"}</span>
+      <CalendarDays className="w-4 h-4 shrink-0" />
+      <span className="hidden md:inline border-b border-foreground pb-0.5 whitespace-nowrap">{label || "Add Event Date"}</span>
+      <span className="md:hidden text-[11px] tracking-wide whitespace-nowrap border-b border-foreground pb-0.5">{short || "Date"}</span>
     </button>
   );
 }
+
 
 function EventDateDialog() {
   const ctx = useContext(EventDateContext)!;
