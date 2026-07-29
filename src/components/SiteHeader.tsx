@@ -104,9 +104,9 @@ export function SiteHeader() {
                 />
               </form>
             </div>
-            <Link to="/" className="serif text-3xl tracking-[0.02em]">Fleurmore</Link>
-            <div className="flex items-center gap-5 flex-1 justify-end text-sm">
-              <EventDateButton className="hidden md:inline-flex" />
+            <Link to="/" className="serif text-2xl sm:text-3xl tracking-[0.02em] shrink-0 px-1">Fleurmore</Link>
+            <div className="flex items-center gap-3 md:gap-5 flex-1 justify-end text-sm">
+              <EventDateButton />
               <Link to="/search" className="md:hidden hover:opacity-70" aria-label="Search"><Search className="w-4 h-4" /></Link>
               <a href="#" className="hidden xl:flex items-center gap-1.5 hover:opacity-70"><MapPin className="w-4 h-4" /> Ship to US</a>
               <a href="#" className="hidden xl:flex items-center gap-1.5 hover:opacity-70"><User className="w-4 h-4" /> Sign in</a>
@@ -114,8 +114,9 @@ export function SiteHeader() {
                 <Heart className="w-4 h-4" />
                 {favCount > 0 && <span className="text-xs">({favCount})</span>}
               </Link>
-              <button onClick={() => setOpen(true)} className="flex items-center gap-1.5 hover:opacity-70" aria-label="Open cart"><ShoppingBag className="w-4 h-4" /><span className="text-xs">({count})</span></button>
+              <button onClick={() => setOpen(true)} className="flex items-center gap-1 md:gap-1.5 hover:opacity-70" aria-label="Open cart"><ShoppingBag className="w-4 h-4" /><span className="text-xs">({count})</span></button>
             </div>
+
           </div>
           <nav className="hidden lg:flex items-center justify-center gap-8 h-11 border-t border-border/60 text-[13px] tracking-[0.14em] uppercase">
             {primaryNav.map((item) => (
@@ -152,8 +153,13 @@ export function SiteHeader() {
             {primaryNav.map((i) => (
               <Link key={i.label} to={i.to} onClick={() => setMobile(false)} className="block px-6 py-3 border-b border-border text-sm uppercase tracking-widest">{i.label}</Link>
             ))}
+            <div className="px-6 py-4 border-b border-border">
+              <EventDateButton full className="text-sm" />
+            </div>
+
           </div>
         )}
+
       </header>
     </>
   );
