@@ -3,6 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Search, ShoppingBag, User, Heart, ChevronDown, MapPin, Menu, X } from "lucide-react";
 import { useCart } from "@/components/cart";
 import { useFavorites } from "@/components/favorites";
+import { EventDateButton } from "@/components/event-date";
 
 type NavChild = { label: string; desc: string; to: string; slug?: string };
 export const primaryNav: { label: string; to: string; children?: NavChild[] }[] = [
