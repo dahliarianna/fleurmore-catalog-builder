@@ -116,6 +116,138 @@ import c37c from "@/assets/catalog/crimson-vow-bouquet-c.jpg";
 import c38a from "@/assets/catalog/calla-whisper-a.jpg";
 import c38b from "@/assets/catalog/calla-whisper-b.jpg";
 import c38c from "@/assets/catalog/calla-whisper-c.jpg";
+import c39a from "@/assets/catalog/winter-sky-a.jpg";
+import c39b from "@/assets/catalog/winter-sky-b.jpg";
+import c39c from "@/assets/catalog/winter-sky-c.jpg";
+import c40a from "@/assets/catalog/cornflower-crate-a.jpg";
+import c40b from "@/assets/catalog/cornflower-crate-b.jpg";
+import c40c from "@/assets/catalog/cornflower-crate-c.jpg";
+import c41a from "@/assets/catalog/apricot-vow-a.jpg";
+import c41b from "@/assets/catalog/apricot-vow-b.jpg";
+import c41c from "@/assets/catalog/apricot-vow-c.jpg";
+import c42a from "@/assets/catalog/wisteria-veil-a.jpg";
+import c42b from "@/assets/catalog/wisteria-veil-b.jpg";
+import c42c from "@/assets/catalog/wisteria-veil-c.jpg";
+import c43a from "@/assets/catalog/rosebud-ridge-a.jpg";
+import c43b from "@/assets/catalog/rosebud-ridge-b.jpg";
+import c43c from "@/assets/catalog/rosebud-ridge-c.jpg";
+import c44a from "@/assets/catalog/lilac-grove-a.jpg";
+import c44b from "@/assets/catalog/lilac-grove-b.jpg";
+import c44c from "@/assets/catalog/lilac-grove-c.jpg";
+import c45a from "@/assets/catalog/cosmos-whisper-a.jpg";
+import c45b from "@/assets/catalog/cosmos-whisper-b.jpg";
+import c45c from "@/assets/catalog/cosmos-whisper-c.jpg";
+import c46a from "@/assets/catalog/ivory-spire-a.jpg";
+import c46b from "@/assets/catalog/ivory-spire-b.jpg";
+import c46c from "@/assets/catalog/ivory-spire-c.jpg";
+import c47a from "@/assets/catalog/cotton-candy-a.jpg";
+import c47b from "@/assets/catalog/cotton-candy-b.jpg";
+import c47c from "@/assets/catalog/cotton-candy-c.jpg";
+import c48a from "@/assets/catalog/autumn-ember-a.jpg";
+import c48b from "@/assets/catalog/autumn-ember-b.jpg";
+import c48c from "@/assets/catalog/autumn-ember-c.jpg";
+import c49a from "@/assets/catalog/ivory-cascade-a.jpg";
+import c49b from "@/assets/catalog/ivory-cascade-b.jpg";
+import c49c from "@/assets/catalog/ivory-cascade-c.jpg";
+import c50a from "@/assets/catalog/garden-party-a.jpg";
+import c50b from "@/assets/catalog/garden-party-b.jpg";
+import c50c from "@/assets/catalog/garden-party-c.jpg";
+import c51a from "@/assets/catalog/orchid-fern-a.jpg";
+import c51b from "@/assets/catalog/orchid-fern-b.jpg";
+import c51c from "@/assets/catalog/orchid-fern-c.jpg";
+import c52a from "@/assets/catalog/verdant-urn-a.jpg";
+import c52b from "@/assets/catalog/verdant-urn-b.jpg";
+import c52c from "@/assets/catalog/verdant-urn-c.jpg";
+import c53a from "@/assets/catalog/emerald-lily-a.jpg";
+import c53b from "@/assets/catalog/emerald-lily-b.jpg";
+import c53c from "@/assets/catalog/emerald-lily-c.jpg";
+import c54a from "@/assets/catalog/sunbeam-and-sky-a.jpg";
+import c54b from "@/assets/catalog/sunbeam-and-sky-b.jpg";
+import c54c from "@/assets/catalog/sunbeam-and-sky-c.jpg";
+import c55a from "@/assets/catalog/blush-crystal-a.jpg";
+import c55b from "@/assets/catalog/blush-crystal-b.jpg";
+import c55c from "@/assets/catalog/blush-crystal-c.jpg";
+import c56a from "@/assets/catalog/meadow-mist-a.jpg";
+import c56b from "@/assets/catalog/meadow-mist-b.jpg";
+import c56c from "@/assets/catalog/meadow-mist-c.jpg";
+import c57a from "@/assets/catalog/tropic-rose-a.jpg";
+import c57b from "@/assets/catalog/tropic-rose-b.jpg";
+import c57c from "@/assets/catalog/tropic-rose-c.jpg";
+import c58a from "@/assets/catalog/pastel-sky-a.jpg";
+import c58b from "@/assets/catalog/pastel-sky-b.jpg";
+import c58c from "@/assets/catalog/pastel-sky-c.jpg";
+import c59a from "@/assets/catalog/jade-orchid-a.jpg";
+import c59b from "@/assets/catalog/jade-orchid-b.jpg";
+import c59c from "@/assets/catalog/jade-orchid-c.jpg";
+import c60a from "@/assets/catalog/carousel-a.jpg";
+import c60b from "@/assets/catalog/carousel-b.jpg";
+import c60c from "@/assets/catalog/carousel-c.jpg";
+import c61a from "@/assets/catalog/cascading-ivory-a.jpg";
+import c61b from "@/assets/catalog/cascading-ivory-b.jpg";
+import c61c from "@/assets/catalog/cascading-ivory-c.jpg";
+import c62a from "@/assets/catalog/fuchsia-fern-a.jpg";
+import c62b from "@/assets/catalog/fuchsia-fern-b.jpg";
+import c62c from "@/assets/catalog/fuchsia-fern-c.jpg";
+import c63a from "@/assets/catalog/merlot-bloom-a.jpg";
+import c63b from "@/assets/catalog/merlot-bloom-b.jpg";
+import c63c from "@/assets/catalog/merlot-bloom-c.jpg";
+import c64a from "@/assets/catalog/claret-and-cream-a.jpg";
+import c64b from "@/assets/catalog/claret-and-cream-b.jpg";
+import c64c from "@/assets/catalog/claret-and-cream-c.jpg";
+import c65a from "@/assets/catalog/delft-blue-a.jpg";
+import c65b from "@/assets/catalog/delft-blue-b.jpg";
+import c65c from "@/assets/catalog/delft-blue-c.jpg";
+import c66a from "@/assets/catalog/ivory-pillar-set-a.jpg";
+import c66b from "@/assets/catalog/ivory-pillar-set-b.jpg";
+import c66c from "@/assets/catalog/ivory-pillar-set-c.jpg";
+import c67a from "@/assets/catalog/scarlet-pillar-set-a.jpg";
+import c67b from "@/assets/catalog/scarlet-pillar-set-b.jpg";
+import c67c from "@/assets/catalog/scarlet-pillar-set-c.jpg";
+import c68a from "@/assets/catalog/chapel-green-a.jpg";
+import c68b from "@/assets/catalog/chapel-green-b.jpg";
+import c68c from "@/assets/catalog/chapel-green-c.jpg";
+import c69a from "@/assets/catalog/rose-linen-a.jpg";
+import c69b from "@/assets/catalog/rose-linen-b.jpg";
+import c69c from "@/assets/catalog/rose-linen-c.jpg";
+import c70a from "@/assets/catalog/calla-tall-a.jpg";
+import c70b from "@/assets/catalog/calla-tall-b.jpg";
+import c70c from "@/assets/catalog/calla-tall-c.jpg";
+import c71a from "@/assets/catalog/wildflower-fete-a.jpg";
+import c71b from "@/assets/catalog/wildflower-fete-b.jpg";
+import c71c from "@/assets/catalog/wildflower-fete-c.jpg";
+import c72a from "@/assets/catalog/sky-cathedral-a.jpg";
+import c72b from "@/assets/catalog/sky-cathedral-b.jpg";
+import c72c from "@/assets/catalog/sky-cathedral-c.jpg";
+import c73a from "@/assets/catalog/bluebell-ivory-a.jpg";
+import c73b from "@/assets/catalog/bluebell-ivory-b.jpg";
+import c73c from "@/assets/catalog/bluebell-ivory-c.jpg";
+import c74a from "@/assets/catalog/watercolor-bloom-a.jpg";
+import c74b from "@/assets/catalog/watercolor-bloom-b.jpg";
+import c74c from "@/assets/catalog/watercolor-bloom-c.jpg";
+import c75a from "@/assets/catalog/blush-orchid-vase-a.jpg";
+import c75b from "@/assets/catalog/blush-orchid-vase-b.jpg";
+import c75c from "@/assets/catalog/blush-orchid-vase-c.jpg";
+import c76a from "@/assets/catalog/ivory-posy-vase-a.jpg";
+import c76b from "@/assets/catalog/ivory-posy-vase-b.jpg";
+import c76c from "@/assets/catalog/ivory-posy-vase-c.jpg";
+import c77a from "@/assets/catalog/noir-vase-bar-a.jpg";
+import c77b from "@/assets/catalog/noir-vase-bar-b.jpg";
+import c77c from "@/assets/catalog/noir-vase-bar-c.jpg";
+import c78a from "@/assets/catalog/holly-welcome-a.jpg";
+import c78b from "@/assets/catalog/holly-welcome-b.jpg";
+import c78c from "@/assets/catalog/holly-welcome-c.jpg";
+import c79a from "@/assets/catalog/confetti-bloom-a.jpg";
+import c79b from "@/assets/catalog/confetti-bloom-b.jpg";
+import c79c from "@/assets/catalog/confetti-bloom-c.jpg";
+import c80a from "@/assets/catalog/ivory-welcome-a.jpg";
+import c80b from "@/assets/catalog/ivory-welcome-b.jpg";
+import c80c from "@/assets/catalog/ivory-welcome-c.jpg";
+import c81a from "@/assets/catalog/carnival-sky-a.jpg";
+import c81b from "@/assets/catalog/carnival-sky-b.jpg";
+import c81c from "@/assets/catalog/carnival-sky-c.jpg";
+import c82a from "@/assets/catalog/peony-blush-cascade-a.jpg";
+import c82b from "@/assets/catalog/peony-blush-cascade-b.jpg";
+import c82c from "@/assets/catalog/peony-blush-cascade-c.jpg";
 
 import type { Product } from "./shop-data";
 
@@ -159,4 +291,48 @@ export const catalogProducts: Omit<Product, "slug">[] = [
   { name: "Garden Ivory Bridal Bouquet", price: "$92", tag: "Ivory + Sage", img: c36a, gallery: [c36a, c36b, c36c], cat: "Bridal", sub: "bridal-bouquets", blurb: "White roses, lisianthus, and eucalyptus in a relaxed garden gather.", details: ["Approx. 13\" across", "Ivory + Sage", "Silk ribbon wrap", "Timeless and photogenic"] },
   { name: "Crimson Vow Bridal Bouquet", price: "$98", tag: "Crimson + Scarlet", img: c37a, gallery: [c37a, c37b, c37c], cat: "Bridal", sub: "bridal-bouquets", blurb: "Deep red roses and snapdragon in a bold, architectural bridal bouquet.", details: ["Approx. 14\" across", "Crimson + Scarlet", "Velvet ribbon wrap", "Striking against white gowns"] },
   { name: "Calla Whisper Petite Bouquet", price: "$54", tag: "White + Cream", img: c38a, gallery: [c38a, c38b, c38c], cat: "Bridal", sub: "petite-bouquets", blurb: "White calla lilies and ranunculus in a compact, sculptural posy.", details: ["Approx. 9\" across", "White + Cream", "Satin wrap", "Modern and minimal"] },
+  { name: "Winter Sky Bloom", price: "$72", tag: "White + Sky Blue", img: c39a, gallery: [c39a, c39b, c39c], cat: "Reception", sub: "centerpieces", blurb: "White roses and sky delphinium spiking through soft greenery.", details: ["Approx. 24\" wide", "White + Sky Blue", "Tall, airy silhouette", "Beautiful on gold risers"] },
+  { name: "Cornflower Crate Bloom", price: "$68", tag: "Blue + Ivory", img: c40a, gallery: [c40a, c40b, c40c], cat: "Reception", sub: "centerpieces", blurb: "Blue hydrangea and ivory roses in a rustic, gathered arrangement.", details: ["Approx. 20\" wide", "Blue + Ivory", "Rustic garden styling", "Great for barn venues"] },
+  { name: "Apricot Vow Arrangement", price: "$76", tag: "Apricot + Cream + Sage", img: c41a, gallery: [c41a, c41b, c41c], cat: "Reception", sub: "centerpieces", blurb: "Apricot roses, cream dahlias, and eucalyptus in a full garden gather.", details: ["Approx. 24\" wide", "Apricot + Cream + Sage", "Garden-gathered shape", "Warm, sunlit palette"] },
+  { name: "Wisteria Veil Centerpiece", price: "$88", tag: "Blush + Ivory", img: c42a, gallery: [c42a, c42b, c42c], cat: "Reception", sub: "centerpieces", blurb: "Blush roses crowned with long trailing white wisteria.", details: ["Approx. 26\" tall", "Blush + Ivory", "Trailing wisteria included", "Show-stopping on head tables"] },
+  { name: "Rosebud Ridge", price: "$66", tag: "Pink + Ivory", img: c43a, gallery: [c43a, c43b, c43c], cat: "Reception", sub: "centerpieces", blurb: "A low sweep of pink and ivory roses with delicate white spray.", details: ["Approx. 22\" wide, low", "Pink + Ivory", "Low profile", "Lovely for long tables"] },
+  { name: "Lilac Grove Centerpiece", price: "$74", tag: "Lilac + White + Green", img: c44a, gallery: [c44a, c44b, c44c], cat: "Reception", sub: "centerpieces", blurb: "Lilac, white stock, and leafy greens in a tall, loose arrangement.", details: ["Approx. 26\" tall", "Lilac + White + Green", "Loose and leafy", "Spring favorite"] },
+  { name: "Cosmos Whisper Petite Bouquet", price: "$56", tag: "Pink + Silver Sage", img: c45a, gallery: [c45a, c45b, c45c], cat: "Bridal", sub: "petite-bouquets", blurb: "Pink cosmos, garden roses, and dusty miller in a soft petite posy.", details: ["Approx. 10\" across", "Pink + Silver Sage", "Satin ribbon wrap", "Ideal for bridesmaids too"] },
+  { name: "Ivory Spire Altar Piece", price: "$285", tag: "Pure Ivory", img: c46a, gallery: [c46a, c46b, c46c], cat: "Ceremony", sub: "altar-arrangements", blurb: "A tall spire of white roses, stock, and larkspur for the altar.", details: ["Approx. 4 ft tall", "Pure Ivory", "Order as a flanking pair", "Riser recommended"] },
+  { name: "Cotton Candy Bloom", price: "$72", tag: "Pink + Ivory", img: c47a, gallery: [c47a, c47b, c47c], cat: "Reception", sub: "centerpieces", blurb: "Pink hydrangea and ranunculus layered into a soft candy-toned dome.", details: ["Approx. 22\" wide", "Pink + Ivory", "Trailing amaranthus", "One per guest table"] },
+  { name: "Autumn Ember Bloom", price: "$84", tag: "Burgundy + Rust", img: c48a, gallery: [c48a, c48b, c48c], cat: "Reception", sub: "centerpieces", blurb: "Burgundy dahlias, rust roses, and trailing red amaranthus.", details: ["Approx. 24\" wide", "Burgundy + Rust", "Dramatic trailing tails", "Autumn statement piece"] },
+  { name: "Ivory Cascade Bloom", price: "$80", tag: "Ivory + White", img: c49a, gallery: [c49a, c49b, c49c], cat: "Reception", sub: "centerpieces", blurb: "Ivory blossoms with long cascading white trails.", details: ["Approx. 26\" tall", "Ivory + White", "Cascading trails included", "Classic and elegant"] },
+  { name: "Garden Party Bloom", price: "$76", tag: "Pink + Blue + Cream", img: c50a, gallery: [c50a, c50b, c50c], cat: "Reception", sub: "centerpieces", blurb: "Pink roses, blue delphinium, and cream blooms in a cheerful mix.", details: ["Approx. 24\" wide", "Pink + Blue + Cream", "Bright garden mix", "Great for spring receptions"] },
+  { name: "Orchid Fern Bloom", price: "$82", tag: "White + Deep Green", img: c51a, gallery: [c51a, c51b, c51c], cat: "Reception", sub: "centerpieces", blurb: "White orchids and hydrangea with trailing green fern tails.", details: ["Approx. 24\" wide", "White + Deep Green", "Trailing fern tails", "Modern and architectural"] },
+  { name: "Verdant Urn Arrangement", price: "$250", tag: "Green + Ivory", img: c52a, gallery: [c52a, c52b, c52c], cat: "Ceremony", sub: "altar-arrangements", blurb: "Green hydrangea, white lisianthus, and calla lilies in a classic urn.", details: ["Approx. 3 ft tall", "Green + Ivory", "Urn included", "Timeless ceremony piece"] },
+  { name: "Emerald Lily Bloom", price: "$84", tag: "Emerald + Ivory", img: c53a, gallery: [c53a, c53b, c53c], cat: "Reception", sub: "centerpieces", blurb: "Green hydrangea, white lilies, and anthurium with trailing greens.", details: ["Approx. 26\" wide", "Emerald + Ivory", "Tropical-leaning greens", "Statement centerpiece"] },
+  { name: "Sunbeam & Sky", price: "$74", tag: "Yellow + Sky Blue", img: c54a, gallery: [c54a, c54b, c54c], cat: "Reception", sub: "centerpieces", blurb: "Buttercup yellow roses lifted with sky-blue accents and eucalyptus.", details: ["Approx. 22\" wide", "Yellow + Sky Blue", "Cheerful high-contrast", "Lovely for summer"] },
+  { name: "Blush Crystal Bloom", price: "$78", tag: "Blush + Pastel", img: c55a, gallery: [c55a, c55b, c55c], cat: "Reception", sub: "centerpieces", blurb: "Blush roses and pastel spray on a crystal-draped stand.", details: ["Approx. 24\" wide", "Blush + Pastel", "Crystal drops included", "Romantic and glamorous"] },
+  { name: "Meadow Mist Bloom", price: "$76", tag: "Green + Blue + White", img: c56a, gallery: [c56a, c56b, c56c], cat: "Reception", sub: "centerpieces", blurb: "Green hydrangea and blue delphinium with long trailing amaranthus.", details: ["Approx. 26\" tall", "Green + Blue + White", "Trailing tails", "Fresh, garden-forward"] },
+  { name: "Tropic Rose Bloom", price: "$80", tag: "Pink + Green", img: c57a, gallery: [c57a, c57b, c57c], cat: "Reception", sub: "centerpieces", blurb: "Pink anthurium, calla lilies, and green hydrangea in a lush mix.", details: ["Approx. 24\" wide", "Pink + Green", "Tropical-leaning", "Bold and modern"] },
+  { name: "Pastel Sky Bloom", price: "$74", tag: "Blue + Blush", img: c58a, gallery: [c58a, c58b, c58c], cat: "Reception", sub: "centerpieces", blurb: "Pale blue delphinium and blush roses in an airy pastel spray.", details: ["Approx. 24\" wide", "Blue + Blush", "Airy and light", "Beautiful in daylight"] },
+  { name: "Jade Orchid Bloom", price: "$82", tag: "Jade + White", img: c59a, gallery: [c59a, c59b, c59c], cat: "Reception", sub: "centerpieces", blurb: "Green hydrangea and white orchid with trailing jade tails.", details: ["Approx. 26\" tall", "Jade + White", "Trailing tails", "Modern minimal palette"] },
+  { name: "Carousel Bloom", price: "$78", tag: "Multi-color", img: c60a, gallery: [c60a, c60b, c60c], cat: "Reception", sub: "centerpieces", blurb: "A vivid mix of coral, lilac, butter, and sky blooms.", details: ["Approx. 24\" wide", "Multi-color", "Playful and bright", "For color-loving couples"] },
+  { name: "Cascading Ivory Altar Piece", price: "$310", tag: "Ivory + White", img: c61a, gallery: [c61a, c61b, c61c], cat: "Ceremony", sub: "altar-arrangements", blurb: "A wide ivory altar spray with long wisteria cascades.", details: ["Approx. 4 ft wide", "Ivory + White", "Wisteria cascades included", "Ceremony statement moment"] },
+  { name: "Fuchsia Fern Bloom", price: "$78", tag: "Fuchsia + Green", img: c62a, gallery: [c62a, c62b, c62c], cat: "Reception", sub: "centerpieces", blurb: "Fuchsia orchids and pink roses with green hydrangea and trailing fern.", details: ["Approx. 24\" wide", "Fuchsia + Green", "Trailing fern tails", "Vivid and tropical"] },
+  { name: "Merlot Bloom", price: "$80", tag: "Merlot + Green", img: c63a, gallery: [c63a, c63b, c63c], cat: "Reception", sub: "centerpieces", blurb: "Merlot roses, burgundy foliage, and green hydrangea with velvet ribbon.", details: ["Approx. 22\" wide", "Merlot + Green", "Velvet ribbon accent", "Gorgeous with candlelight"] },
+  { name: "Claret & Cream Bloom", price: "$76", tag: "Claret + Cream", img: c64a, gallery: [c64a, c64b, c64c], cat: "Reception", sub: "centerpieces", blurb: "Cream blooms with deep claret accents and dark calla lilies.", details: ["Approx. 22\" wide", "Claret + Cream", "Moody accents", "From the Noir palette"] },
+  { name: "Delft Blue Bloom", price: "$74", tag: "Blue + White", img: c65a, gallery: [c65a, c65b, c65c], cat: "Reception", sub: "centerpieces", blurb: "Classic blue delphinium and hydrangea layered with white roses.", details: ["Approx. 24\" wide", "Blue + White", "Classic and crisp", "Coastal wedding favorite"] },
+  { name: "Ivory Pillar Collection", price: "$320", tag: "Ivory + White", img: c66a, gallery: [c66a, c66b, c66c], cat: "Ceremony", sub: "altar-arrangements", blurb: "A coordinated set of ivory rose domes for pillars and pedestals.", details: ["Set of 3 domes", "Ivory + White", "Pillars not included", "Ceremony entrance styling"] },
+  { name: "Scarlet Pillar Collection", price: "$330", tag: "Scarlet + Crimson", img: c67a, gallery: [c67a, c67b, c67c], cat: "Ceremony", sub: "altar-arrangements", blurb: "A coordinated set of deep red rose domes for pillars and pedestals.", details: ["Set of 3 domes", "Scarlet + Crimson", "Pillars not included", "Dramatic ceremony entrance"] },
+  { name: "Chapel Green Altar Spray", price: "$265", tag: "White + Green", img: c68a, gallery: [c68a, c68b, c68c], cat: "Ceremony", sub: "altar-arrangements", blurb: "White blooms and green hydrangea in a wide table-length altar spray.", details: ["Approx. 4 ft wide", "White + Green", "Trailing amaranthus", "Dresses a full altar table"] },
+  { name: "Rose Linen Bloom", price: "$74", tag: "Pink + Cream", img: c69a, gallery: [c69a, c69b, c69c], cat: "Reception", sub: "centerpieces", blurb: "Pink and cream roses with soft green trailing linen-toned foliage.", details: ["Approx. 24\" wide", "Pink + Cream", "Soft trailing greens", "Romantic and understated"] },
+  { name: "Calla Green Tall Bloom", price: "$88", tag: "White + Green", img: c70a, gallery: [c70a, c70b, c70c], cat: "Reception", sub: "centerpieces", blurb: "White calla lilies and green blooms in a tall glass vase arrangement.", details: ["Approx. 30\" tall", "White + Green", "Glass vase included", "Elegant for high tables"] },
+  { name: "Wildflower F\u00eate", price: "$78", tag: "Orange + Purple + Cream", img: c71a, gallery: [c71a, c71b, c71c], cat: "Reception", sub: "centerpieces", blurb: "Orange ranunculus, purple stock, and daisies in a wild garden gather.", details: ["Approx. 24\" wide", "Orange + Purple + Cream", "Wild-gathered feel", "Great for garden venues"] },
+  { name: "Sky Cathedral Altar Piece", price: "$295", tag: "Sky Blue + White", img: c72a, gallery: [c72a, c72b, c72c], cat: "Ceremony", sub: "altar-arrangements", blurb: "Blue delphinium and white blooms in a tall ceremonial column.", details: ["Approx. 4 ft tall", "Sky Blue + White", "Order as a pair", "Draping sold separately"] },
+  { name: "Bluebell Ivory Bloom", price: "$74", tag: "Blue + Ivory", img: c73a, gallery: [c73a, c73b, c73c], cat: "Reception", sub: "centerpieces", blurb: "Ivory roses and blue delphinium with soft leafy greens.", details: ["Approx. 24\" wide", "Blue + Ivory", "Soft leafy greens", "Lovely for coastal tables"] },
+  { name: "Watercolor Bloom", price: "$82", tag: "Coral + Blush + Sky", img: c74a, gallery: [c74a, c74b, c74c], cat: "Reception", sub: "centerpieces", blurb: "Coral, blush, and sky blooms blended like a watercolor wash.", details: ["Approx. 26\" wide", "Coral + Blush + Sky", "Painterly blend", "Statement centerpiece"] },
+  { name: "Blush Orchid Bud Vase", price: "$42", tag: "Blush + Rose", img: c75a, gallery: [c75a, c75b, c75c], cat: "Cake & Extras", sub: "bud-vases", blurb: "A compact blush orchid and ranunculus posy sized for a bud vase.", details: ["Approx. 8\" across", "Blush + Rose", "Vase not included", "Order in sets of 3 or 5"] },
+  { name: "Ivory Posy Bud Vase", price: "$38", tag: "Ivory + White", img: c76a, gallery: [c76a, c76b, c76c], cat: "Cake & Extras", sub: "bud-vases", blurb: "A small ivory rose posy for bud vases and cake tables.", details: ["Approx. 7\" across", "Ivory + White", "Vase not included", "Beautiful on cake tables"] },
+  { name: "Noir Vase Bar Bloom", price: "$94", tag: "White + Green", img: c77a, gallery: [c77a, c77b, c77c], cat: "Reception", sub: "bar-florals", blurb: "White and green blooms in a matte black vase with trailing tails.", details: ["Approx. 22\" wide", "White + Green", "Black vase included", "Sized for bar tops"] },
+  { name: "Holly Welcome Arrangement", price: "$130", tag: "Red + Green", img: c78a, gallery: [c78a, c78b, c78c], cat: "Reception", sub: "welcome-signs", blurb: "Deep red and green blooms styled for a welcome sign or entry table.", details: ["Approx. 2.5 ft wide", "Red + Green", "Attaches to signage", "Winter wedding favorite"] },
+  { name: "Confetti Bloom", price: "$80", tag: "Multi-pastel", img: c79a, gallery: [c79a, c79b, c79c], cat: "Reception", sub: "centerpieces", blurb: "Pastel roses, orange ranunculus, and sky blooms in a joyful mix.", details: ["Approx. 26\" wide", "Multi-pastel", "Crystal-draped stand", "Bright and celebratory"] },
+  { name: "Ivory Welcome Arrangement", price: "$120", tag: "Ivory + Green", img: c80a, gallery: [c80a, c80b, c80c], cat: "Reception", sub: "welcome-signs", blurb: "Ivory blooms and green hydrangea with long trailing tails for entryways.", details: ["Approx. 2.5 ft wide", "Ivory + Green", "Attaches to signage", "Elegant entry moment"] },
+  { name: "Carnival Sky Bloom", price: "$82", tag: "Rainbow", img: c81a, gallery: [c81a, c81b, c81c], cat: "Reception", sub: "centerpieces", blurb: "A rainbow mix of roses, dahlias, and delphinium on a crystal stand.", details: ["Approx. 26\" wide", "Rainbow", "Crystal-draped stand", "Maximum color impact"] },
+  { name: "Peony Blush Cascade", price: "$86", tag: "Blush + Pink", img: c82a, gallery: [c82a, c82b, c82c], cat: "Reception", sub: "centerpieces", blurb: "Blush peonies, orchids, and pink delphinium in a soft cascade.", details: ["Approx. 26\" wide", "Blush + Pink", "Cascading silhouette", "Romantic head-table piece"] },
 ];
