@@ -136,7 +136,7 @@ function EventDateDialog() {
 export function EventDatePicker() {
   const { label, setOpen } = useEventDate();
   return (
-    <div className="border border-border bg-ivory/60 p-4 flex items-center justify-between gap-4">
+    <div className="border border-border bg-ivory/60 p-4 flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-3">
         <CalendarDays className="w-4 h-4 text-bordeaux shrink-0" />
         <div>
