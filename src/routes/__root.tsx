@@ -91,6 +91,37 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5dd9b69b-9fed-4acd-b508-8ba06b94a802/id-preview-bfbe9cb2--c2876d56-7181-43c5-8154-be375efaf61b.lovable.app-1784592026272.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5dd9b69b-9fed-4acd-b508-8ba06b94a802/id-preview-bfbe9cb2--c2876d56-7181-43c5-8154-be375efaf61b.lovable.app-1784592026272.png" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              name: "Fleurmore",
+              url: "https://fleurmore.com",
+              logo: "https://fleurmore.com/favicon.ico",
+              description:
+                "Fleurmore rents designer wedding florals — delivered nationwide and returned in one prepaid box.",
+              email: "hello@fleurmore.com",
+              telephone: "1-844-353-8726",
+              sameAs: [],
+            },
+            {
+              "@type": "WebSite",
+              name: "Fleurmore",
+              url: "https://fleurmore.com",
+              potentialAction: {
+                "@type": "SearchAction",
+                target: "https://fleurmore.com/search?q={search_term_string}",
+                "query-input": "required name=search_term_string",
+              },
+            },
+          ],
+        }),
+      },
+    ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
