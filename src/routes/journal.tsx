@@ -69,6 +69,7 @@ function Journal() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <PageHeader
         eyebrow="The Journal"
         title="Wedding planning, less wilted."
@@ -111,6 +112,7 @@ function Journal() {
           ))}
         </div>
       </section>
+      </main>
       <SiteFooter />
     </div>
   );

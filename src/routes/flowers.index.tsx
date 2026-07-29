@@ -52,6 +52,7 @@ function FlowersIndex() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <PageHeader
         eyebrow="The Shop"
         title="Every stem for the whole wedding."
@@ -132,6 +133,7 @@ function FlowersIndex() {
           </Link>
         </div>
       </section>
+      </main>
       <SiteFooter />
     </div>
   );

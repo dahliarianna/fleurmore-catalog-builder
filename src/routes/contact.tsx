@@ -60,6 +60,7 @@ function Contact() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <PageHeader
         eyebrow="Contact"
         title="Talk to a designer."
@@ -121,6 +122,7 @@ function Contact() {
           </form>
         </div>
       </section>
+      </main>
       <SiteFooter />
     </div>
   );

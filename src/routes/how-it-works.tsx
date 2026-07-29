@@ -65,6 +65,7 @@ function HowItWorks() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <PageHeader
         eyebrow="How It Works"
         title="Six steps between you and the aisle."
@@ -76,7 +77,7 @@ function HowItWorks() {
           {steps.map(([t, d], i) => (
             <div key={t} className="border-t border-border pt-6">
               <span className="serif text-4xl text-bordeaux">{String(i+1).padStart(2,"0")}</span>
-              <h3 className="serif text-2xl mt-3 mb-2">{t}</h3>
+              <h2 className="serif text-2xl mt-3 mb-2">{t}</h2>
               <p className="text-sm text-muted-foreground leading-relaxed">{d}</p>
             </div>
           ))}
@@ -94,7 +95,7 @@ function HowItWorks() {
             <div key={v.t} className="flex items-start gap-4">
               <v.icon className="w-6 h-6 text-bordeaux shrink-0 mt-1" strokeWidth={1.25} />
               <div>
-                <h3 className="serif text-xl">{v.t}</h3>
+                <h2 className="serif text-xl">{v.t}</h2>
                 <p className="text-sm text-muted-foreground">{v.d}</p>
               </div>
             </div>
@@ -137,6 +138,7 @@ function HowItWorks() {
           </div>
         </div>
       </section>
+      </main>
       <SiteFooter />
     </div>
   );

@@ -28,6 +28,7 @@ function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
 
       <section className="relative">
         <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2 gap-0">
@@ -87,7 +88,7 @@ function Home() {
         ].map((v) => (
           <div key={v.t} className="flex flex-col items-center gap-3">
             <v.icon className="w-6 h-6 text-bordeaux" strokeWidth={1.25} />
-            <h3 className="serif text-xl">{v.t}</h3>
+            <h2 className="serif text-xl">{v.t}</h2>
             <p className="text-sm text-muted-foreground max-w-xs">{v.d}</p>
           </div>
         ))}
@@ -130,7 +131,7 @@ function Home() {
           {collections.map((c) => (
             <Link key={c.name} to="/collections" className="group block">
               <div className="relative aspect-[3/4] overflow-hidden bg-muted">
-                <img src={c.img} alt={c.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img src={c.img} alt={`${c.name} collection wedding florals`} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 text-primary-foreground">
                   <h3 className="serif text-3xl">{c.name}</h3>
@@ -143,6 +144,7 @@ function Home() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </div>
   );

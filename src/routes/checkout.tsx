@@ -35,6 +35,7 @@ function CheckoutPage() {
     return (
       <div className="min-h-screen bg-background text-foreground">
         <SiteHeader />
+      <main>
         <div className="max-w-2xl mx-auto px-6 py-24 text-center">
           <CheckCircle2 className="w-14 h-14 text-bordeaux mx-auto" />
           <h1 className="serif text-5xl mt-6">Your florals are reserved.</h1>
@@ -45,7 +46,8 @@ function CheckoutPage() {
             Keep browsing
           </Link>
         </div>
-        <SiteFooter />
+        </main>
+      <SiteFooter />
       </div>
     );
   }
@@ -54,6 +56,7 @@ function CheckoutPage() {
     return (
       <div className="min-h-screen bg-background text-foreground">
         <SiteHeader />
+      <main>
         <div className="max-w-2xl mx-auto px-6 py-24 text-center">
           <h1 className="serif text-5xl">Your cart is empty.</h1>
           <p className="text-muted-foreground mt-4">Add a few pieces before checking out.</p>
@@ -61,7 +64,8 @@ function CheckoutPage() {
             Shop florals
           </Link>
         </div>
-        <SiteFooter />
+        </main>
+      <SiteFooter />
       </div>
     );
   }
@@ -69,6 +73,7 @@ function CheckoutPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <div className="max-w-[1200px] mx-auto px-6 py-12">
         <div className="text-xs uppercase tracking-widest text-muted-foreground mb-8">
           <Link to="/" className="hover:text-bordeaux">Home</Link>
@@ -160,6 +165,7 @@ function CheckoutPage() {
           </aside>
         </form>
       </div>
+      </main>
       <SiteFooter />
     </div>
   );

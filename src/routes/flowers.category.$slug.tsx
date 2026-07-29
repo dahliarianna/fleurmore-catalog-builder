@@ -82,6 +82,7 @@ function CategoryNotFound() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <div className="max-w-3xl mx-auto px-6 py-32 text-center">
         <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">404</span>
         <h1 className="serif text-5xl mt-4">Category not found.</h1>
@@ -89,6 +90,7 @@ function CategoryNotFound() {
           Back to the shop
         </Link>
       </div>
+      </main>
       <SiteFooter />
     </div>
   );
@@ -102,6 +104,7 @@ function CategoryPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <PageHeader eyebrow={meta.group} title={meta.label} sub={meta.blurb} />
 
       <section className="max-w-[1440px] mx-auto px-6 py-12">
@@ -145,6 +148,7 @@ function CategoryPage() {
           </Link>
         </div>
       </section>
+      </main>
       <SiteFooter />
     </div>
   );

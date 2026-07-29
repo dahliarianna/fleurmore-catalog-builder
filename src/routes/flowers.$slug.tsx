@@ -89,6 +89,7 @@ function ProductNotFound() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <div className="max-w-3xl mx-auto px-6 py-32 text-center">
         <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">404</span>
         <h1 className="serif text-5xl mt-4">We couldn't find that piece.</h1>
@@ -97,6 +98,7 @@ function ProductNotFound() {
           Back to the shop
         </Link>
       </div>
+      </main>
       <SiteFooter />
     </div>
   );
@@ -126,6 +128,7 @@ function ProductPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
 
       <div className="max-w-[1440px] mx-auto px-6 pt-8">
         <button
@@ -331,6 +334,7 @@ function ProductPage() {
         </section>
       )}
 
+      </main>
       <SiteFooter />
     </div>
   );

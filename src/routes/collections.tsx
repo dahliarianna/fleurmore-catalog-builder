@@ -32,6 +32,7 @@ function Collections() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <PageHeader
         eyebrow="The Collections"
         title="Three seasons, one story."
@@ -76,6 +77,7 @@ function Collections() {
           </div>
         </div>
       </section>
+      </main>
       <SiteFooter />
     </div>
   );

@@ -28,6 +28,7 @@ function ShopByColor() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <PageHeader
         eyebrow="Shop by Color"
         title="Your palette is the plan."
@@ -58,6 +59,7 @@ function ShopByColor() {
           <Link to="/contact" className="inline-block bg-blush text-primary px-8 py-3 text-sm uppercase tracking-widest hover:bg-background transition-colors">Request a custom palette</Link>
         </div>
       </section>
+      </main>
       <SiteFooter />
     </div>
   );

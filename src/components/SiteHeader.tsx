@@ -101,6 +101,7 @@ export function SiteHeader() {
                   onChange={(e) => setQ(e.target.value)}
                   className="bg-transparent outline-none placeholder:text-muted-foreground/60 w-48"
                   placeholder="Search bouquets, palettes…"
+                  aria-label="Search bouquets and palettes"
                 />
               </form>
             </div>
