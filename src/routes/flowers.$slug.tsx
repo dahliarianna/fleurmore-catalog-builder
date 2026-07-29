@@ -64,7 +64,7 @@ function ProductPage() {
   const [tab, setTab] = useState<"details" | "care" | "shipping">("details");
   const { add } = useCart();
   const { isFav, toggle } = useFavorites();
-  const { date, setOpen: openDateDialog } = useEventDate();
+  const [openSection, setOpenSection] = useState<"details" | "care" | "shipping" | null>("details");
   const fav = isFav(product.slug);
   const gallery = galleryFor(product);
   const related = products.filter((p) => p.cat === product.cat && p.slug !== product.slug).slice(0, 4);
