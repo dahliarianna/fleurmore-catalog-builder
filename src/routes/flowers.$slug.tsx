@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { products, ProductCard, galleryFor, buyPriceLabel } from "@/components/shop-data";
 import { useCart } from "@/components/cart";
 import { useFavorites } from "@/components/favorites";
-import { EventDatePicker, useEventDate } from "@/components/event-date";
+import { EventDatePicker } from "@/components/event-date";
 import { ZoomImage } from "@/components/zoom-image";
 
 export const Route = createFileRoute("/flowers/$slug")({
@@ -61,7 +61,7 @@ function ProductPage() {
   const router = useRouter();
   const [qty, setQty] = useState(1);
   const [activeImg, setActiveImg] = useState(0);
-  const [tab, setTab] = useState<"details" | "care" | "shipping">("details");
+  
   const { add } = useCart();
   const { isFav, toggle } = useFavorites();
   const [openSection, setOpenSection] = useState<"details" | "care" | "shipping" | null>("details");
