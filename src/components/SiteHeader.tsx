@@ -3,6 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Search, ShoppingBag, User, Heart, ChevronDown, MapPin, Menu, X } from "lucide-react";
 import { useCart } from "@/components/cart";
 import { useFavorites } from "@/components/favorites";
+import { EventDateButton } from "@/components/event-date";
 
 type NavChild = { label: string; desc: string; to: string; slug?: string };
 export const primaryNav: { label: string; to: string; children?: NavChild[] }[] = [
@@ -105,9 +106,10 @@ export function SiteHeader() {
             </div>
             <Link to="/" className="serif text-3xl tracking-[0.02em]">Fleurmore</Link>
             <div className="flex items-center gap-5 flex-1 justify-end text-sm">
+              <EventDateButton className="hidden md:inline-flex" />
               <Link to="/search" className="md:hidden hover:opacity-70" aria-label="Search"><Search className="w-4 h-4" /></Link>
-              <a href="#" className="hidden md:flex items-center gap-1.5 hover:opacity-70"><MapPin className="w-4 h-4" /> Ship to US</a>
-              <a href="#" className="hidden md:flex items-center gap-1.5 hover:opacity-70"><User className="w-4 h-4" /> Sign in</a>
+              <a href="#" className="hidden xl:flex items-center gap-1.5 hover:opacity-70"><MapPin className="w-4 h-4" /> Ship to US</a>
+              <a href="#" className="hidden xl:flex items-center gap-1.5 hover:opacity-70"><User className="w-4 h-4" /> Sign in</a>
               <Link to="/favorites" className="flex items-center gap-1 hover:opacity-70" aria-label="Favorites">
                 <Heart className="w-4 h-4" />
                 {favCount > 0 && <span className="text-xs">({favCount})</span>}

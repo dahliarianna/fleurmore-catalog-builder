@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/components/cart";
 import { FavoritesProvider } from "@/components/favorites";
+import { EventDateProvider } from "@/components/event-date";
 
 function NotFoundComponent() {
   return (
@@ -125,8 +126,10 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <FavoritesProvider>
         <CartProvider>
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
+          <EventDateProvider>
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </EventDateProvider>
         </CartProvider>
       </FavoritesProvider>
     </QueryClientProvider>
