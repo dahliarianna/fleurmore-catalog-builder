@@ -37,6 +37,7 @@ function SearchPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             autoFocus
+            aria-label="Search Fleurmore florals"
             placeholder="Try 'bordeaux', 'centerpiece', 'boutonniere'…"
             className="w-full border border-border bg-transparent pl-11 pr-4 py-4 text-sm focus:border-bordeaux outline-none"
           />

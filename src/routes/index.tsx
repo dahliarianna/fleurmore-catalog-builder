@@ -38,6 +38,8 @@ function Home() {
               alt="Bridesmaids in champagne silk dresses holding blush and ivory Fleurmore bouquets"
               width={1600}
               height={1200}
+              fetchPriority="high"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover"
             />
           </div>
