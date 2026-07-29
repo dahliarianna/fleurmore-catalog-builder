@@ -20,7 +20,7 @@ export const images = {
   prodBout, prodCake, prodSwag, prodAisle, colNoir, colAiry, colTerra,
 };
 
-export type Product = { name: string; price: string; tag: string; img: string; cat: string; sub: string; slug: string; blurb?: string; details?: string[] };
+export type Product = { name: string; price: string; tag: string; img: string; cat: string; sub: string; slug: string; blurb?: string; details?: string[]; gallery?: string[] };
 
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
