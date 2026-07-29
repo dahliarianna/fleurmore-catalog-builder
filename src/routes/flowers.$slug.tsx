@@ -110,8 +110,8 @@ function ProductPage() {
           </div>
           <div className="flex-1">
             <div className="relative aspect-[4/5] bg-muted overflow-hidden">
-              <img src={gallery[activeImg]} alt={product.name} className="w-full h-full object-cover" />
-              <span className="absolute top-4 left-4 bg-background/90 backdrop-blur px-3 py-1.5 text-[10px] tracking-widest uppercase">{product.tag}</span>
+              <ZoomImage src={gallery[activeImg]} alt={product.name} />
+              <span className="absolute top-4 left-4 bg-background/90 backdrop-blur px-3 py-1.5 text-[10px] tracking-widest uppercase pointer-events-none">{product.tag}</span>
               <button
                 onClick={() => toggle(product.slug)}
                 className="absolute top-4 right-4 w-10 h-10 grid place-items-center bg-background/90 backdrop-blur rounded-full hover:bg-background"
