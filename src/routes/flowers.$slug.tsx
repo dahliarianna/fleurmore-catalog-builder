@@ -147,8 +147,6 @@ function ProductPage() {
           {product.blurb && <p className="mt-6 text-base leading-relaxed">{product.blurb}</p>}
 
           <div className="mt-8 space-y-4">
-            <EventDatePicker />
-
             <div className="flex items-center gap-4">
               <span className="text-[11px] tracking-[0.24em] uppercase text-muted-foreground">Quantity</span>
               <div className="inline-flex items-center border border-primary">
@@ -164,46 +162,26 @@ function ProductPage() {
               </div>
             </div>
 
-            {date ? (
-              <div className="grid sm:grid-cols-2 gap-3">
-                <button
-                  onClick={() => add({ slug: product.slug, name: product.name, price: product.price, img: product.img }, qty, "rent")}
-                  className="inline-flex flex-col items-center justify-center gap-0.5 border border-primary px-8 py-3.5 text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors"
-                >
-                  <span className="inline-flex items-center gap-2"><ShoppingBag className="w-4 h-4" /> Rent this piece</span>
-                  <span className="text-[10px] tracking-wider opacity-70 normal-case">{product.price} rental</span>
-                </button>
-                <button
-                  onClick={() => add({ slug: product.slug, name: product.name, price: buyPriceLabel(product.price), img: product.img }, qty, "buy")}
-                  className="inline-flex flex-col items-center justify-center gap-0.5 bg-bordeaux text-primary-foreground px-8 py-3.5 text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
-                >
-                  <span>Buy now</span>
-                  <span className="text-[10px] tracking-wider opacity-80 normal-case">{buyPriceLabel(product.price)} to keep</span>
-                </button>
-              </div>
-            ) : (
-              <>
-                <div className="grid sm:grid-cols-2 gap-3 opacity-60 pointer-events-none">
-                  <div className="flex flex-col items-center justify-center gap-0.5 border border-primary px-8 py-3.5 text-sm uppercase tracking-widest">
-                    <span>Rent</span>
-                    <span className="text-[10px] tracking-wider opacity-70 normal-case">{product.price}</span>
-                  </div>
-                  <div className="flex flex-col items-center justify-center gap-0.5 border border-primary px-8 py-3.5 text-sm uppercase tracking-widest">
-                    <span>Buy</span>
-                    <span className="text-[10px] tracking-wider opacity-70 normal-case">{buyPriceLabel(product.price)}</span>
-                  </div>
-                </div>
-                <button
-                  onClick={() => openDateDialog(true)}
-                  className="w-full bg-primary text-primary-foreground px-8 py-4 text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
-                >
-                  + Add Event Date to Reserve
-                </button>
-              </>
-            )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button
+                onClick={() => add({ slug: product.slug, name: product.name, price: product.price, img: product.img }, qty, "rent")}
+                className="inline-flex flex-col items-center justify-center gap-0.5 border border-primary px-6 py-3.5 text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors"
+              >
+                <span className="inline-flex items-center gap-2"><ShoppingBag className="w-4 h-4" /> Rent this piece</span>
+                <span className="text-[10px] tracking-wider opacity-70 normal-case">{product.price} rental</span>
+              </button>
+              <button
+                onClick={() => add({ slug: product.slug, name: product.name, price: buyPriceLabel(product.price), img: product.img }, qty, "buy")}
+                className="inline-flex flex-col items-center justify-center gap-0.5 bg-bordeaux text-primary-foreground px-6 py-3.5 text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
+              >
+                <span>Buy now</span>
+                <span className="text-[10px] tracking-wider opacity-80 normal-case">{buyPriceLabel(product.price)} to keep</span>
+              </button>
+            </div>
+
+            <EventDatePicker />
 
             <button
-
               onClick={() => toggle(product.slug)}
               className="w-full inline-flex items-center justify-center gap-2 border border-border px-6 py-3 text-xs uppercase tracking-widest hover:bg-muted transition-colors"
             >
