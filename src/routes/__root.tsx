@@ -126,8 +126,10 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <FavoritesProvider>
         <CartProvider>
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
+          <EventDateProvider>
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </EventDateProvider>
         </CartProvider>
       </FavoritesProvider>
     </QueryClientProvider>
