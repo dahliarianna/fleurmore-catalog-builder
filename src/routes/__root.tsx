@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/components/cart";
 import { FavoritesProvider } from "@/components/favorites";
+import { EventDateProvider } from "@/components/event-date";
 
 function NotFoundComponent() {
   return (
