@@ -9,15 +9,61 @@ export const Route = createFileRoute("/flowers/category/$slug")({
     if (!meta) throw notFound();
     return { meta, slug: params.slug };
   },
-  head: ({ loaderData }) => ({
+  head: ({ loaderData, params }) => ({
     meta: loaderData
       ? [
           { title: `${loaderData.meta.label} | Fleurmore` },
           { name: "description", content: `Rent ${loaderData.meta.label.toLowerCase()} from Fleurmore — ${loaderData.meta.blurb.toLowerCase()}.` },
           { property: "og:title", content: `${loaderData.meta.label} | Fleurmore` },
           { property: "og:description", content: loaderData.meta.blurb },
+          { property: "og:url", content: `https://fleurmore.com/flowers/category/${params.slug}` },
         ]
       : [{ title: "Not found | Fleurmore" }, { name: "robots", content: "noindex" }],
+    links: loaderData
+      ? [{ rel: "canonical", href: `https://fleurmore.com/flowers/category/${params.slug}` }]
+      : [],
+    scripts: loaderData
+      ? [
+          {
+            type: "application/ld+json",
+            children: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "CollectionPage",
+                  name: `${loaderData.meta.label} | Fleurmore`,
+                  description: loaderData.meta.blurb,
+                  url: `https://fleurmore.com/flowers/category/${params.slug}`,
+                  mainEntity: {
+                    "@type": "ItemList",
+                    itemListElement: products
+                      .filter((p) => p.sub === params.slug)
+                      .map((p, i) => ({
+                        "@type": "ListItem",
+                        position: i + 1,
+                        name: p.name,
+                        url: `https://fleurmore.com/flowers/${p.slug}`,
+                      })),
+                  },
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Home", item: "https://fleurmore.com/" },
+                    { "@type": "ListItem", position: 2, name: "Flowers", item: "https://fleurmore.com/flowers" },
+                    {
+                      "@type": "ListItem",
+                      position: 3,
+                      name: loaderData.meta.label,
+                      item: `https://fleurmore.com/flowers/category/${params.slug}`,
+                    },
+                  ],
+                },
+              ],
+            }),
+          },
+        ]
+      : [],
   }),
   notFoundComponent: CategoryNotFound,
   errorComponent: ({ error, reset }) => (
