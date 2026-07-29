@@ -202,6 +202,7 @@ function ProductPage() {
                 <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-10 h-11 grid place-items-center hover:bg-muted" aria-label="Decrease quantity"><Minus className="w-3.5 h-3.5" /></button>
                 <input
                   type="number"
+                  aria-label="Quantity"
                   min={1}
                   value={qty}
                   onChange={(e) => setQty(Math.max(1, parseInt(e.target.value) || 1))}
