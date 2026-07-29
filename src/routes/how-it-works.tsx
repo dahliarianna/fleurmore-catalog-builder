@@ -12,6 +12,22 @@ export const Route = createFileRoute("/how-it-works")({
       { name: "description", content: "Six steps, zero stress. Reserve, personalize, ship, celebrate, return. See how Fleurmore delivers designer wedding florals to your door." },
       { property: "og:title", content: "How Fleurmore Works" },
       { property: "og:description", content: "Reserve. Personalize. Celebrate. Return. That's it." },
+      { property: "og:url", content: "https://fleurmore.com/how-it-works" },
+    ],
+    links: [{ rel: "canonical", href: "https://fleurmore.com/how-it-works" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map(([q, a]) => ({
+            "@type": "Question",
+            name: q,
+            acceptedAnswer: { "@type": "Answer", text: a },
+          })),
+        }),
+      },
     ],
   }),
   component: HowItWorks,
