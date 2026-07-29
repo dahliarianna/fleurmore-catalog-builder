@@ -22,6 +22,7 @@ function FavoritesPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <PageHeader
         eyebrow="Your Favorites"
         title="A little love list."
@@ -42,6 +43,7 @@ function FavoritesPage() {
           </div>
         )}
       </section>
+      </main>
       <SiteFooter />
     </div>
   );

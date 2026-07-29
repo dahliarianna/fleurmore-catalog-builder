@@ -10,6 +10,36 @@ export const Route = createFileRoute("/journal")({
       { name: "description", content: "Planning guides, real Fleurmore weddings, styling tips from our design studio, and press." },
       { property: "og:title", content: "The Fleurmore Journal" },
       { property: "og:description", content: "Wedding planning, less wilted." },
+      { property: "og:url", content: "https://fleurmore.com/journal" },
+    ],
+    links: [{ rel: "canonical", href: "https://fleurmore.com/journal" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          name: "The Fleurmore Journal",
+          url: "https://fleurmore.com/journal",
+          publisher: { "@type": "Organization", name: "Fleurmore" },
+          blogPost: [
+            {
+              "@type": "BlogPosting",
+              headline: featured.title,
+              description: featured.excerpt,
+              image: featured.img,
+              author: { "@type": "Organization", name: "Fleurmore" },
+            },
+            ...posts.map((p) => ({
+              "@type": "BlogPosting" as const,
+              headline: p.title,
+              image: p.img,
+              articleSection: p.tag,
+              author: { "@type": "Organization", name: "Fleurmore" },
+            })),
+          ],
+        }),
+      },
     ],
   }),
   component: Journal,
@@ -39,6 +69,7 @@ function Journal() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <PageHeader
         eyebrow="The Journal"
         title="Wedding planning, less wilted."
@@ -81,6 +112,7 @@ function Journal() {
           ))}
         </div>
       </section>
+      </main>
       <SiteFooter />
     </div>
   );

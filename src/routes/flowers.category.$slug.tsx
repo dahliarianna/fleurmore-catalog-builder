@@ -9,15 +9,61 @@ export const Route = createFileRoute("/flowers/category/$slug")({
     if (!meta) throw notFound();
     return { meta, slug: params.slug };
   },
-  head: ({ loaderData }) => ({
+  head: ({ loaderData, params }) => ({
     meta: loaderData
       ? [
           { title: `${loaderData.meta.label} | Fleurmore` },
           { name: "description", content: `Rent ${loaderData.meta.label.toLowerCase()} from Fleurmore — ${loaderData.meta.blurb.toLowerCase()}.` },
           { property: "og:title", content: `${loaderData.meta.label} | Fleurmore` },
           { property: "og:description", content: loaderData.meta.blurb },
+          { property: "og:url", content: `https://fleurmore.com/flowers/category/${params.slug}` },
         ]
       : [{ title: "Not found | Fleurmore" }, { name: "robots", content: "noindex" }],
+    links: loaderData
+      ? [{ rel: "canonical", href: `https://fleurmore.com/flowers/category/${params.slug}` }]
+      : [],
+    scripts: loaderData
+      ? [
+          {
+            type: "application/ld+json",
+            children: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "CollectionPage",
+                  name: `${loaderData.meta.label} | Fleurmore`,
+                  description: loaderData.meta.blurb,
+                  url: `https://fleurmore.com/flowers/category/${params.slug}`,
+                  mainEntity: {
+                    "@type": "ItemList",
+                    itemListElement: products
+                      .filter((p) => p.sub === params.slug)
+                      .map((p, i) => ({
+                        "@type": "ListItem",
+                        position: i + 1,
+                        name: p.name,
+                        url: `https://fleurmore.com/flowers/${p.slug}`,
+                      })),
+                  },
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Home", item: "https://fleurmore.com/" },
+                    { "@type": "ListItem", position: 2, name: "Flowers", item: "https://fleurmore.com/flowers" },
+                    {
+                      "@type": "ListItem",
+                      position: 3,
+                      name: loaderData.meta.label,
+                      item: `https://fleurmore.com/flowers/category/${params.slug}`,
+                    },
+                  ],
+                },
+              ],
+            }),
+          },
+        ]
+      : [],
   }),
   notFoundComponent: CategoryNotFound,
   errorComponent: ({ error, reset }) => (
@@ -36,6 +82,7 @@ function CategoryNotFound() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <div className="max-w-3xl mx-auto px-6 py-32 text-center">
         <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">404</span>
         <h1 className="serif text-5xl mt-4">Category not found.</h1>
@@ -43,6 +90,7 @@ function CategoryNotFound() {
           Back to the shop
         </Link>
       </div>
+      </main>
       <SiteFooter />
     </div>
   );
@@ -56,6 +104,7 @@ function CategoryPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <PageHeader eyebrow={meta.group} title={meta.label} sub={meta.blurb} />
 
       <section className="max-w-[1440px] mx-auto px-6 py-12">
@@ -99,6 +148,7 @@ function CategoryPage() {
           </Link>
         </div>
       </section>
+      </main>
       <SiteFooter />
     </div>
   );

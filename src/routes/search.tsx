@@ -28,6 +28,7 @@ function SearchPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <PageHeader eyebrow="Search" title="Find your florals." sub="Search by bouquet, palette, category, or vibe." />
       <section className="max-w-[1440px] mx-auto px-6 py-12">
         <div className="relative max-w-2xl mx-auto mb-12">
@@ -36,6 +37,7 @@ function SearchPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             autoFocus
+            aria-label="Search Fleurmore florals"
             placeholder="Try 'bordeaux', 'centerpiece', 'boutonniere'…"
             className="w-full border border-border bg-transparent pl-11 pr-4 py-4 text-sm focus:border-bordeaux outline-none"
           />
@@ -60,6 +62,7 @@ function SearchPage() {
           </>
         )}
       </section>
+      </main>
       <SiteFooter />
     </div>
   );

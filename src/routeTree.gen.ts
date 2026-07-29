@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShopByColorRouteImport } from './routes/shop-by-color'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as JournalRouteImport } from './routes/journal'
@@ -24,6 +25,11 @@ import { Route as FlowersIndexRouteImport } from './routes/flowers.index'
 import { Route as FlowersSlugRouteImport } from './routes/flowers.$slug'
 import { Route as FlowersCategorySlugRouteImport } from './routes/flowers.category.$slug'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopByColorRoute = ShopByColorRouteImport.update({
   id: '/shop-by-color',
   path: '/shop-by-color',
@@ -107,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/journal': typeof JournalRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/flowers/': typeof FlowersIndexRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByTo {
   '/journal': typeof JournalRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/flowers': typeof FlowersIndexRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   '/journal': typeof JournalRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/flowers/': typeof FlowersIndexRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
@@ -157,6 +166,7 @@ export interface FileRouteTypes {
     | '/journal'
     | '/search'
     | '/shop-by-color'
+    | '/sitemap.xml'
     | '/flowers/$slug'
     | '/flowers/'
     | '/flowers/category/$slug'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/journal'
     | '/search'
     | '/shop-by-color'
+    | '/sitemap.xml'
     | '/flowers/$slug'
     | '/flowers'
     | '/flowers/category/$slug'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/journal'
     | '/search'
     | '/shop-by-color'
+    | '/sitemap.xml'
     | '/flowers/$slug'
     | '/flowers/'
     | '/flowers/category/$slug'
@@ -205,10 +217,18 @@ export interface RootRouteChildren {
   JournalRoute: typeof JournalRoute
   SearchRoute: typeof SearchRoute
   ShopByColorRoute: typeof ShopByColorRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop-by-color': {
       id: '/shop-by-color'
       path: '/shop-by-color'
@@ -337,6 +357,7 @@ const rootRouteChildren: RootRouteChildren = {
   JournalRoute: JournalRoute,
   SearchRoute: SearchRoute,
   ShopByColorRoute: ShopByColorRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

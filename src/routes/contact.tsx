@@ -11,6 +11,46 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Chat with a Fleurmore designer, request a custom palette, or book a virtual consultation." },
       { property: "og:title", content: "Contact Fleurmore" },
       { property: "og:description", content: "Talk to a wedding florist. Nashville & Los Angeles studios, shipping nationwide." },
+      { property: "og:url", content: "https://fleurmore.com/contact" },
+    ],
+    links: [{ rel: "canonical", href: "https://fleurmore.com/contact" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "LocalBusiness",
+              name: "Fleurmore Nashville Studio",
+              url: "https://fleurmore.com/contact",
+              email: "hello@fleurmore.com",
+              telephone: "1-844-353-8726",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Nashville",
+                addressRegion: "TN",
+                addressCountry: "US",
+              },
+              openingHours: "Mo-Fr 10:00-18:00",
+            },
+            {
+              "@type": "LocalBusiness",
+              name: "Fleurmore Los Angeles Studio",
+              url: "https://fleurmore.com/contact",
+              email: "hello@fleurmore.com",
+              telephone: "1-844-353-8726",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Los Angeles",
+                addressRegion: "CA",
+                addressCountry: "US",
+              },
+              openingHours: "Mo-Fr 10:00-18:00",
+            },
+          ],
+        }),
+      },
     ],
   }),
   component: Contact,
@@ -20,6 +60,7 @@ function Contact() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <PageHeader
         eyebrow="Contact"
         title="Talk to a designer."
@@ -81,6 +122,7 @@ function Contact() {
           </form>
         </div>
       </section>
+      </main>
       <SiteFooter />
     </div>
   );

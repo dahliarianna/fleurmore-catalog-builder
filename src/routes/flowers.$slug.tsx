@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Minus, Plus, ShoppingBag, Heart, Truck, RotateCcw, Flower2, Star, ArrowLeft, ChevronDown } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { products, ProductCard, galleryFor, buyPriceLabel } from "@/components/shop-data";
+import { products, ProductCard, galleryFor, buyPriceLabel, priceLow } from "@/components/shop-data";
 import { useCart } from "@/components/cart";
 import { useFavorites } from "@/components/favorites";
 import { EventDatePicker } from "@/components/event-date";
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/flowers/$slug")({
     if (!product) throw notFound();
     return { product };
   },
-  head: ({ loaderData }) => ({
+  head: ({ loaderData, params }) => ({
     meta: loaderData
       ? [
           { title: `${loaderData.product.name} | Fleurmore` },
@@ -23,8 +23,54 @@ export const Route = createFileRoute("/flowers/$slug")({
           { property: "og:title", content: `${loaderData.product.name} | Fleurmore` },
           { property: "og:description", content: loaderData.product.blurb ?? "" },
           { property: "og:image", content: loaderData.product.img },
+          { property: "og:type", content: "product" },
+          { property: "og:url", content: `https://fleurmore.com/flowers/${params.slug}` },
         ]
       : [{ title: "Not found | Fleurmore" }, { name: "robots", content: "noindex" }],
+    links: loaderData
+      ? [{ rel: "canonical", href: `https://fleurmore.com/flowers/${params.slug}` }]
+      : [],
+    scripts: loaderData
+      ? [
+          {
+            type: "application/ld+json",
+            children: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Product",
+                  name: loaderData.product.name,
+                  image: [loaderData.product.img],
+                  description:
+                    loaderData.product.blurb ?? `Rent the ${loaderData.product.name} from Fleurmore.`,
+                  category: loaderData.product.cat,
+                  brand: { "@type": "Brand", name: "Fleurmore" },
+                  offers: {
+                    "@type": "Offer",
+                    priceCurrency: "USD",
+                    price: String(priceLow(loaderData.product.price)),
+                    availability: "https://schema.org/InStock",
+                    url: `https://fleurmore.com/flowers/${params.slug}`,
+                  },
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Home", item: "https://fleurmore.com/" },
+                    { "@type": "ListItem", position: 2, name: "Flowers", item: "https://fleurmore.com/flowers" },
+                    {
+                      "@type": "ListItem",
+                      position: 3,
+                      name: loaderData.product.name,
+                      item: `https://fleurmore.com/flowers/${params.slug}`,
+                    },
+                  ],
+                },
+              ],
+            }),
+          },
+        ]
+      : [],
   }),
   notFoundComponent: ProductNotFound,
   errorComponent: ({ error, reset }) => (
@@ -43,6 +89,7 @@ function ProductNotFound() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <div className="max-w-3xl mx-auto px-6 py-32 text-center">
         <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">404</span>
         <h1 className="serif text-5xl mt-4">We couldn't find that piece.</h1>
@@ -51,6 +98,7 @@ function ProductNotFound() {
           Back to the shop
         </Link>
       </div>
+      </main>
       <SiteFooter />
     </div>
   );
@@ -80,6 +128,7 @@ function ProductPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
 
       <div className="max-w-[1440px] mx-auto px-6 pt-8">
         <button
@@ -153,6 +202,7 @@ function ProductPage() {
                 <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-10 h-11 grid place-items-center hover:bg-muted" aria-label="Decrease quantity"><Minus className="w-3.5 h-3.5" /></button>
                 <input
                   type="number"
+                  aria-label="Quantity"
                   min={1}
                   value={qty}
                   onChange={(e) => setQty(Math.max(1, parseInt(e.target.value) || 1))}
@@ -285,6 +335,7 @@ function ProductPage() {
         </section>
       )}
 
+      </main>
       <SiteFooter />
     </div>
   );

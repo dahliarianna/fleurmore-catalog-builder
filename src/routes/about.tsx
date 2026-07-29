@@ -40,6 +40,7 @@ function About() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <PageHeader
         eyebrow="About Fleurmore"
         title="A modern florist for the couples we grew up as."
@@ -103,6 +104,7 @@ function About() {
           </div>
         </div>
       </section>
+      </main>
       <SiteFooter />
     </div>
   );

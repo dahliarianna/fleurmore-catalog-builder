@@ -1,0 +1,28 @@
+# Fleurmore
+
+> Fleurmore rents designer wedding florals — bouquets, bridal party pieces, ceremony installations, centerpieces and cake florals — delivered nationwide and returned in one prepaid box.
+
+Fleurmore is a rental-first wedding florist. Couples reserve a coordinated floral set up to 18 months ahead, receive it two days before the wedding, and ship it back in the same crate. Most pieces can also be purchased outright.
+
+## Pages
+
+- [Home](/): Overview of the Fleurmore rental model, featured pieces and collections.
+- [Shop all flowers](/flowers): The full catalog with search, price filters and sorting.
+- [Collections](/collections): Seasonal coordinated palettes — Noir, Halcyon and Sunbaked.
+- [Shop by color](/shop-by-color): Browse rental florals by wedding palette.
+- [How it works](/how-it-works): The six-step rental process, timeline and FAQ.
+- [The Journal](/journal): Planning guides, real weddings and styling tips.
+- [About](/about): The Fleurmore story and sustainability mission.
+- [Contact](/contact): Studio locations, phone, email and enquiry form.
+
+## Categories
+
+- [Bridal bouquets](/flowers/category/bridal-bouquets): Statement bouquets for the bride.
+- [Bridesmaid bouquets](/flowers/category/bridesmaid): Coordinated bridal-party posies.
+- [Boutonnieres](/flowers/category/boutonnieres): Lapel pieces for the wedding party.
+- [Centerpieces](/flowers/category/centerpieces): Reception table arrangements.
+- [Ceremony arches](/flowers/category/arch): Arch and altar installations.
+
+## Optional
+
+- [Search](/search): Keyword search across the catalog.

@@ -52,6 +52,7 @@ function FlowersIndex() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
+      <main>
       <PageHeader
         eyebrow="The Shop"
         title="Every stem for the whole wedding."
@@ -84,12 +85,14 @@ function FlowersIndex() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search this shop…"
+              aria-label="Search this shop"
               className="w-full border border-border bg-transparent pl-10 pr-4 py-2.5 text-sm focus:border-bordeaux outline-none"
             />
           </div>
           <select
             value={priceIdx}
             onChange={(e) => setPriceIdx(parseInt(e.target.value))}
+            aria-label="Filter by price range"
             className="border border-border bg-transparent px-4 py-2.5 text-xs uppercase tracking-widest"
           >
             {PRICE_BUCKETS.map((b, i) => <option key={b.label} value={i}>{b.label}</option>)}
@@ -97,6 +100,7 @@ function FlowersIndex() {
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as Sort)}
+            aria-label="Sort products"
             className="border border-border bg-transparent px-4 py-2.5 text-xs uppercase tracking-widest"
           >
             <option value="featured">Sort: Featured</option>
@@ -132,6 +136,7 @@ function FlowersIndex() {
           </Link>
         </div>
       </section>
+      </main>
       <SiteFooter />
     </div>
   );
