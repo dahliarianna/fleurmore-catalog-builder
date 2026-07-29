@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
-import { Minus, Plus, ShoppingBag, Heart, Truck, RotateCcw, Flower2, Star, ArrowLeft } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Heart, Truck, RotateCcw, Flower2, Star, ArrowLeft, ChevronDown } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { products, ProductCard, galleryFor, buyPriceLabel } from "@/components/shop-data";
@@ -206,40 +206,72 @@ function ProductPage() {
             </div>
           </div>
 
-          <div className="mt-10 border-t border-border pt-6">
-            <div className="flex gap-6 text-xs uppercase tracking-widest border-b border-border">
-              {(["details","care","shipping"] as const).map((t) => (
-                <button
-                  key={t}
-                  onClick={() => setTab(t)}
-                  className={`pb-3 border-b-2 -mb-px ${tab === t ? "border-bordeaux text-bordeaux" : "border-transparent text-muted-foreground hover:text-foreground"}`}
-                >
-                  {t === "details" ? "Details" : t === "care" ? "Care" : "Shipping & Returns"}
-                </button>
-              ))}
-            </div>
-            <div className="pt-5 text-sm leading-relaxed">
-              {tab === "details" && (
-                <ul className="space-y-2">
-                  {(product.details ?? []).map((d: string) => (
-                    <li key={d} className="flex gap-3"><span className="text-bordeaux">•</span><span>{d}</span></li>
-                  ))}
-                </ul>
-              )}
-              {tab === "care" && (
-                <p className="text-muted-foreground">
-                  On arrival, gently mist the florals and store in a cool room away from direct sunlight until your ceremony.
-                  Keep stems hydrated in the enclosed water tubes. After the wedding, place everything back in the original box —
-                  we'll take care of the rest.
-                </p>
-              )}
-              {tab === "shipping" && (
-                <p className="text-muted-foreground">
-                  Your order arrives via carbon-neutral express two days before your event date. When you're ready, drop the return
-                  box at any carrier location using the prepaid label included. No trips to a florist, no last-minute stress.
-                </p>
-              )}
-            </div>
+          <div className="mt-10 border-t border-border">
+            {([
+              {
+                id: "details" as const,
+                label: "Details",
+                body: (
+                  <div className="space-y-4 text-sm leading-relaxed">
+                    <p className="text-muted-foreground">
+                      {product.blurb ?? `The ${product.name} is designed in our studio and hand-assembled to order.`} Every stem is
+                      individually wired and wrapped so the silhouette holds its shape from the first look through the last dance —
+                      no drooping, no wilting, no water tubes dripping down your dress.
+                    </p>
+                    <p className="text-muted-foreground">
+                      Because this piece is part of our rental collection, it is inspected, steamed and re-shaped between every
+                      wedding. Colors read true to the photographs in daylight and under warm reception lighting, and our designers
+                      can adjust ribbon tone or stem wrap at no cost when you tell us your palette.
+                    </p>
+                    {(product.details ?? []).length > 0 && (
+                      <ul className="space-y-2 pt-1">
+                        {(product.details ?? []).map((d: string) => (
+                          <li key={d} className="flex gap-3"><span className="text-bordeaux">•</span><span>{d}</span></li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ),
+              },
+              {
+                id: "care" as const,
+                label: "Care",
+                body: (
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    On arrival, unbox within 24 hours and let the florals rest upright in a cool room away from direct sunlight.
+                    Fluff the outer petals gently with your fingers to restore volume after transit. Avoid perfume, hairspray and
+                    steam near the blooms. After the wedding, place everything back in the original box exactly as it arrived —
+                    no cleaning, trimming or repacking needed on your end.
+                  </p>
+                ),
+              },
+              {
+                id: "shipping" as const,
+                label: "Shipping & Returns",
+                body: (
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    Your order arrives via carbon-neutral express two days before your event date, with tracking sent the moment it
+                    leaves our studio. Returns are just as simple: seal the same box, attach the prepaid label included inside, and
+                    drop it at any carrier location within three days of the wedding. Nothing to print, no trips to a florist.
+                  </p>
+                ),
+              },
+            ]).map((s) => {
+              const isOpen = openSection === s.id;
+              return (
+                <div key={s.id} className="border-b border-border">
+                  <button
+                    onClick={() => setOpenSection(isOpen ? null : s.id)}
+                    aria-expanded={isOpen}
+                    className="w-full flex items-center justify-between gap-4 py-4 text-left text-xs uppercase tracking-widest hover:text-bordeaux transition-colors"
+                  >
+                    {s.label}
+                    <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${isOpen ? "rotate-180 text-bordeaux" : ""}`} />
+                  </button>
+                  {isOpen && <div className="pb-5">{s.body}</div>}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
