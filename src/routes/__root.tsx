@@ -80,6 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "fXqC7WpdrfVMysl_f966mNYqkX8tCfgfxPjc7ye_IZg" },
       { title: "Fleurmore | Rent Wedding Flowers, Keep the Memories" },
       { name: "description", content: "Fleurmore delivers designer wedding florals to your door for a fraction of fresh. Bouquets, centerpieces, ceremony decor and more — rented, returned, remembered." },
       { property: "og:title", content: "Fleurmore | Rent Wedding Flowers, Keep the Memories" },
