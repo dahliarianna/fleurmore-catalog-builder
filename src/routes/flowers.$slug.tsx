@@ -350,7 +350,33 @@ function ProductPage() {
         </section>
       )}
 
+      <div
+        className={`lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-background/95 backdrop-blur px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] transition-all duration-300 ${
+          showStickyCta ? "translate-y-0 opacity-100" : "translate-y-full opacity-0 pointer-events-none"
+        }`}
+      >
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="serif text-sm truncate">{product.name}</p>
+            <p className="text-[11px] text-muted-foreground">{product.price} rental · {buyPriceLabel(product.price)} to keep</p>
+          </div>
+          <button
+            onClick={() => add({ slug: product.slug, name: product.name, price: product.price, img: product.img }, qty, "rent")}
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary/60 px-4 py-2.5 text-[11px] uppercase tracking-widest active:scale-[0.97] transition-transform"
+          >
+            <ShoppingBag className="w-3.5 h-3.5" /> Rent
+          </button>
+          <button
+            onClick={() => add({ slug: product.slug, name: product.name, price: buyPriceLabel(product.price), img: product.img }, qty, "buy")}
+            className="rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-4 py-2.5 text-[11px] uppercase tracking-widest shadow-sm active:scale-[0.97] transition-transform"
+          >
+            Buy Now
+          </button>
+        </div>
+      </div>
+
       </main>
+
       <SiteFooter />
     </div>
   );
