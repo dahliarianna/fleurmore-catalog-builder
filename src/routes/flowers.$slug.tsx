@@ -215,19 +215,20 @@ function ProductPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 onClick={() => add({ slug: product.slug, name: product.name, price: product.price, img: product.img }, qty, "rent")}
-                className="inline-flex flex-col items-center justify-center gap-0.5 border border-primary px-6 py-3.5 text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors"
+                className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full border border-primary/60 bg-background px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:bg-primary hover:text-primary-foreground hover:shadow-md active:scale-[0.98] transition-all duration-300"
               >
-                <span className="inline-flex items-center gap-2"><ShoppingBag className="w-4 h-4" /> Rent this piece</span>
+                <span className="inline-flex items-center gap-2"><ShoppingBag className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" /> Rent this piece</span>
                 <span className="text-[10px] tracking-wider opacity-70 normal-case">{product.price} rental</span>
               </button>
               <button
                 onClick={() => add({ slug: product.slug, name: product.name, price: buyPriceLabel(product.price), img: product.img }, qty, "buy")}
-                className="inline-flex flex-col items-center justify-center gap-0.5 bg-bordeaux text-primary-foreground px-6 py-3.5 text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
+                className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300"
               >
                 <span>Buy now</span>
                 <span className="text-[10px] tracking-wider opacity-80 normal-case">{buyPriceLabel(product.price)} to keep</span>
               </button>
             </div>
+
 
             <EventDatePicker />
 

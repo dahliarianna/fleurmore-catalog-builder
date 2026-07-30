@@ -124,19 +124,20 @@ export function ProductCard({ p }: { p: Product }) {
             type="button"
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); add({ slug: p.slug, name: p.name, price: p.price, img: p.img }, 1, "rent"); }}
             aria-label={`Rent ${p.name}`}
-            className="inline-flex items-center justify-center gap-1.5 border border-primary px-3 py-2 text-[11px] uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors"
+            className="group/btn inline-flex items-center justify-center gap-1.5 rounded-full border border-primary/60 bg-background px-3 py-2 text-[11px] uppercase tracking-widest shadow-sm hover:bg-primary hover:text-primary-foreground hover:shadow-md active:scale-[0.97] transition-all duration-300"
           >
-            <ShoppingBag className="w-3 h-3" /> Rent
+            <ShoppingBag className="w-3 h-3 transition-transform group-hover/btn:-translate-y-0.5" /> Rent
           </button>
           <button
             type="button"
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); add({ slug: p.slug, name: p.name, price: buyPriceLabel(p.price), img: p.img }, 1, "buy"); }}
             aria-label={`Buy ${p.name} now`}
-            className="inline-flex items-center justify-center px-3 py-2 text-[11px] uppercase tracking-widest bg-bordeaux text-primary-foreground hover:opacity-90 transition-opacity"
+            className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-3 py-2 text-[11px] uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.97] transition-all duration-300"
           >
             Buy Now
           </button>
         </div>
+
 
       </Link>
     </div>
