@@ -144,20 +144,18 @@ function EventDateDialog() {
 export function EventDatePicker() {
   const { label, setOpen } = useEventDate();
   return (
-    <div className="border border-border bg-ivory/60 p-4 flex flex-wrap items-center justify-between gap-3">
-      <div className="flex items-center gap-3">
-        <CalendarDays className="w-4 h-4 text-bordeaux shrink-0" />
-        <div>
-          <div className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground">Event date</div>
-          <div className="serif text-lg leading-tight">{label || "Not set yet"}</div>
-        </div>
-      </div>
-      <button
-        onClick={() => setOpen(true)}
-        className="shrink-0 border border-primary px-4 py-2 text-[11px] uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors"
-      >
-        {label ? "Change" : "Add date"}
-      </button>
-    </div>
+    <button
+      onClick={() => setOpen(true)}
+      className="w-full rounded-lg border border-border bg-ivory/60 px-4 py-3 flex items-center justify-between gap-3 text-left hover:border-bordeaux transition-colors"
+    >
+      <span className="flex items-center gap-3 min-w-0">
+        <CalendarDays className="w-4 h-4 text-bordeaux shrink-0" strokeWidth={1.5} />
+        <span className="min-w-0">
+          <span className="block text-[10px] tracking-[0.18em] uppercase text-muted-foreground">Event date</span>
+          <span className="block text-sm truncate">{label || "Add your event date"}</span>
+        </span>
+      </span>
+      <span className="shrink-0 text-[10px] uppercase tracking-[0.18em] text-bordeaux">{label ? "Change" : "Add"}</span>
+    </button>
   );
 }
