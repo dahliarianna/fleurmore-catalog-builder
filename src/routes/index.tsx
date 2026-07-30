@@ -6,7 +6,7 @@ import {
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { products, filterTabs, images, ProductCard } from "@/components/shop-data";
-import heroBridesmaids from "@/assets/hero-bridesmaids.jpg";
+import heroBride from "@/assets/hero-bride.jpg";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -34,10 +34,10 @@ function Home() {
         <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2 gap-0">
           <div className="relative h-[42vh] min-h-[260px] sm:h-[52vh] lg:h-auto lg:min-h-[560px] bg-muted overflow-hidden">
             <img
-              src={heroBridesmaids}
-              alt="Bridesmaids in champagne silk dresses holding blush and ivory Fleurmore bouquets"
-              width={1600}
-              height={1200}
+              src={heroBride}
+              alt="Bride in an ivory silk gown holding a blush and ivory Fleurmore garden bouquet"
+              width={1408}
+              height={1760}
               fetchPriority="high"
               decoding="async"
               className="absolute inset-0 w-full h-full object-cover"

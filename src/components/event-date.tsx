@@ -60,17 +60,25 @@ export function useEventDate() {
 /** Header / inline trigger — mirrors the "Add Event Date" affordance. */
 export function EventDateButton({ className = "", full = false }: { className?: string; full?: boolean }) {
   const { label, date, setOpen } = useEventDate();
-  const short = date ? formatEventDate(date).replace(/,? \d{4}$/, "") : "";
+  const short = date
+    ? new Date(date + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })
+    : "";
   return (
     <button
       onClick={() => setOpen(true)}
       aria-label={label ? `Event date ${label}` : "Add event date"}
-      className={`inline-flex items-center gap-1.5 md:gap-2 hover:opacity-70 transition-opacity ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full border border-border px-3 py-1.5 text-[11px] tracking-[0.12em] uppercase whitespace-nowrap transition-colors hover:border-bordeaux hover:text-bordeaux ${
+        full ? "w-full px-4 py-2.5 text-xs" : ""
+      } ${className}`}
     >
-      <CalendarDays className="w-4 h-4 shrink-0" />
-      <span className={`${full ? "" : "hidden md:inline"} border-b border-foreground pb-0.5 whitespace-nowrap`}>{label || "Add Event Date"}</span>
-      {!full && (
-        <span className="md:hidden text-[11px] tracking-wide whitespace-nowrap border-b border-foreground pb-0.5">{short || "Date"}</span>
+      <CalendarDays className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
+      {full ? (
+        <span>{label || "Add event date"}</span>
+      ) : (
+        <>
+          <span className="hidden md:inline">{label || "Add event date"}</span>
+          <span className="md:hidden">{short || "Date"}</span>
+        </>
       )}
     </button>
   );
@@ -136,20 +144,18 @@ function EventDateDialog() {
 export function EventDatePicker() {
   const { label, setOpen } = useEventDate();
   return (
-    <div className="border border-border bg-ivory/60 p-4 flex flex-wrap items-center justify-between gap-3">
-      <div className="flex items-center gap-3">
-        <CalendarDays className="w-4 h-4 text-bordeaux shrink-0" />
-        <div>
-          <div className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground">Event date</div>
-          <div className="serif text-lg leading-tight">{label || "Not set yet"}</div>
-        </div>
-      </div>
-      <button
-        onClick={() => setOpen(true)}
-        className="shrink-0 border border-primary px-4 py-2 text-[11px] uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors"
-      >
-        {label ? "Change" : "Add date"}
-      </button>
-    </div>
+    <button
+      onClick={() => setOpen(true)}
+      className="w-full rounded-lg border border-border bg-ivory/60 px-4 py-3 flex items-center justify-between gap-3 text-left hover:border-bordeaux transition-colors"
+    >
+      <span className="flex items-center gap-3 min-w-0">
+        <CalendarDays className="w-4 h-4 text-bordeaux shrink-0" strokeWidth={1.5} />
+        <span className="min-w-0">
+          <span className="block text-[10px] tracking-[0.18em] uppercase text-muted-foreground">Event date</span>
+          <span className="block text-sm truncate">{label || "Add your event date"}</span>
+        </span>
+      </span>
+      <span className="shrink-0 text-[10px] uppercase tracking-[0.18em] text-bordeaux">{label ? "Change" : "Add"}</span>
+    </button>
   );
 }
