@@ -117,6 +117,19 @@ function ProductPage() {
   const gallery = galleryFor(product);
   const related = products.filter((p) => p.cat === product.cat && p.slug !== product.slug).slice(0, 4);
 
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const [showStickyCta, setShowStickyCta] = useState(false);
+  useEffect(() => {
+    const el = ctaRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setShowStickyCta(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { threshold: 0 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [product.slug]);
+
   const handleBack = () => {
     if (typeof window !== "undefined" && window.history.length > 1) {
       router.history.back();
@@ -124,6 +137,7 @@ function ProductPage() {
       router.navigate({ to: "/flowers" });
     }
   };
+
 
   return (
     <div className="min-h-screen bg-background text-foreground">
