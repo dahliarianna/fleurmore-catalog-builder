@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Minus, Plus, ShoppingBag, Heart, Truck, RotateCcw, Flower2, Star, ArrowLeft, ChevronDown } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -117,6 +117,19 @@ function ProductPage() {
   const gallery = galleryFor(product);
   const related = products.filter((p) => p.cat === product.cat && p.slug !== product.slug).slice(0, 4);
 
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const [showStickyCta, setShowStickyCta] = useState(false);
+  useEffect(() => {
+    const el = ctaRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setShowStickyCta(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { threshold: 0 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [product.slug]);
+
   const handleBack = () => {
     if (typeof window !== "undefined" && window.history.length > 1) {
       router.history.back();
@@ -124,6 +137,7 @@ function ProductPage() {
       router.navigate({ to: "/flowers" });
     }
   };
+
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -212,7 +226,7 @@ function ProductPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div ref={ctaRef} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 onClick={() => add({ slug: product.slug, name: product.name, price: product.price, img: product.img }, qty, "rent")}
                 className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full border border-primary/60 bg-background px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:bg-primary hover:text-primary-foreground hover:shadow-md active:scale-[0.98] transition-all duration-300"
@@ -336,7 +350,33 @@ function ProductPage() {
         </section>
       )}
 
+      <div
+        className={`lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-background/95 backdrop-blur px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] transition-all duration-300 ${
+          showStickyCta ? "translate-y-0 opacity-100" : "translate-y-full opacity-0 pointer-events-none"
+        }`}
+      >
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="serif text-sm truncate">{product.name}</p>
+            <p className="text-[11px] text-muted-foreground">{product.price} rental · {buyPriceLabel(product.price)} to keep</p>
+          </div>
+          <button
+            onClick={() => add({ slug: product.slug, name: product.name, price: product.price, img: product.img }, qty, "rent")}
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary/60 px-4 py-2.5 text-[11px] uppercase tracking-widest active:scale-[0.97] transition-transform"
+          >
+            <ShoppingBag className="w-3.5 h-3.5" /> Rent
+          </button>
+          <button
+            onClick={() => add({ slug: product.slug, name: product.name, price: buyPriceLabel(product.price), img: product.img }, qty, "buy")}
+            className="rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-4 py-2.5 text-[11px] uppercase tracking-widest shadow-sm active:scale-[0.97] transition-transform"
+          >
+            Buy Now
+          </button>
+        </div>
+      </div>
+
       </main>
+
       <SiteFooter />
     </div>
   );
