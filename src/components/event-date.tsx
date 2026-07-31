@@ -85,55 +85,119 @@ export function EventDateButton({ className = "", full = false }: { className?: 
 }
 
 
+const DOW = ["S", "M", "T", "W", "T", "F", "S"];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+const iso = (y: number, m: number, d: number) =>
+  `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
 function EventDateDialog() {
   const ctx = useContext(EventDateContext)!;
   const { open, setOpen, date, setDate } = ctx;
   const [draft, setDraft] = useState(date ?? "");
+  const today = new Date();
+  const todayIso = iso(today.getFullYear(), today.getMonth(), today.getDate());
+  const [view, setView] = useState({ y: today.getFullYear(), m: today.getMonth() });
 
   useEffect(() => {
-    if (open) setDraft(date ?? "");
+    if (open) {
+      setDraft(date ?? "");
+      const base = date ? new Date(date + "T00:00:00") : today;
+      setView({ y: base.getFullYear(), m: base.getMonth() });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, date]);
 
   if (!open) return null;
-  const today = new Date().toISOString().slice(0, 10);
+
+  const firstDow = new Date(view.y, view.m, 1).getDay();
+  const daysInMonth = new Date(view.y, view.m + 1, 0).getDate();
+  const cells: (number | null)[] = [
+    ...Array.from({ length: firstDow }, () => null),
+    ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
+  ];
+
+  const shift = (delta: number) => {
+    const d = new Date(view.y, view.m + delta, 1);
+    setView({ y: d.getFullYear(), m: d.getMonth() });
+  };
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-foreground/40 backdrop-blur-sm" onClick={() => setOpen(false)} />
-      <div className="relative w-full max-w-md bg-card border border-border p-8 shadow-2xl">
-        <button onClick={() => setOpen(false)} className="absolute top-4 right-4" aria-label="Close">
-          <X className="w-4 h-4" />
-        </button>
-        <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">Your wedding</span>
-        <h2 className="serif text-3xl mt-3">Add your event date</h2>
-        <p className="text-sm text-muted-foreground mt-3">
-          We use your date to reserve rentals, schedule delivery two days before, and confirm return timing. Buying instead?
-          We'll still ship to arrive ahead of the day.
-        </p>
-        <label className="block mt-6 text-[11px] tracking-[0.24em] uppercase text-muted-foreground">Event date</label>
-        <input
-          type="date"
-          min={today}
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          className="mt-2 w-full border border-border bg-transparent px-4 py-3 text-sm focus:border-bordeaux outline-none"
-        />
-        <div className="mt-6 flex gap-3">
-          <button
-            disabled={!draft}
-            onClick={() => { setDate(draft); setOpen(false); }}
-            className="flex-1 bg-bordeaux text-primary-foreground px-6 py-3 text-xs uppercase tracking-widest disabled:opacity-40 hover:opacity-90 transition-opacity"
-          >
-            Save date
+    <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4">
+      <div className="absolute inset-0 bg-foreground/50 backdrop-blur-md" onClick={() => setOpen(false)} />
+      <div className="relative w-full sm:max-w-[26rem] max-h-[92vh] overflow-y-auto bg-card border border-border rounded-t-3xl sm:rounded-2xl shadow-2xl">
+        <div className="relative px-6 pt-7 pb-6 sm:px-8 bg-gradient-to-b from-ivory to-card border-b border-border">
+          <button onClick={() => setOpen(false)} className="absolute top-5 right-5 w-8 h-8 grid place-items-center rounded-full hover:bg-muted transition-colors" aria-label="Close">
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
-          {date && (
-            <button
-              onClick={() => { setDate(null); setOpen(false); }}
-              className="px-6 py-3 text-xs uppercase tracking-widest border border-border hover:bg-muted transition-colors"
-            >
-              Clear
+          <span className="text-[10px] tracking-[0.28em] uppercase text-bordeaux">Your wedding</span>
+          <h2 className="serif text-3xl mt-2 leading-tight">Choose your date</h2>
+          <p className="text-[13px] text-muted-foreground mt-2 leading-relaxed pr-6">
+            Rentals arrive two days early and return the week after. Buying? We ship well ahead of the day.
+          </p>
+        </div>
+
+        <div className="px-5 pt-5 sm:px-8">
+          <div className="flex items-center justify-between">
+            <button onClick={() => shift(-1)} className="w-9 h-9 grid place-items-center rounded-full border border-border hover:border-bordeaux hover:text-bordeaux transition-colors" aria-label="Previous month">
+              <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
             </button>
-          )}
+            <span className="serif text-lg">{MONTHS[view.m]} {view.y}</span>
+            <button onClick={() => shift(1)} className="w-9 h-9 grid place-items-center rounded-full border border-border hover:border-bordeaux hover:text-bordeaux transition-colors" aria-label="Next month">
+              <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+            </button>
+          </div>
+
+          <div className="mt-5 grid grid-cols-7 gap-1 text-center">
+            {DOW.map((d, i) => (
+              <span key={i} className="text-[10px] tracking-[0.14em] uppercase text-muted-foreground pb-2">{d}</span>
+            ))}
+            {cells.map((d, i) => {
+              if (d === null) return <span key={`e${i}`} />;
+              const val = iso(view.y, view.m, d);
+              const past = val < todayIso;
+              const selected = val === draft;
+              const isToday = val === todayIso;
+              return (
+                <button
+                  key={val}
+                  disabled={past}
+                  onClick={() => setDraft(val)}
+                  aria-label={val}
+                  aria-pressed={selected}
+                  className={`relative aspect-square grid place-items-center rounded-full text-[13px] tabular-nums transition-all duration-200
+                    ${past ? "text-muted-foreground/35 cursor-not-allowed" : "hover:bg-blush/50"}
+                    ${selected ? "bg-bordeaux text-primary-foreground shadow-md scale-[1.04] hover:bg-bordeaux" : ""}`}
+                >
+                  {d}
+                  {isToday && !selected && <span className="absolute bottom-1.5 w-1 h-1 rounded-full bg-bordeaux" />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="sticky bottom-0 mt-6 px-5 sm:px-8 pb-6 pt-4 bg-card border-t border-border">
+          <p className="text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground min-h-[1rem]">
+            {draft ? formatEventDate(draft) : "No date selected"}
+          </p>
+          <div className="mt-3 flex gap-3">
+            <button
+              disabled={!draft}
+              onClick={() => { setDate(draft); setOpen(false); }}
+              className="flex-1 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-xs uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] disabled:opacity-40 disabled:shadow-none transition-all duration-300"
+            >
+              Save date
+            </button>
+            {date && (
+              <button
+                onClick={() => { setDate(null); setOpen(false); }}
+                className="rounded-full px-6 py-3.5 text-xs uppercase tracking-widest border border-border hover:border-bordeaux hover:text-bordeaux transition-colors"
+              >
+                Clear
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>
