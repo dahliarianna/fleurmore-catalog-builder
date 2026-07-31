@@ -161,46 +161,14 @@ function ProductPage() {
       </div>
 
       <section className="max-w-[1440px] mx-auto px-6 py-12 grid lg:grid-cols-2 gap-12 lg:gap-20">
-        <div className="flex gap-4">
-          <div className="hidden md:flex flex-col gap-3 w-20 shrink-0">
-            {gallery.map((src, i) => (
-              <button
-                key={i}
-                onClick={() => setActiveImg(i)}
-                className={`aspect-square bg-muted overflow-hidden border-2 transition-colors ${i === activeImg ? "border-bordeaux" : "border-transparent hover:border-border"}`}
-                aria-label={`View image ${i + 1}`}
-              >
-                <img src={src} alt="" className="w-full h-full object-cover" />
-              </button>
-            ))}
-          </div>
-          <div className="flex-1">
-            <div className="relative aspect-[4/5] bg-ivory overflow-hidden p-2 ring-1 ring-border">
-              <div className="relative w-full h-full overflow-hidden bg-muted">
-                <ZoomImage src={gallery[activeImg]} alt={product.name} />
-              </div>
-              <span className="pointer-events-none absolute top-0 left-0 w-6 h-6 border-t border-l border-bordeaux/50" />
-              <span className="pointer-events-none absolute top-0 right-0 w-6 h-6 border-t border-r border-bordeaux/50" />
-              <span className="pointer-events-none absolute bottom-0 left-0 w-6 h-6 border-b border-l border-bordeaux/50" />
-              <span className="pointer-events-none absolute bottom-0 right-0 w-6 h-6 border-b border-r border-bordeaux/50" />
-              <span className="absolute top-5 left-5 bg-background/90 backdrop-blur px-3 py-1.5 text-[10px] tracking-widest uppercase pointer-events-none">{product.tag}</span>
-              <button
-                onClick={() => toggle(product.slug)}
-                className="absolute top-5 right-5 w-10 h-10 grid place-items-center bg-background/90 backdrop-blur rounded-full hover:bg-background"
-                aria-label={fav ? "Remove favorite" : "Add favorite"}
-              >
-                <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : ""}`} />
-              </button>
-            </div>
-            <div className="md:hidden mt-3 flex gap-2 overflow-x-auto">
-              {gallery.map((src, i) => (
-                <button key={i} onClick={() => setActiveImg(i)} className={`w-16 h-16 shrink-0 bg-muted overflow-hidden border-2 ${i === activeImg ? "border-bordeaux" : "border-transparent"}`}>
-                  <img src={src} alt="" className="w-full h-full object-cover" />
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
+        <ProductGallery
+          gallery={gallery}
+          name={product.name}
+          tag={product.tag}
+          fav={fav}
+          onToggleFav={() => toggle(product.slug)}
+        />
+
 
         <div className="lg:pt-4">
           <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">{product.cat}</span>
