@@ -7,7 +7,7 @@ import { products, ProductCard, galleryFor, buyPriceLabel, priceLow } from "@/co
 import { useCart } from "@/components/cart";
 import { useFavorites } from "@/components/favorites";
 import { EventDatePicker } from "@/components/event-date";
-import { ZoomImage } from "@/components/zoom-image";
+import { ProductGallery } from "@/components/product-gallery";
 
 export const Route = createFileRoute("/flowers/$slug")({
   loader: ({ params }) => {
