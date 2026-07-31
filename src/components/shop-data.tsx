@@ -107,9 +107,16 @@ export function ProductCard({ p }: { p: Product }) {
         <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : "text-foreground"}`} />
       </button>
       <Link to="/flowers/$slug" params={{ slug: p.slug }} className="block flex-1" preload="intent">
-        <div className="relative aspect-[4/5] bg-muted overflow-hidden mb-4">
-          <img src={p.img} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-          <span className="absolute top-3 left-3 bg-background/90 backdrop-blur px-2.5 py-1 text-[10px] tracking-widest uppercase">{p.tag}</span>
+        <div className="relative aspect-[4/5] bg-ivory overflow-hidden mb-4 p-1.5 ring-1 ring-border transition-all duration-500 group-hover:ring-bordeaux/60 group-hover:shadow-[0_18px_40px_-24px_color-mix(in_oklab,var(--bordeaux)_45%,transparent)]">
+          <div className="relative w-full h-full overflow-hidden bg-muted">
+            <img src={p.img} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          {/* corner ticks */}
+          <span className="pointer-events-none absolute top-0 left-0 w-4 h-4 border-t border-l border-bordeaux/50" />
+          <span className="pointer-events-none absolute top-0 right-0 w-4 h-4 border-t border-r border-bordeaux/50" />
+          <span className="pointer-events-none absolute bottom-0 left-0 w-4 h-4 border-b border-l border-bordeaux/50" />
+          <span className="pointer-events-none absolute bottom-0 right-0 w-4 h-4 border-b border-r border-bordeaux/50" />
+          <span className="absolute top-4 left-4 bg-background/90 backdrop-blur px-2.5 py-1 text-[10px] tracking-widest uppercase">{p.tag}</span>
         </div>
         <div className="flex items-start justify-between gap-4">
           <h3 className="serif text-lg leading-snug">{p.name}</h3>

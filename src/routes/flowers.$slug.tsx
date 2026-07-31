@@ -175,12 +175,18 @@ function ProductPage() {
             ))}
           </div>
           <div className="flex-1">
-            <div className="relative aspect-[4/5] bg-muted overflow-hidden">
-              <ZoomImage src={gallery[activeImg]} alt={product.name} />
-              <span className="absolute top-4 left-4 bg-background/90 backdrop-blur px-3 py-1.5 text-[10px] tracking-widest uppercase pointer-events-none">{product.tag}</span>
+            <div className="relative aspect-[4/5] bg-ivory overflow-hidden p-2 ring-1 ring-border">
+              <div className="relative w-full h-full overflow-hidden bg-muted">
+                <ZoomImage src={gallery[activeImg]} alt={product.name} />
+              </div>
+              <span className="pointer-events-none absolute top-0 left-0 w-6 h-6 border-t border-l border-bordeaux/50" />
+              <span className="pointer-events-none absolute top-0 right-0 w-6 h-6 border-t border-r border-bordeaux/50" />
+              <span className="pointer-events-none absolute bottom-0 left-0 w-6 h-6 border-b border-l border-bordeaux/50" />
+              <span className="pointer-events-none absolute bottom-0 right-0 w-6 h-6 border-b border-r border-bordeaux/50" />
+              <span className="absolute top-5 left-5 bg-background/90 backdrop-blur px-3 py-1.5 text-[10px] tracking-widest uppercase pointer-events-none">{product.tag}</span>
               <button
                 onClick={() => toggle(product.slug)}
-                className="absolute top-4 right-4 w-10 h-10 grid place-items-center bg-background/90 backdrop-blur rounded-full hover:bg-background"
+                className="absolute top-5 right-5 w-10 h-10 grid place-items-center bg-background/90 backdrop-blur rounded-full hover:bg-background"
                 aria-label={fav ? "Remove favorite" : "Add favorite"}
               >
                 <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : ""}`} />
@@ -210,19 +216,32 @@ function ProductPage() {
           {product.blurb && <p className="mt-6 text-base leading-relaxed">{product.blurb}</p>}
 
           <div className="mt-8 space-y-4">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center justify-between gap-4 sm:justify-start">
               <span className="text-[11px] tracking-[0.24em] uppercase text-muted-foreground">Quantity</span>
-              <div className="inline-flex items-center border border-primary">
-                <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-10 h-11 grid place-items-center hover:bg-muted" aria-label="Decrease quantity"><Minus className="w-3.5 h-3.5" /></button>
+              <div className="inline-flex items-center gap-1 rounded-full border border-border bg-ivory/70 p-1 shadow-sm">
+                <button
+                  onClick={() => setQty(Math.max(1, qty - 1))}
+                  disabled={qty <= 1}
+                  className="w-9 h-9 grid place-items-center rounded-full text-foreground/80 transition-colors hover:bg-background hover:text-bordeaux disabled:opacity-30 disabled:hover:bg-transparent"
+                  aria-label="Decrease quantity"
+                >
+                  <Minus className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </button>
                 <input
                   type="number"
                   aria-label="Quantity"
                   min={1}
                   value={qty}
                   onChange={(e) => setQty(Math.max(1, parseInt(e.target.value) || 1))}
-                  className="w-14 h-11 text-center bg-transparent outline-none text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                  className="w-10 h-9 text-center bg-transparent outline-none text-sm tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
-                <button onClick={() => setQty(qty + 1)} className="w-10 h-11 grid place-items-center hover:bg-muted" aria-label="Increase quantity"><Plus className="w-3.5 h-3.5" /></button>
+                <button
+                  onClick={() => setQty(qty + 1)}
+                  className="w-9 h-9 grid place-items-center rounded-full text-foreground/80 transition-colors hover:bg-background hover:text-bordeaux"
+                  aria-label="Increase quantity"
+                >
+                  <Plus className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </button>
               </div>
             </div>
 
