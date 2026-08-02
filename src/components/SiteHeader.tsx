@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Search, ShoppingBag, User, Heart, ChevronDown, MapPin, Menu, X } from "lucide-react";
-import { useCart } from "@/components/cart";
+import { useCartStore } from "@/stores/cartStore";
 import { useFavorites } from "@/components/favorites";
 import { EventDateButton } from "@/components/event-date";
 
@@ -73,7 +73,9 @@ export function SiteHeader() {
   const [mobile, setMobile] = useState(false);
   const [q, setQ] = useState("");
   const navigate = useNavigate();
-  const { count, setOpen } = useCart();
+  const items = useCartStore((s) => s.items);
+  const setOpen = useCartStore((s) => s.setOpen);
+  const count = items.reduce((n, i) => n + i.qty, 0);
   const { count: favCount } = useFavorites();
   return (
     <>

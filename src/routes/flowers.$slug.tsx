@@ -1,18 +1,28 @@
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { Minus, Plus, ShoppingBag, Heart, Truck, RotateCcw, Flower2, Star, ArrowLeft, ChevronDown } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { products, ProductCard, galleryFor, buyPriceLabel, priceLow } from "@/components/shop-data";
-import { useCart } from "@/components/cart";
+import { ProductCard, priceLow } from "@/components/shop-data";
+import { useCartStore } from "@/stores/cartStore";
 import { useFavorites } from "@/components/favorites";
 import { EventDatePicker } from "@/components/event-date";
 import { ProductGallery } from "@/components/product-gallery";
+import { getProductByHandle, getAllProducts } from "@/lib/products.functions";
+import type { MappedProduct } from "@/lib/shopify";
 
 export const Route = createFileRoute("/flowers/$slug")({
-  loader: ({ params }) => {
-    const product = products.find((p) => p.slug === params.slug);
+  loader: async ({ params, context }) => {
+    const product = await context.queryClient.fetchQuery({
+      queryKey: ["shopify-product", params.slug],
+      queryFn: () => getProductByHandle({ data: { handle: params.slug } }),
+    });
     if (!product) throw notFound();
+    await context.queryClient.ensureQueryData({
+      queryKey: ["shopify-products"],
+      queryFn: () => getAllProducts(),
+    });
     return { product };
   },
   head: ({ loaderData, params }) => ({
@@ -105,17 +115,21 @@ function ProductNotFound() {
 }
 
 function ProductPage() {
-  const { product } = Route.useLoaderData();
+  const { product } = Route.useLoaderData() as { product: MappedProduct };
   const router = useRouter();
   const [qty, setQty] = useState(1);
-  const [activeImg, setActiveImg] = useState(0);
-  
-  const { add } = useCart();
+
+  const addItem = useCartStore((s) => s.addItem);
   const { isFav, toggle } = useFavorites();
   const [openSection, setOpenSection] = useState<"details" | "care" | "shipping" | null>("details");
   const fav = isFav(product.slug);
-  const gallery = galleryFor(product);
-  const related = products.filter((p) => p.cat === product.cat && p.slug !== product.slug).slice(0, 4);
+  const gallery = product.gallery;
+
+  const { data: allProducts } = useSuspenseQuery({
+    queryKey: ["shopify-products"],
+    queryFn: () => getAllProducts(),
+  });
+  const related = allProducts.filter((p) => p.cat === product.cat && p.slug !== product.slug).slice(0, 4);
 
   const ctaRef = useRef<HTMLDivElement>(null);
   const [showStickyCta, setShowStickyCta] = useState(false);
@@ -215,18 +229,18 @@ function ProductPage() {
 
             <div ref={ctaRef} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
-                onClick={() => add({ slug: product.slug, name: product.name, price: product.price, img: product.img }, qty, "rent")}
+                onClick={() => addItem({ variantId: product.rentVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] })}
                 className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full border border-primary/60 bg-background px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:bg-primary hover:text-primary-foreground hover:shadow-md active:scale-[0.98] transition-all duration-300"
               >
                 <span className="inline-flex items-center gap-2"><ShoppingBag className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" /> Rent this piece</span>
                 <span className="text-[10px] tracking-wider opacity-70 normal-case">{product.price} rental</span>
               </button>
               <button
-                onClick={() => add({ slug: product.slug, name: product.name, price: buyPriceLabel(product.price), img: product.img }, qty, "buy")}
+                onClick={() => addItem({ variantId: product.buyVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] })}
                 className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300"
               >
                 <span>Buy now</span>
-                <span className="text-[10px] tracking-wider opacity-80 normal-case">{buyPriceLabel(product.price)} to keep</span>
+                <span className="text-[10px] tracking-wider opacity-80 normal-case">{product.buyPrice} to keep</span>
               </button>
             </div>
 
@@ -345,16 +359,16 @@ function ProductPage() {
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="serif text-sm truncate">{product.name}</p>
-            <p className="text-[11px] text-muted-foreground">{product.price} rental · {buyPriceLabel(product.price)} to keep</p>
+            <p className="text-[11px] text-muted-foreground">{product.price} rental · {product.buyPrice} to keep</p>
           </div>
           <button
-            onClick={() => add({ slug: product.slug, name: product.name, price: product.price, img: product.img }, qty, "rent")}
+            onClick={() => addItem({ variantId: product.rentVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] })}
             className="inline-flex items-center gap-1.5 rounded-full border border-primary/60 px-4 py-2.5 text-[11px] uppercase tracking-widest active:scale-[0.97] transition-transform"
           >
             <ShoppingBag className="w-3.5 h-3.5" /> Rent
           </button>
           <button
-            onClick={() => add({ slug: product.slug, name: product.name, price: buyPriceLabel(product.price), img: product.img }, qty, "buy")}
+            onClick={() => addItem({ variantId: product.buyVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] })}
             className="rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-4 py-2.5 text-[11px] uppercase tracking-widest shadow-sm active:scale-[0.97] transition-transform"
           >
             Buy Now

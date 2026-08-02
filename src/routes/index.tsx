@@ -1,14 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import {
   Truck, Recycle, Sparkles, CalendarDays, Star, ArrowRight,
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { products, filterTabs, images, ProductCard } from "@/components/shop-data";
+import { filterTabs, images, ProductCard } from "@/components/shop-data";
+import { getAllProducts } from "@/lib/products.functions";
 import heroBride from "@/assets/hero-bride.jpg";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData({
+      queryKey: ["shopify-products"],
+      queryFn: () => getAllProducts(),
+    });
+  },
+  component: Home,
+});
 
 const categoryStrip = [
   "Bridal", "Bridesmaid", "Centerpieces", "Ceremony", "Boutonnieres",
@@ -23,6 +33,10 @@ const collections = [
 
 function Home() {
   const [filter, setFilter] = useState("All");
+  const { data: products } = useSuspenseQuery({
+    queryKey: ["shopify-products"],
+    queryFn: () => getAllProducts(),
+  });
   const shown = filter === "All" ? products : products.filter((p) => p.cat === filter);
 
   return (
@@ -64,7 +78,6 @@ function Home() {
             <div className="mt-10 flex items-center gap-6 text-xs text-muted-foreground">
               <div className="flex items-center gap-1">{Array.from({length:5}).map((_,i)=><Star key={i} className="w-3.5 h-3.5 fill-bordeaux stroke-bordeaux" />)}</div>
               <span>4.9 </span>
-              {/* <span className="hidden md:inline">· As seen in Vogue, Brides, Martha Stewart</span> */}
             </div>
           </div>
         </div>
@@ -118,7 +131,7 @@ function Home() {
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
-            {shown.slice(0, 9).map((p) => <ProductCard key={p.name} p={p} />)}
+            {shown.slice(0, 9).map((p) => <ProductCard key={p.slug} p={p} />)}
           </div>
         </div>
       </section>

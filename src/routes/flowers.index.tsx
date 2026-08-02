@@ -1,11 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { Search as SearchIcon } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { products, filterTabs, ProductCard, PageHeader, categoryGroups, priceLow } from "@/components/shop-data";
+import { filterTabs, ProductCard, PageHeader, categoryGroups, priceLow } from "@/components/shop-data";
+import { getAllProducts } from "@/lib/products.functions";
 
 export const Route = createFileRoute("/flowers/")({
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData({
+      queryKey: ["shopify-products"],
+      queryFn: () => getAllProducts(),
+    });
+  },
   head: () => ({
     meta: [
       { title: "Shop Wedding Flowers | Fleurmore" },
@@ -33,6 +41,11 @@ function FlowersIndex() {
   const [priceIdx, setPriceIdx] = useState(0);
   const [sort, setSort] = useState<Sort>("featured");
 
+  const { data: products } = useSuspenseQuery({
+    queryKey: ["shopify-products"],
+    queryFn: () => getAllProducts(),
+  });
+
   const shown = useMemo(() => {
     const term = q.trim().toLowerCase();
     const bucket = PRICE_BUCKETS[priceIdx];
@@ -47,7 +60,7 @@ function FlowersIndex() {
     else if (sort === "high") list = [...list].sort((a, b) => priceLow(b.price) - priceLow(a.price));
     else if (sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [filter, q, priceIdx, sort]);
+  }, [products, filter, q, priceIdx, sort]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">

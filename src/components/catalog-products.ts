@@ -249,9 +249,9 @@ import c82a from "@/assets/catalog/peony-blush-cascade-a.jpg";
 import c82b from "@/assets/catalog/peony-blush-cascade-b.jpg";
 import c82c from "@/assets/catalog/peony-blush-cascade-c.jpg";
 
-import type { Product } from "./shop-data";
+type CatalogProduct = { name: string; price: string; tag: string; img: string; gallery: string[]; cat: string; sub: string; blurb: string; details: string[] };
 
-export const catalogProducts: Omit<Product, "slug">[] = [
+export const catalogProducts: CatalogProduct[] = [
   { name: "Verdant Vow Table Bloom", price: "$62", tag: "Ivory + Sage", img: c0a, gallery: [c0a, c0b, c0c], cat: "Reception", sub: "centerpieces", blurb: "A generous ivory-and-greenery table bloom with trailing ruscus and white hydrangea.", details: ["Approx. 22\" wide", "Ivory + Sage", "Sits on a riser or directly on linen", "One per round table"] },
   { name: "Chapel Ivory Centerpiece", price: "$68", tag: "Ivory + Cream", img: c1a, gallery: [c1a, c1b, c1c], cat: "Reception", sub: "centerpieces", blurb: "Dense cream roses, stock, and lisianthus in a soft, all-white dome.", details: ["Approx. 20\" wide", "Ivory + Cream", "Pairs with gold or glass stands", "Bestselling white option"] },
   { name: "Blush Atelier Bloom", price: "$72", tag: "Blush + Pearl", img: c2a, gallery: [c2a, c2b, c2c], cat: "Reception", sub: "centerpieces", blurb: "Powder-pink roses, hydrangea, and blush magnolia in a full romantic dome.", details: ["Approx. 22\" wide", "Blush + Pearl", "Photographs beautifully in candlelight", "One per guest table"] },

@@ -11,7 +11,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { CartProvider } from "@/components/cart";
+import { CartDrawer } from "@/components/cart";
+import { Toaster } from "@/components/ui/sonner";
+import { useCartSync } from "@/hooks/useCartSync";
 import { FavoritesProvider } from "@/components/favorites";
 import { EventDateProvider } from "@/components/event-date";
 
@@ -153,16 +155,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useCartSync();
 
   return (
     <QueryClientProvider client={queryClient}>
       <FavoritesProvider>
-        <CartProvider>
-          <EventDateProvider>
-            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-            <Outlet />
-          </EventDateProvider>
-        </CartProvider>
+        <EventDateProvider>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+          <CartDrawer />
+          <Toaster position="top-center" />
+        </EventDateProvider>
       </FavoritesProvider>
     </QueryClientProvider>
   );

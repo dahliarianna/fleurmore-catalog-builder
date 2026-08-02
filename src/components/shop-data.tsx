@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Heart, ShoppingBag } from "lucide-react";
-import { useCart } from "@/components/cart";
+import { useCartStore } from "@/stores/cartStore";
 import { useFavorites } from "@/components/favorites";
-import { catalogProducts } from "@/components/catalog-products";
+import type { MappedProduct } from "@/lib/shopify";
 import hero from "@/assets/hero-bride.jpg";
 import prodBridal from "@/assets/prod-bridal.jpg";
 import prodBridesmaid from "@/assets/prod-bridesmaid.jpg";
@@ -21,7 +21,7 @@ export const images = {
   prodBout, prodCake, prodSwag, prodAisle, colNoir, colAiry, colTerra,
 };
 
-export type Product = { name: string; price: string; tag: string; img: string; cat: string; sub: string; slug: string; blurb?: string; details?: string[]; gallery?: string[] };
+export type Product = MappedProduct;
 
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
@@ -52,12 +52,6 @@ export const categoryGroups: CategoryGroup[] = [
     { label: "Bar Florals", slug: "bar-florals" },
     { label: "Welcome Signs", slug: "welcome-signs" },
   ]},
-  // { title: "Cake & Extras", sub: "For the little finishing touches", items: [
-  //   { label: "Cake Florals", slug: "cake-florals" },
-  //   { label: "Toss Petals", slug: "toss-petals" },
-  //   { label: "Bud Vases", slug: "bud-vases" },
-  //   { label: "Ribbons & Greenery", slug: "ribbons-greenery" },
-  // ]},
 ];
 
 export const subcatMeta: Record<string, { label: string; group: string; blurb: string }> =
@@ -67,10 +61,6 @@ export const subcatMeta: Record<string, { label: string; group: string; blurb: s
     )
   );
 
-const rawProducts: Omit<Product, "slug">[] = catalogProducts;
-
-export const products: Product[] = rawProducts.map((p) => ({ ...p, slug: slugify(p.name) }));
-
 export const filterTabs = ["All", "Bridal", "Wedding Party", "Ceremony", "Reception", "Cake & Extras"];
 
 export function priceLow(p: string): number {
@@ -78,24 +68,9 @@ export function priceLow(p: string): number {
   return m ? parseFloat(m[1]) : 0;
 }
 
-/** Purchase price — keeping a piece is priced at roughly 2.5x the rental. */
-export function buyPriceValue(p: string): number {
-  return Math.round(priceLow(p) * 2.5);
-}
-
-export function buyPriceLabel(p: string): string {
-  return `$${buyPriceValue(p)}${/–|-/.test(p) ? "+" : ""}`;
-}
-
-
-export function galleryFor(p: Product): string[] {
-  if (p.gallery?.length) return p.gallery;
-  return [p.img];
-}
-
-export function ProductCard({ p }: { p: Product }) {
+export function ProductCard({ p }: { p: MappedProduct }) {
   const { isFav, toggle } = useFavorites();
-  const { add } = useCart();
+  const addItem = useCartStore((s) => s.addItem);
   const fav = isFav(p.slug);
   return (
     <div className="group relative flex h-full flex-col">
@@ -111,7 +86,6 @@ export function ProductCard({ p }: { p: Product }) {
           <div className="relative w-full h-full overflow-hidden bg-muted">
             <img src={p.img} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
           </div>
-          {/* corner ticks */}
           <span className="pointer-events-none absolute top-0 left-0 w-4 h-4 border-t border-l border-bordeaux/50" />
           <span className="pointer-events-none absolute top-0 right-0 w-4 h-4 border-t border-r border-bordeaux/50" />
           <span className="pointer-events-none absolute bottom-0 left-0 w-4 h-4 border-b border-l border-bordeaux/50" />
@@ -124,12 +98,15 @@ export function ProductCard({ p }: { p: Product }) {
         </div>
         <div className="mt-1 flex items-center justify-between gap-3">
           <span className="text-xs text-muted-foreground uppercase tracking-wider">{p.cat}</span>
-          <span className="text-xs text-muted-foreground">Buy {buyPriceLabel(p.price)}</span>
+          <span className="text-xs text-muted-foreground">Buy {p.buyPrice}</span>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <button
             type="button"
-            onClick={(e) => { e.preventDefault(); e.stopPropagation(); add({ slug: p.slug, name: p.name, price: p.price, img: p.img }, 1, "rent"); }}
+            onClick={(e) => {
+              e.preventDefault(); e.stopPropagation();
+              addItem({ variantId: p.rentVariantId, productId: p.id, slug: p.slug, name: p.name, price: p.price, img: p.img, qty: 1, mode: "rent", selectedOptions: [] });
+            }}
             aria-label={`Rent ${p.name}`}
             className="group/btn inline-flex items-center justify-center gap-1.5 rounded-full border border-primary/60 bg-background px-3 py-2 text-[11px] uppercase tracking-widest shadow-sm hover:bg-primary hover:text-primary-foreground hover:shadow-md active:scale-[0.97] transition-all duration-300"
           >
@@ -137,15 +114,16 @@ export function ProductCard({ p }: { p: Product }) {
           </button>
           <button
             type="button"
-            onClick={(e) => { e.preventDefault(); e.stopPropagation(); add({ slug: p.slug, name: p.name, price: buyPriceLabel(p.price), img: p.img }, 1, "buy"); }}
+            onClick={(e) => {
+              e.preventDefault(); e.stopPropagation();
+              addItem({ variantId: p.buyVariantId, productId: p.id, slug: p.slug, name: p.name, price: p.buyPrice, img: p.img, qty: 1, mode: "buy", selectedOptions: [] });
+            }}
             aria-label={`Buy ${p.name} now`}
             className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-3 py-2 text-[11px] uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.97] transition-all duration-300"
           >
             Buy Now
           </button>
         </div>
-
-
       </Link>
     </div>
   );
