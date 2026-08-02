@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { storefrontApiRequest, PRODUCTS_QUERY, mapShopifyProduct } from "@/lib/shopify";
 import { categoryGroups } from "@/components/shop-data";
+import { journalPosts } from "@/lib/journal-data";
 
 const BASE_URL = "https://fleurmore.com";
 
@@ -47,6 +48,11 @@ export const Route = createFileRoute("/sitemap.xml")({
               priority: "0.7",
             })),
           ),
+          ...journalPosts.map((p) => ({
+            path: `/journal/${p.slug}`,
+            changefreq: "monthly" as const,
+            priority: "0.5",
+          })),
           ...productPaths,
         ];
 
