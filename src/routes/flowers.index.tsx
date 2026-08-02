@@ -108,8 +108,8 @@ function FlowersIndex() {
           ))}
         </div>
 
-        <div className="grid md:grid-cols-[1fr_auto_auto] gap-3 mb-5">
-          <div className="relative">
+        <div className="flex flex-wrap items-center gap-3 mb-5">
+          <div className="relative flex-1 min-w-[200px]">
             <SearchIcon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input
               value={q}
@@ -119,6 +119,7 @@ function FlowersIndex() {
               className="w-full border border-border bg-transparent pl-10 pr-4 py-2.5 text-sm focus:border-bordeaux outline-none"
             />
           </div>
+          <ColorFilter selected={colors} onToggle={toggleColor} counts={counts} />
           <select
             value={priceIdx}
             onChange={(e) => setPriceIdx(parseInt(e.target.value))}
@@ -138,10 +139,6 @@ function FlowersIndex() {
             <option value="high">Price: High → Low</option>
             <option value="name">Name: A → Z</option>
           </select>
-        </div>
-
-        <div className="mb-8">
-          <ColorFilter selected={colors} onToggle={toggleColor} counts={counts} />
         </div>
 
         <div className="flex flex-wrap gap-1 border-b border-border mb-10">
