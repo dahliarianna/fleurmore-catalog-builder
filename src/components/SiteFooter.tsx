@@ -9,7 +9,7 @@ export function SiteFooter() {
       { label: "Centerpieces", to: "/flowers" },
       { label: "Ceremony", to: "/flowers" },
       { label: "Boutonnieres", to: "/flowers" },
-      { label: "Cake Florals", to: "/flowers" },
+      // { label: "Cake Florals", to: "/flowers" },
       { label: "Reception Decor", to: "/flowers" },
       { label: "Gift Cards", to: "/contact" },
     ]],
