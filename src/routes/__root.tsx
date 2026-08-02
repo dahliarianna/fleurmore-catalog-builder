@@ -105,8 +105,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               logo: "https://fleurmore.com/favicon.ico",
               description:
                 "Fleurmore rents designer wedding florals — delivered nationwide and returned in one prepaid box.",
-              email: "hello@fleurmore.com",
-              telephone: "1-844-353-8726",
+              email: "support@fleurmore.com",
+              telephone: "1-240-970-9718",
               sameAs: [],
             },
             {

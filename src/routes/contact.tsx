@@ -24,8 +24,8 @@ export const Route = createFileRoute("/contact")({
               "@type": "LocalBusiness",
               name: "Fleurmore Nashville Studio",
               url: "https://fleurmore.com/contact",
-              email: "hello@fleurmore.com",
-              telephone: "1-844-353-8726",
+              email: "support@fleurmore.com",
+              telephone: "1-240-970-9718",
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Nashville",
@@ -38,8 +38,8 @@ export const Route = createFileRoute("/contact")({
               "@type": "LocalBusiness",
               name: "Fleurmore Los Angeles Studio",
               url: "https://fleurmore.com/contact",
-              email: "hello@fleurmore.com",
-              telephone: "1-844-353-8726",
+              email: "support@fleurmore.com",
+              telephone: "1-240-970-9718",
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Los Angeles",
@@ -73,9 +73,9 @@ function Contact() {
           <div className="space-y-6 text-sm">
             {[
               { icon: MessageCircle, t: "Live chat", d: "The fastest option. Available 9a–9p ET, seven days a week.", link: "Start chat" },
-              { icon: Mail, t: "Email", d: "hello@fleurmore.com", link: "Compose" },
-              { icon: Phone, t: "Phone", d: "1-844-FLEUR-CO · Mon–Fri, 10a–6p ET", link: "Call now" },
-              { icon: MapPin, t: "Studios", d: "Nashville, TN · Los Angeles, CA — visits by appointment", link: "Book a visit" },
+              { icon: Mail, t: "Email", d: "support@fleurmore.com", link: "Compose" },
+              { icon: Phone, t: "Phone", d: "1-240-970-9718 · Mon–Fri, 10a–6p CST", link: "Call now" },
+              { icon: MapPin, t: "Studio", d: "Houston, Texas"},
             ].map((c) => (
               <div key={c.t} className="flex gap-4 pb-6 border-b border-border">
                 <c.icon className="w-5 h-5 text-bordeaux shrink-0 mt-1" strokeWidth={1.25} />

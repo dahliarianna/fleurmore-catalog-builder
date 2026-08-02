@@ -1,5 +1,32 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
+
+// Inline brand SVGs — Lucide doesn't ship official Facebook/TikTok icons
+function IconInstagram({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function IconFacebook({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
+
+function IconTikTok({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.02-.08z" />
+    </svg>
+  );
+}
 
 export function SiteFooter() {
   const cols: [string, { label: string; to: string }[]][] = [
@@ -24,7 +51,7 @@ export function SiteFooter() {
     ["Fleurmore", [
       { label: "About", to: "/about" },
       { label: "Journal", to: "/journal" },
-      { label: "Press", to: "/journal" },
+      // { label: "Press", to: "/journal" },
       { label: "Careers", to: "/about" },
       { label: "Refer a Couple", to: "/contact" },
       { label: "Contact", to: "/contact" },
@@ -37,9 +64,15 @@ export function SiteFooter() {
           <div className="serif text-3xl mb-4">Fleurmore</div>
           <p className="text-sm text-primary-foreground/70 max-w-sm">Designer wedding florals, rented and returned. Founded in 2018, shipping nationwide from studios in Nashville and Los Angeles.</p>
           <div className="flex items-center gap-4 mt-6">
-            <a href="#" aria-label="Instagram"><Instagram className="w-5 h-5" /></a>
-            <a href="#" aria-label="Pinterest" className="text-lg">P</a>
-            <a href="#" aria-label="TikTok" className="text-lg">t</a>
+            <a href="https://www.instagram.com/fleurmoreco" target="_blank" rel="noopener noreferrer" aria-label="Fleurmore on Instagram" className="hover:opacity-70 transition-opacity">
+              <IconInstagram className="w-5 h-5" />
+            </a>
+            <a href="https://www.facebook.com/fleurmoreco" target="_blank" rel="noopener noreferrer" aria-label="Fleurmore on Facebook" className="hover:opacity-70 transition-opacity">
+              <IconFacebook className="w-5 h-5" />
+            </a>
+            <a href="https://www.tiktok.com/@fleurmoreco" target="_blank" rel="noopener noreferrer" aria-label="Fleurmore on TikTok" className="hover:opacity-70 transition-opacity">
+              <IconTikTok className="w-5 h-5" />
+            </a>
             <a href="#" className="flex items-center gap-1.5 text-sm hover:opacity-70"><MessageCircle className="w-4 h-4" /> Chat with a designer</a>
           </div>
         </div>

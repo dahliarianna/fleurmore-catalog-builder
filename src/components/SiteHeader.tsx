@@ -33,17 +33,17 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
       { label: "Build Your Own Palette", desc: "Mix and match by color", to: "/collections" },
     ],
   },
-  {
-    label: "Shop by Color",
-    to: "/shop-by-color",
-    children: [
-      { label: "Blush & Ivory", desc: "The classic Fleurmore palette", to: "/shop-by-color" },
-      { label: "Bordeaux & Wine", desc: "Deep, moody, romantic", to: "/shop-by-color" },
-      { label: "Terracotta & Sage", desc: "Warm, earthy, boho", to: "/shop-by-color" },
-      { label: "White & Green", desc: "Timeless minimalist", to: "/shop-by-color" },
-      { label: "Sunset Pastels", desc: "Peach, coral, buttercream", to: "/shop-by-color" },
-    ],
-  },
+  // {
+  //   label: "Shop by Color",
+  //   to: "/shop-by-color",
+  //   children: [
+  //     { label: "Blush & Ivory", desc: "The classic Fleurmore palette", to: "/shop-by-color" },
+  //     { label: "Bordeaux & Wine", desc: "Deep, moody, romantic", to: "/shop-by-color" },
+  //     { label: "Terracotta & Sage", desc: "Warm, earthy, boho", to: "/shop-by-color" },
+  //     { label: "White & Green", desc: "Timeless minimalist", to: "/shop-by-color" },
+  //     { label: "Sunset Pastels", desc: "Peach, coral, buttercream", to: "/shop-by-color" },
+  //   ],
+  // },
   {
     label: "How It Works",
     to: "/how-it-works",
@@ -59,9 +59,9 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
     to: "/journal",
     children: [
       { label: "Planning Guides", desc: "Timelines, checklists, budgets", to: "/journal" },
-      { label: "Real Weddings", desc: "Fleurmore in the wild", to: "/journal" },
+      // { label: "Real Weddings", desc: "Fleurmore in the wild", to: "/journal" },
       { label: "Styling Tips", desc: "From our design studio", to: "/journal" },
-      { label: "Press", desc: "Where we've been featured", to: "/journal" },
+      // { label: "Press", desc: "Where we've been featured", to: "/journal" },
     ],
   },
   { label: "About", to: "/about" },

@@ -16,18 +16,18 @@ export const Route = createFileRoute("/about")({
 });
 
 const stats = [
-  ["41,000+", "Weddings styled"],
-  ["1.6M", "Stems kept out of landfills"],
+  // ["41,000+", "Weddings styled"],
+  // ["1.6M", "Stems kept out of landfills"],
   ["4.9 / 5", "Average couple rating"],
   ["18 mo", "Advance you can book"],
 ];
 
-const team = [
-  { name: "Callie Winters", role: "Founder & Head of Design" },
-  { name: "Marcus Ojo", role: "Creative Director" },
-  { name: "Ines Delacroix", role: "Head of Studio, Nashville" },
-  { name: "Priya Rao", role: "Head of Studio, Los Angeles" },
-];
+// const team = [
+//   { name: "Callie Winters", role: "Founder & Head of Design" },
+//   { name: "Marcus Ojo", role: "Creative Director" },
+//   { name: "Ines Delacroix", role: "Head of Studio, Nashville" },
+//   { name: "Priya Rao", role: "Head of Studio, Los Angeles" },
+// ];
 
 const values = [
   ["Design first", "Every collection is styled by our in-house design team — no outsourced catalog florals."],
@@ -57,7 +57,7 @@ function About() {
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             <p>Fleurmore was born out of a simple realization: wedding florals are one of the biggest single-day expenses of a couple's life, and 24 hours later they're gone. There had to be a smarter way.</p>
             <p>So we built one. We assemble every Fleurmore piece from premium real-touch florals — indistinguishable from fresh on camera, engineered to be re-styled and re-shipped hundreds of times.</p>
-            <p>Today, more than 41,000 couples have gotten married with Fleurmore florals in their hands. Our design studios in Nashville and Los Angeles ship weekly to every corner of the country.</p>
+            {/* <p>Today, more than 41,000 couples have gotten married with Fleurmore florals in their hands. Our design studios in Nashville and Los Angeles ship weekly to every corner of the country.</p> */}
           </div>
           <Link to="/how-it-works" className="mt-8 inline-block bg-primary text-primary-foreground px-6 py-3 text-sm uppercase tracking-widest hover:bg-bordeaux transition-colors">See how it works</Link>
         </div>
@@ -89,9 +89,9 @@ function About() {
 
       <section className="bg-ivory">
         <div className="max-w-[1440px] mx-auto px-6 py-20">
-          <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">The team</span>
-          <h2 className="serif text-4xl lg:text-5xl mt-3 mb-12">The designers behind the blooms.</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          {/* <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">The team</span> */}
+          {/* <h2 className="serif text-4xl lg:text-5xl mt-3 mb-12">The designers behind the blooms.</h2> */}
+          {/* <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {team.map((m) => (
               <div key={m.name}>
                 <div className="aspect-square bg-muted mb-3 overflow-hidden">
@@ -101,7 +101,7 @@ function About() {
                 <p className="text-xs uppercase tracking-widest text-muted-foreground">{m.role}</p>
               </div>
             ))}
-          </div>
+          </div> */}
         </div>
       </section>
       </main>
