@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { getPost, journalPosts } from "@/lib/journal-data";
+import { getPost, journalPosts, type JournalPost as JournalPostType } from "@/lib/journal-data";
 
 export const Route = createFileRoute("/journal/$slug")({
   loader: ({ params }) => {
