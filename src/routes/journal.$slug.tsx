@@ -65,7 +65,7 @@ function PostNotFound() {
 }
 
 function JournalPost() {
-  const { post } = Route.useLoaderData();
+  const { post } = Route.useLoaderData() as { post: JournalPostType };
   const more = journalPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
