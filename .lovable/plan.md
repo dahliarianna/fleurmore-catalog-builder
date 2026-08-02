@@ -1,50 +1,46 @@
-## What I found
+# Migrate the Fleurmore catalog to Shopify (inventory + variants)
 
-Both PDFs are Fengqiu Zhaogang / DKB silk-flower catalogs: `Centerpiece1.pdf` is 12 pages, `Centerpiece2.pdf` is ~30+ pages, laid out as 5-across grids of product codes (FB315, FB1742, etc.). Your black circles are hand-drawn over individual tiles — on page 2 of PDF 1, for example, FB315, FB316, FB317, FB319, and FB312 are circled; page 3 has FB270 and FB261. Most tiles are not circled, so the selected set is a small subset.
+## Why
 
-## Step 1 — Find every circled tile
+Your 83 products currently live in a static file (`src/components/catalog-products.ts`) with no real inventory counts, no stock alerts, and no variant structure beyond a rent-vs-buy price label. Shopify gives you live inventory tracking, variants, low-stock alerts, order/fulfillment management, and a real checkout — exactly what you asked for. A new development store has already been created and connected (free to build on; claim within 30 days to keep it).
 
-Scan all pages of both PDFs and record each circled product code with its position, then crop that tile out of the page at full resolution. Two things get cleaned off every crop: the hand-drawn black circle, and the "DKB · Artificial Flower" watermark burned into most photos.
+## How rent vs. buy maps to Shopify
 
-I'll report the full list of circled codes as I go, so you can flag any I missed or caught by mistake.
+Each Fleurmore product becomes **one Shopify product** with two variants under a "Purchase" option:
+- **Rent** — the rental price (e.g. $48)
+- **Buy** — the keep-it price at ~2.5x rental (e.g. $120)
 
-## Step 2 — Four photos per product
+Inventory is tracked per variant (you can stock rentals and purchases separately), and the FB supplier code stays as the SKU on each variant so you can match back to the supplier catalog.
 
-Each selected item gets a 4-image gallery:
+## Steps
 
-1. **Hero** — the cleaned original crop, straightened and squared up
-2. **Detail** — close crop on the blooms, showing petal and texture quality
-3. **Styled** — the same arrangement on a set reception table (linen, candles, glassware)
-4. **Alternate angle** — the arrangement from a different viewpoint
+### 1. Create products in Shopify
+Push all 83 existing products into the new Shopify store via batch create calls, each with:
+- Title (the Fleurmore romantic name), description (blurb + details), tags (category/subcategory + color palette)
+- Two variants — Rent and Buy — with prices and the FB SKU
+- The existing gallery images attached
+- Inventory tracking enabled (`inventory_management: shopify`) with a starting stock level per variant (we'll set a sensible default like 25 rentals / 10 buy, and you can adjust in the Shopify admin)
 
-Images 2–4 are AI-generated from the cleaned original, so the flowers, colors, and shape stay faithful to your actual product. Anything that comes back looking like a different arrangement gets regenerated.
+### 2. Resolve Shopify API credentials in code
+- Fetch the **store permanent domain** and **Storefront access token** via the Shopify tools and store them as constants.
+- Add a `storefrontApiRequest()` helper using the `2025-07` API version.
 
-## Step 3 — Rename everything
+### 3. Replace the static catalog with live Shopify data
+- Add a server function / loader that fetches products from the Storefront API (with images, variants, prices, inventory).
+- Rewrite `src/components/catalog-products.ts` and `shop-data.tsx` so the product grid, product detail page, category pages, search, and shop-by-color all read from Shopify data instead of the static array. Existing category structure, filters, favorites, and the gallery UI stay — they just consume live data.
 
-Each product gets a descriptive Fleurmore name based on what the photo actually shows, in the site's existing romantic register — a dusty-blue-and-white hydrangea ball becomes something like "Bluebell Hollow," an all-white orchid-and-rose ball becomes "Winter Vow." The FB code is kept as an internal SKU on the product record so you can match back to the supplier catalog, but it isn't shown to shoppers.
+### 4. Rebuild the cart + checkout on Shopify
+- Replace the current localStorage cart with a Zustand cart store backed by Shopify's Storefront Cart API (`cartCreate` / `cartLinesAdd` / `cartLinesUpdate` / `cartLinesRemove`).
+- "Rent" and "Buy Now" buttons add the matching variant to the Shopify cart.
+- Checkout opens Shopify's hosted checkout URL (`channel=online_store`, new tab) — no manual URLs.
+- Add the `useCartSync` hook so the cart clears after a completed checkout.
 
-Fresh blurbs, detail bullets, and stem/palette descriptions are written per item from the photo.
+### 5. Keep the event-date, favorites, and design
+The event-date picker, favorites system, ivory/bordeaux design, hero, and all existing routes stay as-is. They layer on top of Shopify data.
 
-## Step 4 — Replace the catalog
+## What you'll manage going forward
+- Inventory counts, variant restocks, pricing, and orders → **Shopify admin**
+- Storefront layout, content, and styling → **Lovable** (this project)
 
-Every current AI-generated flower image and placeholder product is removed from the site. The new products are sorted into the existing category structure by what each arrangement actually looks like:
-
-- Compact hand-held balls → Bridal / Bridesmaid
-- Tall footed and pedestal arrangements → Ceremony (Altar, Arch)
-- Low table balls and compotes → Reception (Centerpieces)
-- Small clusters and bud-vase-scale pieces → Cake & Extras
-
-All nav categories, filters, search, color browsing, cart, and product pages keep working — they just point at real products now. Categories that end up thin get filled from the closest-matching selections rather than left empty.
-
-Pricing carries the current model forward: a rent price per piece with the buy price at roughly 2.5x, scaled to arrangement size.
-
-## Technical notes
-
-- Cropped and generated photos go through Lovable Assets as CDN pointers rather than committing dozens of binaries into the repo.
-- `src/components/shop-data.tsx` is rewritten as the single source of truth: each product gains a `sku`, a `gallery` array of 4 images, and a `palette` field feeding shop-by-color.
-- Existing `src/assets/prod-*.jpg` and hero/collection images generated earlier are deleted.
-- Route structure is unchanged; only data and images change.
-
-## Scope note
-
-If the circles turn out to cover a very large number of items (say 60+), generating four photos each is a long run. In that case I'll do the full crop-and-rename pass for everything, generate the extra three shots for the first batch, and check in with you before continuing the rest.
+## Scope / cost note
+Creating products and building the storefront is free on the development store. A paid Shopify subscription is only needed once you claim the store and the 120-day trial ends and you're ready to sell. Inventory and variants work during development.
