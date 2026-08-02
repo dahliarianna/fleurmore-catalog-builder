@@ -72,26 +72,26 @@ function Contact() {
           <h2 className="serif text-3xl mb-6">Reach us directly</h2>
           <div className="space-y-6 text-sm">
             {[
-              { icon: MessageCircle, t: "Live chat", d: "The fastest option. Available 9a–9p ET, seven days a week.", link: "Start chat" },
+              // { icon: MessageCircle, t: "Live chat", d: "The fastest option. Available 9a–9p ET, seven days a week.", link: "Start chat" },
               { icon: Mail, t: "Email", d: "support@fleurmore.com", link: "Compose" },
               { icon: Phone, t: "Phone", d: "1-240-970-9718 · Mon–Fri, 10a–6p CST", link: "Call now" },
-              { icon: MapPin, t: "Studio", d: "Houston, Texas"},
+              { icon: MapPin, t: "Studio", d: "Houston, Texas" },
             ].map((c) => (
               <div key={c.t} className="flex gap-4 pb-6 border-b border-border">
                 <c.icon className="w-5 h-5 text-bordeaux shrink-0 mt-1" strokeWidth={1.25} />
                 <div>
                   <h3 className="serif text-lg">{c.t}</h3>
                   <p className="text-muted-foreground mt-1">{c.d}</p>
-                  <a href="#" className="text-xs uppercase tracking-widest border-b border-primary pb-0.5 mt-2 inline-block">{c.link} →</a>
+                  {c.link && <a href="#" className="text-xs uppercase tracking-widest border-b border-primary pb-0.5 mt-2 inline-block">{c.link} →</a>}
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-10 bg-ivory border border-border p-6">
+          {/* <div className="mt-10 bg-ivory border border-border p-6">
             <h3 className="serif text-xl mb-2">Press & partnerships</h3>
             <p className="text-sm text-muted-foreground">Press inquiries — press@fleurmore.com<br />Design trade — trade@fleurmore.com<br />Careers — join@fleurmore.com</p>
-          </div>
+          </div> */}
         </div>
 
         <div className="bg-card border border-border p-8 lg:p-10">

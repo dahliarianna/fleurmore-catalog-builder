@@ -48,7 +48,7 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
     label: "How It Works",
     to: "/how-it-works",
     children: [
-      { label: "Rental Timeline", desc: "Reserve, receive, send back", to: "/how-it-works" },
+      { label: "Rental Process", desc: "Reserve, receive, send back", to: "/how-it-works" },
       { label: "Buy / Preorder", desc: "Made to order, yours to keep", to: "/how-it-works", search: { tab: "buy" } },
       { label: "Shipping & Returns", desc: "Door to door, both ways", to: "/how-it-works", search: { tab: "shipping" } },
       { label: "FAQ", desc: "Everything couples ask us", to: "/how-it-works", search: { tab: "faq" } },
@@ -60,8 +60,8 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
     children: [
       { label: "Planning Guides", desc: "Timelines, checklists, budgets", to: "/journal", search: { category: "Planning Guides" } },
       { label: "Styling Tips", desc: "From our design studio", to: "/journal", search: { category: "Styling Tips" } },
-      { label: "Real Weddings", desc: "Fleurmore in the wild", to: "/journal", search: { category: "Real Weddings" } },
-      { label: "Design Studio", desc: "How we build a palette", to: "/journal", search: { category: "Design Studio" } },
+      // { label: "Real Weddings", desc: "Fleurmore in the wild", to: "/journal", search: { category: "Real Weddings" } },
+      // { label: "Design Studio", desc: "How we build a palette", to: "/journal", search: { category: "Design Studio" } },
     ],
   },
   { label: "About", to: "/about" },
@@ -80,9 +80,9 @@ export function SiteHeader() {
   return (
     <>
       <div className="bg-primary text-primary-foreground text-[11px] tracking-[0.18em] uppercase">
-        <div className="max-w-[1440px] mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
-          <span className="hidden md:inline opacity-75">Free carbon-neutral shipping on rentals over $250</span>
-          <span className="mx-auto md:mx-0">Planning a Fall wedding? Reserve now — Spring dates closing soon</span>
+        <div className="max-w-[1440px] mx-auto px-6 py-2.5 flex items-center justify-center gap-4">
+          <span className="hidden md:inline opacity-75">Complimentary shipping on order over $250</span>
+          {/* <span className="mx-auto md:mx-0">Planning a Fall wedding? Reserve now — Spring dates closing soon</span> */}
           {/* <span className="hidden md:inline opacity-75">Trusted by 41,000+ couples</span> */}
         </div>
       </div>
@@ -111,7 +111,7 @@ export function SiteHeader() {
             <div className="flex items-center gap-3 md:gap-5 flex-1 justify-end text-sm">
               <EventDateButton />
               <Link to="/search" className="md:hidden hover:opacity-70" aria-label="Search"><Search className="w-4 h-4" /></Link>
-              <a href="#" className="hidden xl:flex items-center gap-1.5 hover:opacity-70"><MapPin className="w-4 h-4" /> Ship to US</a>
+              {/* <a href="#" className="hidden xl:flex items-center gap-1.5 hover:opacity-70"><MapPin className="w-4 h-4" /> Ship to US</a> */}
               <a href="#" className="hidden xl:flex items-center gap-1.5 hover:opacity-70"><User className="w-4 h-4" /> Sign in</a>
               <Link to="/favorites" className="flex items-center gap-1 hover:opacity-70" aria-label="Favorites">
                 <Heart className="w-4 h-4" />

@@ -25,7 +25,7 @@ export function ColorFilter({
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="inline-flex items-center gap-2 border border-border bg-transparent px-4 py-2.5 text-xs uppercase tracking-widest hover:border-bordeaux transition-colors"
+          className="h-10 inline-flex items-center gap-2 border border-border bg-transparent px-4 text-xs uppercase tracking-widest hover:border-bordeaux transition-colors"
         >
           <span className={active ? "text-bordeaux" : "text-muted-foreground"}>{label}</span>
           {active > 0 && (

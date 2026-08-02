@@ -1,13 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Search as SearchIcon } from "lucide-react";
+import { Search as SearchIcon, ChevronDown, Check } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { filterTabs, ProductCard, PageHeader, categoryGroups, priceLow } from "@/components/shop-data";
 import { ColorFilter } from "@/components/ColorFilter";
 import { colorFamilyByKey, countByFamily, matchesColors } from "@/lib/colors";
 import { getAllProducts } from "@/lib/products.functions";
+import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 
 type FlowersSearch = { color?: string };
 
@@ -43,6 +44,80 @@ const PRICE_BUCKETS = [
 ];
 
 type Sort = "featured" | "low" | "high" | "name";
+
+const SORT_OPTIONS: { value: Sort; label: string }[] = [
+  { value: "featured", label: "Featured" },
+  { value: "low", label: "Price: Low → High" },
+  { value: "high", label: "Price: High → Low" },
+  { value: "name", label: "Name: A → Z" },
+];
+
+function DropdownFilter<T extends string | number>({
+  label,
+  value,
+  options,
+  onChange,
+  isDefault,
+}: {
+  label: string;
+  value: T;
+  options: { value: T; label: string }[];
+  onChange: (v: T) => void;
+  isDefault?: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const selected = options.find((o) => o.value === value);
+  const active = !isDefault;
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button
+          type="button"
+          className="h-10 inline-flex items-center gap-2 border border-border bg-transparent px-4 text-xs uppercase tracking-widest hover:border-bordeaux transition-colors"
+        >
+          <span className={active ? "text-bordeaux" : "text-muted-foreground"}>
+            {active ? selected?.label : label}
+          </span>
+          <ChevronDown className={`w-3.5 h-3.5 ${active ? "text-bordeaux" : "text-muted-foreground"} transition-transform ${open ? "rotate-180" : ""}`} />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent align="start" className="w-52 p-3">
+        <div className="flex items-center justify-between px-1 pb-2 mb-1 border-b border-border">
+          <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{label}</span>
+          {active && (
+            <button
+              type="button"
+              onClick={() => { onChange(options[0].value); setOpen(false); }}
+              className="text-[11px] uppercase tracking-widest underline underline-offset-4 text-muted-foreground hover:text-foreground"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+        <div className="py-1">
+          {options.map((o) => {
+            const on = o.value === value;
+            return (
+              <button
+                key={String(o.value)}
+                type="button"
+                onClick={() => { onChange(o.value); setOpen(false); }}
+                aria-pressed={on}
+                className="w-full flex items-center gap-3 rounded-sm px-2 py-2 text-sm hover:bg-muted/50 transition-colors text-left"
+              >
+                <span className={`flex h-4 w-4 items-center justify-center rounded-full border ${on ? "border-bordeaux bg-bordeaux" : "border-border"}`}>
+                  {on && <Check className="w-2.5 h-2.5 text-primary-foreground" />}
+                </span>
+                <span className={on ? "text-foreground font-medium" : "text-foreground"}>{o.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
 
 function FlowersIndex() {
   const { color } = Route.useSearch();
@@ -109,36 +184,31 @@ function FlowersIndex() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 mb-5">
-          <div className="relative flex-1 min-w-[200px]">
-            <SearchIcon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <div className="relative flex-1 min-w-[200px] h-10">
+            <SearchIcon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search this shop…"
               aria-label="Search this shop"
-              className="w-full border border-border bg-transparent pl-10 pr-4 py-2.5 text-sm focus:border-bordeaux outline-none"
+              className="w-full h-full border border-border bg-transparent pl-10 pr-4 text-sm focus:border-bordeaux outline-none"
             />
           </div>
           <ColorFilter selected={colors} onToggle={toggleColor} counts={counts} />
-          <select
+          <DropdownFilter
+            label="Price"
             value={priceIdx}
-            onChange={(e) => setPriceIdx(parseInt(e.target.value))}
-            aria-label="Filter by price range"
-            className="border border-border bg-transparent px-4 py-2.5 text-xs uppercase tracking-widest"
-          >
-            {PRICE_BUCKETS.map((b, i) => <option key={b.label} value={i}>{b.label}</option>)}
-          </select>
-          <select
+            options={PRICE_BUCKETS.map((b, i) => ({ value: i, label: b.label }))}
+            onChange={(i) => setPriceIdx(i)}
+            isDefault={priceIdx === 0}
+          />
+          <DropdownFilter
+            label="Sort"
             value={sort}
-            onChange={(e) => setSort(e.target.value as Sort)}
-            aria-label="Sort products"
-            className="border border-border bg-transparent px-4 py-2.5 text-xs uppercase tracking-widest"
-          >
-            <option value="featured">Sort: Featured</option>
-            <option value="low">Price: Low → High</option>
-            <option value="high">Price: High → Low</option>
-            <option value="name">Name: A → Z</option>
-          </select>
+            options={SORT_OPTIONS}
+            onChange={(v) => setSort(v)}
+            isDefault={sort === "featured"}
+          />
         </div>
 
         <div className="flex flex-wrap gap-1 border-b border-border mb-10">

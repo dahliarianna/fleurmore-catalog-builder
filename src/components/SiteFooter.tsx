@@ -44,7 +44,7 @@ export function SiteFooter() {
       { label: "How It Works", to: "/how-it-works" },
       { label: "FAQ", to: "/how-it-works" },
       { label: "Shipping & Returns", to: "/how-it-works" },
-      { label: "Rental Timeline", to: "/how-it-works" },
+      { label: "Rental Process", to: "/how-it-works" },
       { label: "Sustainability", to: "/about" },
       { label: "Design Trade", to: "/contact" },
     ]],
@@ -62,7 +62,7 @@ export function SiteFooter() {
       <div className="max-w-[1440px] mx-auto px-6 py-16 grid lg:grid-cols-5 gap-10">
         <div className="lg:col-span-2">
           <div className="serif text-3xl mb-4">Fleurmore</div>
-          <p className="text-sm text-primary-foreground/70 max-w-sm">Designer wedding florals, rented and returned. Founded in 2018, shipping nationwide from studios in Nashville and Los Angeles.</p>
+          <p className="text-sm text-primary-foreground/70 max-w-sm">Designer event florals. Shipping nationwide from studio in Houston, Texas.</p>
           <div className="flex items-center gap-4 mt-6">
             <a href="https://www.instagram.com/fleurmoreco" target="_blank" rel="noopener noreferrer" aria-label="Fleurmore on Instagram" className="hover:opacity-70 transition-opacity">
               <IconInstagram className="w-5 h-5" />
@@ -73,7 +73,7 @@ export function SiteFooter() {
             <a href="https://www.tiktok.com/@fleurmoreco" target="_blank" rel="noopener noreferrer" aria-label="Fleurmore on TikTok" className="hover:opacity-70 transition-opacity">
               <IconTikTok className="w-5 h-5" />
             </a>
-            <a href="#" className="flex items-center gap-1.5 text-sm hover:opacity-70"><MessageCircle className="w-4 h-4" /> Chat with a designer</a>
+            <a href="#" className="flex items-center gap-1.5 text-sm hover:opacity-70"><MessageCircle className="w-5 h-5 mr-1" /> Chat with a designer</a>
           </div>
         </div>
         {cols.map(([title, links]) => (
