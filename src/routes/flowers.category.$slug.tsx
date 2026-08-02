@@ -1,13 +1,19 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { products, ProductCard, subcatMeta, categoryGroups, PageHeader } from "@/components/shop-data";
+import { ProductCard, subcatMeta, categoryGroups, PageHeader } from "@/components/shop-data";
+import { getAllProducts } from "@/lib/products.functions";
 
 export const Route = createFileRoute("/flowers/category/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params, context }) => {
     const meta = subcatMeta[params.slug];
     if (!meta) throw notFound();
-    return { meta, slug: params.slug };
+    const allProducts = await context.queryClient.ensureQueryData({
+      queryKey: ["shopify-products"],
+      queryFn: () => getAllProducts(),
+    });
+    return { meta, slug: params.slug, items: allProducts.filter((p) => p.sub === params.slug) };
   },
   head: ({ loaderData, params }) => ({
     meta: loaderData
@@ -36,14 +42,12 @@ export const Route = createFileRoute("/flowers/category/$slug")({
                   url: `https://fleurmore.com/flowers/category/${params.slug}`,
                   mainEntity: {
                     "@type": "ItemList",
-                    itemListElement: products
-                      .filter((p) => p.sub === params.slug)
-                      .map((p, i) => ({
-                        "@type": "ListItem",
-                        position: i + 1,
-                        name: p.name,
-                        url: `https://fleurmore.com/flowers/${p.slug}`,
-                      })),
+                    itemListElement: loaderData.items.map((p, i) => ({
+                      "@type": "ListItem",
+                      position: i + 1,
+                      name: p.name,
+                      url: `https://fleurmore.com/flowers/${p.slug}`,
+                    })),
                   },
                 },
                 {
@@ -98,7 +102,11 @@ function CategoryNotFound() {
 
 function CategoryPage() {
   const { meta, slug } = Route.useLoaderData();
-  const items = products.filter((p) => p.sub === slug);
+  const { data: allProducts } = useSuspenseQuery({
+    queryKey: ["shopify-products"],
+    queryFn: () => getAllProducts(),
+  });
+  const items = allProducts.filter((p) => p.sub === slug);
   const siblings = categoryGroups.find((g) => g.title === meta.group)?.items ?? [];
 
   return (

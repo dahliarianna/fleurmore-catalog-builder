@@ -1,16 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { CheckCircle2, Lock } from "lucide-react";
+import { ShoppingBag, ExternalLink, Lock } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { useCart } from "@/components/cart";
+import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
       { title: "Checkout | Fleurmore" },
-      { name: "description", content: "Reserve your Fleurmore rental — securely check out with your wedding date and shipping details." },
+      { name: "description", content: "Review your Fleurmore order and check out securely via Shopify." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -18,54 +17,28 @@ export const Route = createFileRoute("/checkout")({
 });
 
 function CheckoutPage() {
-  const { items, clear } = useCart();
-  const [placed, setPlaced] = useState(false);
-
-  const subtotal = useMemo(() => items.reduce((s, i) => s + priceLow(i.price) * i.qty, 0), [items]);
-  const rentalSubtotal = useMemo(
-    () => items.filter((i) => (i.mode ?? "rent") === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0),
-    [items],
-  );
+  const { items, getCheckoutUrl, isLoading } = useCartStore();
+  const checkoutUrl = getCheckoutUrl();
+  const subtotal = items.reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const shipping = items.length ? 45 : 0;
+  const rentalSubtotal = items.filter((i) => i.mode === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const deposit = Math.round(rentalSubtotal * 0.15);
-
   const total = subtotal + shipping + deposit;
-
-  if (placed) {
-    return (
-      <div className="min-h-screen bg-background text-foreground">
-        <SiteHeader />
-      <main>
-        <div className="max-w-2xl mx-auto px-6 py-24 text-center">
-          <CheckCircle2 className="w-14 h-14 text-bordeaux mx-auto" />
-          <h1 className="serif text-5xl mt-6">Your florals are reserved.</h1>
-          <p className="text-muted-foreground mt-4">
-            A confirmation is on its way. Our design team will reach out within 48 hours to finalize palette, sizing, and delivery details.
-          </p>
-          <Link to="/flowers" className="inline-block mt-10 border border-primary px-8 py-3 text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors">
-            Keep browsing
-          </Link>
-        </div>
-        </main>
-      <SiteFooter />
-      </div>
-    );
-  }
 
   if (items.length === 0) {
     return (
       <div className="min-h-screen bg-background text-foreground">
         <SiteHeader />
-      <main>
-        <div className="max-w-2xl mx-auto px-6 py-24 text-center">
-          <h1 className="serif text-5xl">Your cart is empty.</h1>
-          <p className="text-muted-foreground mt-4">Add a few pieces before checking out.</p>
-          <Link to="/flowers" className="inline-block mt-8 border border-primary px-8 py-3 text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors">
-            Shop florals
-          </Link>
-        </div>
+        <main>
+          <div className="max-w-2xl mx-auto px-6 py-24 text-center">
+            <h1 className="serif text-5xl">Your cart is empty.</h1>
+            <p className="text-muted-foreground mt-4">Add a few pieces before checking out.</p>
+            <Link to="/flowers" className="inline-block mt-8 border border-primary px-8 py-3 text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors">
+              Shop florals
+            </Link>
+          </div>
         </main>
-      <SiteFooter />
+        <SiteFooter />
       </div>
     );
   }
@@ -74,126 +47,96 @@ function CheckoutPage() {
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main>
-      <div className="max-w-[1200px] mx-auto px-6 py-12">
-        <div className="text-xs uppercase tracking-widest text-muted-foreground mb-8">
-          <Link to="/" className="hover:text-bordeaux">Home</Link>
-          <span className="mx-2">/</span>
-          <Link to="/flowers" className="hover:text-bordeaux">Flowers</Link>
-          <span className="mx-2">/</span>
-          <span className="text-foreground">Checkout</span>
-        </div>
-
-        <h1 className="serif text-5xl mb-10">Checkout</h1>
-
-        <form
-          onSubmit={(e) => { e.preventDefault(); clear(); setPlaced(true); }}
-          className="grid lg:grid-cols-[1fr_420px] gap-12"
-        >
-          <div className="space-y-12">
-            <Section title="Contact">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <Field label="Full name" required />
-                <Field label="Email" type="email" required />
-                <Field label="Phone" type="tel" />
-                <Field label="Wedding date" type="date" required />
-              </div>
-            </Section>
-
-            <Section title="Shipping address">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <Field label="Street address" required className="sm:col-span-2" />
-                <Field label="Apt / Suite" />
-                <Field label="City" required />
-                <Field label="State" required />
-                <Field label="ZIP" required />
-              </div>
-            </Section>
-
-            <Section title="Palette & notes">
-              <label className="block text-[11px] tracking-widest uppercase text-muted-foreground mb-2">Anything we should know?</label>
-              <textarea rows={4} placeholder="Bridal party colors, allergies, drop-off instructions…"
-                className="w-full border border-border bg-transparent px-4 py-3 text-sm focus:border-bordeaux outline-none" />
-            </Section>
-
-            <Section title="Payment">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <Field label="Card number" placeholder="•••• •••• •••• ••••" required className="sm:col-span-2" />
-                <Field label="Expiration" placeholder="MM / YY" required />
-                <Field label="CVC" placeholder="123" required />
-                <Field label="Cardholder name" required className="sm:col-span-2" />
-              </div>
-              <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
-                <Lock className="w-3 h-3" /> Encrypted end-to-end. You'll only be charged after our team confirms availability.
-              </p>
-            </Section>
+        <div className="max-w-[1200px] mx-auto px-6 py-12">
+          <div className="text-xs uppercase tracking-widest text-muted-foreground mb-8">
+            <Link to="/" className="hover:text-bordeaux">Home</Link>
+            <span className="mx-2">/</span>
+            <Link to="/flowers" className="hover:text-bordeaux">Flowers</Link>
+            <span className="mx-2">/</span>
+            <span className="text-foreground">Checkout</span>
           </div>
 
-          <aside className="lg:sticky lg:top-24 self-start border border-border bg-card">
-            <div className="p-6 border-b border-border">
-              <h2 className="serif text-2xl">Order summary</h2>
-            </div>
-            <ul className="divide-y divide-border max-h-80 overflow-y-auto">
-              {items.map((i) => (
-                <li key={`${i.slug}:${i.mode ?? "rent"}`} className="p-4 flex gap-3">
-                  <img src={i.img} alt={i.name} className="w-16 h-20 object-cover bg-muted" />
-                  <div className="flex-1 min-w-0">
-                    <div className="serif text-sm leading-snug">{i.name}</div>
-                    <div className="text-xs text-muted-foreground mt-1">
-                      {(i.mode ?? "rent") === "buy" ? "Purchase" : "Rental"} · Qty {i.qty}
-                    </div>
-                  </div>
+          <h1 className="serif text-5xl mb-10">Checkout</h1>
 
-                  <div className="text-sm">{i.price}</div>
-                </li>
-              ))}
-            </ul>
-            <div className="p-6 space-y-3 border-t border-border text-sm">
-              <Row label="Subtotal" value={`$${subtotal.toFixed(2)}`} />
-              <Row label="Shipping (both ways)" value={`$${shipping.toFixed(2)}`} />
-              <Row label="Refundable deposit" value={`$${deposit.toFixed(2)}`} />
-              <div className="border-t border-border pt-3 flex items-center justify-between">
-                <span className="uppercase tracking-widest text-xs">Total</span>
-                <span className="serif text-2xl">${total.toFixed(2)}</span>
+          <div className="grid lg:grid-cols-[1fr_420px] gap-12">
+            <div>
+              <div className="border border-border bg-card p-8 mb-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <ShoppingBag className="w-5 h-5 text-bordeaux" />
+                  <h2 className="serif text-2xl">Your order is ready</h2>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Your selections are saved in your cart. Click the button on the right to proceed
+                  to Shopify's secure checkout, where you'll enter shipping and payment details.
+                  Your florals will be reserved once payment is confirmed.
+                </p>
               </div>
-              <button type="submit" className="w-full bg-bordeaux text-primary-foreground px-6 py-4 text-sm uppercase tracking-widest hover:opacity-90 transition-opacity">
-                Reserve now
-              </button>
-              <Link to="/flowers" className="block text-center text-xs uppercase tracking-widest text-muted-foreground hover:text-bordeaux">
-                Continue shopping
-              </Link>
+
+              <div className="border border-border p-6">
+                <h2 className="serif text-xl mb-4">What happens next?</h2>
+                <ol className="space-y-3 text-sm text-muted-foreground">
+                  <li><span className="text-bordeaux serif">1.</span> Complete payment on Shopify's secure checkout page.</li>
+                  <li><span className="text-bordeaux serif">2.</span> Our design team confirms your palette and event date within 48 hours.</li>
+                  <li><span className="text-bordeaux serif">3.</span> Your florals arrive two days before your event. Return in the same box, prepaid.</li>
+                </ol>
+              </div>
             </div>
-          </aside>
-        </form>
-      </div>
+
+            <aside className="lg:sticky lg:top-24 self-start border border-border bg-card">
+              <div className="p-6 border-b border-border">
+                <h2 className="serif text-2xl">Order summary</h2>
+              </div>
+              <ul className="divide-y divide-border max-h-80 overflow-y-auto">
+                {items.map((i) => (
+                  <li key={i.variantId} className="p-4 flex gap-3">
+                    <img src={i.img} alt={i.name} className="w-16 h-20 object-cover bg-muted" />
+                    <div className="flex-1 min-w-0">
+                      <div className="serif text-sm leading-snug">{i.name}</div>
+                      <div className="text-xs text-muted-foreground mt-1">
+                        {i.mode === "buy" ? "Purchase" : "Rental"} · Qty {i.qty}
+                      </div>
+                    </div>
+                    <div className="text-sm">{i.price}</div>
+                  </li>
+                ))}
+              </ul>
+              <div className="p-6 space-y-3 border-t border-border text-sm">
+                <div className="flex items-center justify-between">
+                  <span className="text-muted-foreground">Subtotal</span>
+                  <span>${subtotal.toFixed(2)}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-muted-foreground">Shipping (both ways)</span>
+                  <span>${shipping.toFixed(2)}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-muted-foreground">Refundable deposit</span>
+                  <span>${deposit.toFixed(2)}</span>
+                </div>
+                <div className="border-t border-border pt-3 flex items-center justify-between">
+                  <span className="uppercase tracking-widest text-xs">Total</span>
+                  <span className="serif text-2xl">${total.toFixed(2)}</span>
+                </div>
+                <button
+                  onClick={() => checkoutUrl && window.open(checkoutUrl, "_blank")}
+                  disabled={isLoading || !checkoutUrl}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-4 text-sm uppercase tracking-widest shadow-md hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  {isLoading ? "Loading…" : "Checkout with Shopify"}
+                </button>
+                <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+                  <Lock className="w-3 h-3" /> Secure checkout via Shopify
+                </p>
+                <Link to="/flowers" className="block text-center text-xs uppercase tracking-widest text-muted-foreground hover:text-bordeaux">
+                  Continue shopping
+                </Link>
+              </div>
+            </aside>
+          </div>
+        </div>
       </main>
       <SiteFooter />
-    </div>
-  );
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section>
-      <h2 className="serif text-2xl mb-5 border-b border-border pb-3">{title}</h2>
-      {children}
-    </section>
-  );
-}
-
-function Field({ label, className = "", ...rest }: { label: string; className?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <label className={`block ${className}`}>
-      <span className="block text-[11px] tracking-widest uppercase text-muted-foreground mb-2">{label}</span>
-      <input {...rest} className="w-full border border-border bg-transparent px-4 py-3 text-sm focus:border-bordeaux outline-none" />
-    </label>
-  );
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between">
-      <span className="text-muted-foreground">{label}</span>
-      <span>{value}</span>
     </div>
   );
 }

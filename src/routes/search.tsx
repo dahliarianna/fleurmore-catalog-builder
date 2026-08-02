@@ -1,11 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { Search as SearchIcon } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { PageHeader, ProductCard, products } from "@/components/shop-data";
+import { PageHeader, ProductCard } from "@/components/shop-data";
+import { getAllProducts } from "@/lib/products.functions";
 
 export const Route = createFileRoute("/search")({
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData({
+      queryKey: ["shopify-products"],
+      queryFn: () => getAllProducts(),
+    });
+  },
   head: () => ({
     meta: [
       { title: "Search | Fleurmore" },
@@ -17,6 +25,11 @@ export const Route = createFileRoute("/search")({
 
 function SearchPage() {
   const [q, setQ] = useState("");
+  const { data: products } = useSuspenseQuery({
+    queryKey: ["shopify-products"],
+    queryFn: () => getAllProducts(),
+  });
+
   const term = q.trim().toLowerCase();
   const results = term
     ? products.filter((p) =>

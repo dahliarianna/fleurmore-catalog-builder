@@ -1,10 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { PageHeader, ProductCard, products } from "@/components/shop-data";
+import { PageHeader, ProductCard } from "@/components/shop-data";
 import { useFavorites } from "@/components/favorites";
+import { getAllProducts } from "@/lib/products.functions";
 
 export const Route = createFileRoute("/favorites")({
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData({
+      queryKey: ["shopify-products"],
+      queryFn: () => getAllProducts(),
+    });
+  },
   head: () => ({
     meta: [
       { title: "Your Favorites | Fleurmore" },
@@ -17,6 +25,10 @@ export const Route = createFileRoute("/favorites")({
 
 function FavoritesPage() {
   const { favs } = useFavorites();
+  const { data: products } = useSuspenseQuery({
+    queryKey: ["shopify-products"],
+    queryFn: () => getAllProducts(),
+  });
   const items = products.filter((p) => favs.includes(p.slug));
 
   return (

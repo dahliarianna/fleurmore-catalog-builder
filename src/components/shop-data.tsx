@@ -3,6 +3,23 @@ import { Heart, ShoppingBag } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { useFavorites } from "@/components/favorites";
 import type { MappedProduct } from "@/lib/shopify";
+import hero from "@/assets/hero-bride.jpg";
+import prodBridal from "@/assets/prod-bridal.jpg";
+import prodBridesmaid from "@/assets/prod-bridesmaid.jpg";
+import prodCenter from "@/assets/prod-centerpiece.jpg";
+import prodCeremony from "@/assets/prod-ceremony.jpg";
+import prodBout from "@/assets/prod-boutonniere.jpg";
+import prodCake from "@/assets/prod-cake.jpg";
+import prodSwag from "@/assets/prod-swag.jpg";
+import prodAisle from "@/assets/prod-aisle.jpg";
+import colNoir from "@/assets/collection-noir.jpg";
+import colAiry from "@/assets/collection-airy.jpg";
+import colTerra from "@/assets/collection-terra.jpg";
+
+export const images = {
+  hero, prodBridal, prodBridesmaid, prodCenter, prodCeremony,
+  prodBout, prodCake, prodSwag, prodAisle, colNoir, colAiry, colTerra,
+};
 
 export type Product = MappedProduct;
 

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type {} from "@tanstack/react-start";
-import { products, categoryGroups } from "@/components/shop-data";
+import { storefrontApiRequest, PRODUCTS_QUERY, mapShopifyProduct } from "@/lib/shopify";
+import { categoryGroups } from "@/components/shop-data";
 
 const BASE_URL = "https://fleurmore.com";
 
@@ -14,6 +14,22 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
+        // Fetch live product slugs from Shopify
+        let productPaths: SitemapEntry[] = [];
+        try {
+          const data = await storefrontApiRequest<{
+            data: { products: { edges: Array<{ node: any }> } };
+          }>(PRODUCTS_QUERY, { first: 100 });
+          const products = data.data.products.edges.map((e) => mapShopifyProduct(e.node));
+          productPaths = products.map((p) => ({
+            path: `/flowers/${p.slug}`,
+            changefreq: "weekly" as const,
+            priority: "0.6",
+          }));
+        } catch (e) {
+          console.error("Sitemap: failed to fetch products", e);
+        }
+
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/flowers", changefreq: "weekly", priority: "0.9" },
@@ -31,11 +47,7 @@ export const Route = createFileRoute("/sitemap.xml")({
               priority: "0.7",
             })),
           ),
-          ...products.map((p) => ({
-            path: `/flowers/${p.slug}`,
-            changefreq: "weekly" as const,
-            priority: "0.6",
-          })),
+          ...productPaths,
         ];
 
         const urls = entries.map((e) =>
