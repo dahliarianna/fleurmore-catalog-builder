@@ -23,6 +23,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as FlowersIndexRouteImport } from './routes/flowers.index'
+import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as FlowersSlugRouteImport } from './routes/flowers.$slug'
 import { Route as FlowersCategorySlugRouteImport } from './routes/flowers.category.$slug'
 
@@ -96,6 +97,11 @@ const FlowersIndexRoute = FlowersIndexRouteImport.update({
   path: '/',
   getParentRoute: () => FlowersRoute,
 } as any)
+const JournalSlugRoute = JournalSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => JournalRoute,
+} as any)
 const FlowersSlugRoute = FlowersSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -121,6 +127,7 @@ export interface FileRoutesByFullPath {
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/flowers/$slug': typeof FlowersSlugRoute
+  '/journal/$slug': typeof JournalSlugRoute
   '/flowers/': typeof FlowersIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/flowers/$slug': typeof FlowersSlugRoute
+  '/journal/$slug': typeof JournalSlugRoute
   '/flowers': typeof FlowersIndexRoute
   '/journal': typeof JournalIndexRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
@@ -156,6 +164,7 @@ export interface FileRoutesById {
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/flowers/$slug': typeof FlowersSlugRoute
+  '/journal/$slug': typeof JournalSlugRoute
   '/flowers/': typeof FlowersIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
     | '/shop-by-color'
     | '/sitemap.xml'
     | '/flowers/$slug'
+    | '/journal/$slug'
     | '/flowers/'
     | '/journal/'
     | '/flowers/category/$slug'
@@ -192,6 +202,7 @@ export interface FileRouteTypes {
     | '/shop-by-color'
     | '/sitemap.xml'
     | '/flowers/$slug'
+    | '/journal/$slug'
     | '/flowers'
     | '/journal'
     | '/flowers/category/$slug'
@@ -210,6 +221,7 @@ export interface FileRouteTypes {
     | '/shop-by-color'
     | '/sitemap.xml'
     | '/flowers/$slug'
+    | '/journal/$slug'
     | '/flowers/'
     | '/journal/'
     | '/flowers/category/$slug'
@@ -330,6 +342,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FlowersIndexRouteImport
       parentRoute: typeof FlowersRoute
     }
+    '/journal/$slug': {
+      id: '/journal/$slug'
+      path: '/$slug'
+      fullPath: '/journal/$slug'
+      preLoaderRoute: typeof JournalSlugRouteImport
+      parentRoute: typeof JournalRoute
+    }
     '/flowers/$slug': {
       id: '/flowers/$slug'
       path: '/$slug'
@@ -363,10 +382,12 @@ const FlowersRouteWithChildren =
   FlowersRoute._addFileChildren(FlowersRouteChildren)
 
 interface JournalRouteChildren {
+  JournalSlugRoute: typeof JournalSlugRoute
   JournalIndexRoute: typeof JournalIndexRoute
 }
 
 const JournalRouteChildren: JournalRouteChildren = {
+  JournalSlugRoute: JournalSlugRoute,
   JournalIndexRoute: JournalIndexRoute,
 }
 
