@@ -5,7 +5,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { useFavorites } from "@/components/favorites";
 import { EventDateButton } from "@/components/event-date";
 
-type NavChild = { label: string; desc: string; to: string; slug?: string };
+type NavChild = { label: string; desc: string; to: string; slug?: string; search?: Record<string, string> };
 export const primaryNav: { label: string; to: string; children?: NavChild[] }[] = [
   {
     label: "Flowers",
@@ -27,10 +27,10 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
     label: "Collections",
     to: "/collections",
     children: [
-      { label: "Spring '26 Lookbook", desc: "Airy, ivory, garden picked", to: "/collections" },
-      { label: "Fall / Winter Lookbook", desc: "Moody bordeaux & burnt orange", to: "/collections" },
-      { label: "Everlast Editorial", desc: "Signature designer palettes", to: "/collections" },
-      { label: "Build Your Own Palette", desc: "Mix and match by color", to: "/collections" },
+      { label: "Noir", desc: "Bordeaux, ink and ember", to: "/flowers", search: { color: "red-burgundy" } },
+      { label: "Halcyon", desc: "Airy ivory & blush pastels", to: "/flowers", search: { color: "blush-pink" } },
+      { label: "Sunbaked", desc: "Terracotta, clay and sage", to: "/flowers", search: { color: "warm-sunset" } },
+      { label: "Shop by Color", desc: "Browse every palette", to: "/shop-by-color" },
     ],
   },
   // {
@@ -48,20 +48,20 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
     label: "How It Works",
     to: "/how-it-works",
     children: [
-      { label: "The Process", desc: "Six steps, zero stress", to: "/how-it-works" },
-      { label: "Shipping & Returns", desc: "Door to door, both ways", to: "/how-it-works" },
-      { label: "Rental Timeline", desc: "When to reserve, when to send back", to: "/how-it-works" },
-      { label: "FAQ", desc: "Everything couples ask us", to: "/how-it-works" },
+      { label: "Rental Timeline", desc: "Reserve, receive, send back", to: "/how-it-works" },
+      { label: "Buy / Preorder", desc: "Made to order, yours to keep", to: "/how-it-works", search: { tab: "buy" } },
+      { label: "Shipping & Returns", desc: "Door to door, both ways", to: "/how-it-works", search: { tab: "shipping" } },
+      { label: "FAQ", desc: "Everything couples ask us", to: "/how-it-works", search: { tab: "faq" } },
     ],
   },
   {
     label: "The Journal",
     to: "/journal",
     children: [
-      { label: "Planning Guides", desc: "Timelines, checklists, budgets", to: "/journal" },
-      // { label: "Real Weddings", desc: "Fleurmore in the wild", to: "/journal" },
-      { label: "Styling Tips", desc: "From our design studio", to: "/journal" },
-      // { label: "Press", desc: "Where we've been featured", to: "/journal" },
+      { label: "Planning Guides", desc: "Timelines, checklists, budgets", to: "/journal", search: { category: "Planning Guides" } },
+      { label: "Styling Tips", desc: "From our design studio", to: "/journal", search: { category: "Styling Tips" } },
+      { label: "Real Weddings", desc: "Fleurmore in the wild", to: "/journal", search: { category: "Real Weddings" } },
+      { label: "Design Studio", desc: "How we build a palette", to: "/journal", search: { category: "Design Studio" } },
     ],
   },
   { label: "About", to: "/about" },
@@ -138,6 +138,7 @@ export function SiteHeader() {
                           key={c.label}
                           to={c.to as any}
                           params={c.slug ? ({ slug: c.slug } as any) : undefined}
+                          search={(c.search ?? {}) as any}
                           className="group py-2 border-b border-border/40 last:border-0"
                         >
                           <div className="text-sm normal-case tracking-normal font-medium group-hover:text-bordeaux">{c.label}</div>

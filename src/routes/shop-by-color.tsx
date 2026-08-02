@@ -1,30 +1,38 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { PageHeader, images } from "@/components/shop-data";
+import { PageHeader } from "@/components/shop-data";
+import { colorFamilies, countByFamily } from "@/lib/colors";
+import { getAllProducts } from "@/lib/products.functions";
 
 export const Route = createFileRoute("/shop-by-color")({
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData({
+      queryKey: ["shopify-products"],
+      queryFn: () => getAllProducts(),
+    });
+  },
   head: () => ({
     meta: [
       { title: "Shop Wedding Flowers by Color | Fleurmore" },
-      { name: "description", content: "Find your wedding palette. Shop Fleurmore rental florals by color — blush, bordeaux, terracotta, white and more." },
+      { name: "description", content: "Find your wedding palette. Shop Fleurmore rental florals by color — ivory, blush, burgundy, blue, sage, sunset and more." },
       { property: "og:title", content: "Shop by Color | Fleurmore" },
       { property: "og:description", content: "Rent wedding florals in the exact palette you've been pinning." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ShopByColor,
 });
 
-const palettes = [
-  { name: "Blush & Ivory", desc: "The signature Fleurmore palette — soft, timeless, forever photogenic.", swatches: ["#f4e6df","#f2c6c6","#e8dcc6","#c9a89a"], img: images.colAiry, count: 62 },
-  { name: "Bordeaux & Wine", desc: "Deep, moody, romantic — engineered for candlelight and late-fall ceremonies.", swatches: ["#3a0f16","#7a1f2b","#5c2018","#c9a84c"], img: images.colNoir, count: 48 },
-  { name: "Terracotta & Sage", desc: "Warm rust and dusty green — a desert-wedding classic.", swatches: ["#b45a3c","#e0a06b","#8fa47a","#f0e2cc"], img: images.colTerra, count: 41 },
-  { name: "White & Green", desc: "Minimal, sculptural, absolutely timeless.", swatches: ["#ffffff","#ecefe6","#c9d4b5","#4a6741"], img: images.prodCeremony, count: 55 },
-  { name: "Sunset Pastels", desc: "Peach, coral and buttercream — golden hour, bottled.", swatches: ["#f7c59f","#f4a261","#f8d7a1","#e76f51"], img: images.prodBridal, count: 37 },
-  { name: "Midnight & Plum", desc: "Ink blues, deep plums, and sculptural black stems.", swatches: ["#1a1a2e","#3a2352","#5b2a6b","#c0a3d1"], img: images.colNoir, count: 29 },
-];
-
 function ShopByColor() {
+  const { data: products } = useSuspenseQuery({
+    queryKey: ["shopify-products"],
+    queryFn: () => getAllProducts(),
+  });
+  const counts = countByFamily(products);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
@@ -32,22 +40,21 @@ function ShopByColor() {
       <PageHeader
         eyebrow="Shop by Color"
         title="Your palette is the plan."
-        sub="Fleurmore ships every stem to a designer-approved palette. Start with the color story you love — we'll build the rest of the wedding around it."
+        sub="Every Fleurmore piece is tagged with its colorway. Start with the color story you love — we'll build the rest of the wedding around it."
       />
-      <section className="max-w-[1440px] mx-auto px-6 py-16 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {palettes.map((p) => (
-          <Link to="/flowers" key={p.name} className="group block">
-            <div className="relative aspect-[4/5] bg-muted overflow-hidden mb-4">
-              <img src={p.img} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-              <div className="absolute bottom-3 left-3 flex gap-1">
-                {p.swatches.map((s) => <span key={s} className="w-8 h-8 border border-background/60" style={{backgroundColor: s}} />)}
-              </div>
+      <section className="max-w-[1440px] mx-auto px-6 py-16 grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {colorFamilies.map((f) => (
+          <Link to="/flowers" search={{ color: f.key }} key={f.key} className="group block">
+            <div className="relative aspect-[4/3] overflow-hidden mb-4 ring-1 ring-border grid grid-cols-2">
+              {f.swatches.map((s) => (
+                <span key={s} className="block w-full h-full transition-transform duration-700 group-hover:scale-105" style={{ backgroundColor: s }} />
+              ))}
             </div>
-            <div className="flex items-baseline justify-between">
-              <h3 className="serif text-2xl group-hover:text-bordeaux transition-colors">{p.name}</h3>
-              <span className="text-xs uppercase tracking-widest text-muted-foreground">{p.count} pieces</span>
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="serif text-2xl group-hover:text-bordeaux transition-colors">{f.label}</h2>
+              <span className="text-xs uppercase tracking-widest text-muted-foreground shrink-0">{counts[f.key] ?? 0} pieces</span>
             </div>
-            <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{p.desc}</p>
+            <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{f.desc}</p>
           </Link>
         ))}
       </section>

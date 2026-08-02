@@ -1,8 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ProductCard, subcatMeta, categoryGroups, PageHeader } from "@/components/shop-data";
+import { ColorFilter } from "@/components/ColorFilter";
+import { countByFamily, matchesColors } from "@/lib/colors";
 import { getAllProducts } from "@/lib/products.functions";
 
 export const Route = createFileRoute("/flowers/category/$slug")({
@@ -106,7 +109,12 @@ function CategoryPage() {
     queryKey: ["shopify-products"],
     queryFn: () => getAllProducts(),
   });
-  const items = allProducts.filter((p) => p.sub === slug);
+  const inCategory = allProducts.filter((p) => p.sub === slug);
+  const [colors, setColors] = useState<string[]>([]);
+  const toggleColor = (key: string) =>
+    setColors((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
+  const counts = countByFamily(inCategory);
+  const items = inCategory.filter((p) => matchesColors(p, colors));
   const siblings = categoryGroups.find((g) => g.title === meta.group)?.items ?? [];
 
   return (
@@ -122,6 +130,10 @@ function CategoryPage() {
           <Link to="/flowers" className="hover:text-bordeaux">Flowers</Link>
           <span className="mx-2">/</span>
           <span className="text-foreground">{meta.label}</span>
+        </div>
+
+        <div className="mb-6">
+          <ColorFilter selected={colors} onToggle={toggleColor} counts={counts} />
         </div>
 
         <div className="flex flex-wrap gap-1 border-b border-border mb-10">
@@ -143,7 +155,7 @@ function CategoryPage() {
         </div>
 
         {items.length === 0 ? (
-          <p className="text-muted-foreground py-16 text-center">New pieces arriving soon — check back for {meta.label.toLowerCase()}.</p>
+          <p className="text-muted-foreground py-16 text-center">{colors.length ? "No pieces in that color yet — try clearing the color filter." : `New pieces arriving soon — check back for ${meta.label.toLowerCase()}.`}</p>
         ) : (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
             {items.map((p) => <ProductCard key={p.slug} p={p} />)}

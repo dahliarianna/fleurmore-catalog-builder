@@ -5,9 +5,16 @@ import { Search as SearchIcon } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { filterTabs, ProductCard, PageHeader, categoryGroups, priceLow } from "@/components/shop-data";
+import { ColorFilter } from "@/components/ColorFilter";
+import { colorFamilyByKey, countByFamily, matchesColors } from "@/lib/colors";
 import { getAllProducts } from "@/lib/products.functions";
 
+type FlowersSearch = { color?: string };
+
 export const Route = createFileRoute("/flowers/")({
+  validateSearch: (s: Record<string, unknown>): FlowersSearch => ({
+    color: typeof s.color === "string" ? s.color : undefined,
+  }),
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData({
       queryKey: ["shopify-products"],
@@ -17,9 +24,11 @@ export const Route = createFileRoute("/flowers/")({
   head: () => ({
     meta: [
       { title: "Shop Wedding Flowers | Fleurmore" },
-      { name: "description", content: "Rent designer bridal bouquets, bridesmaid posies, centerpieces, ceremony florals and more. Delivered nationwide, returned in one prepaid box." },
+      { name: "description", content: "Rent designer bridal bouquets, bridesmaid posies, centerpieces, ceremony florals and more. Filter by color, delivered nationwide." },
       { property: "og:title", content: "Shop Wedding Flowers | Fleurmore" },
       { property: "og:description", content: "Every stem for the whole wedding, in one shoppable place." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: FlowersIndex,
@@ -36,21 +45,29 @@ const PRICE_BUCKETS = [
 type Sort = "featured" | "low" | "high" | "name";
 
 function FlowersIndex() {
+  const { color } = Route.useSearch();
   const [filter, setFilter] = useState<string>("All");
   const [q, setQ] = useState("");
   const [priceIdx, setPriceIdx] = useState(0);
   const [sort, setSort] = useState<Sort>("featured");
+  const [colors, setColors] = useState<string[]>(color && colorFamilyByKey[color] ? [color] : []);
 
   const { data: products } = useSuspenseQuery({
     queryKey: ["shopify-products"],
     queryFn: () => getAllProducts(),
   });
 
+  const counts = useMemo(() => countByFamily(products), [products]);
+
+  const toggleColor = (key: string) =>
+    setColors((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
+
   const shown = useMemo(() => {
     const term = q.trim().toLowerCase();
     const bucket = PRICE_BUCKETS[priceIdx];
     let list = products.filter((p) => {
       if (filter !== "All" && p.cat !== filter) return false;
+      if (!matchesColors(p, colors)) return false;
       const low = priceLow(p.price);
       if (low < bucket.min || low > bucket.max) return false;
       if (term && ![p.name, p.cat, p.sub, p.blurb ?? "", p.tag].join(" ").toLowerCase().includes(term)) return false;
@@ -60,7 +77,7 @@ function FlowersIndex() {
     else if (sort === "high") list = [...list].sort((a, b) => priceLow(b.price) - priceLow(a.price));
     else if (sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [products, filter, q, priceIdx, sort]);
+  }, [products, filter, q, priceIdx, sort, colors]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -69,11 +86,11 @@ function FlowersIndex() {
       <PageHeader
         eyebrow="The Shop"
         title="Every stem for the whole wedding."
-        sub="From your walking bouquet to the last aisle marker — browse every Fleurmore piece, filter by role, and build a coordinated floral set that arrives in one box."
+        sub="From your walking bouquet to the last aisle marker — browse every Fleurmore piece, filter by color or role, and build a coordinated floral set that arrives in one box."
       />
 
       <section className="max-w-[1440px] mx-auto px-6 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6 mb-16">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {categoryGroups.map((g) => (
             <div key={g.title} className="border border-border p-6 bg-card">
               <h3 className="serif text-2xl mb-1">{g.title}</h3>
@@ -91,7 +108,7 @@ function FlowersIndex() {
           ))}
         </div>
 
-        <div className="grid md:grid-cols-[1fr_auto_auto] gap-3 mb-6">
+        <div className="grid md:grid-cols-[1fr_auto_auto] gap-3 mb-5">
           <div className="relative">
             <SearchIcon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input
@@ -123,6 +140,10 @@ function FlowersIndex() {
           </select>
         </div>
 
+        <div className="mb-8">
+          <ColorFilter selected={colors} onToggle={toggleColor} counts={counts} />
+        </div>
+
         <div className="flex flex-wrap gap-1 border-b border-border mb-10">
           {filterTabs.map((t) => (
             <button key={t} onClick={() => setFilter(t)}
@@ -136,7 +157,7 @@ function FlowersIndex() {
         </div>
 
         {shown.length === 0 ? (
-          <p className="text-center text-muted-foreground py-16">No pieces match those filters — try clearing the search or price range.</p>
+          <p className="text-center text-muted-foreground py-16">No pieces match those filters — try clearing the search, color or price range.</p>
         ) : (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
             {shown.map((p) => <ProductCard key={p.slug} p={p} />)}
