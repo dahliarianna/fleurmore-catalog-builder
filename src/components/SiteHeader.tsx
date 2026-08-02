@@ -15,12 +15,12 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
       { label: "Bridal Bouquets", desc: "Cascading, hand-tied, petite", to: "/flowers/category/$slug", slug: "bridal-bouquets" },
       { label: "Bridesmaid Bouquets", desc: "Coordinated for the party", to: "/flowers/category/$slug", slug: "bridesmaid-bouquets" },
       { label: "Boutonnieres", desc: "Lapel pieces & pins", to: "/flowers/category/$slug", slug: "boutonnieres" },
-      { label: "Corsages & Wristlets", desc: "For mothers & honored guests", to: "/flowers/category/$slug", slug: "corsages-wristlets" },
+      // { label: "Corsages & Wristlets", desc: "For mothers & honored guests", to: "/flowers/category/$slug", slug: "corsages-wristlets" },
       { label: "Arch Florals", desc: "Ceremony backdrops", to: "/flowers/category/$slug", slug: "arch-florals" },
       { label: "Centerpieces", desc: "Vaseless, tall, low, garland", to: "/flowers/category/$slug", slug: "centerpieces" },
       { label: "Sweetheart Swags", desc: "For the head table", to: "/flowers/category/$slug", slug: "sweetheart-swags" },
-      { label: "Cake Florals", desc: "Toppers & tiers", to: "/flowers/category/$slug", slug: "cake-florals" },
-      { label: "Toss Petals & Ribbons", desc: "Send-offs & extras", to: "/flowers/category/$slug", slug: "toss-petals" },
+      // { label: "Cake Florals", desc: "Toppers & tiers", to: "/flowers/category/$slug", slug: "cake-florals" },
+      // { label: "Toss Petals & Ribbons", desc: "Send-offs & extras", to: "/flowers/category/$slug", slug: "toss-petals" },
     ],
   },
   {
@@ -81,7 +81,7 @@ export function SiteHeader() {
         <div className="max-w-[1440px] mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
           <span className="hidden md:inline opacity-75">Free carbon-neutral shipping on rentals over $250</span>
           <span className="mx-auto md:mx-0">Planning a Fall wedding? Reserve now — Spring dates closing soon</span>
-          <span className="hidden md:inline opacity-75">Trusted by 41,000+ couples</span>
+          {/* <span className="hidden md:inline opacity-75">Trusted by 41,000+ couples</span> */}
         </div>
       </div>
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">

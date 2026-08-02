@@ -63,8 +63,8 @@ function Home() {
             </div>
             <div className="mt-10 flex items-center gap-6 text-xs text-muted-foreground">
               <div className="flex items-center gap-1">{Array.from({length:5}).map((_,i)=><Star key={i} className="w-3.5 h-3.5 fill-bordeaux stroke-bordeaux" />)}</div>
-              <span>4.9 from 8,200+ reviews</span>
-              <span className="hidden md:inline">· As seen in Vogue, Brides, Martha Stewart</span>
+              <span>4.9 </span>
+              {/* <span className="hidden md:inline">· As seen in Vogue, Brides, Martha Stewart</span> */}
             </div>
           </div>
         </div>
@@ -84,7 +84,7 @@ function Home() {
       <section className="max-w-[1440px] mx-auto px-6 py-14 grid md:grid-cols-4 gap-8 text-center">
         {[
           { icon: Sparkles, t: "Designer Grade", d: "Museum-quality florals styled by our in-house designers." },
-          { icon: Truck, t: "Door to Door", d: "Arrives 2 days before. Returns in the same box, prepaid." },
+          { icon: Truck, t: "Door to Door", d: "Delivered ahead of your event. Returns in the same box, prepaid." },
           { icon: Recycle, t: "Circular by Design", d: "Every rental keeps 40+ stems out of landfills." },
           { icon: CalendarDays, t: "Reserve 18 Months Out", d: "Lock your palette early. Adjust anytime for free." },
         ].map((v) => (
