@@ -280,7 +280,7 @@ function ProductPage() {
                 body: (
                   <div className="space-y-4 text-sm leading-relaxed">
                     <p className="text-muted-foreground">
-                      {product.blurb ?? `The ${product.name} is designed in our studio and hand-assembled to order.`} Every stem is
+                      {product.blurb ?? `The ${product.name} is designed and hand-assembled to order.`} Every stem is
                       individually wired and wrapped so the silhouette holds its shape from the first look through the last dance —
                       no drooping, no wilting, no water tubes dripping down your dress.
                     </p>

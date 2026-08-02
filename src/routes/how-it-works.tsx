@@ -9,7 +9,7 @@ const TABS = ["rent", "buy", "shipping", "faq"] as const;
 type Tab = (typeof TABS)[number];
 
 const TAB_LABELS: Record<Tab, string> = {
-  rent: "Rental Timeline",
+  rent: "Rental Process",
   buy: "Buy / Preorder",
   shipping: "Shipping & Returns",
   faq: "FAQ",
@@ -49,10 +49,10 @@ export const Route = createFileRoute("/how-it-works")({
 });
 
 const steps = [
-  ["Browse & reserve", "Lock in your date up to 18 months out — no commitment beyond a small refundable deposit."],
-  ["Personalize your palette", "Swap stems, add bouts, upgrade centerpieces. Free changes until 60 days out."],
-  ["Final review", "Your designer confirms every detail 6 weeks before the wedding."],
-  ["Delivered to your door", "Arrives two days early, styled and stem-perfect, in reusable Fleurmore crates."],
+  ["Browse & reserve", "Lock in your date up to 18 months out - no commitment beyond a small refundable deposit."],
+  ["Personalize your palette", "Swap stems, add bouts, upgrade centerpieces."],
+  ["Final review", "Your designer confirms every detail 6 weeks before the event."],
+  ["Delivered to your door", "Arrives ahead of event, styled and stem-perfect, in reusable Fleurmore crates."],
   ["Say I do", "Carry it. Toss it. Pose with it. It's yours for the weekend."],
   ["Ship it home", "Repack, drop off. We refresh, redesign, and rehome every single stem."],
 ];
@@ -67,16 +67,16 @@ const timeline = [
 ];
 
 const buySteps = [
-  ["Choose Buy at checkout", "Every Fleurmore piece can be purchased outright — the Buy price appears next to the rental price on each product."],
-  ["Your piece goes into production", "Purchased pieces are made to order in our studio, so nothing is pulled from the rental fleet. Nothing ships from stock."],
-  ["Production window: 3–5 weeks", "Standard preorder lead time from the day your order is confirmed. Larger installations (arches, altars, garlands) run 5–7 weeks."],
-  ["Rush preorder available", "Need it sooner? Rush production compresses the window to 10–14 business days for an added fee, subject to studio capacity."],
-  ["Ships once, keeps forever", "Your piece arrives in a keepsake box roughly one week before your date. There is no return crate and no return label — it is yours."],
+  ["Choose Buy at checkout", "Every Fleurmore piece can be purchased outright - the Buy price appears next to the rental price on each product."],
+  ["Your piece goes into production", "Purchased pieces are made to order, so nothing is pulled from the rental fleet. Nothing ships from stock."],
+  ["Production window: 8-10 weeks", "Standard preorder lead time from the day your order is confirmed."],
+  // ["Rush preorder available", "Need it sooner? Rush production compresses the window to 10–14 business days for an added fee, subject to studio capacity."],
+  ["Ships once, keeps forever", "Your piece arrives in a keepsake box roughly one week before your date. There is no return crate and no return label - it is yours."],
   ["Final sale", "Because each purchased piece is made for you, buys are final sale and cannot be exchanged or returned. Rentals are the flexible option."],
 ];
 
 const buyNotes = [
-  { icon: Clock, t: "Order 6+ weeks out", d: "Standard preorder needs 3–5 weeks in the studio plus shipping. Order earlier for peak season." },
+  { icon: Clock, t: "Order 8+ weeks out", d: "Standard preorder needs 8-10 weeks in the studio plus shipping. Order earlier for peak season." },
   { icon: Gift, t: "Arrives as a keepsake", d: "Packed in a lined presentation box, ready to display or preserve." },
   { icon: ShieldCheck, t: "Same designers, same stems", d: "Purchased pieces are built to the exact spec as the rental originals." },
   { icon: PackageCheck, t: "No return step", d: "Nothing to repack, no drop-off deadline, no deposit hold." },
@@ -114,7 +114,7 @@ function HowItWorks() {
       <PageHeader
         eyebrow="How It Works"
         title="Rent it, or make it yours."
-        sub="Two ways to order every Fleurmore piece — a full rental set that ships back in one prepaid crate, or a made-to-order purchase you keep forever."
+        sub="Two ways to order every Fleurmore piece - a full rental set that ships back in one prepaid crate, or a made-to-order purchase you keep forever."
       />
 
       <section className="bg-ivory">
@@ -169,7 +169,7 @@ function HowItWorks() {
             </div>
           </section>
 
-          <section className="bg-ivory">
+          {/* <section className="bg-ivory">
             <div className="max-w-[1440px] mx-auto px-6 py-16">
               <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">The Rental Timeline</span>
               <h2 className="serif text-4xl lg:text-5xl mt-3 mb-10">From "yes" to "I do."</h2>
@@ -182,7 +182,7 @@ function HowItWorks() {
                 ))}
               </div>
             </div>
-          </section>
+          </section> */}
         </>
       )}
 
