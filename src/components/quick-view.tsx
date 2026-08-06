@@ -48,11 +48,12 @@ export function QuickViewSheet({
       >
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 z-10 w-9 h-9 grid place-items-center rounded-full bg-background/90 backdrop-blur shadow-sm ring-1 ring-border hover:bg-muted transition-colors"
+          className="absolute top-3 left-3 z-10 w-9 h-9 grid place-items-center rounded-full bg-background/90 backdrop-blur shadow-sm ring-1 ring-border hover:bg-muted transition-colors"
           aria-label="Close quick view"
         >
           <X className="w-4 h-4" strokeWidth={1.5} />
         </button>
+
 
         <div className="flex gap-2 p-2 pb-0 min-h-0">
           <div
