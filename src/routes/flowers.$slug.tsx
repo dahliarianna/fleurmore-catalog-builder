@@ -8,7 +8,7 @@ import { ProductCard, priceLow, StockBadge } from "@/components/shop-data";
 import { useCartStore } from "@/stores/cartStore";
 import { useFavorites } from "@/components/favorites";
 import { EventDatePicker, useEventDate } from "@/components/event-date";
-import { ctaCopy, ctaTooltip, CANCELLATION_POLICY_FULL } from "@/lib/lead-time";
+import { ctaCopy, ctaTooltip } from "@/lib/lead-time";
 import { PolicyDisclosure, PolicyList } from "@/components/policy";
 import { AddToCollectionMenu } from "@/components/collections-store";
 import { ProductGallery } from "@/components/product-gallery";
@@ -126,7 +126,7 @@ function ProductPage() {
   const { date: eventDate } = useEventDate();
   const cta = ctaCopy({ shipsInstantly: product.shipsInstantly, eventDate });
   const { isFav, toggle } = useFavorites();
-  const [openSection, setOpenSection] = useState<"details" | "care" | "shipping" | null>("details");
+  const [openSection, setOpenSection] = useState<"details" | "care" | "shipping" | "policy" | null>("details");
   const fav = isFav(product.slug);
   const gallery = product.gallery;
 
@@ -284,6 +284,8 @@ function ProductPage() {
               <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : ""}`} />
               {fav ? "Saved to favorites" : "Save to favorites"}
             </button>
+
+            <AddToCollectionMenu slugs={[product.slug]} className="w-full" />
 
           </div>
 
