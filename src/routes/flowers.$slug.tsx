@@ -4,7 +4,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Minus, Plus, ShoppingBag, Heart, Truck, RotateCcw, Flower2, Star, ArrowLeft, ChevronDown } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ProductCard, priceLow, StockBadge } from "@/components/shop-data";
+import { ProductCard, priceLow, StockBadge, formatPriceRange } from "@/components/shop-data";
 import { useCartStore } from "@/stores/cartStore";
 import { useFavorites } from "@/components/favorites";
 import { EventDatePicker, useEventDate } from "@/components/event-date";
@@ -203,7 +203,9 @@ function ProductPage() {
             </div>
             <span>4.9 (218 reviews)</span>
           </div>
-          <p className="text-2xl serif text-muted-foreground mt-5">{product.price}</p>
+          <p className="text-2xl serif text-muted-foreground mt-5">
+            {formatPriceRange(product.price, product.buyPrice)}
+          </p>
 
           {product.blurb && <p className="mt-6 text-base leading-relaxed">{product.blurb}</p>}
 

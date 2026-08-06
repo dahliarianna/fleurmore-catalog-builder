@@ -68,6 +68,20 @@ export function priceLow(p: string): number {
   return m ? parseFloat(m[1]) : 0;
 }
 
+const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+
+/** Renders "$62 – $155" from the rental and purchase prices, low value first. */
+export function formatPriceRange(rentPrice?: string, buyPrice?: string): string {
+  const values = [rentPrice, buyPrice]
+    .filter((v): v is string => !!v && /\$\d/.test(v))
+    .map(priceLow)
+    .filter((n) => n > 0);
+  if (values.length === 0) return rentPrice || buyPrice || "";
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  return low === high ? money(low) : `${money(low)} – ${money(high)}`;
+}
+
 export function StockBadge({ shipsInstantly, className = "" }: { shipsInstantly: boolean; className?: string }) {
   return (
     <span
@@ -108,13 +122,12 @@ export function ProductCard({ p }: { p: MappedProduct }) {
           <span className="absolute top-4 left-4 bg-background/90 backdrop-blur px-2.5 py-1 text-[10px] tracking-widest uppercase">{p.tag}</span>
           <StockBadge shipsInstantly={p.shipsInstantly} className="absolute bottom-3 left-3" />
         </div>
-        <div className="flex items-start justify-between gap-4">
+        <div className="mt-1">
           <h3 className="serif text-lg leading-snug">{p.name}</h3>
-          <span className="text-sm text-muted-foreground shrink-0">{p.price}</span>
+          <p className="mt-1 text-sm text-muted-foreground">{formatPriceRange(p.price, p.buyPrice)}</p>
         </div>
-        <div className="mt-1 flex items-center justify-between gap-3">
+        <div className="mt-1">
           <span className="text-xs text-muted-foreground uppercase tracking-wider">{p.cat}</span>
-          <span className="text-xs text-muted-foreground">Buy {p.buyPrice}</span>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <button
