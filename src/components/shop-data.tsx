@@ -126,10 +126,8 @@ export function ProductCard({ p }: { p: MappedProduct }) {
           <h3 className="serif text-lg leading-snug">{p.name}</h3>
           <p className="mt-1 text-sm text-muted-foreground">{formatPriceRange(p.price, p.buyPrice)}</p>
         </div>
-        <div className="mt-1">
-          <span className="text-xs text-muted-foreground uppercase tracking-wider">{p.cat}</span>
-        </div>
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className="mt-4 grid grid-cols-2 gap-2">
+
           <button
             type="button"
             onClick={(e) => {
