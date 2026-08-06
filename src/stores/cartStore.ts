@@ -349,9 +349,64 @@ export const useCartStore = create<CartStore>()(
         }
       },
 
-      clearCart: () => set({ items: [], cartId: null, checkoutUrl: null }),
+      clearCart: () =>
+        set({
+          items: [],
+          cartId: null,
+          checkoutUrl: null,
+          depositLineId: null,
+          depositQty: 0,
+        }),
       getCheckoutUrl: () => get().checkoutUrl,
       setOpen: (v) => set({ open: v }),
+
+      /**
+       * Keeps the refundable damage deposit line in the Shopify cart in step
+       * with the rental subtotal: quantity = deposit in whole dollars.
+       */
+      syncDepositLine: async () => {
+        const { cartId, items, depositLineId, depositQty } = get();
+        if (!cartId) return;
+
+        const wanted = depositLineQuantity(rentalSubtotalOf(items));
+        if (wanted === depositQty && (wanted === 0) === (depositLineId === null)) return;
+
+        try {
+          if (wanted === 0) {
+            if (!depositLineId) return;
+            const result = await removeLineFromShopifyCart(cartId, depositLineId);
+            if (result.success || result.cartNotFound) {
+              set({ depositLineId: null, depositQty: 0 });
+            }
+            return;
+          }
+
+          if (depositLineId) {
+            const result = await updateShopifyCartLine(cartId, depositLineId, wanted);
+            if (result.success) set({ depositQty: wanted });
+            else if (result.cartNotFound) set({ depositLineId: null, depositQty: 0 });
+            return;
+          }
+
+          const result = await addLineToShopifyCart(cartId, {
+            lineId: null,
+            variantId: DEPOSIT_VARIANT_ID,
+            productId: "deposit",
+            slug: "refundable-damage-deposit",
+            name: "Refundable Damage Deposit",
+            price: "$1",
+            img: "",
+            qty: wanted,
+            mode: "rent",
+            selectedOptions: [],
+          });
+          if (result.success && result.lineId) {
+            set({ depositLineId: result.lineId, depositQty: wanted });
+          }
+        } catch (error) {
+          console.error("Failed to sync damage deposit line:", error);
+        }
+      },
 
       syncCart: async () => {
         const { cartId, isSyncing, clearCart } = get();
@@ -369,6 +424,7 @@ export const useCartStore = create<CartStore>()(
         } finally {
           set({ isSyncing: false });
         }
+        if (get().cartId) await get().syncDepositLine();
       },
     }),
     {
@@ -378,7 +434,11 @@ export const useCartStore = create<CartStore>()(
         items: state.items,
         cartId: state.cartId,
         checkoutUrl: state.checkoutUrl,
+        depositLineId: state.depositLineId,
+        depositQty: state.depositQty,
       }),
+    },
+
     },
   ),
 );
