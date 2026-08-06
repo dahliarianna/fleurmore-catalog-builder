@@ -8,7 +8,7 @@ import { ProductCard, priceLow, StockBadge } from "@/components/shop-data";
 import { useCartStore } from "@/stores/cartStore";
 import { useFavorites } from "@/components/favorites";
 import { EventDatePicker, useEventDate } from "@/components/event-date";
-import { ctaCopy, CANCELLATION_POLICY } from "@/lib/lead-time";
+import { ctaCopy, ctaTooltip, CANCELLATION_POLICY } from "@/lib/lead-time";
 import { ProductGallery } from "@/components/product-gallery";
 import { getProductByHandle, getAllProducts } from "@/lib/products.functions";
 import type { MappedProduct } from "@/lib/shopify";
@@ -236,6 +236,7 @@ function ProductPage() {
             <div ref={ctaRef} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 onClick={() => addItem({ variantId: product.rentVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] })}
+                title={ctaTooltip(product.shipsInstantly, "rent")}
                 className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full border border-primary/60 bg-background px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:bg-primary hover:text-primary-foreground hover:shadow-md active:scale-[0.98] transition-all duration-300"
               >
                 <span className="inline-flex items-center gap-2"><ShoppingBag className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" /> {cta.rentLabel}</span>
@@ -243,6 +244,7 @@ function ProductPage() {
               </button>
               <button
                 onClick={() => addItem({ variantId: product.buyVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] })}
+                title={ctaTooltip(product.shipsInstantly, "buy")}
                 className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300"
               >
                 <span>{cta.buyLabel}</span>
@@ -392,12 +394,14 @@ function ProductPage() {
           </div>
           <button
             onClick={() => addItem({ variantId: product.rentVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] })}
+            title={ctaTooltip(product.shipsInstantly, "rent")}
             className="inline-flex items-center gap-1.5 rounded-full border border-primary/60 px-4 py-2.5 text-[11px] uppercase tracking-widest active:scale-[0.97] transition-transform"
           >
             <ShoppingBag className="w-3.5 h-3.5" /> {cta.rentShort}
           </button>
           <button
             onClick={() => addItem({ variantId: product.buyVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] })}
+            title={ctaTooltip(product.shipsInstantly, "buy")}
             className="rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-4 py-2.5 text-[11px] uppercase tracking-widest shadow-sm active:scale-[0.97] transition-transform"
           >
             {cta.buyShort}

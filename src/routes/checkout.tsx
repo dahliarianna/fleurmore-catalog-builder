@@ -4,6 +4,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
+import { useEventDate } from "@/components/event-date";
+import { validateEventDate, PREORDER_WINDOW, CANCELLATION_POLICY } from "@/lib/lead-time";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -18,6 +20,8 @@ export const Route = createFileRoute("/checkout")({
 
 function CheckoutPage() {
   const { items, getCheckoutUrl, isLoading } = useCartStore();
+  const { date: eventDate, setOpen: setDateOpen, label: eventLabel } = useEventDate();
+  const dateCheck = validateEventDate(eventDate);
   const checkoutUrl = getCheckoutUrl();
   const subtotal = items.reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const shipping = items.length ? 45 : 0;
@@ -56,7 +60,26 @@ function CheckoutPage() {
             <span className="text-foreground">Checkout</span>
           </div>
 
-          <h1 className="serif text-5xl mb-10">Checkout</h1>
+          <h1 className="serif text-5xl mb-6">Checkout</h1>
+
+          <div className="mb-10 rounded-xl border border-border bg-ivory/60 px-5 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-[10px] tracking-[0.22em] uppercase text-muted-foreground">Event date</p>
+                <p className="serif text-lg mt-0.5">{eventLabel || "Not set yet"}</p>
+              </div>
+              <button
+                onClick={() => setDateOpen(true)}
+                className="rounded-full border border-border px-4 py-2 text-[11px] uppercase tracking-[0.16em] hover:border-bordeaux hover:text-bordeaux transition-colors"
+              >
+                {eventLabel ? "Change date" : "Add date"}
+              </button>
+            </div>
+            <p className={`mt-3 text-[13px] leading-relaxed ${dateCheck.instantOnly ? "text-bordeaux" : "text-muted-foreground"}`}>
+              {dateCheck.note ?? `Made-to-order pieces take ${PREORDER_WINDOW} in the studio plus shipping. Add your event date to see your order-by deadline.`}
+            </p>
+            <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">{CANCELLATION_POLICY}</p>
+          </div>
 
           <div className="grid lg:grid-cols-[1fr_420px] gap-12">
             <div>

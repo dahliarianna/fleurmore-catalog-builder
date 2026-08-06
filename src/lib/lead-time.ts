@@ -1,9 +1,15 @@
 // Lead-time + reserve messaging helpers.
-// Pre-order production window is 8-10 weeks; we plan against the 10-week edge
+// Pre-order production window is 4-6 weeks; we plan against the 6-week edge
 // plus a 3-day shipping buffer so the "order by" date is always safe.
 
-export const PREORDER_WEEKS_MAX = 10;
-export const PREORDER_LEAD_DAYS = PREORDER_WEEKS_MAX * 7 + 3; // 73
+export const PREORDER_WEEKS_MIN = 4;
+export const PREORDER_WEEKS_MAX = 6;
+export const PREORDER_WINDOW = `${PREORDER_WEEKS_MIN}-${PREORDER_WEEKS_MAX} weeks`;
+export const PREORDER_LEAD_DAYS = PREORDER_WEEKS_MAX * 7 + 3; // 45
+/** In-stock items still need a few days in transit. */
+export const INSTANT_LEAD_DAYS = 5;
+/** How far ahead an event date may be booked. */
+export const MAX_MONTHS_AHEAD = 18;
 
 const DAY = 86400000;
 
@@ -87,7 +93,7 @@ export function ctaCopy({
   if (!by) {
     return {
       ...base,
-      line: "Made to order — 8-10 weeks in the studio. Add your event date to see your order-by deadline.",
+      line: "Made to order — 4-6 weeks in the studio. Add your event date to see your order-by deadline.",
       urgency: null,
       tooSoon: false,
     };
@@ -99,7 +105,7 @@ export function ctaCopy({
   if (left < 0) {
     return {
       ...base,
-      line: `Your ${formatShort(ev)} date falls inside our 8-10 week production window.`,
+      line: `Your ${formatShort(ev)} date falls inside our 4-6 week production window.`,
       urgency: null,
       tooSoon: true,
     };
@@ -113,6 +119,75 @@ export function ctaCopy({
         ? `Only ${left} ${left === 1 ? "day" : "days"} left to reserve for a ${formatMonth(ev)} date.`
         : null,
     tooSoon: false,
+  };
+}
+
+/** Tooltip copy for the rent / buy CTAs — keeps lead time off the imagery. */
+export function ctaTooltip(shipsInstantly: boolean, kind: "rent" | "buy"): string {
+  const verb = kind === "rent" ? "rental" : "purchase";
+  return shipsInstantly
+    ? `In stock — your ${verb} ships within 1-2 business days.`
+    : `Made to order — ${PREORDER_WINDOW} in the studio before your ${verb} ships.`;
+}
+
+export type DateWindow = { min: Date; max: Date };
+
+/** Selectable event-date window: earliest realistic ship-and-arrive date onward. */
+export function eventDateWindow(): DateWindow {
+  const t = startOfToday();
+  const min = new Date(t.getTime() + INSTANT_LEAD_DAYS * DAY);
+  const max = new Date(t.getFullYear(), t.getMonth() + MAX_MONTHS_AHEAD, t.getDate());
+  return { min, max };
+}
+
+export type DateValidation = {
+  ok: boolean;
+  /** Reason the date is unusable, when ok is false. */
+  error: string | null;
+  /** True when the date works for in-stock items but not made-to-order. */
+  instantOnly: boolean;
+  orderBy: Date | null;
+  note: string | null;
+};
+
+export function validateEventDate(d: string | null | undefined): DateValidation {
+  const ev = parseEventDate(d);
+  if (!ev) return { ok: false, error: null, instantOnly: false, orderBy: null, note: null };
+  const { min, max } = eventDateWindow();
+  if (ev < min) {
+    return {
+      ok: false,
+      error: `We need at least ${INSTANT_LEAD_DAYS} days to get flowers to you — choose ${formatShort(min)} or later.`,
+      instantOnly: false,
+      orderBy: null,
+      note: null,
+    };
+  }
+  if (ev > max) {
+    return {
+      ok: false,
+      error: `We book up to ${MAX_MONTHS_AHEAD} months ahead — choose ${formatShort(max)} or earlier.`,
+      instantOnly: false,
+      orderBy: null,
+      note: null,
+    };
+  }
+  const by = orderByDate(d)!;
+  if ((daysUntil(by) ?? 0) < 0) {
+    return {
+      ok: true,
+      error: null,
+      instantOnly: true,
+      orderBy: null,
+      note: `Inside our ${PREORDER_WINDOW} studio window — shop "Ships instantly" pieces for this date.`,
+    };
+  }
+  return {
+    ok: true,
+    error: null,
+    instantOnly: false,
+    orderBy: by,
+    note: `Order by ${formatShort(by)} to guarantee arrival before your event.`,
   };
 }
 
