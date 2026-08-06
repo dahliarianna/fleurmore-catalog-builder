@@ -1,48 +1,25 @@
-# Making the sign-in page easy to reach
+# Fix the Shopify Webhook Secret
 
-## Where sign in lives today
+You're right — Shopify never asks you to enter a secret when creating a webhook. Shopify generates the signing key itself, and we have to use *their* value, not one you invent.
 
-The sign-in page is the `/account` page. It explains the passwordless login and
-then hands the shopper off to your Shopify-hosted login and orders pages
-(`/account/login` and `/account/orders` on the store domain), since Shopify owns
-customer identity — the site never holds passwords.
+## What to do (5 minutes, no code changes)
 
-Right now the only way in is the small person icon in the header, and the word
-"Sign in" next to it only appears on very wide desktop screens. On phones it is
-an unlabeled icon, and it is absent from the mobile menu and the footer. That is
-why it feels hidden.
+1. In Shopify Admin go to **Settings → Notifications → Webhooks**.
+2. Scroll to the bottom of that page. Below the webhook list there's a line like *"Your webhooks will be signed with"* followed by a long string (it may be hidden behind a "click to reveal" link).
+3. Copy that string exactly — no spaces, no quotes.
+4. Paste it into the project's `SHOPIFY_WEBHOOK_SECRET` secret, replacing the random value you created. I'll open the secure form for that once you approve.
+5. Confirm the three webhooks exist, all pointing at `https://www.fleurmore.com/api/public/shopify-order`, format **JSON**, API version **2025-07**:
+   - Order creation
+   - Order updated
+   - Fulfillment creation
 
-## What changes
+## Then we verify
 
-1. **Header** — keep the icon, but show the "Sign in" label from tablet width up
-   instead of only on extra-wide screens, so it reads as a link rather than a
-   mystery icon.
-2. **Mobile menu** — add a clear "Sign in / My account" row at the bottom of the
-   slide-down menu, next to the event-date control.
-3. **Footer** — add "Sign in", "My orders" and "Order status" links in the
-   customer-care column so there is always a route in from any page.
-4. **Order status page** — add a short "Already have an account? Sign in" line
-   above the guest lookup form so shoppers who do have an account skip the
-   lookup.
-5. **Sign-in page copy** — a small note stating the code is emailed by the store
-   and that guests can use the same email they checked out with, so no one thinks
-   an account must exist first.
+- From Shopify's webhook list, use **Send test notification** on the Order creation webhook.
+- I check the endpoint logs: a `401 Invalid signature` means the secret still doesn't match; a `200` means it's wired up and branded emails will fire on real orders.
 
-## Giving customers the ability to actually sign in
+## Notes
 
-For the login page to accept shoppers, customer accounts must be turned on in
-your Shopify admin (Settings → Customer accounts → choose the passwordless
-"Customer Accounts" option). That is a store setting, not code — I will spell out
-the exact steps in chat after this, and no site change depends on it.
-
-## Technical notes
-
-- `src/components/SiteHeader.tsx`: change the label breakpoint on the `/account`
-  link from `xl` to `md`; add an account row inside the mobile menu block.
-- `src/components/SiteFooter.tsx`: add the three account links to the existing
-  care column.
-- `src/routes/order-status.tsx`: add the sign-in line above the guest lookup.
-- `src/routes/account.tsx`: small copy addition only.
-
-No backend, auth, or Shopify data changes — the handoff URLs already exist in
-`src/lib/shopify.ts`.
+- The single Shopify signing key covers all webhooks in the store, so one secret is enough for all three topics.
+- The endpoint at `src/routes/api/public/shopify-order.ts` already verifies `X-Shopify-Hmac-Sha256` against `SHOPIFY_WEBHOOK_SECRET`, so no code changes are needed — only the secret value has to be swapped.
+- Emails only send once the sending domain (fleurmore.com) is verified; if that isn't done yet, we handle it right after this.
