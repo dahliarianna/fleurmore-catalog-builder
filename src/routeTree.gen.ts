@@ -30,6 +30,7 @@ import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as FlowersSlugRouteImport } from './routes/flowers.$slug'
 import { Route as CollectionsSavedRouteImport } from './routes/collections_.saved'
 import { Route as FlowersCategorySlugRouteImport } from './routes/flowers.category.$slug'
+import { Route as ApiPublicShopifyOrderRouteImport } from './routes/api/public/shopify-order'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -137,6 +138,11 @@ const FlowersCategorySlugRoute = FlowersCategorySlugRouteImport.update({
   path: '/category/$slug',
   getParentRoute: () => FlowersRoute,
 } as any)
+const ApiPublicShopifyOrderRoute = ApiPublicShopifyOrderRouteImport.update({
+  id: '/api/public/shopify-order',
+  path: '/api/public/shopify-order',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -165,6 +171,7 @@ export interface FileRoutesByFullPath {
   '/journal/$slug': typeof JournalSlugRoute
   '/flowers/': typeof FlowersIndexRoute
   '/journal/': typeof JournalIndexRoute
+  '/api/public/shopify-order': typeof ApiPublicShopifyOrderRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -187,6 +194,7 @@ export interface FileRoutesByTo {
   '/journal/$slug': typeof JournalSlugRoute
   '/flowers': typeof FlowersIndexRoute
   '/journal': typeof JournalIndexRoute
+  '/api/public/shopify-order': typeof ApiPublicShopifyOrderRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -212,6 +220,7 @@ export interface FileRoutesById {
   '/journal/$slug': typeof JournalSlugRoute
   '/flowers/': typeof FlowersIndexRoute
   '/journal/': typeof JournalIndexRoute
+  '/api/public/shopify-order': typeof ApiPublicShopifyOrderRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -238,6 +247,7 @@ export interface FileRouteTypes {
     | '/journal/$slug'
     | '/flowers/'
     | '/journal/'
+    | '/api/public/shopify-order'
     | '/flowers/category/$slug'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
@@ -260,6 +270,7 @@ export interface FileRouteTypes {
     | '/journal/$slug'
     | '/flowers'
     | '/journal'
+    | '/api/public/shopify-order'
     | '/flowers/category/$slug'
     | '/lovable/email/transactional/preview'
   id:
@@ -284,6 +295,7 @@ export interface FileRouteTypes {
     | '/journal/$slug'
     | '/flowers/'
     | '/journal/'
+    | '/api/public/shopify-order'
     | '/flowers/category/$slug'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
@@ -305,6 +317,7 @@ export interface RootRouteChildren {
   ShopByColorRoute: typeof ShopByColorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   CollectionsSavedRoute: typeof CollectionsSavedRoute
+  ApiPublicShopifyOrderRoute: typeof ApiPublicShopifyOrderRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -457,6 +470,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FlowersCategorySlugRouteImport
       parentRoute: typeof FlowersRoute
     }
+    '/api/public/shopify-order': {
+      id: '/api/public/shopify-order'
+      path: '/api/public/shopify-order'
+      fullPath: '/api/public/shopify-order'
+      preLoaderRoute: typeof ApiPublicShopifyOrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -512,18 +532,9 @@ const rootRouteChildren: RootRouteChildren = {
   ShopByColorRoute: ShopByColorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   CollectionsSavedRoute: CollectionsSavedRoute,
+  ApiPublicShopifyOrderRoute: ApiPublicShopifyOrderRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
