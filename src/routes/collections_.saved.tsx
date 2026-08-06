@@ -12,7 +12,7 @@ import { priceLow } from "@/components/shop-data";
 import type { MappedProduct } from "@/lib/shopify";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/collections/saved")({
+export const Route = createFileRoute("/collections_/saved")({
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData({
       queryKey: ["shopify-products"],
