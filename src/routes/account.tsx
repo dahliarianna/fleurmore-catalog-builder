@@ -99,9 +99,9 @@ function AccountPage() {
             />
             <Tile
               icon={Palette}
-              title="Your palette"
-              body="The collection you're piecing together — bouquets, boutonnieres and centerpieces filtered to your colours."
-              action={{ to: "/shop-by-color", label: "Build your palette" }}
+              title="Saved collections"
+              body="Group your saved florals into sets — ceremony, wedding party, reception — and see what each set costs to rent or keep."
+              action={{ to: "/collections/saved", label: "Open collections" }}
             />
             <Tile
               icon={ShoppingBag}

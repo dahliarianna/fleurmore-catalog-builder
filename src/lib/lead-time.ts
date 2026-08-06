@@ -193,3 +193,46 @@ export function validateEventDate(d: string | null | undefined): DateValidation 
 
 export const CANCELLATION_POLICY =
   "Free date changes up to 14 days before shipping. Cancel anytime before that for a full refund.";
+
+/** Full Changes & Cancellations policy — single source of truth. */
+export const CANCELLATION_POLICY_FULL: string[] = [
+  "Event dates can be changed at no charge up to 14 days before your scheduled ship date.",
+  "Orders may be canceled for a full refund up to 14 days before shipping.",
+  "Cancellations within 14 days of shipping are eligible for store credit only, since production and preparation are already underway.",
+  "Once an order has shipped, it cannot be canceled or refunded, but rental returns follow the standard return process outlined at checkout.",
+];
+
+export type TimelineDates = {
+  orderBy: Date | null;
+  productionStart: Date | null;
+  productionEnd: Date | null;
+  shipEarliest: Date | null;
+  shipLatest: Date | null;
+  returnBy: Date | null;
+};
+
+/** Estimated per-stage dates derived from a saved event date. */
+export function orderTimeline(eventDate: string | null | undefined): TimelineDates {
+  const ev = parseEventDate(eventDate);
+  if (!ev) {
+    return {
+      orderBy: null,
+      productionStart: null,
+      productionEnd: null,
+      shipEarliest: null,
+      shipLatest: null,
+      returnBy: null,
+    };
+  }
+  const t = ev.getTime();
+  const by = new Date(t - PREORDER_LEAD_DAYS * DAY);
+  const today = startOfToday();
+  return {
+    orderBy: by,
+    productionStart: new Date(Math.max(by.getTime(), today.getTime())),
+    productionEnd: new Date(t - 6 * DAY),
+    shipEarliest: new Date(t - 5 * DAY),
+    shipLatest: new Date(t - 2 * DAY),
+    returnBy: new Date(t + 3 * DAY),
+  };
+}

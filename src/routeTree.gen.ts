@@ -27,6 +27,7 @@ import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as FlowersIndexRouteImport } from './routes/flowers.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as FlowersSlugRouteImport } from './routes/flowers.$slug'
+import { Route as CollectionsSavedRouteImport } from './routes/collections_.saved'
 import { Route as FlowersCategorySlugRouteImport } from './routes/flowers.category.$slug'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -119,6 +120,11 @@ const FlowersSlugRoute = FlowersSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => FlowersRoute,
 } as any)
+const CollectionsSavedRoute = CollectionsSavedRouteImport.update({
+  id: '/collections_/saved',
+  path: '/collections/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FlowersCategorySlugRoute = FlowersCategorySlugRouteImport.update({
   id: '/category/$slug',
   path: '/category/$slug',
@@ -140,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/collections/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/flowers/': typeof FlowersIndexRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/collections/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/flowers': typeof FlowersIndexRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/collections_/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/flowers/': typeof FlowersIndexRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
+    | '/collections/saved'
     | '/flowers/$slug'
     | '/journal/$slug'
     | '/flowers/'
@@ -223,6 +233,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
+    | '/collections/saved'
     | '/flowers/$slug'
     | '/journal/$slug'
     | '/flowers'
@@ -244,6 +255,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
+    | '/collections_/saved'
     | '/flowers/$slug'
     | '/journal/$slug'
     | '/flowers/'
@@ -266,6 +278,7 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   ShopByColorRoute: typeof ShopByColorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  CollectionsSavedRoute: typeof CollectionsSavedRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -396,6 +409,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FlowersSlugRouteImport
       parentRoute: typeof FlowersRoute
     }
+    '/collections_/saved': {
+      id: '/collections_/saved'
+      path: '/collections/saved'
+      fullPath: '/collections/saved'
+      preLoaderRoute: typeof CollectionsSavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/flowers/category/$slug': {
       id: '/flowers/category/$slug'
       path: '/category/$slug'
@@ -449,17 +469,8 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   ShopByColorRoute: ShopByColorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  CollectionsSavedRoute: CollectionsSavedRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

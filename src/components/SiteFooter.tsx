@@ -84,6 +84,13 @@ export function SiteFooter() {
             </Link>
             <span className="mx-3 text-primary-foreground/40">·</span>
             <Link
+              to="/collections/saved"
+              className="inline-flex items-center gap-2 text-primary-foreground/80 underline underline-offset-4 hover:text-primary-foreground"
+            >
+              Saved collections
+            </Link>
+            <span className="mx-3 text-primary-foreground/40">·</span>
+            <Link
               to="/account"
               className="inline-flex items-center gap-2 text-primary-foreground/80 underline underline-offset-4 hover:text-primary-foreground"
             >

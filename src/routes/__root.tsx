@@ -15,6 +15,7 @@ import { CartDrawer } from "@/components/cart";
 import { Toaster } from "@/components/ui/sonner";
 import { useCartSync } from "@/hooks/useCartSync";
 import { FavoritesProvider } from "@/components/favorites";
+import { CollectionsProvider } from "@/components/collections-store";
 import { EventDateProvider } from "@/components/event-date";
 
 function NotFoundComponent() {
@@ -160,12 +161,14 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <FavoritesProvider>
+        <CollectionsProvider>
         <EventDateProvider>
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
           <CartDrawer />
           <Toaster position="top-center" />
         </EventDateProvider>
+        </CollectionsProvider>
       </FavoritesProvider>
     </QueryClientProvider>
   );
