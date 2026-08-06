@@ -51,7 +51,7 @@ export const Route = createFileRoute("/how-it-works")({
 });
 
 const steps = [
-  ["Browse & reserve", "Lock in your date up to 18 months out - no commitment beyond a small refundable deposit."],
+  ["Browse & reserve", "Lock in your date up to 18 months out - the rental fee is charged in full at checkout plus a 25% refundable damage deposit."],
   ["Personalize your palette", "Swap stems, add bouts, upgrade centerpieces."],
   ["Final review", "Your designer confirms every detail 6 weeks before the event."],
   ["Delivered to your door", "Arrives ahead of event, styled and stem-perfect, in reusable Fleurmore crates."],
@@ -60,7 +60,7 @@ const steps = [
 ];
 
 const timeline = [
-  ["12–18 months out", "Reserve your date. Pay a $200 deposit to hold your palette."],
+  ["12–18 months out", "Reserve your date. Your rental fee is charged in full, plus a 25% refundable damage deposit."],
   ["6–12 months out", "Explore lookbooks and start pinning your bouquet."],
   ["3–6 months out", "Book a virtual design call with a Fleurmore stylist."],
   ["60 days out", "Finalize all pieces. Final invoice sent."],
@@ -89,7 +89,7 @@ const shipping = [
   ["Unpack & stage", "Unpack on arrival, fluff the foliage, and keep everything cool and out of direct sun. Every crate ships with a stylist repair kit and 10% extra stems."],
   ["Return window", "Rentals go back in the same crate with the prepaid label included in your box. Drop off by the Tuesday after your wedding — five days after the event."],
   ["Damaged or missing stems", "Normal wedding wear is expected and never charged. Report anything broken on arrival within 24 hours via the hotline number in your crate and we ship a replacement overnight where possible."],
-  ["Deposit release", "Your refundable deposit is released within 5 business days of the crate scanning back into the studio."],
+  ["Deposit release", "Rentals are charged in full at checkout plus a 25% refundable damage deposit. The deposit is refunded within 5 business days of the crate scanning back into the studio in good condition."],
   ["Where we ship", "The United States and Canada today. Purchased pieces ship to the same regions. The UK launches in early 2027 — join the waitlist from the contact page."],
 ];
 
