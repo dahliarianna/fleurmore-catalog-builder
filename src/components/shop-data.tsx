@@ -68,6 +68,21 @@ export function priceLow(p: string): number {
   return m ? parseFloat(m[1]) : 0;
 }
 
+export function StockBadge({ shipsInstantly, className = "" }: { shipsInstantly: boolean; className?: string }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] tracking-[0.14em] uppercase backdrop-blur ${
+        shipsInstantly
+          ? "bg-bordeaux/90 text-primary-foreground"
+          : "bg-ivory/90 text-foreground/70 ring-1 ring-border"
+      } ${className}`}
+    >
+      <span className={`w-1.5 h-1.5 rounded-full ${shipsInstantly ? "bg-primary-foreground" : "bg-bordeaux/60"}`} />
+      {shipsInstantly ? "Ships instantly" : "Reserve · 8-10 wks"}
+    </span>
+  );
+}
+
 export function ProductCard({ p }: { p: MappedProduct }) {
   const { isFav, toggle } = useFavorites();
   const addItem = useCartStore((s) => s.addItem);
@@ -91,6 +106,7 @@ export function ProductCard({ p }: { p: MappedProduct }) {
           <span className="pointer-events-none absolute bottom-0 left-0 w-4 h-4 border-b border-l border-bordeaux/50" />
           <span className="pointer-events-none absolute bottom-0 right-0 w-4 h-4 border-b border-r border-bordeaux/50" />
           <span className="absolute top-4 left-4 bg-background/90 backdrop-blur px-2.5 py-1 text-[10px] tracking-widest uppercase">{p.tag}</span>
+          <StockBadge shipsInstantly={p.shipsInstantly} className="absolute bottom-3 left-3" />
         </div>
         <div className="flex items-start justify-between gap-4">
           <h3 className="serif text-lg leading-snug">{p.name}</h3>
@@ -110,7 +126,7 @@ export function ProductCard({ p }: { p: MappedProduct }) {
             aria-label={`Rent ${p.name}`}
             className="group/btn inline-flex items-center justify-center gap-1.5 rounded-full border border-primary/60 bg-background px-3 py-2 text-[11px] uppercase tracking-widest shadow-sm hover:bg-primary hover:text-primary-foreground hover:shadow-md active:scale-[0.97] transition-all duration-300"
           >
-            <ShoppingBag className="w-3 h-3 transition-transform group-hover/btn:-translate-y-0.5" /> Rent
+            <ShoppingBag className="w-3 h-3 transition-transform group-hover/btn:-translate-y-0.5" /> {p.shipsInstantly ? "Rent" : "Rent"}
           </button>
           <button
             type="button"
@@ -121,7 +137,7 @@ export function ProductCard({ p }: { p: MappedProduct }) {
             aria-label={`Buy ${p.name} now`}
             className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-3 py-2 text-[11px] uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.97] transition-all duration-300"
           >
-            Buy Now
+            {p.shipsInstantly ? "Buy Now" : "Reserve"}
           </button>
         </div>
       </Link>
