@@ -219,9 +219,12 @@ export const useCartStore = create<CartStore>()(
       items: [],
       cartId: null,
       checkoutUrl: null,
+      depositLineId: null,
+      depositQty: 0,
       isLoading: false,
       isSyncing: false,
       open: false,
+
 
       addItem: async (item) => {
         const { items, cartId, clearCart } = get();
