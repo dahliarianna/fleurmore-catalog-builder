@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ChevronDown, Truck, Recycle, Sparkles, CalendarDays, ArrowRight, PackageCheck, Clock, ShieldCheck, Gift } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { CANCELLATION_POLICY } from "@/lib/lead-time";
 import { PageHeader } from "@/components/shop-data";
 
 const TABS = ["rent", "buy", "shipping", "faq"] as const;
@@ -240,6 +241,10 @@ function HowItWorks() {
                 <p className="text-muted-foreground leading-relaxed">{d}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-10 rounded-2xl border border-border bg-ivory/60 p-6">
+            <h3 className="serif text-2xl mb-2">Changes &amp; cancellations</h3>
+            <p className="text-muted-foreground leading-relaxed">{CANCELLATION_POLICY}</p>
           </div>
         </section>
       )}
