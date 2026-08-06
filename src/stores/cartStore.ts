@@ -438,7 +438,6 @@ export const useCartStore = create<CartStore>()(
         depositQty: state.depositQty,
       }),
     },
-
-    },
   ),
 );
+
