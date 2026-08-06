@@ -15,8 +15,13 @@ You're right — Shopify never asks you to enter a secret when creating a webhoo
 
 ## Then we verify
 
-- From Shopify's webhook list, use **Send test notification** on the Order creation webhook.
-- I check the endpoint logs: a `401 Invalid signature` means the secret still doesn't match; a `200` means it's wired up and branded emails will fire on real orders.
+Shopify's "Send test notification" doesn't show you the result anywhere — the `userErrors: []` response you saw only means Shopify accepted the request and fired it. There's no delivery log in Shopify Admin, and right now our endpoint silently rejects bad signatures, so nothing shows up on our side either. I checked the server logs for the last hour and there are no entries for the endpoint at all.
+
+So the plan adds one small code change to make verification visible:
+
+- Log every incoming webhook hit in `src/routes/api/public/shopify-order.ts`: topic, order reference, and whether the signature passed or failed (never the secret itself).
+- After the secret is updated, you press **Send test notification** again and I read the server logs: a signature-failure line means the secret still doesn't match; an accepted line means it's wired up and branded emails will fire on real orders.
+
 
 ## Notes
 
