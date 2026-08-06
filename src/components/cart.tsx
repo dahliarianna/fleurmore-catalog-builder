@@ -2,12 +2,19 @@ import { useEffect } from "react";
 import { X, Minus, Plus, Trash2, ExternalLink, Loader2, ShoppingBag } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
+import { depositFor, depositLine } from "@/lib/deposit";
+
 
 export function CartDrawer() {
   const { items, open, setOpen, isLoading, isSyncing, updateQuantity, removeItem, getCheckoutUrl, syncCart } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = items.reduce((sum, item) => sum + priceLow(item.price) * item.qty, 0);
+  const rentalSubtotal = items
+    .filter((item) => item.mode === "rent")
+    .reduce((sum, item) => sum + priceLow(item.price) * item.qty, 0);
+  const deposit = depositFor(rentalSubtotal);
   const currencyLabel = items[0]?.price?.match(/^\$/)?.[0] ?? "$";
+
 
   useEffect(() => {
     if (open) syncCart();
