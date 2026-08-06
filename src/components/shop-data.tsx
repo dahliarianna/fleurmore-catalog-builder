@@ -123,34 +123,8 @@ export function ProductCard({ p }: { p: MappedProduct }) {
           <span className="pointer-events-none absolute bottom-0 left-0 w-4 h-4 border-b border-l border-bordeaux/50" />
           <span className="pointer-events-none absolute bottom-0 right-0 w-4 h-4 border-b border-r border-bordeaux/50" />
 
-          {/* Actions: bottom row on touch, right-hand column on hover for pointer devices */}
-          <div
-            className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 p-3
-              bg-gradient-to-t from-foreground/25 to-transparent
-              md:inset-x-auto md:inset-y-0 md:right-3 md:bottom-auto md:flex-col md:justify-center md:gap-2.5 md:p-0 md:bg-none
-              md:opacity-0 md:translate-x-2 md:transition-all md:duration-300 md:ease-out
-              md:group-hover:opacity-100 md:group-hover:translate-x-0 md:focus-within:opacity-100 md:focus-within:translate-x-0"
-          >
-            {actions.map(({ key, icon: Icon, label, run, active }) => (
-              <button
-                key={key}
-                type="button"
-                onClick={(e) => { stop(e); run(); }}
-                aria-label={label}
-                aria-pressed={key === "fav" ? active : undefined}
-                title={label}
-                className={`grid h-10 w-10 shrink-0 place-items-center rounded-full shadow-md ring-1 backdrop-blur
-                  transition-all duration-300 hover:scale-105 active:scale-95
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bordeaux
-                  ${active
-                    ? "bg-bordeaux text-primary-foreground ring-bordeaux"
-                    : "bg-background/95 text-foreground ring-border hover:bg-bordeaux hover:text-primary-foreground hover:ring-bordeaux"}`}
-              >
-                <Icon className={`h-[18px] w-[18px] ${active ? "fill-current" : ""}`} strokeWidth={1.5} />
-              </button>
-            ))}
-          </div>
         </div>
+
 
         <div className="mt-1 flex-1">
           <h3 className="serif text-lg leading-snug line-clamp-2 min-h-[2.75rem]">{p.name}</h3>
@@ -160,7 +134,35 @@ export function ProductCard({ p }: { p: MappedProduct }) {
           </p>
         </div>
       </Link>
+
+      {/* Corner actions live outside the Link so a tap can never navigate by accident */}
+      <div
+        className="absolute top-2.5 right-2.5 z-20 flex flex-col items-center gap-1.5
+          transition-all duration-300 ease-out
+          md:opacity-0 md:translate-x-1.5 md:group-hover:opacity-100 md:group-hover:translate-x-0 md:focus-within:opacity-100 md:focus-within:translate-x-0"
+      >
+        {actions.map(({ key, icon: Icon, label, run, active }) => (
+          <button
+            key={key}
+            type="button"
+            onClick={(e) => { stop(e); run(); }}
+            aria-label={label}
+            aria-pressed={key === "fav" ? active : undefined}
+            title={label}
+            className={`grid h-8 w-8 shrink-0 touch-manipulation select-none place-items-center rounded-full shadow-sm ring-1 backdrop-blur
+              transition-all duration-200 hover:scale-105 active:scale-90
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bordeaux
+              ${active
+                ? "bg-bordeaux text-primary-foreground ring-bordeaux"
+                : "bg-background/95 text-foreground ring-border hover:bg-bordeaux hover:text-primary-foreground hover:ring-bordeaux"}`}
+          >
+            <Icon className={`h-[15px] w-[15px] ${active ? "fill-current" : ""}`} strokeWidth={1.5} />
+          </button>
+        ))}
+      </div>
+
       {sheet && <ProductActionSheet p={p} variant={sheet} onClose={() => setSheet(null)} />}
+
     </div>
   );
 }
