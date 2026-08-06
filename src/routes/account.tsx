@@ -7,6 +7,10 @@ import { useFavorites } from "@/components/favorites";
 import { useCartStore } from "@/stores/cartStore";
 import { useEventDate } from "@/components/event-date";
 import { SHOPIFY_LOGIN_URL, SHOPIFY_ORDERS_URL } from "@/lib/shopify";
+import { DepositStatus } from "@/components/deposit-status";
+import { rentalSubtotalOf } from "@/stores/cartStore";
+import { depositFor } from "@/lib/deposit";
+import { orderTimeline } from "@/lib/lead-time";
 
 export const Route = createFileRoute("/account")({
   head: () => ({
@@ -32,7 +36,9 @@ export const Route = createFileRoute("/account")({
 function AccountPage() {
   const { favs } = useFavorites();
   const { items } = useCartStore();
-  const { label: eventLabel, setOpen } = useEventDate();
+  const { date: eventDate, label: eventLabel, setOpen } = useEventDate();
+  const timeline = orderTimeline(eventDate);
+  const depositAmount = depositFor(rentalSubtotalOf(items));
   const cartCount = items.reduce((s, i) => s + i.qty, 0);
 
   return (
@@ -139,6 +145,20 @@ function AccountPage() {
                 Order status
               </Link>
             </div>
+          </div>
+
+          <DepositStatus
+            amount={depositAmount}
+            returnBy={timeline.returnBy}
+            className="mt-4"
+          />
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link
+              to="/receipt"
+              className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] hover:border-bordeaux hover:text-bordeaux transition-colors"
+            >
+              Printable receipt
+            </Link>
           </div>
         </section>
       </main>
