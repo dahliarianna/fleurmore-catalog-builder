@@ -203,7 +203,9 @@ function ProductPage() {
             </div>
             <span>4.9 (218 reviews)</span>
           </div>
-          <p className="text-2xl serif text-muted-foreground mt-5">{product.price}</p>
+          <p className="text-2xl serif text-muted-foreground mt-5">
+            {formatPriceRange(product.price, product.buyPrice)}
+          </p>
 
           {product.blurb && <p className="mt-6 text-base leading-relaxed">{product.blurb}</p>}
 
