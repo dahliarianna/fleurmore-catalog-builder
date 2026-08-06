@@ -104,8 +104,13 @@ export function ProductCard({ p }: { p: MappedProduct }) {
   const [sheet, setSheet] = useState<null | "cart" | "quick">(null);
   const fav = isFav(p.slug);
   const stop = (e: React.MouseEvent) => { e.preventDefault(); e.stopPropagation(); };
-  const iconClass =
-    "w-11 h-11 grid place-items-center rounded-full bg-background/95 backdrop-blur shadow-md ring-1 ring-border transition-all duration-300 hover:bg-bordeaux hover:text-primary-foreground hover:ring-bordeaux active:scale-95";
+
+  const actions = [
+    { key: "cart", icon: ShoppingCart, label: `Add ${p.name} to cart`, run: () => setSheet("cart"), active: false },
+    { key: "fav", icon: Heart, label: fav ? "Remove from favorites" : "Add to favorites", run: () => toggle(p.slug), active: fav },
+    { key: "quick", icon: Eye, label: `Quick look at ${p.name}`, run: () => setSheet("quick"), active: false },
+  ] as const;
+
   return (
     <div className="group relative flex h-full flex-col">
       <Link to="/flowers/$slug" params={{ slug: p.slug }} className="flex h-full flex-1 flex-col" preload="intent">
@@ -118,33 +123,35 @@ export function ProductCard({ p }: { p: MappedProduct }) {
           <span className="pointer-events-none absolute bottom-0 left-0 w-4 h-4 border-b border-l border-bordeaux/50" />
           <span className="pointer-events-none absolute bottom-0 right-0 w-4 h-4 border-b border-r border-bordeaux/50" />
 
-          <div className="absolute inset-y-0 right-3 flex flex-col items-center justify-center gap-2.5 opacity-100 translate-x-0 transition-all duration-300 md:opacity-0 md:translate-x-2 md:group-hover:opacity-100 md:group-hover:translate-x-0">
-            <button
-              type="button"
-              onClick={(e) => { stop(e); setSheet("cart"); }}
-              aria-label={`Add ${p.name} to cart`}
-              className={iconClass}
-            >
-              <ShoppingCart className="w-4 h-4" strokeWidth={1.5} />
-            </button>
-            <button
-              type="button"
-              onClick={(e) => { stop(e); toggle(p.slug); }}
-              aria-label={fav ? "Remove from favorites" : "Add to favorites"}
-              className={iconClass}
-            >
-              <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : ""}`} strokeWidth={1.5} />
-            </button>
-            <button
-              type="button"
-              onClick={(e) => { stop(e); setSheet("quick"); }}
-              aria-label={`Quick look at ${p.name}`}
-              className={iconClass}
-            >
-              <Eye className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+          {/* Actions: bottom row on touch, right-hand column on hover for pointer devices */}
+          <div
+            className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 p-3
+              bg-gradient-to-t from-foreground/25 to-transparent
+              md:inset-x-auto md:inset-y-0 md:right-3 md:bottom-auto md:flex-col md:justify-center md:gap-2.5 md:p-0 md:bg-none
+              md:opacity-0 md:translate-x-2 md:transition-all md:duration-300 md:ease-out
+              md:group-hover:opacity-100 md:group-hover:translate-x-0 md:focus-within:opacity-100 md:focus-within:translate-x-0"
+          >
+            {actions.map(({ key, icon: Icon, label, run, active }) => (
+              <button
+                key={key}
+                type="button"
+                onClick={(e) => { stop(e); run(); }}
+                aria-label={label}
+                aria-pressed={key === "fav" ? active : undefined}
+                title={label}
+                className={`grid h-10 w-10 shrink-0 place-items-center rounded-full shadow-md ring-1 backdrop-blur
+                  transition-all duration-300 hover:scale-105 active:scale-95
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bordeaux
+                  ${active
+                    ? "bg-bordeaux text-primary-foreground ring-bordeaux"
+                    : "bg-background/95 text-foreground ring-border hover:bg-bordeaux hover:text-primary-foreground hover:ring-bordeaux"}`}
+              >
+                <Icon className={`h-[18px] w-[18px] ${active ? "fill-current" : ""}`} strokeWidth={1.5} />
+              </button>
+            ))}
           </div>
         </div>
+
         <div className="mt-1 flex-1">
           <h3 className="serif text-lg leading-snug line-clamp-2 min-h-[2.75rem]">{p.name}</h3>
           <p className="mt-1 text-sm text-muted-foreground">{formatPriceRange(p.price, p.buyPrice)}</p>
