@@ -1,0 +1,1 @@
+DELETE FROM public.email_subscribers WHERE email = 'test-popup@example.com';
