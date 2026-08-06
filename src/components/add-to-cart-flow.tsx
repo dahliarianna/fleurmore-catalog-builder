@@ -15,13 +15,12 @@ type Mode = "rent" | "buy";
  */
 export function ProductActionSheet({
   p,
-  variant = "cart",
   onClose,
 }: {
   p: MappedProduct;
-  variant?: "cart" | "quick";
   onClose: () => void;
 }) {
+
   const { date, setDate } = useEventDate();
   const addItem = useCartStore((s) => s.addItem);
   const setCartOpen = useCartStore((s) => s.setOpen);
