@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShopByColorRouteImport } from './routes/shop-by-color'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as FlowersRouteImport } from './routes/flowers'
@@ -40,6 +41,11 @@ const ShopByColorRoute = ShopByColorRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderStatusRoute = OrderStatusRouteImport.update({
+  id: '/order-status',
+  path: '/order-status',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalRoute = JournalRouteImport.update({
@@ -123,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/flowers': typeof FlowersRouteWithChildren
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRouteWithChildren
+  '/order-status': typeof OrderStatusRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/favorites': typeof FavoritesRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/order-status': typeof OrderStatusRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -160,6 +168,7 @@ export interface FileRoutesById {
   '/flowers': typeof FlowersRouteWithChildren
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRouteWithChildren
+  '/order-status': typeof OrderStatusRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -181,6 +190,7 @@ export interface FileRouteTypes {
     | '/flowers'
     | '/how-it-works'
     | '/journal'
+    | '/order-status'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
@@ -198,6 +208,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/favorites'
     | '/how-it-works'
+    | '/order-status'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '/flowers'
     | '/how-it-works'
     | '/journal'
+    | '/order-status'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
@@ -237,6 +249,7 @@ export interface RootRouteChildren {
   FlowersRoute: typeof FlowersRouteWithChildren
   HowItWorksRoute: typeof HowItWorksRoute
   JournalRoute: typeof JournalRouteWithChildren
+  OrderStatusRoute: typeof OrderStatusRoute
   SearchRoute: typeof SearchRoute
   ShopByColorRoute: typeof ShopByColorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -263,6 +276,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-status': {
+      id: '/order-status'
+      path: '/order-status'
+      fullPath: '/order-status'
+      preLoaderRoute: typeof OrderStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal': {
@@ -404,6 +424,7 @@ const rootRouteChildren: RootRouteChildren = {
   FlowersRoute: FlowersRouteWithChildren,
   HowItWorksRoute: HowItWorksRoute,
   JournalRoute: JournalRouteWithChildren,
+  OrderStatusRoute: OrderStatusRoute,
   SearchRoute: SearchRoute,
   ShopByColorRoute: ShopByColorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
@@ -411,13 +432,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

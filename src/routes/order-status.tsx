@@ -69,7 +69,7 @@ function OrderStatusPage() {
         <PageHeader
           eyebrow="Order Status"
           title="Where are my flowers?"
-          copy="Every Fleurmore order moves through four checkpoints, and you get an email at each one. You can also open your order any time in your Fleurmore account."
+          sub="Every Fleurmore order moves through four checkpoints, and you get an email at each one. You can also open your order any time in your Fleurmore account."
         />
 
         <section className="max-w-[1100px] mx-auto px-6 pb-4">
