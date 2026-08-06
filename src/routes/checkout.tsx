@@ -5,7 +5,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
 import { useEventDate } from "@/components/event-date";
-import { validateEventDate, PREORDER_WINDOW, CANCELLATION_POLICY } from "@/lib/lead-time";
+import { validateEventDate, PREORDER_WINDOW } from "@/lib/lead-time";
+import { PolicyDisclosure } from "@/components/policy";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -78,7 +79,7 @@ function CheckoutPage() {
             <p className={`mt-3 text-[13px] leading-relaxed ${dateCheck.instantOnly ? "text-bordeaux" : "text-muted-foreground"}`}>
               {dateCheck.note ?? `Made-to-order pieces take ${PREORDER_WINDOW} in the studio plus shipping. Add your event date to see your order-by deadline.`}
             </p>
-            <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">{CANCELLATION_POLICY}</p>
+            <PolicyDisclosure className="mt-3" />
           </div>
 
           <div className="grid lg:grid-cols-[1fr_420px] gap-12">

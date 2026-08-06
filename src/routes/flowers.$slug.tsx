@@ -8,7 +8,9 @@ import { ProductCard, priceLow, StockBadge } from "@/components/shop-data";
 import { useCartStore } from "@/stores/cartStore";
 import { useFavorites } from "@/components/favorites";
 import { EventDatePicker, useEventDate } from "@/components/event-date";
-import { ctaCopy, ctaTooltip, CANCELLATION_POLICY } from "@/lib/lead-time";
+import { ctaCopy, ctaTooltip, CANCELLATION_POLICY_FULL } from "@/lib/lead-time";
+import { PolicyDisclosure, PolicyList } from "@/components/policy";
+import { AddToCollectionMenu } from "@/components/collections-store";
 import { ProductGallery } from "@/components/product-gallery";
 import { getProductByHandle, getAllProducts } from "@/lib/products.functions";
 import type { MappedProduct } from "@/lib/shopify";
@@ -273,9 +275,7 @@ function ProductPage() {
 
             <EventDatePicker />
 
-            <p className="text-[12px] leading-relaxed text-muted-foreground border-l-2 border-bordeaux/40 pl-3">
-              {CANCELLATION_POLICY}
-            </p>
+            <PolicyDisclosure />
 
             <button
               onClick={() => toggle(product.slug)}
@@ -349,8 +349,14 @@ function ProductPage() {
                     Your order arrives via carbon-neutral express two days before your event date, with tracking sent the moment it
                     leaves our studio. Returns are just as simple: seal the same box, attach the prepaid label included inside, and
                     drop it at any carrier location within three days of the wedding. Nothing to print, no trips to a florist.
-                    {" "}{CANCELLATION_POLICY}
                   </p>
+                ),
+              },
+              {
+                id: "policy" as const,
+                label: "Changes & Cancellations",
+                body: (
+                  <PolicyList />
                 ),
               },
             ]).map((s) => {
