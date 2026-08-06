@@ -4,10 +4,11 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Minus, Plus, ShoppingBag, Heart, Truck, RotateCcw, Flower2, Star, ArrowLeft, ChevronDown } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ProductCard, priceLow } from "@/components/shop-data";
+import { ProductCard, priceLow, StockBadge } from "@/components/shop-data";
 import { useCartStore } from "@/stores/cartStore";
 import { useFavorites } from "@/components/favorites";
-import { EventDatePicker } from "@/components/event-date";
+import { EventDatePicker, useEventDate } from "@/components/event-date";
+import { ctaCopy, CANCELLATION_POLICY } from "@/lib/lead-time";
 import { ProductGallery } from "@/components/product-gallery";
 import { getProductByHandle, getAllProducts } from "@/lib/products.functions";
 import type { MappedProduct } from "@/lib/shopify";
@@ -120,6 +121,8 @@ function ProductPage() {
   const [qty, setQty] = useState(1);
 
   const addItem = useCartStore((s) => s.addItem);
+  const { date: eventDate } = useEventDate();
+  const cta = ctaCopy({ shipsInstantly: product.shipsInstantly, eventDate });
   const { isFav, toggle } = useFavorites();
   const [openSection, setOpenSection] = useState<"details" | "care" | "shipping" | null>("details");
   const fav = isFav(product.slug);
@@ -185,7 +188,10 @@ function ProductPage() {
 
 
         <div className="lg:pt-4">
-          <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">{product.cat}</span>
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">{product.cat}</span>
+            <StockBadge shipsInstantly={product.shipsInstantly} />
+          </div>
           <h1 className="serif text-4xl lg:text-5xl mt-3">{product.name}</h1>
           <div className="flex items-center gap-3 mt-3 text-sm text-muted-foreground">
             <div className="flex gap-0.5">
@@ -232,20 +238,42 @@ function ProductPage() {
                 onClick={() => addItem({ variantId: product.rentVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] })}
                 className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full border border-primary/60 bg-background px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:bg-primary hover:text-primary-foreground hover:shadow-md active:scale-[0.98] transition-all duration-300"
               >
-                <span className="inline-flex items-center gap-2"><ShoppingBag className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" /> Rent this piece</span>
+                <span className="inline-flex items-center gap-2"><ShoppingBag className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" /> {cta.rentLabel}</span>
                 <span className="text-[10px] tracking-wider opacity-70 normal-case">{product.price} rental</span>
               </button>
               <button
                 onClick={() => addItem({ variantId: product.buyVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] })}
                 className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300"
               >
-                <span>Buy now</span>
+                <span>{cta.buyLabel}</span>
                 <span className="text-[10px] tracking-wider opacity-80 normal-case">{product.buyPrice} to keep</span>
               </button>
             </div>
 
 
+            <div className="space-y-1.5">
+              <p className="text-[13px] leading-relaxed text-muted-foreground">
+                {cta.line}
+                {cta.tooSoon && (
+                  <>
+                    {" "}
+                    <Link to="/contact" className="text-bordeaux underline underline-offset-2">
+                      Ask us about rush production
+                    </Link>
+                    .
+                  </>
+                )}
+              </p>
+              {cta.urgency && (
+                <p className="text-[11px] tracking-[0.14em] uppercase text-bordeaux">{cta.urgency}</p>
+              )}
+            </div>
+
             <EventDatePicker />
+
+            <p className="text-[12px] leading-relaxed text-muted-foreground border-l-2 border-bordeaux/40 pl-3">
+              {CANCELLATION_POLICY}
+            </p>
 
             <button
               onClick={() => toggle(product.slug)}
@@ -319,6 +347,7 @@ function ProductPage() {
                     Your order arrives via carbon-neutral express two days before your event date, with tracking sent the moment it
                     leaves our studio. Returns are just as simple: seal the same box, attach the prepaid label included inside, and
                     drop it at any carrier location within three days of the wedding. Nothing to print, no trips to a florist.
+                    {" "}{CANCELLATION_POLICY}
                   </p>
                 ),
               },
@@ -359,19 +388,19 @@ function ProductPage() {
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="serif text-sm truncate">{product.name}</p>
-            <p className="text-[11px] text-muted-foreground">{product.price} rental · {product.buyPrice} to keep</p>
+            <p className="text-[11px] text-muted-foreground truncate">{cta.urgency ?? cta.line}</p>
           </div>
           <button
             onClick={() => addItem({ variantId: product.rentVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] })}
             className="inline-flex items-center gap-1.5 rounded-full border border-primary/60 px-4 py-2.5 text-[11px] uppercase tracking-widest active:scale-[0.97] transition-transform"
           >
-            <ShoppingBag className="w-3.5 h-3.5" /> Rent
+            <ShoppingBag className="w-3.5 h-3.5" /> {cta.rentShort}
           </button>
           <button
             onClick={() => addItem({ variantId: product.buyVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] })}
             className="rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-4 py-2.5 text-[11px] uppercase tracking-widest shadow-sm active:scale-[0.97] transition-transform"
           >
-            Buy Now
+            {cta.buyShort}
           </button>
         </div>
       </div>

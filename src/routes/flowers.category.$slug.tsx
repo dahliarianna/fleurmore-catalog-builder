@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ProductCard, subcatMeta, categoryGroups, PageHeader } from "@/components/shop-data";
 import { ColorFilter } from "@/components/ColorFilter";
+import { Zap } from "lucide-react";
 import { countByFamily, matchesColors } from "@/lib/colors";
 import { getAllProducts } from "@/lib/products.functions";
 
@@ -111,10 +112,11 @@ function CategoryPage() {
   });
   const inCategory = allProducts.filter((p) => p.sub === slug);
   const [colors, setColors] = useState<string[]>([]);
+  const [instantOnly, setInstantOnly] = useState(false);
   const toggleColor = (key: string) =>
     setColors((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
   const counts = countByFamily(inCategory);
-  const items = inCategory.filter((p) => matchesColors(p, colors));
+  const items = inCategory.filter((p) => matchesColors(p, colors) && (!instantOnly || p.shipsInstantly));
   const siblings = categoryGroups.find((g) => g.title === meta.group)?.items ?? [];
 
   return (
@@ -132,8 +134,20 @@ function CategoryPage() {
           <span className="text-foreground">{meta.label}</span>
         </div>
 
-        <div className="mb-6">
+        <div className="mb-6 flex flex-wrap items-center gap-3">
           <ColorFilter selected={colors} onToggle={toggleColor} counts={counts} />
+          <button
+            type="button"
+            onClick={() => setInstantOnly((v) => !v)}
+            aria-pressed={instantOnly}
+            className={`h-10 inline-flex items-center gap-2 rounded-full border px-4 text-[11px] tracking-[0.14em] uppercase transition-colors ${
+              instantOnly
+                ? "border-bordeaux bg-bordeaux text-primary-foreground"
+                : "border-border text-muted-foreground hover:border-bordeaux hover:text-bordeaux"
+            }`}
+          >
+            <Zap className="w-3.5 h-3.5" strokeWidth={1.75} /> Ships instantly
+          </button>
         </div>
 
         <div className="flex flex-wrap gap-1 border-b border-border mb-10">

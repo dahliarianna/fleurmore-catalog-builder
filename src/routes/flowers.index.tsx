@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Search as SearchIcon, ChevronDown, Check } from "lucide-react";
+import { Search as SearchIcon, ChevronDown, Check, Zap } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { filterTabs, ProductCard, PageHeader, categoryGroups, priceLow } from "@/components/shop-data";
@@ -126,6 +126,7 @@ function FlowersIndex() {
   const [priceIdx, setPriceIdx] = useState(0);
   const [sort, setSort] = useState<Sort>("featured");
   const [colors, setColors] = useState<string[]>(color && colorFamilyByKey[color] ? [color] : []);
+  const [instantOnly, setInstantOnly] = useState(false);
 
   const { data: products } = useSuspenseQuery({
     queryKey: ["shopify-products"],
@@ -142,6 +143,7 @@ function FlowersIndex() {
     const bucket = PRICE_BUCKETS[priceIdx];
     let list = products.filter((p) => {
       if (filter !== "All" && p.cat !== filter) return false;
+      if (instantOnly && !p.shipsInstantly) return false;
       if (!matchesColors(p, colors)) return false;
       const low = priceLow(p.price);
       if (low < bucket.min || low > bucket.max) return false;
@@ -152,7 +154,7 @@ function FlowersIndex() {
     else if (sort === "high") list = [...list].sort((a, b) => priceLow(b.price) - priceLow(a.price));
     else if (sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [products, filter, q, priceIdx, sort, colors]);
+  }, [products, filter, q, priceIdx, sort, colors, instantOnly]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -195,6 +197,18 @@ function FlowersIndex() {
             />
           </div>
           <ColorFilter selected={colors} onToggle={toggleColor} counts={counts} />
+          <button
+            type="button"
+            onClick={() => setInstantOnly((v) => !v)}
+            aria-pressed={instantOnly}
+            className={`h-10 inline-flex items-center gap-2 rounded-full border px-4 text-[11px] tracking-[0.14em] uppercase transition-colors ${
+              instantOnly
+                ? "border-bordeaux bg-bordeaux text-primary-foreground"
+                : "border-border text-muted-foreground hover:border-bordeaux hover:text-bordeaux"
+            }`}
+          >
+            <Zap className="w-3.5 h-3.5" strokeWidth={1.75} /> Ships instantly
+          </button>
           <DropdownFilter
             label="Price"
             value={priceIdx}

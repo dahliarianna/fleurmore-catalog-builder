@@ -54,6 +54,7 @@ export interface MappedProduct {
   rentVariantId: string;
   buyVariantId: string;
   available: boolean;
+  shipsInstantly: boolean;
 }
 
 // ---- Storefront API request helper ----
@@ -224,11 +225,14 @@ function parseDescription(html: string): { blurb: string; details: string[] } {
   return { blurb, details };
 }
 
+export const SHIPS_INSTANTLY_TAG = "ships-instantly";
+
 function extractMeta(tags: string[], productType: string): { sub: string; tag: string; cat: string } {
   let sub = "";
   let tag = "";
   for (const t of tags.map((t) => t.trim())) {
     if (SUBCAT_SLUGS.has(t)) sub = t;
+    else if (t === SHIPS_INSTANTLY_TAG) continue;
     else if (!CATEGORY_NAMES.has(t)) tag = t;
   }
   // Fallback: if no sub found but productType matches a category, try to infer
@@ -277,5 +281,6 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
     rentVariantId: rentVariant?.id ?? "",
     buyVariantId: buyVariant?.id ?? "",
     available: (rentVariant?.availableForSale ?? true) && (buyVariant?.availableForSale ?? true),
+    shipsInstantly: (node.tags || []).some((t) => t.trim().toLowerCase() === SHIPS_INSTANTLY_TAG),
   };
 }

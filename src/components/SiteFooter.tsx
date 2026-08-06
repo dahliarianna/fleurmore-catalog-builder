@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { SHOPIFY_STORE_PERMANENT_DOMAIN } from "@/lib/shopify";
 import { MessageCircle } from "lucide-react";
 
 // Inline brand SVGs — Lucide doesn't ship official Facebook/TikTok icons
@@ -74,6 +75,16 @@ export function SiteFooter() {
               <IconTikTok className="w-5 h-5" />
             </a>
             <a href="#" className="flex items-center gap-1.5 text-sm hover:opacity-70"><MessageCircle className="w-5 h-5 mr-1" /> Chat with a designer</a>
+          </div>
+          <div className="mt-5 text-sm">
+            <a
+              href={`https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/account`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-primary-foreground/80 underline underline-offset-4 hover:text-primary-foreground"
+            >
+              Track your order status
+            </a>
           </div>
         </div>
         {cols.map(([title, links]) => (
