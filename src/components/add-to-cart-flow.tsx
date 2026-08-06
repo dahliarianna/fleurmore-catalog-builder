@@ -1,0 +1,138 @@
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { X } from "lucide-react";
+import { useCartStore } from "@/stores/cartStore";
+import { useEventDate } from "@/components/event-date";
+import { EventCalendar } from "@/components/event-date";
+import { ctaCopy, validateEventDate } from "@/lib/lead-time";
+import type { MappedProduct } from "@/lib/shopify";
+
+type Mode = "rent" | "buy";
+
+/**
+ * One sheet that condenses the rent/buy choice and the event date into a
+ * single step. Used by the card's add-to-cart action and by quick look.
+ */
+export function ProductActionSheet({
+  p,
+  variant = "cart",
+  onClose,
+}: {
+  p: MappedProduct;
+  variant?: "cart" | "quick";
+  onClose: () => void;
+}) {
+  const { date, setDate } = useEventDate();
+  const addItem = useCartStore((s) => s.addItem);
+  const setCartOpen = useCartStore((s) => s.setOpen);
+  const [mode, setMode] = useState<Mode>("rent");
+  const [draft, setDraft] = useState(date ?? "");
+  const [busy, setBusy] = useState(false);
+
+  const check = validateEventDate(draft || null);
+  const copy = ctaCopy({ shipsInstantly: p.shipsInstantly, eventDate: draft || null });
+  const label = mode === "rent" ? copy.rentLabel : copy.buyLabel;
+  const price = mode === "rent" ? p.price : p.buyPrice;
+  const blocked = !draft || !check.ok || (check.instantOnly && !p.shipsInstantly);
+
+  const confirm = async () => {
+    if (blocked || busy) return;
+    setBusy(true);
+    setDate(draft);
+    await addItem({
+      variantId: mode === "rent" ? p.rentVariantId : p.buyVariantId,
+      productId: p.id,
+      slug: p.slug,
+      name: p.name,
+      price: mode === "rent" ? p.price : p.buyPrice,
+      img: p.img,
+      qty: 1,
+      mode,
+      selectedOptions: [],
+    });
+    setBusy(false);
+    onClose();
+    setCartOpen(true);
+  };
+
+  return (
+    <div className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center sm:p-4">
+      <div className="absolute inset-0 bg-foreground/50 backdrop-blur-md" onClick={onClose} />
+      <div className="relative w-full sm:max-w-[26rem] max-h-[92vh] overflow-y-auto bg-card border border-border rounded-t-3xl sm:rounded-2xl shadow-2xl">
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 z-10 w-8 h-8 grid place-items-center rounded-full bg-background/80 backdrop-blur hover:bg-muted transition-colors"
+          aria-label="Close"
+        >
+          <X className="w-4 h-4" strokeWidth={1.5} />
+        </button>
+
+        <div className="flex gap-4 px-5 pt-5 sm:px-7">
+          <div className={`shrink-0 overflow-hidden rounded-xl bg-ivory ring-1 ring-border ${variant === "quick" ? "w-28" : "w-20"}`}>
+            <img src={p.img} alt={p.name} className="w-full h-full object-cover aspect-[4/5]" />
+          </div>
+          <div className="min-w-0 pr-8">
+            <h3 className="serif text-xl leading-snug">{p.name}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{price} {mode === "rent" ? "rental" : "purchase"}</p>
+            <p className="mt-1 text-[11px] tracking-[0.14em] uppercase text-bordeaux">
+              {p.shipsInstantly ? "Ships instantly" : "Made to order"}
+            </p>
+            {variant === "quick" && p.blurb && (
+              <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground line-clamp-3">{p.blurb}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="px-5 pt-5 sm:px-7">
+          <div className="grid grid-cols-2 gap-2 rounded-full bg-ivory p-1">
+            {(["rent", "buy"] as Mode[]).map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setMode(m)}
+                aria-pressed={mode === m}
+                className={`rounded-full px-3 py-2 text-[11px] uppercase tracking-widest transition-all ${
+                  mode === m ? "bg-bordeaux text-primary-foreground shadow-sm" : "text-foreground/70 hover:text-bordeaux"
+                }`}
+              >
+                {m === "rent" ? `Rent ${p.price}` : `Buy ${p.buyPrice}`}
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground">
+            Choose your event date
+          </p>
+        </div>
+
+        <div className="px-5 pt-3 sm:px-7">
+          <EventCalendar value={draft} onChange={setDraft} />
+        </div>
+
+        <div className="sticky bottom-0 mt-5 px-5 sm:px-7 pb-6 pt-4 bg-card border-t border-border">
+          {check.error && <p className="text-center text-[12px] text-bordeaux leading-relaxed">{check.error}</p>}
+          {!check.error && (
+            <p className="text-center text-[12px] text-muted-foreground leading-relaxed">
+              {draft ? check.note ?? copy.line : copy.line}
+            </p>
+          )}
+          <button
+            type="button"
+            disabled={blocked || busy}
+            onClick={confirm}
+            className="mt-3 w-full rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-xs uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] disabled:opacity-40 disabled:shadow-none transition-all duration-300"
+          >
+            {busy ? "Adding…" : !draft ? "Select a date" : label}
+          </button>
+          <Link
+            to="/flowers/$slug"
+            params={{ slug: p.slug }}
+            onClick={onClose}
+            className="mt-3 block text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground hover:text-bordeaux transition-colors"
+          >
+            View full details
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
