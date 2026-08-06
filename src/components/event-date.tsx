@@ -92,29 +92,15 @@ const MONTHS = ["January","February","March","April","May","June","July","August
 const iso = (y: number, m: number, d: number) =>
   `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
-function EventDateDialog() {
-  const ctx = useContext(EventDateContext)!;
-  const { open, setOpen, date, setDate } = ctx;
-  const [draft, setDraft] = useState(date ?? "");
+/** Reusable month grid used by the date dialog and the add-to-cart flow. */
+export function EventCalendar({ value, onChange }: { value: string; onChange: (d: string) => void }) {
   const today = new Date();
   const { min, max } = eventDateWindow();
   const minIso = iso(min.getFullYear(), min.getMonth(), min.getDate());
   const maxIso = iso(max.getFullYear(), max.getMonth(), max.getDate());
   const todayIso = iso(today.getFullYear(), today.getMonth(), today.getDate());
-  const [view, setView] = useState({ y: min.getFullYear(), m: min.getMonth() });
-
-  useEffect(() => {
-    if (open) {
-      setDraft(date ?? "");
-      const base = date ? new Date(date + "T00:00:00") : min;
-      setView({ y: base.getFullYear(), m: base.getMonth() });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, date]);
-
-  const draftCheck = validateEventDate(draft || null);
-
-  if (!open) return null;
+  const base = value ? new Date(value + "T00:00:00") : min;
+  const [view, setView] = useState({ y: base.getFullYear(), m: base.getMonth() });
 
   const firstDow = new Date(view.y, view.m, 1).getDay();
   const daysInMonth = new Date(view.y, view.m + 1, 0).getDate();
@@ -131,6 +117,65 @@ function EventDateDialog() {
     const d = new Date(view.y, view.m + delta, 1);
     setView({ y: d.getFullYear(), m: d.getMonth() });
   };
+
+  return (
+    <>
+      <div className="flex items-center justify-between">
+        <button type="button" onClick={() => shift(-1)} disabled={!canPrev} className="w-9 h-9 grid place-items-center rounded-full border border-border hover:border-bordeaux hover:text-bordeaux disabled:opacity-30 disabled:hover:border-border disabled:hover:text-foreground transition-colors" aria-label="Previous month">
+          <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
+        </button>
+        <span className="serif text-lg">{MONTHS[view.m]} {view.y}</span>
+        <button type="button" onClick={() => shift(1)} disabled={!canNext} className="w-9 h-9 grid place-items-center rounded-full border border-border hover:border-bordeaux hover:text-bordeaux disabled:opacity-30 disabled:hover:border-border disabled:hover:text-foreground transition-colors" aria-label="Next month">
+          <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+        </button>
+      </div>
+
+      <div className="mt-5 grid grid-cols-7 gap-1 text-center">
+        {DOW.map((d, i) => (
+          <span key={i} className="text-[10px] tracking-[0.14em] uppercase text-muted-foreground pb-2">{d}</span>
+        ))}
+        {cells.map((d, i) => {
+          if (d === null) return <span key={`e${i}`} />;
+          const val = iso(view.y, view.m, d);
+          const past = val < minIso || val > maxIso;
+          const selected = val === value;
+          const isToday = val === todayIso;
+          return (
+            <button
+              key={val}
+              type="button"
+              disabled={past}
+              onClick={() => onChange(val)}
+              aria-label={val}
+              aria-pressed={selected}
+              className={`relative aspect-square grid place-items-center rounded-full text-[13px] tabular-nums transition-all duration-200
+                ${past ? "text-muted-foreground/35 cursor-not-allowed" : "hover:bg-blush/50"}
+                ${selected ? "bg-bordeaux text-primary-foreground shadow-md scale-[1.04] hover:bg-bordeaux" : ""}`}
+            >
+              {d}
+              {isToday && !selected && <span className="absolute bottom-1.5 w-1 h-1 rounded-full bg-bordeaux" />}
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function EventDateDialog() {
+  const ctx = useContext(EventDateContext)!;
+  const { open, setOpen, date, setDate } = ctx;
+  const [draft, setDraft] = useState(date ?? "");
+
+  useEffect(() => {
+    if (open) setDraft(date ?? "");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, date]);
+
+  const draftCheck = validateEventDate(draft || null);
+
+  if (!open) return null;
+
 
   return (
     <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4">
