@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { useEventDate } from "@/components/event-date";
 import { EventCalendar } from "@/components/event-date";
 import { ctaCopy, validateEventDate } from "@/lib/lead-time";
+import { DEPOSIT_PERCENT_LABEL, DEPOSIT_RELEASE_DAYS, depositFor } from "@/lib/deposit";
 import type { MappedProduct } from "@/lib/shopify";
 
 type Mode = "rent" | "buy";
@@ -14,6 +15,40 @@ type Mode = "rent" | "buy";
  * single step. Used by the card's add-to-cart action and by quick look.
  */
 const MODE_KEY = "fleurmore-last-mode-v1";
+const PRICING_KEY = "fleurmore-pricing-draft-v1";
+
+type PricingDraft = { mode: Mode; qty: number; date: string };
+
+/** Pricing inputs are stored per product + mode so reopening restores them. */
+function readPricing(slug: string, mode: Mode): PricingDraft | null {
+  try {
+    const all = JSON.parse(localStorage.getItem(PRICING_KEY) || "{}");
+    const hit = all?.[`${slug}:${mode}`];
+    return hit && typeof hit === "object" ? (hit as PricingDraft) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writePricing(slug: string, mode: Mode, draft: PricingDraft) {
+  try {
+    const all = JSON.parse(localStorage.getItem(PRICING_KEY) || "{}");
+    all[`${slug}:${mode}`] = draft;
+    localStorage.setItem(PRICING_KEY, JSON.stringify(all));
+  } catch {}
+}
+
+function money(amount: number, currency: string) {
+  try {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency,
+      maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
+    }).format(amount);
+  } catch {
+    return `$${amount}`;
+  }
+}
 
 export function ProductActionSheet({
   p,
@@ -38,6 +73,26 @@ export function ProductActionSheet({
   });
   // Prefilled from the shopper's saved event date so the step opens ready.
   const [draft, setDraft] = useState(date ?? "");
+  const [qty, setQty] = useState(1);
+
+  // Restore this product's saved pricing inputs for the active mode.
+  useEffect(() => {
+    const saved = readPricing(p.slug, mode);
+    if (!saved) return;
+    setQty(saved.qty > 0 ? saved.qty : 1);
+    if (saved.date && !draft) setDraft(saved.date);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.slug, mode]);
+
+  const currency = p.currencyCode || "USD";
+  const unit = mode === "rent" ? p.rentAmount : p.buyAmount;
+  const subtotal = unit * qty;
+  const deposit = mode === "rent" ? depositFor(subtotal) : 0;
+  const dueToday = subtotal + deposit;
+
+  useEffect(() => {
+    writePricing(p.slug, mode, { mode, qty, date: draft });
+  }, [p.slug, mode, qty, draft]);
 
   // Toggling rent/buy never touches the date: it is stored separately and
   // saved globally the moment it is picked, so it survives reopening too.
@@ -69,7 +124,7 @@ export function ProductActionSheet({
       name: p.name,
       price: mode === "rent" ? p.price : p.buyPrice,
       img: p.img,
-      qty: 1,
+      qty,
       mode,
       selectedOptions: [],
     });
@@ -120,7 +175,64 @@ export function ProductActionSheet({
               </button>
             ))}
           </div>
-          <p className="mt-3 text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground">
+          <div className="mt-4 rounded-2xl border border-border bg-ivory/60 px-4 py-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                Quantity
+              </span>
+              <div className="flex items-center gap-1 rounded-full bg-background ring-1 ring-border">
+                <button
+                  type="button"
+                  onClick={() => setQty((q) => Math.max(1, q - 1))}
+                  aria-label="Decrease quantity"
+                  className="h-8 w-8 rounded-full text-sm hover:text-bordeaux disabled:opacity-40"
+                  disabled={qty <= 1}
+                >
+                  −
+                </button>
+                <span className="w-6 text-center text-sm tabular-nums">{qty}</span>
+                <button
+                  type="button"
+                  onClick={() => setQty((q) => Math.min(20, q + 1))}
+                  aria-label="Increase quantity"
+                  className="h-8 w-8 rounded-full text-sm hover:text-bordeaux"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <dl className="mt-3 space-y-1.5 text-[13px]">
+              <div className="flex items-center justify-between">
+                <dt className="text-muted-foreground">
+                  {mode === "rent" ? "Rental" : "Purchase"} × {qty}
+                </dt>
+                <dd className="tabular-nums">{money(subtotal, currency)}</dd>
+              </div>
+              {mode === "rent" && (
+                <div className="flex items-center justify-between">
+                  <dt className="text-muted-foreground">
+                    Refundable deposit ({DEPOSIT_PERCENT_LABEL})
+                  </dt>
+                  <dd className="tabular-nums">{money(deposit, currency)}</dd>
+                </div>
+              )}
+              <div className="flex items-center justify-between border-t border-border pt-1.5">
+                <dt className="text-[11px] uppercase tracking-[0.16em]">Due today</dt>
+                <dd className="tabular-nums">
+                  {money(dueToday, currency)}{" "}
+                  <span className="text-[11px] text-muted-foreground">{currency}</span>
+                </dd>
+              </div>
+            </dl>
+            {mode === "rent" && (
+              <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+                Deposit is released within {DEPOSIT_RELEASE_DAYS} business days of return.
+              </p>
+            )}
+          </div>
+
+          <p className="mt-4 text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground">
             Choose your event date
           </p>
         </div>
