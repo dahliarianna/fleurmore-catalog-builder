@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { X, Minus, Plus, Trash2, ExternalLink, Loader2, ShoppingBag } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
-import { depositFor, depositLine } from "@/lib/deposit";
+import { depositFor, depositLine, DEPOSIT_PERCENT_LABEL } from "@/lib/deposit";
 
 
 export function CartDrawer() {
@@ -119,17 +119,34 @@ export function CartDrawer() {
         {/* Footer */}
         {items.length > 0 && (
           <div className="flex-shrink-0 border-t border-border px-6 py-5 space-y-4 bg-background">
-            <div className="flex justify-between items-baseline">
-              <span className="text-sm uppercase tracking-widest text-muted-foreground">
-                {totalItems} {totalItems === 1 ? "item" : "items"}
-              </span>
-              <span className="serif text-2xl">{currencyLabel}{totalPrice.toFixed(2)}</span>
+            <div className="space-y-2 text-sm">
+              <div className="flex items-baseline justify-between">
+                <span className="text-muted-foreground">
+                  {totalItems} {totalItems === 1 ? "item" : "items"}
+                </span>
+                <span className="tabular-nums">{currencyLabel}{totalPrice.toFixed(2)}</span>
+              </div>
+              {deposit > 0 && (
+                <div className="flex items-baseline justify-between">
+                  <span className="text-muted-foreground">
+                    Refundable damage deposit ({DEPOSIT_PERCENT_LABEL})
+                  </span>
+                  <span className="tabular-nums">{currencyLabel}{deposit.toFixed(2)}</span>
+                </div>
+              )}
+              <div className="border-t border-border pt-2 flex items-baseline justify-between">
+                <span className="text-xs uppercase tracking-widest">Total due today</span>
+                <span className="serif text-2xl">
+                  {currencyLabel}{(totalPrice + deposit).toFixed(2)}
+                </span>
+              </div>
             </div>
             {deposit > 0 && (
               <p className="text-[11px] leading-relaxed text-muted-foreground">
                 {depositLine(rentalSubtotal)}
               </p>
             )}
+
 
             <button
               onClick={handleCheckout}

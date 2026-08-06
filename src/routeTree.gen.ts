@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShopByColorRouteImport } from './routes/shop-by-color'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as ReceiptRouteImport } from './routes/receipt'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
@@ -43,6 +44,11 @@ const ShopByColorRoute = ShopByColorRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReceiptRoute = ReceiptRouteImport.update({
+  id: '/receipt',
+  path: '/receipt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrderStatusRoute = OrderStatusRouteImport.update({
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRouteWithChildren
   '/order-status': typeof OrderStatusRoute
+  '/receipt': typeof ReceiptRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -163,6 +170,7 @@ export interface FileRoutesByTo {
   '/favorites': typeof FavoritesRoute
   '/how-it-works': typeof HowItWorksRoute
   '/order-status': typeof OrderStatusRoute
+  '/receipt': typeof ReceiptRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -186,6 +194,7 @@ export interface FileRoutesById {
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRouteWithChildren
   '/order-status': typeof OrderStatusRoute
+  '/receipt': typeof ReceiptRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -210,6 +219,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/journal'
     | '/order-status'
+    | '/receipt'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
@@ -230,6 +240,7 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/how-it-works'
     | '/order-status'
+    | '/receipt'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
@@ -252,6 +263,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/journal'
     | '/order-status'
+    | '/receipt'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
@@ -275,6 +287,7 @@ export interface RootRouteChildren {
   HowItWorksRoute: typeof HowItWorksRoute
   JournalRoute: typeof JournalRouteWithChildren
   OrderStatusRoute: typeof OrderStatusRoute
+  ReceiptRoute: typeof ReceiptRoute
   SearchRoute: typeof SearchRoute
   ShopByColorRoute: typeof ShopByColorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -302,6 +315,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/receipt': {
+      id: '/receipt'
+      path: '/receipt'
+      fullPath: '/receipt'
+      preLoaderRoute: typeof ReceiptRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/order-status': {
@@ -466,6 +486,7 @@ const rootRouteChildren: RootRouteChildren = {
   HowItWorksRoute: HowItWorksRoute,
   JournalRoute: JournalRouteWithChildren,
   OrderStatusRoute: OrderStatusRoute,
+  ReceiptRoute: ReceiptRoute,
   SearchRoute: SearchRoute,
   ShopByColorRoute: ShopByColorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
@@ -474,13 +495,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

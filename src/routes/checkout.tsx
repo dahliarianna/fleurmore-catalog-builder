@@ -158,7 +158,13 @@ function CheckoutPage() {
                   <span className="serif text-2xl">${total.toFixed(2)}</span>
                 </div>
                 {deposit > 0 && (
-                  <p className="text-xs leading-relaxed text-muted-foreground">{DEPOSIT_EXPLAINER}</p>
+                  <>
+                    <p className="text-xs leading-relaxed text-muted-foreground">{DEPOSIT_EXPLAINER}</p>
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                      On Shopify's checkout the deposit appears as its own line, "Refundable Damage
+                      Deposit", so you can see exactly what is refundable.
+                    </p>
+                  </>
                 )}
 
                 <button
@@ -172,6 +178,9 @@ function CheckoutPage() {
                 <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
                   <Lock className="w-3 h-3" /> Secure checkout via Shopify
                 </p>
+                <Link to="/receipt" className="block text-center text-xs uppercase tracking-widest text-muted-foreground hover:text-bordeaux">
+                  Printable receipt
+                </Link>
                 <Link to="/flowers" className="block text-center text-xs uppercase tracking-widest text-muted-foreground hover:text-bordeaux">
                   Continue shopping
                 </Link>
