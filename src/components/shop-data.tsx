@@ -68,6 +68,20 @@ export function priceLow(p: string): number {
   return m ? parseFloat(m[1]) : 0;
 }
 
+const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+
+/** Renders "$62 – $155" from the rental and purchase prices, low value first. */
+export function formatPriceRange(rentPrice?: string, buyPrice?: string): string {
+  const values = [rentPrice, buyPrice]
+    .filter((v): v is string => !!v && /\$\d/.test(v))
+    .map(priceLow)
+    .filter((n) => n > 0);
+  if (values.length === 0) return rentPrice || buyPrice || "";
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  return low === high ? money(low) : `${money(low)} – ${money(high)}`;
+}
+
 export function StockBadge({ shipsInstantly, className = "" }: { shipsInstantly: boolean; className?: string }) {
   return (
     <span
