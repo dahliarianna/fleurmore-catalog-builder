@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Heart, ShoppingBag } from "lucide-react";
-import { useCartStore } from "@/stores/cartStore";
+import { Eye, Heart, ShoppingCart } from "lucide-react";
 import { useFavorites } from "@/components/favorites";
+import { ProductActionSheet } from "@/components/add-to-cart-flow";
 import type { MappedProduct } from "@/lib/shopify";
+
 import hero from "@/assets/hero-bride.jpg";
 import prodBridal from "@/assets/prod-bridal.jpg";
 import prodBridesmaid from "@/assets/prod-bridesmaid.jpg";
@@ -99,17 +101,13 @@ export function StockBadge({ shipsInstantly, className = "" }: { shipsInstantly:
 
 export function ProductCard({ p }: { p: MappedProduct }) {
   const { isFav, toggle } = useFavorites();
-  const addItem = useCartStore((s) => s.addItem);
+  const [sheet, setSheet] = useState<null | "cart" | "quick">(null);
   const fav = isFav(p.slug);
+  const stop = (e: React.MouseEvent) => { e.preventDefault(); e.stopPropagation(); };
+  const iconClass =
+    "w-11 h-11 grid place-items-center rounded-full bg-background/95 backdrop-blur shadow-md ring-1 ring-border transition-all duration-300 hover:bg-bordeaux hover:text-primary-foreground hover:ring-bordeaux active:scale-95";
   return (
     <div className="group relative flex h-full flex-col">
-      <button
-        onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggle(p.slug); }}
-        aria-label={fav ? "Remove from favorites" : "Add to favorites"}
-        className="absolute top-3 right-3 z-10 w-9 h-9 grid place-items-center bg-background/90 backdrop-blur rounded-full hover:bg-background transition-colors"
-      >
-        <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : "text-foreground"}`} />
-      </button>
       <Link to="/flowers/$slug" params={{ slug: p.slug }} className="flex h-full flex-1 flex-col" preload="intent">
         <div className="relative aspect-[4/5] bg-ivory overflow-hidden mb-4 ring-1 ring-border transition-all duration-500 group-hover:ring-bordeaux/60 group-hover:shadow-[0_18px_40px_-24px_color-mix(in_oklab,var(--bordeaux)_45%,transparent)]">
           <div className="relative w-full h-full overflow-hidden bg-muted">
@@ -119,43 +117,47 @@ export function ProductCard({ p }: { p: MappedProduct }) {
           <span className="pointer-events-none absolute top-0 right-0 w-4 h-4 border-t border-r border-bordeaux/50" />
           <span className="pointer-events-none absolute bottom-0 left-0 w-4 h-4 border-b border-l border-bordeaux/50" />
           <span className="pointer-events-none absolute bottom-0 right-0 w-4 h-4 border-b border-r border-bordeaux/50" />
-          <span className="absolute top-4 left-4 bg-background/90 backdrop-blur px-2.5 py-1 text-[10px] tracking-widest uppercase">{p.tag}</span>
-          <StockBadge shipsInstantly={p.shipsInstantly} className="absolute bottom-3 left-3" />
+
+          <div className="absolute inset-y-0 right-3 flex flex-col items-center justify-center gap-2.5 opacity-100 translate-x-0 transition-all duration-300 md:opacity-0 md:translate-x-2 md:group-hover:opacity-100 md:group-hover:translate-x-0">
+            <button
+              type="button"
+              onClick={(e) => { stop(e); setSheet("cart"); }}
+              aria-label={`Add ${p.name} to cart`}
+              className={iconClass}
+            >
+              <ShoppingCart className="w-4 h-4" strokeWidth={1.5} />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => { stop(e); toggle(p.slug); }}
+              aria-label={fav ? "Remove from favorites" : "Add to favorites"}
+              className={iconClass}
+            >
+              <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : ""}`} strokeWidth={1.5} />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => { stop(e); setSheet("quick"); }}
+              aria-label={`Quick look at ${p.name}`}
+              className={iconClass}
+            >
+              <Eye className="w-4 h-4" strokeWidth={1.5} />
+            </button>
+          </div>
         </div>
         <div className="mt-1 flex-1">
           <h3 className="serif text-lg leading-snug line-clamp-2 min-h-[2.75rem]">{p.name}</h3>
           <p className="mt-1 text-sm text-muted-foreground">{formatPriceRange(p.price, p.buyPrice)}</p>
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-2">
-
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.preventDefault(); e.stopPropagation();
-              addItem({ variantId: p.rentVariantId, productId: p.id, slug: p.slug, name: p.name, price: p.price, img: p.img, qty: 1, mode: "rent", selectedOptions: [] });
-            }}
-            aria-label={`Rent ${p.name}`}
-            className="group/btn inline-flex items-center justify-center gap-1.5 rounded-full border border-primary/60 bg-background px-3 py-2 text-[11px] uppercase tracking-widest shadow-sm hover:bg-primary hover:text-primary-foreground hover:shadow-md active:scale-[0.97] transition-all duration-300"
-          >
-            <ShoppingBag className="w-3 h-3 transition-transform group-hover/btn:-translate-y-0.5" /> {p.shipsInstantly ? "Rent" : "Rent"}
-          </button>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.preventDefault(); e.stopPropagation();
-              addItem({ variantId: p.buyVariantId, productId: p.id, slug: p.slug, name: p.name, price: p.buyPrice, img: p.img, qty: 1, mode: "buy", selectedOptions: [] });
-            }}
-            aria-label={`Buy ${p.name} now`}
-            className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-3 py-2 text-[11px] uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.97] transition-all duration-300"
-          >
-            {p.shipsInstantly ? "Buy Now" : "Reserve"}
-          </button>
+          <p className="mt-1 text-[10px] tracking-[0.16em] uppercase text-muted-foreground/80">
+            {p.shipsInstantly ? "Ships instantly" : "Made to order"}
+          </p>
         </div>
       </Link>
+      {sheet && <ProductActionSheet p={p} variant={sheet} onClose={() => setSheet(null)} />}
     </div>
   );
 }
+
 
 export function PageHeader({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
   return (
