@@ -15,6 +15,7 @@ import { CartDrawer } from "@/components/cart";
 import { Toaster } from "@/components/ui/sonner";
 import { useCartSync } from "@/hooks/useCartSync";
 import { FavoritesProvider } from "@/components/favorites";
+import { CollectionsProvider } from "@/components/collections-store";
 import { EventDateProvider } from "@/components/event-date";
 
 function NotFoundComponent() {
