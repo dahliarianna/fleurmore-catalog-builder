@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { eventDateWindow, validateEventDate, PREORDER_WINDOW } from "@/lib/lead-time";
 
 const KEY = "fleurmore-event-date";
 
@@ -96,17 +97,22 @@ function EventDateDialog() {
   const { open, setOpen, date, setDate } = ctx;
   const [draft, setDraft] = useState(date ?? "");
   const today = new Date();
+  const { min, max } = eventDateWindow();
+  const minIso = iso(min.getFullYear(), min.getMonth(), min.getDate());
+  const maxIso = iso(max.getFullYear(), max.getMonth(), max.getDate());
   const todayIso = iso(today.getFullYear(), today.getMonth(), today.getDate());
-  const [view, setView] = useState({ y: today.getFullYear(), m: today.getMonth() });
+  const [view, setView] = useState({ y: min.getFullYear(), m: min.getMonth() });
 
   useEffect(() => {
     if (open) {
       setDraft(date ?? "");
-      const base = date ? new Date(date + "T00:00:00") : today;
+      const base = date ? new Date(date + "T00:00:00") : min;
       setView({ y: base.getFullYear(), m: base.getMonth() });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, date]);
+
+  const draftCheck = validateEventDate(draft || null);
 
   if (!open) return null;
 
@@ -117,7 +123,11 @@ function EventDateDialog() {
     ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
   ];
 
+  const monthKey = (y: number, m: number) => y * 12 + m;
+  const canPrev = monthKey(view.y, view.m) > monthKey(min.getFullYear(), min.getMonth());
+  const canNext = monthKey(view.y, view.m) < monthKey(max.getFullYear(), max.getMonth());
   const shift = (delta: number) => {
+    if (delta < 0 ? !canPrev : !canNext) return;
     const d = new Date(view.y, view.m + delta, 1);
     setView({ y: d.getFullYear(), m: d.getMonth() });
   };
@@ -139,11 +149,11 @@ function EventDateDialog() {
 
         <div className="px-5 pt-5 sm:px-8">
           <div className="flex items-center justify-between">
-            <button onClick={() => shift(-1)} className="w-9 h-9 grid place-items-center rounded-full border border-border hover:border-bordeaux hover:text-bordeaux transition-colors" aria-label="Previous month">
+            <button onClick={() => shift(-1)} disabled={!canPrev} className="w-9 h-9 grid place-items-center rounded-full border border-border hover:border-bordeaux hover:text-bordeaux disabled:opacity-30 disabled:hover:border-border disabled:hover:text-foreground transition-colors" aria-label="Previous month">
               <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
             </button>
             <span className="serif text-lg">{MONTHS[view.m]} {view.y}</span>
-            <button onClick={() => shift(1)} className="w-9 h-9 grid place-items-center rounded-full border border-border hover:border-bordeaux hover:text-bordeaux transition-colors" aria-label="Next month">
+            <button onClick={() => shift(1)} disabled={!canNext} className="w-9 h-9 grid place-items-center rounded-full border border-border hover:border-bordeaux hover:text-bordeaux disabled:opacity-30 disabled:hover:border-border disabled:hover:text-foreground transition-colors" aria-label="Next month">
               <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
             </button>
           </div>
@@ -155,7 +165,7 @@ function EventDateDialog() {
             {cells.map((d, i) => {
               if (d === null) return <span key={`e${i}`} />;
               const val = iso(view.y, view.m, d);
-              const past = val < todayIso;
+              const past = val < minIso || val > maxIso;
               const selected = val === draft;
               const isToday = val === todayIso;
               return (
@@ -181,9 +191,19 @@ function EventDateDialog() {
           <p className="text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground min-h-[1rem]">
             {draft ? formatEventDate(draft) : "No date selected"}
           </p>
+          {draftCheck.note && (
+            <p className={`mt-2 text-center text-[12px] leading-relaxed ${draftCheck.instantOnly ? "text-bordeaux" : "text-muted-foreground"}`}>
+              {draftCheck.note}
+            </p>
+          )}
+          {!draft && (
+            <p className="mt-2 text-center text-[12px] text-muted-foreground">
+              Made-to-order pieces need {PREORDER_WINDOW} in the studio.
+            </p>
+          )}
           <div className="mt-3 flex gap-3">
             <button
-              disabled={!draft}
+              disabled={!draft || !draftCheck.ok}
               onClick={() => { setDate(draft); setOpen(false); }}
               className="flex-1 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-xs uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] disabled:opacity-40 disabled:shadow-none transition-all duration-300"
             >
