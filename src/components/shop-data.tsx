@@ -3,6 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { Eye, Heart, ShoppingCart } from "lucide-react";
 import { useFavorites } from "@/components/favorites";
 import { ProductActionSheet } from "@/components/add-to-cart-flow";
+import { QuickViewSheet } from "@/components/quick-view";
+
 import type { MappedProduct } from "@/lib/shopify";
 
 import hero from "@/assets/hero-bride.jpg";
