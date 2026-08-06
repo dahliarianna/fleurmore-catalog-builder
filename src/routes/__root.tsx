@@ -167,6 +167,7 @@ function RootComponent() {
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
           <CartDrawer />
+          <WelcomeOffer />
           <Toaster position="top-center" />
         </EventDateProvider>
         </CollectionsProvider>
