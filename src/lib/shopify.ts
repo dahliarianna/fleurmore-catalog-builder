@@ -44,6 +44,9 @@ export interface MappedProduct {
   name: string;
   price: string; // rental price formatted "$62"
   buyPrice: string; // buy price formatted "$155"
+  rentAmount: number; // numeric rental price
+  buyAmount: number; // numeric purchase price
+  currencyCode: string; // e.g. "USD"
   tag: string; // color tag
   img: string; // first image URL
   gallery: string[];
@@ -271,6 +274,13 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
     name: node.title,
     price: `$${rentAmount}`,
     buyPrice: `$${buyAmount}`,
+    rentAmount,
+    buyAmount,
+    currencyCode:
+      rentVariant?.price.currencyCode ||
+      buyVariant?.price.currencyCode ||
+      node.priceRange.minVariantPrice.currencyCode ||
+      "USD",
     tag: tag || "",
     img: images[0] || "",
     gallery: images.length ? images : [images[0] || ""],
