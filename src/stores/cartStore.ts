@@ -8,6 +8,7 @@ import {
   CART_LINES_REMOVE_MUTATION,
   CART_QUERY,
 } from "@/lib/shopify";
+import { DEPOSIT_VARIANT_ID, depositLineQuantity } from "@/lib/deposit";
 
 export type PurchaseMode = "rent" | "buy";
 
@@ -28,6 +29,8 @@ interface CartStore {
   items: CartItem[];
   cartId: string | null;
   checkoutUrl: string | null;
+  depositLineId: string | null;
+  depositQty: number;
   isLoading: boolean;
   isSyncing: boolean;
   addItem: (item: Omit<CartItem, "lineId">) => Promise<void>;
@@ -35,12 +38,27 @@ interface CartStore {
   removeItem: (variantId: string) => Promise<void>;
   clearCart: () => void;
   syncCart: () => Promise<void>;
+  syncDepositLine: () => Promise<void>;
   getCheckoutUrl: () => string | null;
   open: boolean;
   setOpen: (v: boolean) => void;
 }
 
 export const itemKey = (slug: string, mode: PurchaseMode) => `${slug}:${mode}`;
+
+/** Local copy of the display-price parser (shop-data imports this store). */
+function priceValue(p: string): number {
+  const m = p.match(/\$(\d+(?:\.\d+)?)/);
+  return m ? parseFloat(m[1]) : 0;
+}
+
+/** Rental-only subtotal, which the damage deposit is calculated from. */
+export function rentalSubtotalOf(items: CartItem[]): number {
+  return items
+    .filter((i) => i.mode === "rent")
+    .reduce((sum, i) => sum + priceValue(i.price) * i.qty, 0);
+}
+
 
 function formatCheckoutUrl(checkoutUrl: string): string {
   try {
