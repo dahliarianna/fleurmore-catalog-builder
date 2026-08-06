@@ -1,4 +1,9 @@
 import type { ComponentType } from 'react'
+import { template as orderConfirmedTemplate } from './order-confirmed'
+import { template as inProductionTemplate } from './in-production'
+import { template as shippedTemplate } from './shipped'
+import { template as depositReleasedTemplate } from './deposit-released'
+
 
 export interface TemplateEntry {
   component: ComponentType<any>
