@@ -134,22 +134,34 @@ export const Route = createFileRoute('/api/public/shopify-order')({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const topic = (request.headers.get('x-shopify-topic') ?? '').toLowerCase()
+        const shopDomain = request.headers.get('x-shopify-shop-domain') ?? 'unknown-shop'
+        const webhookId = request.headers.get('x-shopify-webhook-id') ?? 'no-id'
+        const tag = `[shopify-webhook] topic=${topic || 'missing'} shop=${shopDomain} id=${webhookId}`
+
+        console.log(`${tag} received`)
+
         const secret = process.env['SHOPIFY_WEBHOOK_SECRET']
         if (!secret) {
-          console.error('SHOPIFY_WEBHOOK_SECRET is not configured')
+          console.error(`${tag} rejected: SHOPIFY_WEBHOOK_SECRET is not configured`)
           return new Response('Server configuration error', { status: 500 })
         }
 
         const rawBody = await request.text()
         if (!verifySignature(rawBody, request.headers.get('x-shopify-hmac-sha256'), secret)) {
+          console.warn(
+            `${tag} rejected: signature verification failed (stored secret does not match this store's signing key)`,
+          )
           return new Response('Invalid signature', { status: 401 })
         }
 
-        const topic = (request.headers.get('x-shopify-topic') ?? '').toLowerCase()
+        console.log(`${tag} signature verified`)
+
         let payload: ShopifyOrder
         try {
           payload = JSON.parse(rawBody)
         } catch {
+          console.warn(`${tag} rejected: body was not valid JSON`)
           return new Response('Invalid payload', { status: 400 })
         }
 
@@ -159,28 +171,48 @@ export const Route = createFileRoute('/api/public/shopify-order')({
             ? { ...payload, fulfillments: [payload as any] }
             : payload
 
+        const orderRef = order.name ?? (order.id != null ? `id:${order.id}` : 'unknown-order')
+
         const templateName = templateFor(topic, order)
-        if (!templateName) return new Response('ignored', { status: 200 })
+        if (!templateName) {
+          console.log(`${tag} order=${orderRef} ignored: no template maps to this topic/tags`)
+          return new Response('ignored', { status: 200 })
+        }
 
         const ctx = buildContext(order)
-        if (!ctx.recipient) return new Response('no recipient', { status: 200 })
+        if (!ctx.recipient) {
+          console.log(
+            `${tag} order=${orderRef} template=${templateName} ignored: no recipient email on order`,
+          )
+          return new Response('no recipient', { status: 200 })
+        }
 
         // Deposit emails only make sense for orders that contained a rental.
         if (templateName === 'deposit-released' && !ctx.hasRental && !ctx.depositAmount) {
+          console.log(
+            `${tag} order=${orderRef} template=${templateName} ignored: order has no rental or deposit`,
+          )
           return new Response('ignored', { status: 200 })
         }
 
         const { recipient, hasRental, ...templateData } = ctx
         const idempotencyKey = `${templateName}:${order.id ?? order.name ?? 'unknown'}`
 
+        console.log(`${tag} order=${orderRef} sending template=${templateName}`)
+
         try {
           const result = await sendTemplateEmail(templateName, recipient, {
             templateData,
             idempotencyKey,
           })
+          console.log(
+            `${tag} order=${orderRef} template=${templateName} outcome=${
+              result.sent ? 'sent' : `not-sent (${result.reason})`
+            }`,
+          )
           return new Response(result.sent ? 'sent' : result.reason, { status: 200 })
         } catch (error) {
-          console.error('Shopify email webhook failed:', error)
+          console.error(`${tag} order=${orderRef} template=${templateName} send failed:`, error)
           return new Response('send failed', { status: 500 })
         }
       },
