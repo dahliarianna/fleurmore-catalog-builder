@@ -193,44 +193,9 @@ function EventDateDialog() {
         </div>
 
         <div className="px-5 pt-5 sm:px-8">
-          <div className="flex items-center justify-between">
-            <button onClick={() => shift(-1)} disabled={!canPrev} className="w-9 h-9 grid place-items-center rounded-full border border-border hover:border-bordeaux hover:text-bordeaux disabled:opacity-30 disabled:hover:border-border disabled:hover:text-foreground transition-colors" aria-label="Previous month">
-              <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
-            </button>
-            <span className="serif text-lg">{MONTHS[view.m]} {view.y}</span>
-            <button onClick={() => shift(1)} disabled={!canNext} className="w-9 h-9 grid place-items-center rounded-full border border-border hover:border-bordeaux hover:text-bordeaux disabled:opacity-30 disabled:hover:border-border disabled:hover:text-foreground transition-colors" aria-label="Next month">
-              <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
-            </button>
-          </div>
-
-          <div className="mt-5 grid grid-cols-7 gap-1 text-center">
-            {DOW.map((d, i) => (
-              <span key={i} className="text-[10px] tracking-[0.14em] uppercase text-muted-foreground pb-2">{d}</span>
-            ))}
-            {cells.map((d, i) => {
-              if (d === null) return <span key={`e${i}`} />;
-              const val = iso(view.y, view.m, d);
-              const past = val < minIso || val > maxIso;
-              const selected = val === draft;
-              const isToday = val === todayIso;
-              return (
-                <button
-                  key={val}
-                  disabled={past}
-                  onClick={() => setDraft(val)}
-                  aria-label={val}
-                  aria-pressed={selected}
-                  className={`relative aspect-square grid place-items-center rounded-full text-[13px] tabular-nums transition-all duration-200
-                    ${past ? "text-muted-foreground/35 cursor-not-allowed" : "hover:bg-blush/50"}
-                    ${selected ? "bg-bordeaux text-primary-foreground shadow-md scale-[1.04] hover:bg-bordeaux" : ""}`}
-                >
-                  {d}
-                  {isToday && !selected && <span className="absolute bottom-1.5 w-1 h-1 rounded-full bg-bordeaux" />}
-                </button>
-              );
-            })}
-          </div>
+          <EventCalendar value={draft} onChange={setDraft} />
         </div>
+
 
         <div className="sticky bottom-0 mt-6 px-5 sm:px-8 pb-6 pt-4 bg-card border-t border-border">
           <p className="text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground min-h-[1rem]">
