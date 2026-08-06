@@ -13,19 +13,43 @@ type Mode = "rent" | "buy";
  * One sheet that condenses the rent/buy choice and the event date into a
  * single step. Used by the card's add-to-cart action and by quick look.
  */
+const MODE_KEY = "fleurmore-last-mode-v1";
+
 export function ProductActionSheet({
   p,
   onClose,
+  initialMode,
 }: {
   p: MappedProduct;
   onClose: () => void;
+  initialMode?: Mode;
 }) {
 
   const { date, setDate } = useEventDate();
   const addItem = useCartStore((s) => s.addItem);
   const setCartOpen = useCartStore((s) => s.setOpen);
-  const [mode, setMode] = useState<Mode>("rent");
+  const [mode, setMode] = useState<Mode>(() => {
+    if (initialMode) return initialMode;
+    try {
+      const saved = localStorage.getItem(MODE_KEY);
+      if (saved === "rent" || saved === "buy") return saved;
+    } catch {}
+    return "rent";
+  });
+  // Prefilled from the shopper's saved event date so the step opens ready.
   const [draft, setDraft] = useState(date ?? "");
+
+  // Toggling rent/buy never touches the date: it is stored separately and
+  // saved globally the moment it is picked, so it survives reopening too.
+  const pickDate = (next: string) => {
+    setDraft(next);
+    if (next) setDate(next);
+  };
+
+  const pickMode = (m: Mode) => {
+    setMode(m);
+    try { localStorage.setItem(MODE_KEY, m); } catch {}
+  };
   const [busy, setBusy] = useState(false);
 
   const check = validateEventDate(draft || null);
@@ -86,7 +110,7 @@ export function ProductActionSheet({
               <button
                 key={m}
                 type="button"
-                onClick={() => setMode(m)}
+                onClick={() => pickMode(m)}
                 aria-pressed={mode === m}
                 className={`rounded-full px-3 py-2 text-[11px] uppercase tracking-widest transition-all ${
                   mode === m ? "bg-bordeaux text-primary-foreground shadow-sm" : "text-foreground/70 hover:text-bordeaux"
@@ -102,7 +126,7 @@ export function ProductActionSheet({
         </div>
 
         <div className="px-5 pt-3 sm:px-7">
-          <EventCalendar value={draft} onChange={setDraft} />
+          <EventCalendar value={draft} onChange={pickDate} />
         </div>
 
         <div className="sticky bottom-0 mt-5 px-5 sm:px-7 pb-6 pt-4 bg-card border-t border-border">

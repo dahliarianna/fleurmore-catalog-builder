@@ -20,6 +20,16 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
       if (raw) setFavs(JSON.parse(raw));
     } catch {}
     setHydrated(true);
+
+    // Keep favorites in sync when another tab changes them.
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== KEY) return;
+      try {
+        setFavs(e.newValue ? JSON.parse(e.newValue) : []);
+      } catch {}
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   useEffect(() => {
