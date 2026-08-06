@@ -244,7 +244,32 @@ function OrderStatusPage() {
               );
             })}
           </ol>
+
+          <div className="mt-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 className="serif text-3xl">Your damage deposit</h2>
+                <p className="text-[13px] text-muted-foreground mt-2">
+                  {depositAmount > 0
+                    ? "Tracked separately from your rental fee — here is where it sits right now."
+                    : "Rentals carry a 25% refundable damage deposit. Once you have a rental in your cart, its status shows here."}
+                </p>
+              </div>
+              <Link
+                to="/receipt"
+                className="rounded-full border border-border px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] hover:border-bordeaux hover:text-bordeaux transition-colors"
+              >
+                View printable receipt
+              </Link>
+            </div>
+            <DepositStatus
+              amount={depositAmount}
+              returnBy={timeline.returnBy}
+              className="mt-6"
+            />
+          </div>
         </section>
+
 
         <section className="max-w-[1100px] mx-auto px-6 pb-20 grid md:grid-cols-2 gap-4">
           <div className="rounded-2xl border border-border bg-ivory/60 p-6">
