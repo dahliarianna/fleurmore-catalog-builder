@@ -126,7 +126,11 @@ async function createShopifyCart(item: CartItem): Promise<{
     };
   }>(CART_CREATE_MUTATION, {
     input: {
-      lines: [{ quantity: item.qty, merchandiseId: item.variantId }],
+      attributes: cartAttributes(),
+      lines: [
+        { quantity: item.qty, merchandiseId: item.variantId, attributes: lineAttributes(item) },
+      ],
+
     },
   });
 
