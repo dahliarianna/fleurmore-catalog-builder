@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShopByColorRouteImport } from './routes/shop-by-color'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as FlowersRouteImport } from './routes/flowers'
@@ -19,6 +20,7 @@ import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
@@ -40,6 +42,11 @@ const ShopByColorRoute = ShopByColorRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderStatusRoute = OrderStatusRouteImport.update({
+  id: '/order-status',
+  path: '/order-status',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalRoute = JournalRouteImport.update({
@@ -75,6 +82,11 @@ const CollectionsRoute = CollectionsRouteImport.update({
 const CheckoutRoute = CheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -116,6 +128,7 @@ const FlowersCategorySlugRoute = FlowersCategorySlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/checkout': typeof CheckoutRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
@@ -123,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/flowers': typeof FlowersRouteWithChildren
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRouteWithChildren
+  '/order-status': typeof OrderStatusRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -135,11 +149,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/checkout': typeof CheckoutRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
   '/favorites': typeof FavoritesRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/order-status': typeof OrderStatusRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -153,6 +169,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/checkout': typeof CheckoutRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
@@ -160,6 +177,7 @@ export interface FileRoutesById {
   '/flowers': typeof FlowersRouteWithChildren
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRouteWithChildren
+  '/order-status': typeof OrderStatusRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -174,6 +192,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/account'
     | '/checkout'
     | '/collections'
     | '/contact'
@@ -181,6 +200,7 @@ export interface FileRouteTypes {
     | '/flowers'
     | '/how-it-works'
     | '/journal'
+    | '/order-status'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
@@ -193,11 +213,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/account'
     | '/checkout'
     | '/collections'
     | '/contact'
     | '/favorites'
     | '/how-it-works'
+    | '/order-status'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
@@ -210,6 +232,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/account'
     | '/checkout'
     | '/collections'
     | '/contact'
@@ -217,6 +240,7 @@ export interface FileRouteTypes {
     | '/flowers'
     | '/how-it-works'
     | '/journal'
+    | '/order-status'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
@@ -230,6 +254,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AccountRoute: typeof AccountRoute
   CheckoutRoute: typeof CheckoutRoute
   CollectionsRoute: typeof CollectionsRoute
   ContactRoute: typeof ContactRoute
@@ -237,6 +262,7 @@ export interface RootRouteChildren {
   FlowersRoute: typeof FlowersRouteWithChildren
   HowItWorksRoute: typeof HowItWorksRoute
   JournalRoute: typeof JournalRouteWithChildren
+  OrderStatusRoute: typeof OrderStatusRoute
   SearchRoute: typeof SearchRoute
   ShopByColorRoute: typeof ShopByColorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -263,6 +289,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-status': {
+      id: '/order-status'
+      path: '/order-status'
+      fullPath: '/order-status'
+      preLoaderRoute: typeof OrderStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal': {
@@ -312,6 +345,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -397,6 +437,7 @@ const JournalRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AccountRoute: AccountRoute,
   CheckoutRoute: CheckoutRoute,
   CollectionsRoute: CollectionsRoute,
   ContactRoute: ContactRoute,
@@ -404,6 +445,7 @@ const rootRouteChildren: RootRouteChildren = {
   FlowersRoute: FlowersRouteWithChildren,
   HowItWorksRoute: HowItWorksRoute,
   JournalRoute: JournalRouteWithChildren,
+  OrderStatusRoute: OrderStatusRoute,
   SearchRoute: SearchRoute,
   ShopByColorRoute: ShopByColorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

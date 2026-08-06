@@ -112,7 +112,8 @@ export function SiteHeader() {
               <EventDateButton />
               <Link to="/search" className="md:hidden hover:opacity-70" aria-label="Search"><Search className="w-4 h-4" /></Link>
               {/* <a href="#" className="hidden xl:flex items-center gap-1.5 hover:opacity-70"><MapPin className="w-4 h-4" /> Ship to US</a> */}
-              <a href="#" className="hidden xl:flex items-center gap-1.5 hover:opacity-70"><User className="w-4 h-4" /> Sign in</a>
+              <Link to="/account" className="hidden xl:flex items-center gap-1.5 hover:opacity-70"><User className="w-4 h-4" /> Sign in</Link>
+              <Link to="/account" className="xl:hidden hover:opacity-70" aria-label="Sign in"><User className="w-4 h-4" /></Link>
               <Link to="/favorites" className="flex items-center gap-1 hover:opacity-70" aria-label="Favorites">
                 <Heart className="w-4 h-4" />
                 {favCount > 0 && <span className="text-xs">({favCount})</span>}

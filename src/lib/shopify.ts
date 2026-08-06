@@ -284,3 +284,8 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
     shipsInstantly: (node.tags || []).some((t) => t.trim().toLowerCase() === SHIPS_INSTANTLY_TAG),
   };
 }
+
+// ---- Customer account deep links (Shopify-hosted) ----
+export const SHOPIFY_ACCOUNT_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/account`;
+export const SHOPIFY_LOGIN_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/account/login`;
+export const SHOPIFY_ORDERS_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/account/orders`;
