@@ -77,14 +77,19 @@ export function SiteFooter() {
             <a href="#" className="flex items-center gap-1.5 text-sm hover:opacity-70"><MessageCircle className="w-5 h-5 mr-1" /> Chat with a designer</a>
           </div>
           <div className="mt-5 text-sm">
-            <a
-              href={`https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/account`}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/order-status"
               className="inline-flex items-center gap-2 text-primary-foreground/80 underline underline-offset-4 hover:text-primary-foreground"
             >
               Track your order status
-            </a>
+            </Link>
+            <span className="mx-3 text-primary-foreground/40">·</span>
+            <Link
+              to="/account"
+              className="inline-flex items-center gap-2 text-primary-foreground/80 underline underline-offset-4 hover:text-primary-foreground"
+            >
+              Sign in
+            </Link>
           </div>
         </div>
         {cols.map(([title, links]) => (
