@@ -8,6 +8,9 @@ import { SHOPIFY_ACCOUNT_URL, SHOPIFY_LOGIN_URL, SHOPIFY_ORDERS_URL } from "@/li
 import { PREORDER_WINDOW, formatShort, orderTimeline } from "@/lib/lead-time";
 import { PolicyList } from "@/components/policy";
 import { useEventDate } from "@/components/event-date";
+import { DepositStatus } from "@/components/deposit-status";
+import { useCartStore, rentalSubtotalOf } from "@/stores/cartStore";
+import { depositFor } from "@/lib/deposit";
 
 export const Route = createFileRoute("/order-status")({
   head: () => ({
@@ -146,6 +149,8 @@ function GuestLookup() {
 function OrderStatusPage() {
   const { date, label: eventLabel, setOpen } = useEventDate();
   const timeline = orderTimeline(date);
+  const cartItems = useCartStore((s) => s.items);
+  const depositAmount = depositFor(rentalSubtotalOf(cartItems));
 
   return (
     <div className="min-h-screen bg-background text-foreground">
