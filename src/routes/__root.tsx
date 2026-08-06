@@ -17,6 +17,7 @@ import { useCartSync } from "@/hooks/useCartSync";
 import { FavoritesProvider } from "@/components/favorites";
 import { CollectionsProvider } from "@/components/collections-store";
 import { EventDateProvider } from "@/components/event-date";
+import { WelcomeOffer } from "@/components/welcome-offer";
 
 function NotFoundComponent() {
   return (
