@@ -110,7 +110,7 @@ export function ProductCard({ p }: { p: MappedProduct }) {
       >
         <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : "text-foreground"}`} />
       </button>
-      <Link to="/flowers/$slug" params={{ slug: p.slug }} className="block flex-1" preload="intent">
+      <Link to="/flowers/$slug" params={{ slug: p.slug }} className="flex h-full flex-1 flex-col" preload="intent">
         <div className="relative aspect-[4/5] bg-ivory overflow-hidden mb-4 ring-1 ring-border transition-all duration-500 group-hover:ring-bordeaux/60 group-hover:shadow-[0_18px_40px_-24px_color-mix(in_oklab,var(--bordeaux)_45%,transparent)]">
           <div className="relative w-full h-full overflow-hidden bg-muted">
             <img src={p.img} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
@@ -122,11 +122,12 @@ export function ProductCard({ p }: { p: MappedProduct }) {
           <span className="absolute top-4 left-4 bg-background/90 backdrop-blur px-2.5 py-1 text-[10px] tracking-widest uppercase">{p.tag}</span>
           <StockBadge shipsInstantly={p.shipsInstantly} className="absolute bottom-3 left-3" />
         </div>
-        <div className="mt-1">
-          <h3 className="serif text-lg leading-snug">{p.name}</h3>
+        <div className="mt-1 flex-1">
+          <h3 className="serif text-lg leading-snug line-clamp-2 min-h-[2.75rem]">{p.name}</h3>
           <p className="mt-1 text-sm text-muted-foreground">{formatPriceRange(p.price, p.buyPrice)}</p>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-2">
+
 
           <button
             type="button"
