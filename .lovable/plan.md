@@ -6,7 +6,7 @@ One housekeeping note: since that key was pasted into chat, it's worth rotating 
 
 ## What to confirm on your side
 
-The three webhooks exist, all pointing at `https://www.fleurmore.com/api/public/shopify-order`, format **JSON**, API version **2025-07**:
+The three webhooks exist, all pointing at `https://www.fleurmore.com/api/public/shopify-order`, format **JSON**. Whatever API version Shopify offers is fine — use **2025-10** if that's the only choice. The webhook version is independent of the `2025-07` version the storefront uses, and our endpoint reads the order fields it needs (id, name, email, tags, line items, note attributes, fulfillments) which are stable across both.
 
 - Order creation
 - Order updated
