@@ -125,6 +125,12 @@ export function CartDrawer() {
               </span>
               <span className="serif text-2xl">{currencyLabel}{totalPrice.toFixed(2)}</span>
             </div>
+            {deposit > 0 && (
+              <p className="text-[11px] leading-relaxed text-muted-foreground">
+                {depositLine(rentalSubtotal)}
+              </p>
+            )}
+
             <button
               onClick={handleCheckout}
               disabled={isLoading || isSyncing || !getCheckoutUrl()}

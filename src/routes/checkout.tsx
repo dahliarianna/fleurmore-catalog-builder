@@ -7,6 +7,8 @@ import { priceLow } from "@/components/shop-data";
 import { useEventDate } from "@/components/event-date";
 import { validateEventDate, PREORDER_WINDOW } from "@/lib/lead-time";
 import { PolicyDisclosure } from "@/components/policy";
+import { depositFor, DEPOSIT_PERCENT_LABEL, DEPOSIT_EXPLAINER } from "@/lib/deposit";
+
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -24,11 +26,13 @@ function CheckoutPage() {
   const { date: eventDate, setOpen: setDateOpen, label: eventLabel } = useEventDate();
   const dateCheck = validateEventDate(eventDate);
   const checkoutUrl = getCheckoutUrl();
-  const subtotal = items.reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
-  const shipping = items.length ? 45 : 0;
   const rentalSubtotal = items.filter((i) => i.mode === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
-  const deposit = Math.round(rentalSubtotal * 0.15);
+  const buySubtotal = items.filter((i) => i.mode !== "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
+  const subtotal = rentalSubtotal + buySubtotal;
+  const shipping = items.length ? 45 : 0;
+  const deposit = depositFor(rentalSubtotal);
   const total = subtotal + shipping + deposit;
+
 
   if (items.length === 0) {
     return (

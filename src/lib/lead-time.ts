@@ -200,6 +200,8 @@ export const CANCELLATION_POLICY_FULL: string[] = [
   "Orders may be canceled for a full refund up to 14 days before shipping.",
   "Cancellations within 14 days of shipping are eligible for store credit only, since production and preparation are already underway.",
   "Once an order has shipped, it cannot be canceled or refunded, but rental returns follow the standard return process outlined at checkout.",
+  "Rentals are charged in full at checkout plus a separate 25% refundable damage deposit, refunded within 5 business days of the crate scanning back into the studio in good condition.",
+
 ];
 
 export type TimelineDates = {
