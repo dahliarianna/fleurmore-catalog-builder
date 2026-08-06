@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { SHOPIFY_STORE_PERMANENT_DOMAIN } from "@/lib/shopify";
 import { MessageCircle } from "lucide-react";
 
 // Inline brand SVGs — Lucide doesn't ship official Facebook/TikTok icons
