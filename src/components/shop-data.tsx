@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Heart, ShoppingBag } from "lucide-react";
-import { useCartStore } from "@/stores/cartStore";
+import { Eye, Heart, ShoppingCart } from "lucide-react";
 import { useFavorites } from "@/components/favorites";
+import { ProductActionSheet } from "@/components/add-to-cart-flow";
 import type { MappedProduct } from "@/lib/shopify";
+
 import hero from "@/assets/hero-bride.jpg";
 import prodBridal from "@/assets/prod-bridal.jpg";
 import prodBridesmaid from "@/assets/prod-bridesmaid.jpg";
