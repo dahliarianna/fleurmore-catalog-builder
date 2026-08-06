@@ -135,33 +135,45 @@ export function ProductCard({ p }: { p: MappedProduct }) {
         </div>
       </Link>
 
-      {/* Corner actions live outside the Link so a tap can never navigate by accident */}
-      <div
-        className="absolute top-2.5 right-2.5 z-20 flex flex-col items-center gap-1.5
-          transition-all duration-300 ease-out
-          md:opacity-0 md:translate-x-1.5 md:group-hover:opacity-100 md:group-hover:translate-x-0 md:focus-within:opacity-100 md:focus-within:translate-x-0"
-      >
-        {actions.map(({ key, icon: Icon, label, run, active }) => (
-          <button
-            key={key}
-            type="button"
-            onClick={(e) => { stop(e); run(); }}
-            aria-label={label}
-            aria-pressed={key === "fav" ? active : undefined}
-            title={label}
-            className={`grid h-8 w-8 shrink-0 touch-manipulation select-none place-items-center rounded-full shadow-sm ring-1 backdrop-blur
-              transition-all duration-200 hover:scale-105 active:scale-90
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bordeaux
-              ${active
-                ? "bg-bordeaux text-primary-foreground ring-bordeaux"
-                : "bg-background/95 text-foreground ring-border hover:bg-bordeaux hover:text-primary-foreground hover:ring-bordeaux"}`}
-          >
-            <Icon className={`h-[15px] w-[15px] ${active ? "fill-current" : ""}`} strokeWidth={1.5} />
-          </button>
-        ))}
+      {/* Corner actions live outside the Link so a tap can never navigate by accident.
+          The wrapper mirrors the image box so they sit in the photo's bottom-right corner. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 aspect-[4/5] z-20 flex items-end justify-end p-2.5">
+        <div
+          className="pointer-events-auto flex flex-col items-center gap-1.5
+            transition-all duration-300 ease-out
+            md:opacity-0 md:translate-x-1.5 md:group-hover:opacity-100 md:group-hover:translate-x-0 md:focus-within:opacity-100 md:focus-within:translate-x-0"
+        >
+          {actions.map(({ key, icon: Icon, label, run, active }) => (
+            <button
+              key={key}
+              type="button"
+              onClick={(e) => { stop(e); run(); }}
+              aria-label={label}
+              aria-pressed={key === "fav" ? active : undefined}
+              title={label}
+              className={`grid h-8 w-8 shrink-0 touch-manipulation select-none place-items-center rounded-full shadow-sm ring-1 backdrop-blur
+                transition-all duration-200 hover:scale-105 active:scale-90
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bordeaux
+                ${active
+                  ? "bg-bordeaux text-primary-foreground ring-bordeaux"
+                  : "bg-background/95 text-foreground ring-border hover:bg-bordeaux hover:text-primary-foreground hover:ring-bordeaux"}`}
+            >
+              <Icon className={`h-[15px] w-[15px] ${active ? "fill-current" : ""}`} strokeWidth={1.5} />
+            </button>
+          ))}
+        </div>
       </div>
 
-      {sheet && <ProductActionSheet p={p} variant={sheet} onClose={() => setSheet(null)} />}
+      {sheet === "cart" && <ProductActionSheet p={p} onClose={() => setSheet(null)} />}
+      {sheet === "quick" && (
+        <QuickViewSheet
+          p={p}
+          priceLabel={formatPriceRange(p.price, p.buyPrice)}
+          onAddToCart={() => setSheet("cart")}
+          onClose={() => setSheet(null)}
+        />
+      )}
+
 
     </div>
   );
