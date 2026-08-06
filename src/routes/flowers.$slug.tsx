@@ -9,6 +9,8 @@ import { useCartStore } from "@/stores/cartStore";
 import { useFavorites } from "@/components/favorites";
 import { EventDatePicker, useEventDate } from "@/components/event-date";
 import { ctaCopy, ctaTooltip } from "@/lib/lead-time";
+import { depositLine } from "@/lib/deposit";
+
 import { PolicyDisclosure, PolicyList } from "@/components/policy";
 import { AddToCollectionMenu } from "@/components/collections-store";
 import { ProductGallery } from "@/components/product-gallery";
@@ -268,10 +270,14 @@ function ProductPage() {
                   </>
                 )}
               </p>
+              <p className="text-[12px] leading-relaxed text-muted-foreground">
+                {depositLine(priceLow(product.price) * qty)}
+              </p>
               {cta.urgency && (
                 <p className="text-[11px] tracking-[0.14em] uppercase text-bordeaux">{cta.urgency}</p>
               )}
             </div>
+
 
             <EventDatePicker />
 

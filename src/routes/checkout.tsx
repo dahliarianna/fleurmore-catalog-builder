@@ -7,6 +7,8 @@ import { priceLow } from "@/components/shop-data";
 import { useEventDate } from "@/components/event-date";
 import { validateEventDate, PREORDER_WINDOW } from "@/lib/lead-time";
 import { PolicyDisclosure } from "@/components/policy";
+import { depositFor, DEPOSIT_PERCENT_LABEL, DEPOSIT_EXPLAINER } from "@/lib/deposit";
+
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -24,11 +26,13 @@ function CheckoutPage() {
   const { date: eventDate, setOpen: setDateOpen, label: eventLabel } = useEventDate();
   const dateCheck = validateEventDate(eventDate);
   const checkoutUrl = getCheckoutUrl();
-  const subtotal = items.reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
-  const shipping = items.length ? 45 : 0;
   const rentalSubtotal = items.filter((i) => i.mode === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
-  const deposit = Math.round(rentalSubtotal * 0.15);
+  const buySubtotal = items.filter((i) => i.mode !== "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
+  const subtotal = rentalSubtotal + buySubtotal;
+  const shipping = items.length ? 45 : 0;
+  const deposit = depositFor(rentalSubtotal);
   const total = subtotal + shipping + deposit;
+
 
   if (items.length === 0) {
     return (
@@ -125,22 +129,38 @@ function CheckoutPage() {
                 ))}
               </ul>
               <div className="p-6 space-y-3 border-t border-border text-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Subtotal</span>
-                  <span>${subtotal.toFixed(2)}</span>
-                </div>
+                {rentalSubtotal > 0 && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">Rental fee (charged in full)</span>
+                    <span>${rentalSubtotal.toFixed(2)}</span>
+                  </div>
+                )}
+                {buySubtotal > 0 && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">Purchases</span>
+                    <span>${buySubtotal.toFixed(2)}</span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">Shipping (both ways)</span>
                   <span>${shipping.toFixed(2)}</span>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Refundable deposit</span>
-                  <span>${deposit.toFixed(2)}</span>
-                </div>
+                {deposit > 0 && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">
+                      Refundable damage deposit ({DEPOSIT_PERCENT_LABEL} of rental)
+                    </span>
+                    <span>${deposit.toFixed(2)}</span>
+                  </div>
+                )}
                 <div className="border-t border-border pt-3 flex items-center justify-between">
-                  <span className="uppercase tracking-widest text-xs">Total</span>
+                  <span className="uppercase tracking-widest text-xs">Total due today</span>
                   <span className="serif text-2xl">${total.toFixed(2)}</span>
                 </div>
+                {deposit > 0 && (
+                  <p className="text-xs leading-relaxed text-muted-foreground">{DEPOSIT_EXPLAINER}</p>
+                )}
+
                 <button
                   onClick={() => checkoutUrl && window.open(checkoutUrl, "_blank")}
                   disabled={isLoading || !checkoutUrl}
