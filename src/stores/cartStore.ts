@@ -60,6 +60,30 @@ export function rentalSubtotalOf(items: CartItem[]): number {
 }
 
 
+/** Event date the shopper picked, so Shopify orders (and emails) carry it. */
+function storedEventDate(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return localStorage.getItem("fleurmore-event-date");
+  } catch {
+    return null;
+  }
+}
+
+/** Line attributes written onto every Shopify cart line. */
+function lineAttributes(item: CartItem) {
+  const eventDate = storedEventDate();
+  const attrs = [{ key: "Purchase type", value: item.mode === "rent" ? "Rental" : "Purchase" }];
+  if (eventDate) attrs.push({ key: "Event date", value: eventDate });
+  return attrs;
+}
+
+/** Cart-level attributes (order note fields in Shopify). */
+function cartAttributes() {
+  const eventDate = storedEventDate();
+  return eventDate ? [{ key: "Event date", value: eventDate }] : [];
+}
+
 function formatCheckoutUrl(checkoutUrl: string): string {
   try {
     const url = new URL(checkoutUrl);
