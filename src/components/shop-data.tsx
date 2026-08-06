@@ -78,7 +78,7 @@ export function StockBadge({ shipsInstantly, className = "" }: { shipsInstantly:
       } ${className}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${shipsInstantly ? "bg-primary-foreground" : "bg-bordeaux/60"}`} />
-      {shipsInstantly ? "Ships instantly" : "Reserve · 8-10 wks"}
+      {shipsInstantly ? "Ships instantly" : "Made to order"}
     </span>
   );
 }

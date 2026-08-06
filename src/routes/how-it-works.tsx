@@ -70,14 +70,14 @@ const timeline = [
 const buySteps = [
   ["Choose Buy at checkout", "Every Fleurmore piece can be purchased outright - the Buy price appears next to the rental price on each product."],
   ["Your piece goes into production", "Purchased pieces are made to order, so nothing is pulled from the rental fleet. Nothing ships from stock."],
-  ["Production window: 8-10 weeks", "Standard preorder lead time from the day your order is confirmed."],
+  ["Production window: 4-6 weeks", "Standard preorder lead time from the day your order is confirmed."],
   // ["Rush preorder available", "Need it sooner? Rush production compresses the window to 10–14 business days for an added fee, subject to studio capacity."],
   ["Ships once, keeps forever", "Your piece arrives in a keepsake box roughly one week before your date. There is no return crate and no return label - it is yours."],
   ["Final sale", "Because each purchased piece is made for you, buys are final sale and cannot be exchanged or returned. Rentals are the flexible option."],
 ];
 
 const buyNotes = [
-  { icon: Clock, t: "Order 8+ weeks out", d: "Standard preorder needs 8-10 weeks in the studio plus shipping. Order earlier for peak season." },
+  { icon: Clock, t: "Order 6+ weeks out", d: "Standard preorder needs 4-6 weeks in the studio plus shipping. Order earlier for peak season." },
   { icon: Gift, t: "Arrives as a keepsake", d: "Packed in a lined presentation box, ready to display or preserve." },
   { icon: ShieldCheck, t: "Same designers, same stems", d: "Purchased pieces are built to the exact spec as the rental originals." },
   { icon: PackageCheck, t: "No return step", d: "Nothing to repack, no drop-off deadline, no deposit hold." },
