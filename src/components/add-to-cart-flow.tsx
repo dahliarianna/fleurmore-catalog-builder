@@ -67,7 +67,7 @@ export function ProductActionSheet({
         </button>
 
         <div className="flex gap-4 px-5 pt-5 sm:px-7">
-          <div className={`shrink-0 overflow-hidden rounded-xl bg-ivory ring-1 ring-border ${variant === "quick" ? "w-28" : "w-20"}`}>
+          <div className="w-20 shrink-0 overflow-hidden rounded-xl bg-ivory ring-1 ring-border">
             <img src={p.img} alt={p.name} className="w-full h-full object-cover aspect-[4/5]" />
           </div>
           <div className="min-w-0 pr-8">
@@ -76,11 +76,9 @@ export function ProductActionSheet({
             <p className="mt-1 text-[11px] tracking-[0.14em] uppercase text-bordeaux">
               {p.shipsInstantly ? "Ships instantly" : "Made to order"}
             </p>
-            {variant === "quick" && p.blurb && (
-              <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground line-clamp-3">{p.blurb}</p>
-            )}
           </div>
         </div>
+
 
         <div className="px-5 pt-5 sm:px-7">
           <div className="grid grid-cols-2 gap-2 rounded-full bg-ivory p-1">
