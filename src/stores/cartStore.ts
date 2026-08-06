@@ -172,7 +172,10 @@ async function addLineToShopifyCart(
     };
   }>(CART_LINES_ADD_MUTATION, {
     cartId,
-    lines: [{ quantity: item.qty, merchandiseId: item.variantId }],
+    lines: [
+      { quantity: item.qty, merchandiseId: item.variantId, attributes: lineAttributes(item) },
+    ],
+
   });
 
   const userErrors = data?.data?.cartLinesAdd?.userErrors || [];
