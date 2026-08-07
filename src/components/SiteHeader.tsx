@@ -174,3 +174,86 @@ export function SiteHeader() {
     </>
   );
 }
+
+/** Header affordance that reflects the session: sign in, or an account menu. */
+function AccountLink() {
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [open, setOpen] = useState(false);
+
+  const signOut = async () => {
+    setOpen(false);
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  };
+
+  if (!user) {
+    return (
+      <>
+        <Link
+          to="/auth"
+          className={`hidden xl:flex items-center gap-1.5 hover:opacity-70 ${loading ? "opacity-60" : ""}`}
+        >
+          <User className="w-4 h-4" /> Sign in
+        </Link>
+        <Link to="/auth" className="xl:hidden hover:opacity-70" aria-label="Sign in">
+          <User className="w-4 h-4" />
+        </Link>
+      </>
+    );
+  }
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button
+          className="flex items-center gap-2 hover:opacity-70"
+          aria-label="Your account"
+        >
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-blush/60 text-[10px] tracking-[0.06em] text-bordeaux">
+            {initialsOf(user)}
+          </span>
+          <span className="hidden xl:inline text-[13px]">{displayName(user).split(" ")[0]}</span>
+        </button>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-60 p-2">
+        <p className="truncate px-3 pb-2 pt-1 text-[11px] text-muted-foreground">{user.email}</p>
+        <MenuLink to="/account" icon={User} label="My account" onDone={() => setOpen(false)} />
+        <MenuLink to="/order-status" icon={Package} label="Order status" onDone={() => setOpen(false)} />
+        <MenuLink to="/favorites" icon={Heart} label="Favorites" onDone={() => setOpen(false)} />
+        <MenuLink to="/collections/saved" icon={Palette} label="Collections" onDone={() => setOpen(false)} />
+        <button
+          onClick={signOut}
+          className="mt-1 flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-[13px] hover:bg-blush/40"
+        >
+          <LogOut className="h-3.5 w-3.5" /> Sign out
+        </button>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+function MenuLink({
+  to,
+  icon: Icon,
+  label,
+  onDone,
+}: {
+  to: string;
+  icon: typeof User;
+  label: string;
+  onDone: () => void;
+}) {
+  return (
+    <Link
+      to={to as any}
+      onClick={onDone}
+      className="flex items-center gap-2 rounded-md px-3 py-2 text-[13px] hover:bg-blush/40"
+    >
+      <Icon className="h-3.5 w-3.5" /> {label}
+    </Link>
+  );
+}
