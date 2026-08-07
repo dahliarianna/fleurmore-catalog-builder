@@ -246,7 +246,7 @@ export const Route = createFileRoute('/api/public/shopify-order')({
           return new Response('ignored', { status: 200 })
         }
 
-        const ctx = buildContext(order)
+        const ctx = recordCtx
         if (!ctx.recipient) {
           console.log(
             `${tag} order=${orderRef} template=${templateName} ignored: no recipient email on order`,
