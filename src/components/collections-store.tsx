@@ -38,6 +38,9 @@ const newId = () => `c${Date.now().toString(36)}${Math.random().toString(36).sli
 export function CollectionsProvider({ children }: { children: ReactNode }) {
   const [collections, setCollections] = useState<SavedCollection[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+  const userId = useRef<string | null>(null);
+
 
   useEffect(() => {
     try {
