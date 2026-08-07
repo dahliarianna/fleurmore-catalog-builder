@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShopByColorRouteImport } from './routes/shop-by-color'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ReceiptRouteImport } from './routes/receipt'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as JournalRouteImport } from './routes/journal'
@@ -47,6 +48,11 @@ const ShopByColorRoute = ShopByColorRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReceiptRoute = ReceiptRouteImport.update({
@@ -170,6 +176,7 @@ export interface FileRoutesByFullPath {
   '/journal': typeof JournalRouteWithChildren
   '/order-status': typeof OrderStatusRoute
   '/receipt': typeof ReceiptRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/how-it-works': typeof HowItWorksRoute
   '/order-status': typeof OrderStatusRoute
   '/receipt': typeof ReceiptRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -221,6 +229,7 @@ export interface FileRoutesById {
   '/journal': typeof JournalRouteWithChildren
   '/order-status': typeof OrderStatusRoute
   '/receipt': typeof ReceiptRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -249,6 +258,7 @@ export interface FileRouteTypes {
     | '/journal'
     | '/order-status'
     | '/receipt'
+    | '/reset-password'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
@@ -273,6 +283,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/order-status'
     | '/receipt'
+    | '/reset-password'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
@@ -299,6 +310,7 @@ export interface FileRouteTypes {
     | '/journal'
     | '/order-status'
     | '/receipt'
+    | '/reset-password'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
@@ -326,6 +338,7 @@ export interface RootRouteChildren {
   JournalRoute: typeof JournalRouteWithChildren
   OrderStatusRoute: typeof OrderStatusRoute
   ReceiptRoute: typeof ReceiptRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SearchRoute: typeof SearchRoute
   ShopByColorRoute: typeof ShopByColorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -355,6 +368,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/receipt': {
@@ -549,6 +569,7 @@ const rootRouteChildren: RootRouteChildren = {
   JournalRoute: JournalRouteWithChildren,
   OrderStatusRoute: OrderStatusRoute,
   ReceiptRoute: ReceiptRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SearchRoute: SearchRoute,
   ShopByColorRoute: ShopByColorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
