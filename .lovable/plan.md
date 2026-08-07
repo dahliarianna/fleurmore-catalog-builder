@@ -18,6 +18,56 @@ two values into the backend auth settings.
 3. I verify the sign-in flow end to end afterwards (email/password and Google) and fix
    anything that breaks in `/auth`.
 
+## Privacy Policy (`/privacy`) — what it will actually say
+
+Written to match how Fleurmore really operates, not boilerplate:
+
+- What we collect: name, email, phone, shipping address, event date and palette notes
+  you enter; order history; favorites and saved collections; email-signup addresses from
+  the welcome offer; basic device/usage data.
+- Payment data: card details are entered on Shopify's checkout and processed by Shopify's
+  payment provider — Fleurmore never receives or stores card numbers. The 25% refundable
+  rental deposit is authorized and released through that same checkout.
+- Accounts and sign-in: email/password or Google. Signing in with Google shares only your
+  name, email address and profile picture with us — never your Google password or contacts.
+- Service providers named plainly: Shopify (store, checkout, fulfillment), our hosting and
+  database provider, and our email sender (`notify@fleurmore.com` on fleurmore.com).
+- How we use it: to fulfill and ship orders, send order-status and deposit emails, run the
+  account portal, and (only if you opt in) send occasional offers.
+- We do not sell personal information.
+- Your rights: request access, correction or deletion by writing to support@fleurmore.com;
+  unsubscribe links in every marketing email; deleting your account removes profile,
+  favorites and collections (order records are kept as required for tax/records).
+- Cookies and local storage: session cookies for sign-in, plus local storage for cart,
+  favorites, saved collections and the event date.
+- Children: not intended for under-16s.
+- Contact + "last updated" date.
+
+## Terms of Service (`/terms`) — what it will actually say
+
+- Who we are and what we sell: made-to-order silk/faux florals, available to **buy** or
+  to **rent**, shipped nationwide from the Houston, Texas studio.
+- Orders and pre-orders: made-to-order pieces have a production lead time; the product page
+  shows an "Order by" date and arrival window based on your event date. We ship to arrive
+  before the event date you give us — accurate event dates are your responsibility.
+- Prices are shown as a range (rental low, purchase high); prices, taxes and shipping are
+  calculated at Shopify checkout.
+- Rentals: full rental fee charged up front, plus a separate **25% refundable damage
+  deposit** authorized at booking and released within 5 days of the return being inspected.
+  Return window, return shipping, and what counts as normal wear vs. damage/loss.
+- Changes and cancellations: mirrors the policy already shown on product pages
+  (`src/components/policy.tsx`) so the two never disagree.
+- Substitutions: florals are handmade, so exact stems/shades may vary slightly.
+- Accounts: you're responsible for your credentials; we may suspend accounts for abuse.
+- Intellectual property: site imagery, product photography and copy are Fleurmore's.
+- Disclaimers, limitation of liability, governing law (Texas), and how we notify you of
+  changes to the terms, plus contact + "last updated" date.
+
+I'll note on both pages that they're general terms rather than legal advice; have counsel
+review before you rely on them for a dispute.
+
+
+
 Once switched, the consent screen reads "Sign in to Fleurmore" with your FM monogram,
 and the Lovable branding disappears. No code changes are needed for the switch itself.
 
