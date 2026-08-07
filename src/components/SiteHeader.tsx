@@ -1,9 +1,14 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Search, ShoppingBag, User, Heart, ChevronDown, MapPin, Menu, X } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Search, ShoppingBag, User, Heart, ChevronDown, MapPin, Menu, X, LogOut, Package, Palette } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { useFavorites } from "@/components/favorites";
 import { EventDateButton } from "@/components/event-date";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useAuth, initialsOf, displayName } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
+
 
 type NavChild = { label: string; desc: string; to: string; slug?: string; search?: Record<string, string> };
 export const primaryNav: { label: string; to: string; children?: NavChild[] }[] = [
