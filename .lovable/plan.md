@@ -48,9 +48,14 @@ publicly; the app name changes immediately either way.
 
 ## Technical notes
 
+- New routes `src/routes/privacy.tsx` and `src/routes/terms.tsx`, using `SiteHeader` /
+  `SiteFooter` and the existing ivory/bordeaux type scale, each with its own `head()`
+  meta. `src/components/SiteFooter.tsx` Privacy/Terms `href="#"` become real links.
 - `src/routes/auth.tsx` keeps calling `lovable.auth.signInWithOAuth("google", { redirect_uri: ... })`;
   swapping to your own credentials is a provider-config change, not a code change.
 - Do not remove the managed provider config until the new credentials are saved, or
   Google sign-in will error with "Unsupported provider" in between.
+- Privacy/Terms must be published before Google will accept the links.
 - After the switch I'll run a live sign-in check on the preview and confirm the session
   hydrates and the post-sign-in redirect still lands on `/account`.
+
