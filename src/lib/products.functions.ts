@@ -22,7 +22,7 @@ export const getAllProducts = createServerFn({ method: "GET" }).handler(
 
 // Fetch a single product by its Shopify handle (used as slug in routes)
 export const getProductByHandle = createServerFn({ method: "GET" })
-  .inputValidator((data) =>
+  .validator((data) =>
     z.object({ handle: z.string() }).parse(data),
   )
   .handler(async ({ data }) => {
