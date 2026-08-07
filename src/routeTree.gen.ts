@@ -23,14 +23,15 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AccountRouteImport } from './routes/account'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as FlowersIndexRouteImport } from './routes/flowers.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as FlowersSlugRouteImport } from './routes/flowers.$slug'
 import { Route as CollectionsSavedRouteImport } from './routes/collections_.saved'
+import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as FlowersCategorySlugRouteImport } from './routes/flowers.category.$slug'
 import { Route as ApiPublicShopifyOrderRouteImport } from './routes/api/public/shopify-order'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -105,14 +106,13 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AccountRoute = AccountRouteImport.update({
-  id: '/account',
-  path: '/account',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -145,6 +145,11 @@ const CollectionsSavedRoute = CollectionsSavedRouteImport.update({
   path: '/collections/saved',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const FlowersCategorySlugRoute = FlowersCategorySlugRouteImport.update({
   id: '/category/$slug',
   path: '/category/$slug',
@@ -165,7 +170,6 @@ const LovableEmailTransactionalPreviewRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
   '/collections': typeof CollectionsRoute
@@ -180,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/account': typeof AuthenticatedAccountRoute
   '/collections/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
@@ -192,7 +197,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
   '/collections': typeof CollectionsRoute
@@ -205,6 +209,7 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/account': typeof AuthenticatedAccountRoute
   '/collections/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
@@ -217,8 +222,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
   '/collections': typeof CollectionsRoute
@@ -233,6 +238,7 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/collections_/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
@@ -247,7 +253,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
-    | '/account'
     | '/auth'
     | '/checkout'
     | '/collections'
@@ -262,6 +267,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
+    | '/account'
     | '/collections/saved'
     | '/flowers/$slug'
     | '/journal/$slug'
@@ -274,7 +280,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
-    | '/account'
     | '/auth'
     | '/checkout'
     | '/collections'
@@ -287,6 +292,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
+    | '/account'
     | '/collections/saved'
     | '/flowers/$slug'
     | '/journal/$slug'
@@ -298,8 +304,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
-    | '/account'
     | '/auth'
     | '/checkout'
     | '/collections'
@@ -314,6 +320,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
+    | '/_authenticated/account'
     | '/collections_/saved'
     | '/flowers/$slug'
     | '/journal/$slug'
@@ -326,8 +333,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
-  AccountRoute: typeof AccountRoute
   AuthRoute: typeof AuthRoute
   CheckoutRoute: typeof CheckoutRoute
   CollectionsRoute: typeof CollectionsRoute
@@ -447,18 +454,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/about': {
       id: '/about'
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -503,6 +510,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionsSavedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/account': {
+      id: '/_authenticated/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/flowers/category/$slug': {
       id: '/flowers/category/$slug'
       path: '/category/$slug'
@@ -526,6 +540,17 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountRoute: AuthenticatedAccountRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface FlowersRouteChildren {
   FlowersSlugRoute: typeof FlowersSlugRoute
@@ -557,8 +582,8 @@ const JournalRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
-  AccountRoute: AccountRoute,
   AuthRoute: AuthRoute,
   CheckoutRoute: CheckoutRoute,
   CollectionsRoute: CollectionsRoute,
