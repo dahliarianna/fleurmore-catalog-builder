@@ -11,13 +11,24 @@ two values into the backend auth settings.
 
 ## What we'll do
 
-1. You create a Google OAuth app for Fleurmore (steps below) and paste its Client ID and
+1. I add real `/privacy` and `/terms` pages (Google's consent screen requires working
+   links for both) and wire the footer's placeholder Privacy/Terms links to them.
+2. You create a Google OAuth app for Fleurmore (steps below) and paste its Client ID and
    Client Secret into Cloud → Users → Auth Settings → Sign-in methods → Google.
-2. I verify the sign-in flow end to end afterwards (email/password and Google) and fix
+3. I verify the sign-in flow end to end afterwards (email/password and Google) and fix
    anything that breaks in `/auth`.
 
 Once switched, the consent screen reads "Sign in to Fleurmore" with your FM monogram,
 and the Lovable branding disappears. No code changes are needed for the switch itself.
+
+## Consent screen values
+
+- App name: `Fleurmore`, support email: support@fleurmore.com
+- Authorized domain: `fleurmore.com`
+- Application home page: `https://fleurmore.com`
+- Privacy policy: `https://fleurmore.com/privacy`
+- Terms of service: `https://fleurmore.com/terms`
+
 
 ## Steps on your side (Google Cloud Console)
 
