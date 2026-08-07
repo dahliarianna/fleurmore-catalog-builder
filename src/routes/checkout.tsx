@@ -1,3 +1,4 @@
+import { useAuth } from "@/hooks/useAuth";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShoppingBag, ExternalLink, Lock } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -26,6 +27,23 @@ function CheckoutPage() {
   const { date: eventDate, setOpen: setDateOpen, label: eventLabel } = useEventDate();
   const dateCheck = validateEventDate(eventDate);
   const checkoutUrl = getCheckoutUrl();
+  const { user } = useAuth();
+
+  // Prefill the shopper's email on Shopify's checkout so their order matches their account.
+  const openCheckout = () => {
+    if (!checkoutUrl) return;
+    let url = checkoutUrl;
+    if (user?.email) {
+      try {
+        const parsed = new URL(checkoutUrl);
+        parsed.searchParams.set("checkout[email]", user.email);
+        url = parsed.toString();
+      } catch {
+        /* keep the original url */
+      }
+    }
+    window.open(url, "_blank");
+  };
   const rentalSubtotal = items.filter((i) => i.mode === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const buySubtotal = items.filter((i) => i.mode !== "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const subtotal = rentalSubtotal + buySubtotal;
@@ -168,7 +186,7 @@ function CheckoutPage() {
                 )}
 
                 <button
-                  onClick={() => checkoutUrl && window.open(checkoutUrl, "_blank")}
+                  onClick={openCheckout}
                   disabled={isLoading || !checkoutUrl}
                   className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-4 text-sm uppercase tracking-widest shadow-md hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50"
                 >

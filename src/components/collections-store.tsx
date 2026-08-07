@@ -3,12 +3,15 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 import { FolderPlus, Check, Plus } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+
 
 export type SavedCollection = {
   id: string;
@@ -35,6 +38,9 @@ const newId = () => `c${Date.now().toString(36)}${Math.random().toString(36).sli
 export function CollectionsProvider({ children }: { children: ReactNode }) {
   const [collections, setCollections] = useState<SavedCollection[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+  const userId = useRef<string | null>(null);
+
 
   useEffect(() => {
     try {
@@ -57,6 +63,113 @@ export function CollectionsProvider({ children }: { children: ReactNode }) {
       /* ignore */
     }
   }, [collections, hydrated]);
+
+  // Signed in: merge the device's collections with the account, then mirror every change.
+  useEffect(() => {
+    if (!hydrated) return;
+
+    const merge = async (uid: string) => {
+      const [{ data: remote }, { data: remoteItems }] = await Promise.all([
+        supabase.from("saved_collections").select("id, name, local_id, created_at").eq("user_id", uid),
+        supabase.from("saved_collection_items").select("collection_id, slug").eq("user_id", uid),
+      ]);
+      const fromAccount: SavedCollection[] = (remote ?? []).map((r) => ({
+        id: r.local_id ?? r.id,
+        name: r.name,
+        createdAt: new Date(r.created_at).getTime(),
+        slugs: (remoteItems ?? []).filter((i) => i.collection_id === r.id).map((i) => i.slug),
+      }));
+      setCollections((local) => {
+        const merged = [...fromAccount];
+        for (const c of local) {
+          const match = merged.find((m) => m.id === c.id || m.name === c.name);
+          if (match) match.slugs = Array.from(new Set([...match.slugs, ...c.slugs]));
+          else merged.push(c);
+        }
+        return merged;
+      });
+      setSyncing(true);
+    };
+
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      const uid = session?.user?.id ?? null;
+      if (uid && uid !== userId.current) {
+        userId.current = uid;
+        void merge(uid);
+      } else if (!uid) {
+        userId.current = null;
+        setSyncing(false);
+      }
+    });
+
+    supabase.auth.getSession().then(({ data }) => {
+      const uid = data.session?.user?.id ?? null;
+      if (uid && uid !== userId.current) {
+        userId.current = uid;
+        void merge(uid);
+      }
+    });
+
+    return () => sub.subscription.unsubscribe();
+  }, [hydrated]);
+
+  // Mirror the current set of collections to the account.
+  useEffect(() => {
+    const uid = userId.current;
+    if (!syncing || !uid) return;
+    let cancelled = false;
+
+    const mirror = async () => {
+      const { data: rows, error } = await supabase
+        .from("saved_collections")
+        .upsert(
+          collections.map((c) => ({ user_id: uid, local_id: c.id, name: c.name })),
+          { onConflict: "user_id,local_id" },
+        )
+        .select("id, local_id");
+      if (error || cancelled) return;
+
+      const keep = new Set(collections.map((c) => c.id));
+      const stale = (rows ?? []).filter((r) => r.local_id && !keep.has(r.local_id));
+      // Rows for collections the shopper deleted on this device.
+      const { data: all } = await supabase
+        .from("saved_collections")
+        .select("id, local_id")
+        .eq("user_id", uid);
+      const toDelete = (all ?? [])
+        .filter((r) => !r.local_id || !keep.has(r.local_id))
+        .map((r) => r.id)
+        .concat(stale.map((r) => r.id));
+      if (toDelete.length) {
+        await supabase.from("saved_collections").delete().in("id", Array.from(new Set(toDelete)));
+      }
+
+      for (const c of collections) {
+        const row = (rows ?? []).find((r) => r.local_id === c.id);
+        if (!row) continue;
+        if (c.slugs.length) {
+          await supabase.from("saved_collection_items").upsert(
+            c.slugs.map((slug) => ({ collection_id: row.id, user_id: uid, slug })),
+            { onConflict: "collection_id,slug" },
+          );
+          await supabase
+            .from("saved_collection_items")
+            .delete()
+            .eq("collection_id", row.id)
+            .not("slug", "in", `(${c.slugs.map((s) => `"${s}"`).join(",")})`);
+        } else {
+          await supabase.from("saved_collection_items").delete().eq("collection_id", row.id);
+        }
+      }
+    };
+
+    const t = setTimeout(() => void mirror(), 400);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [collections, syncing]);
+
 
   const value = useMemo<Ctx>(
     () => ({

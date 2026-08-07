@@ -15,6 +15,9 @@ interface ShopifyLineItem {
 
 interface ShopifyOrder {
   id?: number
+  financial_status?: string
+  fulfillment_status?: string
+  created_at?: string
   name?: string
   email?: string
   contact_email?: string
@@ -116,6 +119,62 @@ function buildContext(order: ShopifyOrder) {
   }
 }
 
+/** Statuses the portal shows, derived from topic and tags. */
+function statusFor(topic: string, order: ShopifyOrder): string {
+  const tags = (order.tags ?? '').toLowerCase()
+  if (tags.includes('deposit-released')) return 'deposit-released'
+  if (topic.startsWith('fulfillments/') || topic === 'orders/fulfilled') return 'shipped'
+  if (order.fulfillment_status === 'fulfilled') return 'shipped'
+  if (tags.includes('in-production')) return 'in-production'
+  return 'confirmed'
+}
+
+/** Mirrors the order into the shopper portal so signed-in customers can follow it. */
+async function recordOrder(topic: string, order: ShopifyOrder, ctx: ReturnType<typeof buildContext>) {
+  const email = ctx.recipient
+  const shopifyOrderId = order.id != null ? String(order.id) : order.name
+  if (!email || !shopifyOrderId) return 'skipped: no email or order id'
+
+  const parseMoney = (v?: string) => (v ? Number.parseFloat(v) : null)
+  const depositLines = (order.line_items ?? []).filter(isDepositLine)
+  const deposit = depositLines.reduce(
+    (sum, li) => sum + parseFloat(li.price ?? '0') * (li.quantity ?? 1),
+    0,
+  )
+
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+  const { error } = await supabaseAdmin.from('orders').upsert(
+    {
+      shopify_order_id: shopifyOrderId,
+      order_number: order.name ?? null,
+      email,
+      status: statusFor(topic, order),
+      financial_status: order.financial_status ?? null,
+      fulfillment_status: order.fulfillment_status ?? null,
+      tracking_url: ctx.trackingUrl ?? null,
+      tracking_number: ctx.trackingNumber ?? null,
+      carrier: ctx.carrier ?? null,
+      order_status_url: order.order_status_url ?? null,
+      currency: order.currency ?? 'USD',
+      total: parseMoney(order.total_price),
+      deposit_amount: deposit > 0 ? deposit : null,
+      deposit_state: (order.tags ?? '').toLowerCase().includes('deposit-released')
+        ? 'released'
+        : deposit > 0
+          ? 'held'
+          : null,
+      event_date: attr(order, 'Event date') ?? null,
+      items: (order.line_items ?? [])
+        .filter((li) => !isDepositLine(li))
+        .map((li) => ({ title: li.title, quantity: li.quantity ?? 1, mode: lineMode(li) })),
+      placed_at: order.created_at ?? new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'shopify_order_id' },
+  )
+  return error ? `failed: ${error.message}` : 'recorded'
+}
+
 /** Decides which branded email a Shopify webhook should trigger. */
 function templateFor(topic: string, order: ShopifyOrder): string | null {
   const tags = (order.tags ?? '').toLowerCase()
@@ -173,13 +232,21 @@ export const Route = createFileRoute('/api/public/shopify-order')({
 
         const orderRef = order.name ?? (order.id != null ? `id:${order.id}` : 'unknown-order')
 
+        const recordCtx = buildContext(order)
+        try {
+          const outcome = await recordOrder(topic, order, recordCtx)
+          console.log(`${tag} order=${orderRef} portal=${outcome}`)
+        } catch (error) {
+          console.error(`${tag} order=${orderRef} portal record failed:`, error)
+        }
+
         const templateName = templateFor(topic, order)
         if (!templateName) {
           console.log(`${tag} order=${orderRef} ignored: no template maps to this topic/tags`)
           return new Response('ignored', { status: 200 })
         }
 
-        const ctx = buildContext(order)
+        const ctx = recordCtx
         if (!ctx.recipient) {
           console.log(
             `${tag} order=${orderRef} template=${templateName} ignored: no recipient email on order`,

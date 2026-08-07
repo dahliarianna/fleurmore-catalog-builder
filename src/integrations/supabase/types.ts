@@ -35,6 +35,179 @@ export type Database = {
         }
         Relationships: []
       }
+      orders: {
+        Row: {
+          carrier: string | null
+          currency: string
+          deposit_amount: number | null
+          deposit_state: string | null
+          email: string
+          event_date: string | null
+          financial_status: string | null
+          fulfillment_status: string | null
+          id: string
+          items: Json
+          order_number: string | null
+          order_status_url: string | null
+          placed_at: string
+          shopify_order_id: string
+          status: string
+          total: number | null
+          tracking_number: string | null
+          tracking_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          carrier?: string | null
+          currency?: string
+          deposit_amount?: number | null
+          deposit_state?: string | null
+          email: string
+          event_date?: string | null
+          financial_status?: string | null
+          fulfillment_status?: string | null
+          id?: string
+          items?: Json
+          order_number?: string | null
+          order_status_url?: string | null
+          placed_at?: string
+          shopify_order_id: string
+          status?: string
+          total?: number | null
+          tracking_number?: string | null
+          tracking_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          carrier?: string | null
+          currency?: string
+          deposit_amount?: number | null
+          deposit_state?: string | null
+          email?: string
+          event_date?: string | null
+          financial_status?: string | null
+          fulfillment_status?: string | null
+          id?: string
+          items?: Json
+          order_number?: string | null
+          order_status_url?: string | null
+          placed_at?: string
+          shopify_order_id?: string
+          status?: string
+          total?: number | null
+          tracking_number?: string | null
+          tracking_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          event_date: string | null
+          full_name: string | null
+          id: string
+          palette_notes: string | null
+          phone: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          event_date?: string | null
+          full_name?: string | null
+          id: string
+          palette_notes?: string | null
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          event_date?: string | null
+          full_name?: string | null
+          id?: string
+          palette_notes?: string | null
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      saved_collection_items: {
+        Row: {
+          collection_id: string
+          created_at: string
+          id: string
+          slug: string
+          user_id: string
+        }
+        Insert: {
+          collection_id: string
+          created_at?: string
+          id?: string
+          slug: string
+          user_id: string
+        }
+        Update: {
+          collection_id?: string
+          created_at?: string
+          id?: string
+          slug?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_collection_items_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "saved_collections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      saved_collections: {
+        Row: {
+          created_at: string
+          id: string
+          local_id: string | null
+          name: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          local_id?: string | null
+          name: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          local_id?: string | null
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      saved_items: {
+        Row: {
+          created_at: string
+          id: string
+          slug: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          slug: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          slug?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
