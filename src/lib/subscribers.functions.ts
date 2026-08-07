@@ -7,7 +7,7 @@ const subscribeSchema = z.object({
 })
 
 export const subscribeEmail = createServerFn({ method: 'POST' })
-  .inputValidator((input: unknown) => subscribeSchema.parse(input))
+  .validator((input: unknown) => subscribeSchema.parse(input))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
 
