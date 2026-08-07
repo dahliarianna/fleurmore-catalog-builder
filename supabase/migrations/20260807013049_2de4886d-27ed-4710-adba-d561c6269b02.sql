@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX saved_collections_user_local_idx ON public.saved_collections (user_id, local_id);
