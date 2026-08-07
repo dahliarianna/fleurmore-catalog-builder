@@ -9,11 +9,13 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShopByColorRouteImport } from './routes/shop-by-color'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ReceiptRouteImport } from './routes/receipt'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
@@ -38,6 +40,11 @@ import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/l
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -61,6 +68,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const ReceiptRoute = ReceiptRouteImport.update({
   id: '/receipt',
   path: '/receipt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrderStatusRoute = OrderStatusRouteImport.update({
@@ -191,11 +203,13 @@ export interface FileRoutesByFullPath {
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRouteWithChildren
   '/order-status': typeof OrderStatusRoute
+  '/privacy': typeof PrivacyRoute
   '/receipt': typeof ReceiptRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/collections/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
@@ -218,11 +232,13 @@ export interface FileRoutesByTo {
   '/favorites': typeof FavoritesRoute
   '/how-it-works': typeof HowItWorksRoute
   '/order-status': typeof OrderStatusRoute
+  '/privacy': typeof PrivacyRoute
   '/receipt': typeof ReceiptRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/collections/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
@@ -249,11 +265,13 @@ export interface FileRoutesById {
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRouteWithChildren
   '/order-status': typeof OrderStatusRoute
+  '/privacy': typeof PrivacyRoute
   '/receipt': typeof ReceiptRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/shop-by-color': typeof ShopByColorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/collections_/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
@@ -280,11 +298,13 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/journal'
     | '/order-status'
+    | '/privacy'
     | '/receipt'
     | '/reset-password'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
+    | '/terms'
     | '/account'
     | '/collections/saved'
     | '/flowers/$slug'
@@ -307,11 +327,13 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/how-it-works'
     | '/order-status'
+    | '/privacy'
     | '/receipt'
     | '/reset-password'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
+    | '/terms'
     | '/account'
     | '/collections/saved'
     | '/flowers/$slug'
@@ -337,11 +359,13 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/journal'
     | '/order-status'
+    | '/privacy'
     | '/receipt'
     | '/reset-password'
     | '/search'
     | '/shop-by-color'
     | '/sitemap.xml'
+    | '/terms'
     | '/_authenticated/account'
     | '/collections_/saved'
     | '/flowers/$slug'
@@ -368,11 +392,13 @@ export interface RootRouteChildren {
   HowItWorksRoute: typeof HowItWorksRoute
   JournalRoute: typeof JournalRouteWithChildren
   OrderStatusRoute: typeof OrderStatusRoute
+  PrivacyRoute: typeof PrivacyRoute
   ReceiptRoute: typeof ReceiptRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SearchRoute: typeof SearchRoute
   ShopByColorRoute: typeof ShopByColorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TermsRoute: typeof TermsRoute
   CollectionsSavedRoute: typeof CollectionsSavedRoute
   ApiPublicShopifyOrderRoute: typeof ApiPublicShopifyOrderRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -382,6 +408,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -415,6 +448,13 @@ declare module '@tanstack/react-router' {
       path: '/receipt'
       fullPath: '/receipt'
       preLoaderRoute: typeof ReceiptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/order-status': {
@@ -633,11 +673,13 @@ const rootRouteChildren: RootRouteChildren = {
   HowItWorksRoute: HowItWorksRoute,
   JournalRoute: JournalRouteWithChildren,
   OrderStatusRoute: OrderStatusRoute,
+  PrivacyRoute: PrivacyRoute,
   ReceiptRoute: ReceiptRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SearchRoute: SearchRoute,
   ShopByColorRoute: ShopByColorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TermsRoute: TermsRoute,
   CollectionsSavedRoute: CollectionsSavedRoute,
   ApiPublicShopifyOrderRoute: ApiPublicShopifyOrderRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
@@ -647,13 +689,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
