@@ -333,7 +333,7 @@ export const journalPosts: JournalPost[] = [
   //   title: "Why we are obsessed with bordeaux this fall.",
   //   excerpt: "How a single deep red changes the way an entire reception reads under candlelight.",
   //   read: "4 min read",
-  //   img: images.colNoir,
+  //   img: images.colAtelier,
   //   sections: [
   //     {
   //       heading: "Deep colors need warm light",

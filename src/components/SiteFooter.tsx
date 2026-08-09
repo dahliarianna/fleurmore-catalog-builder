@@ -37,7 +37,7 @@ export function SiteFooter() {
       { label: "Head Table & Stage", to: "/flowers/category/sweetheart-table" },
       { label: "Bar & Accent", to: "/flowers/category/bar-arrangements" },
       { label: "Entryway", to: "/flowers/category/welcome-table" },
-      { label: "Gift Cards", to: "/contact" },
+      // { label: "Gift Cards", to: "/contact" },
     ]],
     ["Learn", [
       { label: "How It Works", to: "/how-it-works" },

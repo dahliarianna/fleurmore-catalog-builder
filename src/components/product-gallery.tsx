@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { ZoomImage } from "@/components/zoom-image";
 
-const VIEW_LABELS = ["Full view", "Close detail", "Styled", "Alt angle", "In hand", "Palette"];
+const VIEW_LABELS = ["Full view", "Close detail", "Styled", "Alt angle", "In hand", "Palette", "Top view"];
 
 /** Tabbed product gallery: labeled view tabs + thumbnail rail, arrows and keyboard nav. */
 export function ProductGallery({

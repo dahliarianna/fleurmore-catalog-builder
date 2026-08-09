@@ -47,7 +47,7 @@ Journal cards currently link to `#`. Fix:
 
 Collections currently duplicates palette browsing now that color filtering exists. It gets slimmed to:
 
-- One short intro plus the three named seasonal collections (Noir, Halcyon, Sunbaked) as a single compact grid instead of three tall alternating full-width blocks.
+- One short intro plus the three named seasonal collections (Atelier, Solstice, Midnight) as a single compact grid instead of three tall alternating full-width blocks.
 - The "All lookbooks" four-card section is removed, along with the palette swatch rows and the "Download Lookbook" buttons that go nowhere.
 - Each collection tile links into `/flowers` filtered to that collection's color families.
 - The header mega-menu under Collections drops from four repeated links to the three collections plus "Shop by Color".

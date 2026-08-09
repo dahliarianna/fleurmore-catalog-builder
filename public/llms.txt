@@ -8,7 +8,7 @@ Fleurmore is a rental-first wedding florist. Couples reserve a coordinated flora
 
 - [Home](/): Overview of the Fleurmore rental model, featured pieces and collections.
 - [Shop all flowers](/flowers): The full catalog with search, price filters and sorting.
-- [Collections](/collections): Seasonal coordinated palettes — Noir, Halcyon and Sunbaked.
+- [Collections](/collections): Seasonal coordinated palettes — Atelier, Solstice and Midnight.
 - [Shop by color](/shop-by-color): Browse rental florals by wedding palette.
 - [How it works](/how-it-works): The six-step rental process, timeline and FAQ.
 - [The Journal](/journal): Planning guides, real weddings and styling tips.

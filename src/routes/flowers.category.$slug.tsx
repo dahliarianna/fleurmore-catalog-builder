@@ -146,7 +146,7 @@ function CategoryPage() {
                 : "border-border text-muted-foreground hover:border-bordeaux hover:text-bordeaux hover:bg-bordeaux/5"
             }`}
           >
-            <Zap className="w-3.5 h-3.5" strokeWidth={1.75} /> Ships instantly
+            <Zap className="w-3.5 h-3.5" strokeWidth={1.75} /> Available Now
           </button>
         </div>
 
