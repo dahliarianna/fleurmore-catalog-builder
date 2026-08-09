@@ -97,36 +97,116 @@ function Contact() {
           </div> */}
         </div>
 
-        <div className="bg-card border border-border p-8 lg:p-10">
-          <h2 className="serif text-3xl mb-2">Send us a note</h2>
-          <p className="text-sm text-muted-foreground mb-8">A Fleurmore stylist responds within one business day.</p>
-          <form className="space-y-5">
-            <div className="grid md:grid-cols-2 gap-5">
-              <Field label="First name" placeholder="Alex" />
-              <Field label="Last name" placeholder="Ramirez" />
-            </div>
-            <Field label="Email" type="email" placeholder="you@example.com" />
-            <Field label="Wedding date (approx.)" type="date" />
-            <div>
-              <label className="block text-xs uppercase tracking-widest text-muted-foreground mb-2">What can we help with?</label>
-              <select className="w-full bg-transparent border border-border px-3 py-3 text-sm focus:border-bordeaux outline-none">
-                <option>Reserve a date</option>
-                <option>Custom palette</option>
-                <option>Trade / planner inquiry</option>
-                <option>Existing order</option>
-                <option>Something else</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs uppercase tracking-widest text-muted-foreground mb-2">Message</label>
-              <textarea rows={5} className="w-full bg-transparent border border-border px-3 py-3 text-sm focus:border-bordeaux outline-none resize-none" placeholder="Tell us about your wedding — venue, vibe, palette you love…" />
-            </div>
-            <button type="button" className="w-full bg-primary text-primary-foreground py-4 text-sm uppercase tracking-widest hover:bg-bordeaux transition-colors">Send message</button>
-          </form>
-        </div>
+        <ContactForm />
       </section>
       </main>
       <SiteFooter />
+    </div>
+  );
+}
+
+const TOPICS = [
+  "Reserve a date",
+  "Custom palette",
+  "Trade / planner inquiry",
+  "Existing order",
+  "Something else",
+];
+
+function ContactForm() {
+  const send = useServerFn(submitContactMessage);
+  const [form, setForm] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    eventDate: "",
+    topic: TOPICS[0],
+    message: "",
+  });
+  const [error, setError] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  const set = (key: keyof typeof form) => (value: string) => {
+    setForm((f) => ({ ...f, [key]: value }));
+    if (error) setError(null);
+  };
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.firstName.trim()) return setError("Please add your first name.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
+      return setError("Please enter a valid email address.");
+    if (!form.message.trim()) return setError("Please tell us a little about your wedding.");
+
+    setSending(true);
+    setError(null);
+    try {
+      const res = await send({ data: form });
+      if (res?.ok) setSent(true);
+      else setError("Something went wrong. Please email support@fleurmore.com.");
+    } catch {
+      setError("Something went wrong. Please email support@fleurmore.com.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  if (sent) {
+    return (
+      <div className="bg-card border border-border p-8 lg:p-10">
+        <h2 className="serif text-3xl mb-3">Your note is on its way</h2>
+        <p className="text-sm text-muted-foreground">
+          Thank you, {form.firstName.trim()}. A Fleurmore stylist will reply to{" "}
+          {form.email.trim()} within one business day. We've sent you a confirmation email as well.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-card border border-border p-8 lg:p-10">
+      <h2 className="serif text-3xl mb-2">Send us a note</h2>
+      <p className="text-sm text-muted-foreground mb-8">A Fleurmore stylist responds within one business day.</p>
+      <form className="space-y-5" onSubmit={onSubmit} noValidate>
+        <div className="grid md:grid-cols-2 gap-5">
+          <Field label="First name" placeholder="Alex" maxLength={80} value={form.firstName} onChange={(e) => set("firstName")(e.target.value)} />
+          <Field label="Last name" placeholder="Ramirez" maxLength={80} value={form.lastName} onChange={(e) => set("lastName")(e.target.value)} />
+        </div>
+        <Field label="Email" type="email" placeholder="you@example.com" maxLength={255} value={form.email} onChange={(e) => set("email")(e.target.value)} />
+        <Field label="Wedding date (approx.)" type="date" value={form.eventDate} onChange={(e) => set("eventDate")(e.target.value)} />
+        <div>
+          <label className="block text-xs uppercase tracking-widest text-muted-foreground mb-2">What can we help with?</label>
+          <select
+            value={form.topic}
+            onChange={(e) => set("topic")(e.target.value)}
+            className="w-full bg-transparent border border-border px-3 py-3 text-sm focus:border-bordeaux outline-none"
+          >
+            {TOPICS.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label className="block text-xs uppercase tracking-widest text-muted-foreground mb-2">Message</label>
+          <textarea
+            rows={5}
+            maxLength={2000}
+            value={form.message}
+            onChange={(e) => set("message")(e.target.value)}
+            className="w-full bg-transparent border border-border px-3 py-3 text-sm focus:border-bordeaux outline-none resize-none"
+            placeholder="Tell us about your wedding — venue, vibe, palette you love…"
+          />
+        </div>
+        {error ? <p className="text-sm text-destructive">{error}</p> : null}
+        <button
+          type="submit"
+          disabled={sending}
+          className="w-full bg-primary text-primary-foreground py-4 text-sm uppercase tracking-widest hover:bg-bordeaux transition-colors disabled:opacity-60"
+        >
+          {sending ? "Sending…" : "Send message"}
+        </button>
+      </form>
     </div>
   );
 }
@@ -139,3 +219,4 @@ function Field({ label, ...rest }: { label: string } & React.InputHTMLAttributes
     </div>
   );
 }
+
