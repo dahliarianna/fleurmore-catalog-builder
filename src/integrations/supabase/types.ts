@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          event_date: string | null
+          first_name: string
+          id: string
+          last_name: string | null
+          message: string
+          topic: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          event_date?: string | null
+          first_name: string
+          id?: string
+          last_name?: string | null
+          message: string
+          topic?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          event_date?: string | null
+          first_name?: string
+          id?: string
+          last_name?: string | null
+          message?: string
+          topic?: string | null
+        }
+        Relationships: []
+      }
       email_subscribers: {
         Row: {
           created_at: string
