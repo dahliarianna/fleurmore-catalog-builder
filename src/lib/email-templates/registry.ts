@@ -29,5 +29,7 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'in-production': inProductionTemplate,
   shipped: shippedTemplate,
   'deposit-released': depositReleasedTemplate,
+  'contact-received': contactReceivedTemplate,
+  'contact-alert': contactAlertTemplate,
 }
 
