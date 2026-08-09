@@ -26,12 +26,16 @@ Planned changes:
 
 ## 3. Verifying against your live store
 
-The Shopify connection's access token has expired, so the live product types and tags can't be read right now. First step of implementation: reconnect Shopify, list the products, and confirm which product types and tags actually exist — then the alias map above is built from your real data rather than assumptions. If anything in the store doesn't fit the five categories, I'll flag it with the exact tag/type to add in Shopify.
+## 4. "Ships instantly" becomes "Available now"
+
+Every shopper-facing use of "Ships instantly" is reworded to "Available now" — product card badges, the product page badge, the filter toggle on the shop and category pages, quick view, and the supporting copy under the Rent / Buy buttons. The opposite state stays "Made to order". The underlying Shopify tag keeps its current name (`ships-instantly`) so nothing has to be re-tagged in your store; only the wording on the site changes.
 
 ## Technical notes
 
 - New `src/lib/taxonomy.ts`: canonical categories, subcategory slugs, product-type alias map, color tag list, event tags.
-- `src/lib/shopify.ts`: `extractMeta` rewritten to use taxonomy (case-insensitive, alias-aware); `MappedProduct` gains `events: string[]`.
-- `src/components/shop-data.tsx`: `categoryGroups` / `filterTabs` / `subcatMeta` derived from taxonomy instead of duplicating strings.
-- `src/routes/flowers.index.tsx`: category tab and event filter use taxonomy matching; event filter checks `p.events`.
+- `src/lib/shopify.ts`: `extractMeta` rewritten to use taxonomy (case-insensitive, alias-aware); `MappedProduct` gains `events: string[]`; `SHIPS_INSTANTLY_TAG` value unchanged.
+- `src/components/shop-data.tsx`: `categoryGroups` / `filterTabs` / `subcatMeta` derived from taxonomy; `StockBadge` and card copy read "Available now".
+- `src/routes/flowers.index.tsx`: category tab and event filter use taxonomy matching; event filter checks `p.events`; filter toggle relabeled.
+- `src/lib/lead-time.ts`, `src/routes/flowers.$slug.tsx`, `src/components/quick-view.tsx`, `src/components/add-to-cart-flow.tsx`, `src/routes/how-it-works.tsx`: label/copy pass for "Available now".
 - `public/favicon.ico` regenerated from the monogram; head links unchanged.
+
