@@ -99,7 +99,7 @@ function CheckoutPage() {
               </button>
             </div>
             <p className={`mt-3 text-[13px] leading-relaxed ${dateCheck.instantOnly ? "text-bordeaux" : "text-muted-foreground"}`}>
-              {dateCheck.note ?? `Made-to-order pieces take ${PREORDER_WINDOW} in the studio plus shipping. Add your event date to see your order-by deadline.`}
+              {dateCheck.note ?? `Made-to-order pieces take ${PREORDER_WINDOW} plus shipping. Add your event date to see your order-by deadline.`}
             </p>
             <PolicyDisclosure className="mt-3" />
           </div>

@@ -19,10 +19,16 @@ import prodAisle from "@/assets/prod-aisle.jpg";
 import colNoir from "@/assets/collection-noir.jpg";
 import colAiry from "@/assets/collection-airy.jpg";
 import colTerra from "@/assets/collection-terra.jpg";
+import journal1 from "@/assets/productshot_001.png";
+import journal2 from "@/assets/productshotalt_004.png";
+import journal3 from "@/assets/productshot_002.png";
+
+
 
 export const images = {
   hero, prodBridal, prodBridesmaid, prodCenter, prodCeremony,
   prodBout, prodCake, prodSwag, prodAisle, colNoir, colAiry, colTerra,
+  journal1, journal2, journal3
 };
 
 export type Product = MappedProduct;
@@ -32,30 +38,36 @@ export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-"
 export type CategoryGroup = { title: string; sub: string; items: { label: string; slug: string }[] };
 
 export const categoryGroups: CategoryGroup[] = [
-  { title: "Bridal", sub: "For the walk down the aisle", items: [
-    { label: "Bridal Bouquets", slug: "bridal-bouquets" },
-    { label: "Petite Bouquets", slug: "petite-bouquets" },
-    { label: "Cascade Bouquets", slug: "cascade-bouquets" },
-    { label: "Hand-tied Bouquets", slug: "hand-tied-bouquets" },
+  { title: "Centerpieces", sub: "Low, tall & statement table pieces", items: [
+    { label: "Low Centerpieces", slug: "low-centerpieces" },
+    { label: "Tall Centerpieces", slug: "tall-centerpieces" },
+    { label: "Pedestal Arrangements", slug: "pedestal-arrangements" },
+    // { label: "Bud Vase Clusters", slug: "bud-vase-clusters" },
   ]},
-  { title: "Wedding Party", sub: "For everyone standing with you", items: [
-    { label: "Bridesmaid Bouquets", slug: "bridesmaid-bouquets" },
-    { label: "Flower Girl Posies", slug: "flower-girl-posies" },
-    { label: "Boutonnieres", slug: "boutonnieres" },
-    { label: "Corsages & Wristlets", slug: "corsages-wristlets" },
+  { title: "Ceremony", sub: "Along the aisle & at the focal point", items: [
+    { label: "Aisle Arrangements", slug: "aisle-arrangements" },
+    { label: "Ceremony Arrangements", slug: "altar-arrangements" },
   ]},
-  { title: "Ceremony", sub: "For the aisle and altar", items: [
-    { label: "Arch Florals", slug: "arch-florals" },
-    { label: "Aisle Markers", slug: "aisle-markers" },
-    { label: "Altar Arrangements", slug: "altar-arrangements" },
-    { label: "Chuppah Pieces", slug: "chuppah-pieces" },
+  { title: "Head Table & Stage", sub: "Head table & focal point pieces", items: [
+    { label: "Sweetheart Table", slug: "sweetheart-table" },
+    { label: "Stage Arrangements", slug: "stage-arrangements" },
+    { label: "Podium Pieces", slug: "podium-pieces" },
   ]},
-  { title: "Reception", sub: "For every table and detail", items: [
-    { label: "Centerpieces", slug: "centerpieces" },
-    { label: "Sweetheart Swags", slug: "sweetheart-swags" },
-    { label: "Bar Florals", slug: "bar-florals" },
-    { label: "Welcome Signs", slug: "welcome-signs" },
+  { title: "Bar & Accent", sub: "Bar tops, cake & accent pieces", items: [
+    { label: "Bar Arrangements", slug: "bar-arrangements" },
+    { label: "Cake Florals", slug: "cake-florals" },
   ]},
+  { title: "Entryway", sub: "Welcome tables & entry statements", items: [
+    { label: "Welcome Table", slug: "welcome-table" },
+    { label: "Entry Arrangements", slug: "entry-arrangements" },
+    { label: "Floral Columns", slug: "floral-columns" },
+  ]},
+];
+
+export const eventGroups: { title: string; sub: string; slug: string }[] = [
+  { title: "Weddings", sub: "Ceremonies, receptions & parties", slug: "weddings" },
+  { title: "Corporate", sub: "Galas, conferences & brand events", slug: "corporate" },
+  { title: "Social & Parties", sub: "Birthdays, showers & celebrations", slug: "social-parties" },
 ];
 
 export const subcatMeta: Record<string, { label: string; group: string; blurb: string }> =
@@ -65,7 +77,7 @@ export const subcatMeta: Record<string, { label: string; group: string; blurb: s
     )
   );
 
-export const filterTabs = ["All", "Bridal", "Wedding Party", "Ceremony", "Reception", "Cake & Extras"];
+export const filterTabs = ["All", "Centerpieces", "Ceremony", "Head Table & Stage", "Bar & Accent", "Entryway"];
 
 export function priceLow(p: string): number {
   const m = p.match(/\$(\d+(?:\.\d+)?)/);

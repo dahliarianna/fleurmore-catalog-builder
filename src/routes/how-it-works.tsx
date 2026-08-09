@@ -71,14 +71,14 @@ const timeline = [
 const buySteps = [
   ["Choose Buy at checkout", "Every Fleurmore piece can be purchased outright - the Buy price appears next to the rental price on each product."],
   ["Your piece goes into production", "Purchased pieces are made to order, so nothing is pulled from the rental fleet. Nothing ships from stock."],
-  ["Production window: 4-6 weeks", "Standard preorder lead time from the day your order is confirmed."],
+  ["Production window: 6-8 weeks", "Standard preorder lead time from the day your order is confirmed."],
   // ["Rush preorder available", "Need it sooner? Rush production compresses the window to 10–14 business days for an added fee, subject to studio capacity."],
   ["Ships once, keeps forever", "Your piece arrives in a keepsake box roughly one week before your date. There is no return crate and no return label - it is yours."],
   ["Final sale", "Because each purchased piece is made for you, buys are final sale and cannot be exchanged or returned. Rentals are the flexible option."],
 ];
 
 const buyNotes = [
-  { icon: Clock, t: "Order 6+ weeks out", d: "Standard preorder needs 4-6 weeks in the studio plus shipping. Order earlier for peak season." },
+  { icon: Clock, t: "Order 8+ weeks out", d: "Standard preorder needs 6-8 weeks in the studio plus shipping. Order earlier for peak season." },
   { icon: Gift, t: "Arrives as a keepsake", d: "Packed in a lined presentation box, ready to display or preserve." },
   { icon: ShieldCheck, t: "Same designers, same stems", d: "Purchased pieces are built to the exact spec as the rental originals." },
   { icon: PackageCheck, t: "No return step", d: "Nothing to repack, no drop-off deadline, no deposit hold." },
@@ -94,13 +94,13 @@ const shipping = [
 ];
 
 const faqs: [string, string][] = [
-  ["Are the flowers real?", "Every Fleurmore piece is designed with premium real-touch florals — indistinguishable from fresh on camera, and made to be used again for hundreds of weddings."],
+  ["Are the flowers real?", "Every Fleurmore piece is designed with premium faux florals — *almost* indistinguishable from fresh on camera, and made to be used again for hundreds of events."],
   ["How does shipping work?", "Your florals arrive at your door two days before your wedding via FedEx priority. Rental returns ship in the same Fleurmore crates using the prepaid label included."],
   ["What is the difference between renting and buying?", "Renting is the flexible, lower-cost option: you get the full set for the wedding weekend and ship it back in the prepaid crate. Buying is a made-to-order preorder — the piece is produced for you, ships in a keepsake box, and is yours to keep."],
-  ["How long does a preorder take?", "Standard purchased pieces are produced in 3–5 weeks; installations run 5–7 weeks. Rush production is available at 10–14 business days subject to capacity."],
+  // ["How long does a preorder take?", "Standard purchased pieces are produced in 3–5 weeks; installations run 5–7 weeks. Rush production is available at 10–14 business days subject to capacity."],
   ["Can I return something I purchased?", "Purchased pieces are made to order, so they are final sale. If you want flexibility, rent the piece instead — rentals can be changed freely until 60 days out."],
-  ["What if a stem arrives damaged?", "Every crate ships with a stylist repair kit and a 24/7 hotline. We also send 10% extra stems standard."],
-  ["Do you ship internationally?", "Currently the US and Canada. UK launches early 2027 — join the waitlist."],
+  // ["What if a stem arrives damaged?", "Every crate ships with a stylist repair kit and a 24/7 hotline. We also send 10% extra stems standard."],
+  // ["Do you ship internationally?", "Currently the US and Canada. UK launches early 2027 — join the waitlist."],
   ["Can I customize a set?", "Yes. Every collection is a starting point. Add, remove, resize — our stylists build the final set with you."],
 ];
 

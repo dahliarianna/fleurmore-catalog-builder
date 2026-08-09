@@ -95,8 +95,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Fleurmore | Rent Wedding Flowers, Keep the Memories" },
       { name: "twitter:description", content: "Fleurmore delivers designer wedding florals to your door for a fraction of fresh. Bouquets, centerpieces, ceremony decor and more — rented, returned, remembered." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5dd9b69b-9fed-4acd-b508-8ba06b94a802/id-preview-bfbe9cb2--c2876d56-7181-43c5-8154-be375efaf61b.lovable.app-1784592026272.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5dd9b69b-9fed-4acd-b508-8ba06b94a802/id-preview-bfbe9cb2--c2876d56-7181-43c5-8154-be375efaf61b.lovable.app-1784592026272.png" },
+      { property: "og:image", content: "https://fleurmore.com/fleurmorelogo.jpg" },
+      { name: "twitter:image", content: "https://fleurmore.com/fleurmorelogo.jpg" },
     ],
     scripts: [
       {
@@ -108,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@type": "Organization",
               name: "Fleurmore",
               url: "https://fleurmore.com",
-              logo: "https://fleurmore.com/favicon.png",
+              logo: "https://fleurmore.com/fleurmorelogo.jpg",
               description:
                 "Fleurmore rents designer wedding florals — delivered nationwide and returned in one prepaid box.",
               email: "support@fleurmore.com",
@@ -134,7 +134,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/fleurmorelogo.jpg", type: "image/jpeg" },
     ],
   }),
   shellComponent: RootShell,

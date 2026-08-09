@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { CANCELLATION_POLICY, CANCELLATION_POLICY_FULL } from "@/lib/lead-time";
+import { CANCELLATION_POLICY_FULL } from "@/lib/lead-time";
 
 export function PolicyList({ className = "" }: { className?: string }) {
   return (
@@ -20,7 +20,7 @@ export function PolicyDisclosure({ className = "" }: { className?: string }) {
   const [open, setOpen] = useState(false);
   return (
     <div className={`border-l-2 border-bordeaux/40 pl-3 ${className}`}>
-      <p className="text-[12px] leading-relaxed text-muted-foreground">{CANCELLATION_POLICY}</p>
+      {/* <p className="text-[12px] leading-relaxed text-muted-foreground">{CANCELLATION_POLICY}</p> */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

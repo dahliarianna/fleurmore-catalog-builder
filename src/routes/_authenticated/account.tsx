@@ -165,10 +165,10 @@ function AccountPage() {
         <PageHeader
           eyebrow="Your account"
           title={`Hello, ${displayName(user).split(" ")[0] || "friend"}.`}
-          sub="Everything in one place — your orders and where they sit in the studio, your saved florals and collections, and the wedding details we plan around."
+          sub="Everything in one place - your orders and where they sit in the studio, your saved florals and collections, and the wedding details we plan around."
         />
 
-        <section className="max-w-[1100px] mx-auto px-6 pb-2 flex flex-wrap items-center justify-between gap-3">
+        <section className="max-w-[1100px] mx-auto px-6 pb-2 flex flex-wrap items-center justify-between gap-3 mt-4">
           <p className="text-[12.5px] text-muted-foreground">
             Signed in as <span className="text-foreground">{user?.email}</span>
           </p>

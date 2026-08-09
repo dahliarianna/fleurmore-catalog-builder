@@ -74,7 +74,7 @@ function Contact() {
             {[
               // { icon: MessageCircle, t: "Live chat", d: "The fastest option. Available 9a–9p ET, seven days a week.", link: "Start chat" },
               { icon: Mail, t: "Email", d: "support@fleurmore.com", link: "Compose" },
-              { icon: Phone, t: "Phone", d: "1-240-970-9718 · Mon–Fri, 10a–6p CST", link: "Call now" },
+              { icon: Phone, t: "Phone", d: "1-240-970-9718", link: "Call now" },
               { icon: MapPin, t: "Studio", d: "Houston, Texas" },
             ].map((c) => (
               <div key={c.t} className="flex gap-4 pb-6 border-b border-border">

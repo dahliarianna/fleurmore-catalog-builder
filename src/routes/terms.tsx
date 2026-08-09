@@ -104,7 +104,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
         <li>
           <strong>Return window.</strong> Ship the rental back using the prepaid label and packaging provided,
           postmarked by the return date in your confirmation email. Late returns may forfeit part or all of the deposit
-          and, past 14 days, be charged as a purchase at the full purchase price.
+          and, past 7 days, be charged as a purchase at the full purchase price.
         </li>
         <li>
           <strong>Damage and loss.</strong> Normal handling wear is expected and never charged. We may deduct from the
