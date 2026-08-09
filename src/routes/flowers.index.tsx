@@ -145,7 +145,7 @@ function FlowersIndex() {
     const bucket = PRICE_BUCKETS[priceIdx];
     let list = products.filter((p) => {
       if (filter !== "All" && p.cat !== filter) return false;
-      if (eventFilter !== "All" && p.event !== eventFilter) return false;
+      if (eventFilter !== "All" && p.cat !== eventFilter && p.sub !== eventFilter) return false;
       if (instantOnly && !p.shipsInstantly) return false;
       if (!matchesColors(p, colors)) return false;
       const low = priceLow(p.price);

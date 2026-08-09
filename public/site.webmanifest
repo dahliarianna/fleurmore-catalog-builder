@@ -1,0 +1,14 @@
+{
+  "name": "Fleurmore",
+  "short_name": "Fleurmore",
+  "description": "Rent designer wedding florals, delivered nationwide.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf7ef",
+  "theme_color": "#1b4227",
+  "icons": [
+    { "src": "/favicon.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
