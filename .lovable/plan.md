@@ -26,6 +26,8 @@ Planned changes:
 
 ## 3. Verifying against your live store
 
+The Shopify connection's access token has expired, so the live product types and tags can't be read right now. First step of implementation: reconnect Shopify, list the products, and confirm which product types and tags actually exist — then the alias map above is built from your real data rather than assumptions. If anything in the store doesn't fit the five categories, I'll flag it with the exact tag/type to add in Shopify.
+
 ## 4. "Ships instantly" becomes "Available now"
 
 Every shopper-facing use of "Ships instantly" is reworded to "Available now" — product card badges, the product page badge, the filter toggle on the shop and category pages, quick view, and the supporting copy under the Rent / Buy buttons. The opposite state stays "Made to order". The underlying Shopify tag keeps its current name (`ships-instantly`) so nothing has to be re-tagged in your store; only the wording on the site changes.
