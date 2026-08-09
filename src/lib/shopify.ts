@@ -201,15 +201,15 @@ export const CART_QUERY = `
 // ---- Product mapper ----
 
 const SUBCAT_SLUGS = new Set([
-  "bridal-bouquets", "petite-bouquets", "cascade-bouquets", "hand-tied-bouquets",
-  "bridesmaid-bouquets", "flower-girl-posies", "boutonnieres", "corsages-wristlets",
-  "arch-florals", "aisle-markers", "altar-arrangements", "chuppah-pieces",
-  "centerpieces", "sweetheart-swags", "bar-florals", "welcome-signs",
-  "cake-florals", "toss-petals", "bud-vases", "ribbons-greenery",
+  "low-centerpieces", "tall-centerpieces", "pedestal-arrangements",
+  "aisle-arrangements", "altar-arrangements",
+  "sweetheart-table", "stage-arrangements", "podium-pieces",
+  "bar-arrangements", "cake-florals",
+  "welcome-table", "entry-arrangements", "floral-columns",
 ]);
 
 const CATEGORY_NAMES = new Set([
-  "Bridal", "Wedding Party", "Ceremony", "Reception", "Cake & Extras",
+  "Centerpieces", "Aisle & Ceremony", "Sweetheart & Stage", "Bar & Accent", "Entryway",
 ]);
 
 function stripHtml(html: string): string {

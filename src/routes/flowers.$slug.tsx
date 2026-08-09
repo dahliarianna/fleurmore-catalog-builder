@@ -287,9 +287,13 @@ function ProductPage() {
 
             <button
               onClick={() => toggle(product.slug)}
-              className="w-full inline-flex items-center justify-center gap-2 border border-border px-6 py-3 text-xs uppercase tracking-widest hover:bg-muted transition-colors"
+              className={`w-full inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                fav
+                  ? "border-bordeaux text-bordeaux"
+                  : "border-border hover:border-bordeaux hover:text-bordeaux"
+              }`}
             >
-              <Heart className={`w-4 h-4 ${fav ? "fill-bordeaux text-bordeaux" : ""}`} />
+              <Heart className={`h-3.5 w-3.5 ${fav ? "fill-bordeaux" : ""}`} />
               {fav ? "Saved to favorites" : "Save to favorites"}
             </button>
 
@@ -300,7 +304,7 @@ function ProductPage() {
           <div className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-6 text-xs">
             <div className="flex flex-col items-start gap-2">
               <Truck className="w-4 h-4 text-bordeaux" />
-              <div><div className="serif text-base">Ships nationwide</div><span className="text-muted-foreground">2 days before</span></div>
+              <div><div className="serif text-base">Ships nationwide</div><span className="text-muted-foreground">Arrive before event</span></div>
             </div>
             <div className="flex flex-col items-start gap-2">
               <RotateCcw className="w-4 h-4 text-bordeaux" />

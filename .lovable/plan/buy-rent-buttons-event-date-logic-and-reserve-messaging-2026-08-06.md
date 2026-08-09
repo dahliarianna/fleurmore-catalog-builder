@@ -37,7 +37,7 @@ Also added as a filter option on the shop page so someone in a hurry can see onl
 
 Shown as a short reassurance line next to shipping/returns icons and repeated in the Shipping & Returns accordion:
 
-> Free date changes up to 14 days before shipping. Cancel anytime before that for a full refund.
+> Free date changes up to 72 hours after order is placed. Cancel anytime before that for a full refund.
 
 The same wording is added to the How It Works → Shipping & Returns tab so it matches everywhere.
 

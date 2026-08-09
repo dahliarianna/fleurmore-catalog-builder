@@ -208,7 +208,7 @@ function EventDateDialog() {
           )}
           {!draft && (
             <p className="mt-2 text-center text-[12px] text-muted-foreground">
-              Made-to-order pieces need {PREORDER_WINDOW} in the studio.
+              Made-to-order pieces need {PREORDER_WINDOW} to prepare.
             </p>
           )}
           <div className="mt-3 flex gap-3">

@@ -31,13 +31,12 @@ function IconTikTok({ className }: { className?: string }) {
 export function SiteFooter() {
   const cols: [string, { label: string; to: string }[]][] = [
     ["Shop", [
-      { label: "Bridal Bouquets", to: "/flowers" },
-      { label: "Bridesmaid", to: "/flowers" },
-      { label: "Centerpieces", to: "/flowers" },
-      { label: "Ceremony", to: "/flowers" },
-      { label: "Boutonnieres", to: "/flowers" },
-      // { label: "Cake Florals", to: "/flowers" },
-      { label: "Reception Decor", to: "/flowers" },
+      { label: "Shop All Florals", to: "/flowers" },
+      { label: "Centerpieces", to: "/flowers/category/low-centerpieces" },
+      { label: "Ceremony", to: "/flowers/category/aisle-arrangements" },
+      { label: "Head Table & Stage", to: "/flowers/category/sweetheart-table" },
+      { label: "Bar & Accent", to: "/flowers/category/bar-arrangements" },
+      { label: "Entryway", to: "/flowers/category/welcome-table" },
       { label: "Gift Cards", to: "/contact" },
     ]],
     ["Learn", [
@@ -45,15 +44,15 @@ export function SiteFooter() {
       { label: "FAQ", to: "/how-it-works" },
       { label: "Shipping & Returns", to: "/how-it-works" },
       { label: "Rental Process", to: "/how-it-works" },
-      { label: "Sustainability", to: "/about" },
-      { label: "Design Trade", to: "/contact" },
+      // { label: "Sustainability", to: "/about" },
+      // { label: "Design Trade", to: "/contact" },
     ]],
     ["Fleurmore", [
       { label: "About", to: "/about" },
       { label: "Journal", to: "/journal" },
       // { label: "Press", to: "/journal" },
-      { label: "Careers", to: "/about" },
-      { label: "Refer a Couple", to: "/contact" },
+      // { label: "Careers", to: "/about" },
+      // { label: "Refer a Couple", to: "/contact" },
       { label: "Contact", to: "/contact" },
     ]],
   ];

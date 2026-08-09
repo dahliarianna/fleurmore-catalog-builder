@@ -21,8 +21,8 @@ export const Route = createFileRoute("/")({
 });
 
 const categoryStrip = [
-  "Bridal", "Bridesmaid", "Centerpieces", "Ceremony", "Boutonnieres",
-  "Cake", "Reception", "Aisle",
+  "Centerpieces", "Aisle & Ceremony", "Sweetheart & Stage",
+  "Bar & Accent", "Entryway",
 ];
 
 const collections = [

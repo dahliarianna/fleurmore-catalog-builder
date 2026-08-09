@@ -18,8 +18,8 @@ export const Route = createFileRoute("/about")({
 const stats = [
   // ["41,000+", "Weddings styled"],
   // ["1.6M", "Stems kept out of landfills"],
-  ["4.9 / 5", "Average couple rating"],
-  ["18 mo", "Advance you can book"],
+  ["4.9 / 5", "Average rating"],
+  // ["18 mo", "Advance you can book"],
 ];
 
 // const team = [
@@ -32,7 +32,7 @@ const stats = [
 const values = [
   ["Design first", "Every collection is thoughtfully curated and styled to perfection."],
   ["Sustainably obsessed", "Rental means every stem gets used across hundreds of weddings, not tossed after one."],
-  ["Transparent Pricing, No Surprises", "You see the exact price of every design upfront, so you can budget with total confidence and zero last-minute cost markups."],
+  ["Transparent pricing, no surprises", "You see the exact price of every design upfront, so you can budget with total confidence and zero last-minute cost markups."],
   ["Endlessly customizable", "Every collection is a starting point. Swap, add, resize - we'll build it with you."],
 ];
 
@@ -64,10 +64,10 @@ function About() {
       </section>
 
       <section className="bg-primary text-primary-foreground">
-        <div className="max-w-[1440px] mx-auto px-6 py-16 grid md:grid-cols-4 gap-8 text-center">
+        <div className="max-w-[1440px] mx-auto px-6 py-4 grid gap-8 text-center">
           {stats.map(([n, l]) => (
             <div key={l}>
-              <div className="serif text-5xl text-blush">{n}</div>
+              <div className="serif text-3xl text-blush">{n}</div>
               <div className="text-xs uppercase tracking-widest mt-3 text-primary-foreground/70">{l}</div>
             </div>
           ))}

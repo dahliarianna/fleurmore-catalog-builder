@@ -140,10 +140,10 @@ function CategoryPage() {
             type="button"
             onClick={() => setInstantOnly((v) => !v)}
             aria-pressed={instantOnly}
-            className={`h-10 inline-flex items-center gap-2 rounded-full border px-4 text-[11px] tracking-[0.14em] uppercase transition-colors ${
+            className={`h-10 inline-flex items-center gap-2 border px-4 text-[11px] tracking-[0.14em] uppercase transition-all duration-200 active:scale-95 ${
               instantOnly
                 ? "border-bordeaux bg-bordeaux text-primary-foreground"
-                : "border-border text-muted-foreground hover:border-bordeaux hover:text-bordeaux"
+                : "border-border text-muted-foreground hover:border-bordeaux hover:text-bordeaux hover:bg-bordeaux/5"
             }`}
           >
             <Zap className="w-3.5 h-3.5" strokeWidth={1.75} /> Ships instantly

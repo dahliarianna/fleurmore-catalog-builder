@@ -93,7 +93,7 @@ export function ctaCopy({
   if (!by) {
     return {
       ...base,
-      line: "Made to order — 4-6 weeks in the studio. Add your event date to see your order-by deadline.",
+      line: "Made to order — 6-8 weeks to prepare. Add your event date to see your order-by deadline.",
       urgency: null,
       tooSoon: false,
     };
@@ -105,7 +105,7 @@ export function ctaCopy({
   if (left < 0) {
     return {
       ...base,
-      line: `Your ${formatShort(ev)} date falls inside our 4-6 week production window.`,
+      line: `Your ${formatShort(ev)} date falls inside our 6-8 week production window.`,
       urgency: null,
       tooSoon: true,
     };
@@ -127,7 +127,7 @@ export function ctaTooltip(shipsInstantly: boolean, kind: "rent" | "buy"): strin
   const verb = kind === "rent" ? "rental" : "purchase";
   return shipsInstantly
     ? `In stock — your ${verb} ships within 1-2 business days.`
-    : `Made to order — ${PREORDER_WINDOW} in the studio before your ${verb} ships.`;
+    : `Made to order — ${PREORDER_WINDOW} lead time before your ${verb} ships.`;
 }
 
 export type DateWindow = { min: Date; max: Date };
@@ -192,16 +192,14 @@ export function validateEventDate(d: string | null | undefined): DateValidation 
 }
 
 export const CANCELLATION_POLICY =
-  "Free date changes up to 14 days before shipping. Cancel anytime before that for a full refund.";
+  "Free date changes within 72 hours of being placed. Cancel anytime before that for a full refund.";
 
 /** Full Changes & Cancellations policy — single source of truth. */
 export const CANCELLATION_POLICY_FULL: string[] = [
-  "Event dates can be changed at no charge up to 14 days before your scheduled ship date.",
-  "Orders may be canceled for a full refund up to 14 days before shipping.",
-  "Cancellations within 14 days of shipping are eligible for store credit only, since production and preparation are already underway.",
+  "Orders may be canceled for a full refund within 72 hours of being placed.",
+  "After the 72-hour cancellation window, orders are non-refundable, as inventory is reserved and preparation may begin.",
   "Once an order has shipped, it cannot be canceled or refunded, but rental returns follow the standard return process outlined at checkout.",
   "Rentals are charged in full at checkout plus a separate 25% refundable damage deposit, refunded within 5 business days of the crate scanning back into the studio in good condition.",
-
 ];
 
 export type TimelineDates = {
