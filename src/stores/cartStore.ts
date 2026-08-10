@@ -274,6 +274,13 @@ export const useCartStore = create<CartStore>()(
                 checkoutUrl: result.checkoutUrl,
                 items: [{ ...item, lineId: result.lineId }],
               });
+            } else {
+              // Shopify refused or silently dropped the line — never leave a
+              // phantom item in the local cart.
+              set({ open: false });
+              toast.error("This piece is currently unavailable", {
+                description: "Please email support@fleurmore.com and we'll help you reserve it.",
+              });
             }
           } else if (existingItem) {
             const newQuantity = existingItem.qty + item.qty;
@@ -300,31 +307,51 @@ export const useCartStore = create<CartStore>()(
               });
             } else if (result.cartNotFound) {
               clearCart();
+              toast.error("Your cart expired", {
+                description: "Please add the piece again.",
+              });
+            } else {
+              toast.error("We couldn't update that quantity", {
+                description: "Please try again in a moment.",
+              });
             }
           } else {
             const result = await addLineToShopifyCart(cartId, {
               ...item,
               lineId: null,
             });
-            if (result.success) {
+            if (result.success && result.lineId) {
               const currentItems = get().items;
               set({
                 items: [
                   ...currentItems,
-                  { ...item, lineId: result.lineId ?? null },
+                  { ...item, lineId: result.lineId },
                 ],
               });
             } else if (result.cartNotFound) {
               clearCart();
+              toast.error("Your cart expired", {
+                description: "Please add the piece again.",
+              });
+            } else {
+              set({ open: false });
+              toast.error("This piece is currently unavailable", {
+                description: "Please email support@fleurmore.com and we'll help you reserve it.",
+              });
             }
           }
         } catch (error) {
           console.error("Failed to add item:", error);
+          set({ open: false });
+          toast.error("Something went wrong adding that piece", {
+            description: "Please try again in a moment.",
+          });
         } finally {
           set({ isLoading: false });
           await get().syncDepositLine();
         }
       },
+
 
       updateQuantity: async (variantId, quantity) => {
         if (quantity <= 0) {
