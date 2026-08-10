@@ -255,9 +255,7 @@ function FlowersIndex() {
                   ? "border-bordeaux bg-bordeaux text-primary-foreground"
                   : "border-border text-muted-foreground hover:border-bordeaux hover:text-bordeaux hover:bg-bordeaux/5"
               }`}
-            >
-              <Zap className="w-3 h-3" strokeWidth={1.75} />
-              <span className="uppercase tracking-widest">Ships instantly</span>
+            >              <span className="uppercase tracking-widest">Available Now</span>
             </button>
             {eventFilter !== "All" && (
               <button

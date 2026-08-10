@@ -26,9 +26,9 @@ const categoryStrip = [
 ];
 
 const collections = [
-  { name: "Noir", tagline: "Bordeaux, ink and ember", img: images.colNoir },
-  { name: "Halcyon", tagline: "Airy pastels, cathedral light", img: images.colAiry },
-  { name: "Sunbaked", tagline: "Terracotta, clay and sage", img: images.colTerra },
+  { name: "Atelier", tagline: "Linen, alabaster, and soft travertine", img: images.colAtelier },
+  { name: "Solstice", tagline: "Marigold, poppy, and wild citrus", img: images.colAiry },
+  { name: "Midnight", tagline: "Plum, obsidian, and deep espresso", img: images.colTerra },
 ];
 
 function Home() {
@@ -139,8 +139,8 @@ function Home() {
       <section className="max-w-[1440px] mx-auto px-6 py-20">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">The Collections</span>
-          <h2 className="serif text-4xl lg:text-5xl mt-3">Three seasons, one story.</h2>
-          <p className="text-muted-foreground mt-4">Pick the palette that speaks first. Every collection ships as a coordinated set — bouquets, bouts, centerpieces and installations, all designed together.</p>
+          <h2 className="serif text-4xl lg:text-5xl mt-3">Timeless. Playful. Dramatic.</h2>
+          {/* <p className="text-muted-foreground mt-4">Pick the palette that speaks first. Every collection ships as a coordinated set — bouquets, bouts, centerpieces and installations, all designed together.</p> */}
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {collections.map((c) => (

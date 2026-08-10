@@ -7,9 +7,9 @@ export const Route = createFileRoute("/collections")({
   head: () => ({
     meta: [
       { title: "Wedding Floral Collections | Fleurmore" },
-      { name: "description", content: "Three Fleurmore collections — Noir, Halcyon and Sunbaked. Complete floral sets designed together and shipped together." },
+      { name: "description", content: "Three Fleurmore collections — Atelier, Solstice and Midnight." },
       { property: "og:title", content: "Wedding Floral Collections | Fleurmore" },
-      { property: "og:description", content: "Three seasonal collections, designed together, shipped together." },
+      { property: "og:description", content: "Timeless. Playful. Dramatic." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,25 +19,25 @@ export const Route = createFileRoute("/collections")({
 
 const cols = [
   {
-    name: "Noir",
-    tagline: "Bordeaux, ink and ember",
-    desc: "Deep burgundy calla lilies, dahlia and trailing amaranthus. Made for candlelit fall ceremonies.",
-    img: images.colNoir,
-    color: "red-burgundy",
+    name: "Atelier",
+    tagline: "Linen, alabaster, and soft travertine",
+    desc: "Cream garden roses, bleached ruscus, and crisp white ranunculus with delicate greenery accents. Designed for timeless black-tie affairs and understated elegance.",
+    img: images.colAtelier,
+    color: "ivory-white",
   },
   {
-    name: "Halcyon",
-    tagline: "Airy pastels, cathedral light",
-    desc: "Ivory garden roses, blush peonies, sweet peas and eucalyptus — a modern spring classic.",
+    name: "Solstice",
+    tagline: "Marigold, poppy, and wild citrus",
+    desc: "Coral peonies, vibrant golden ranunculus, tangerine dahlias, and fresh greenery. Built for vibrant outdoor celebrations, summer soirées, and joyful color-block palettes.",
     img: images.colAiry,
-    color: "blush-pink",
+    color: "warm-sunset",
   },
   {
-    name: "Sunbaked",
-    tagline: "Terracotta, clay and sage",
-    desc: "Rust roses, dried grasses and olive branches. Built for desert weddings and farm-table receptions.",
+    name: "Midnight",
+    tagline: "Plum, obsidian, and deep espresso",
+    desc: "elvety dark calla lilies, moody chocolate cosmos, rich blackberry accents, and shadowy eucalyptus. Crafted for candlelit evening vows and dramatic winter receptions.",
     img: images.colTerra,
-    color: "warm-sunset",
+    color: "red-burgundy",
   },
 ];
 
@@ -48,8 +48,8 @@ function Collections() {
       <main>
       <PageHeader
         eyebrow="The Collections"
-        title="Three seasons, one story."
-        sub="Each collection is a complete floral system — bouquets, bouts, centerpieces and installations engineered to ship, style and return together. Looking for a specific palette instead? Shop by color."
+        title="Timeless. Playful. Dramatic."
+        sub="Full-suite floral design built around three distinct wedding moods. Looking for a specific palette instead? Shop by color."
       />
 
       <section className="max-w-[1440px] mx-auto px-6 py-16">

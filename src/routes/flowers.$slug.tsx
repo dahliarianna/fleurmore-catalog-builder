@@ -198,12 +198,12 @@ function ProductPage() {
           </div>
           <h1 className="serif text-4xl lg:text-5xl mt-3">{product.name}</h1>
           <div className="flex items-center gap-3 mt-3 text-sm text-muted-foreground">
-            <div className="flex gap-0.5">
+            {/* <div className="flex gap-0.5">
               {[1,2,3,4,5].map((i) => <Star key={i} className="w-3.5 h-3.5 fill-bordeaux text-bordeaux" />)}
-            </div>
-            <span>4.9 (218 reviews)</span>
+            </div> */}
+            {/* <span>4.9 (218 reviews)</span> */}
           </div>
-          <p className="text-2xl serif text-muted-foreground mt-5">
+          <p className="text-2xl serif text-muted-foreground mt-3">
             {formatPriceRange(product.price, product.buyPrice)}
           </p>
 
