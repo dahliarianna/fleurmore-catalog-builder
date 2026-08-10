@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { CheckCircle2, Scissors, Truck, PackageCheck, ExternalLink, Mail, Search } from "lucide-react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { CheckCircle2, Scissors, Truck, PackageCheck, ArrowRight, Mail, Search } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PageHeader } from "@/components/shop-data";
-import { SHOPIFY_ACCOUNT_URL, SHOPIFY_LOGIN_URL, SHOPIFY_ORDERS_URL } from "@/lib/shopify";
+
 import { PREORDER_WINDOW, formatShort, orderTimeline } from "@/lib/lead-time";
 import { PolicyList } from "@/components/policy";
 import { useEventDate } from "@/components/event-date";
@@ -77,17 +77,16 @@ function GuestLookup() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
 
+  const navigate = useNavigate();
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const clean = email.trim();
     if (!clean) return;
     setSent(true);
-    window.open(
-      `${SHOPIFY_LOGIN_URL}?email=${encodeURIComponent(clean)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
+    navigate({ to: "/auth" });
   };
+
 
   return (
     <div className="rounded-2xl border border-border bg-ivory/60 p-6 sm:p-7">
@@ -168,10 +167,8 @@ function OrderStatusPage() {
 
         <section className="max-w-[1100px] mx-auto px-6 pt-6">
           <div className="grid md:grid-cols-2 gap-4">
-            <a
-              href={SHOPIFY_ORDERS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/account"
               className="group rounded-2xl border border-border p-6 hover:border-bordeaux transition-colors"
             >
               <p className="text-[10px] tracking-[0.24em] uppercase text-bordeaux">Signed up already?</p>
@@ -180,24 +177,23 @@ function OrderStatusPage() {
                 Opens your Fleurmore account order list — status, event date, tracking and invoices in one place.
               </p>
               <span className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-bordeaux">
-                Open orders <ExternalLink className="w-3.5 h-3.5" />
+                Open orders <ArrowRight className="w-3.5 h-3.5" />
               </span>
-            </a>
-            <a
-              href={SHOPIFY_LOGIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            </Link>
+            <Link
+              to="/auth"
               className="group rounded-2xl border border-border p-6 hover:border-bordeaux transition-colors"
             >
               <p className="text-[10px] tracking-[0.24em] uppercase text-muted-foreground">First time here?</p>
               <h2 className="serif text-2xl mt-2">Sign in with your email</h2>
               <p className="text-[13px] text-muted-foreground mt-2 leading-relaxed">
-                Use the same email you checked out with. We send a six-digit code — no password to remember.
+                Use the same email you checked out with — sign in with email or Google.
               </p>
               <span className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-bordeaux">
-                Sign in <ExternalLink className="w-3.5 h-3.5" />
+                Sign in <ArrowRight className="w-3.5 h-3.5" />
               </span>
-            </a>
+            </Link>
+
           </div>
         </section>
 
@@ -294,14 +290,10 @@ function OrderStatusPage() {
             </Link>
             <p className="mt-4 text-[12px] text-muted-foreground">
               Prefer the full account view?{" "}
-              <a
-                href={SHOPIFY_ACCOUNT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-bordeaux underline underline-offset-2"
-              >
+              <Link to="/account" className="text-bordeaux underline underline-offset-2">
                 Open your Fleurmore account
-              </a>
+              </Link>
+
               .
             </p>
           </div>

@@ -295,7 +295,6 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
   };
 }
 
-// ---- Customer account deep links (Shopify-hosted) ----
-export const SHOPIFY_ACCOUNT_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/account`;
-export const SHOPIFY_LOGIN_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/account/login`;
-export const SHOPIFY_ORDERS_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/account/orders`;
+// Customer accounts are served by the native Fleurmore portal (/auth, /account),
+// so no Shopify-hosted account URLs are linked from the storefront.
+
