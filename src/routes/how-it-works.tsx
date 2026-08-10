@@ -1,18 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ChevronDown, Truck, Recycle, Sparkles, CalendarDays, ArrowRight, PackageCheck, Clock, ShieldCheck, Gift } from "lucide-react";
+import { ChevronDown, Truck, Recycle, Sparkles, CalendarDays, ArrowRight, PackageCheck, Clock, ShieldCheck, Gift, Zap, CalendarClock } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CANCELLATION_POLICY } from "@/lib/lead-time";
 import { PolicyList } from "@/components/policy";
 import { PageHeader } from "@/components/shop-data";
 
-const TABS = ["rent", "buy", "shipping", "faq"] as const;
+const TABS = ["rent", "buy", "preorder", "shipping", "faq"] as const;
 type Tab = (typeof TABS)[number];
 
 const TAB_LABELS: Record<Tab, string> = {
   rent: "Rental Process",
-  buy: "Buy / Preorder",
+  buy: "Purchase Process",
+  preorder: "Preorder & Timing",
   shipping: "Shipping & Returns",
   faq: "FAQ",
 };
@@ -24,9 +25,9 @@ export const Route = createFileRoute("/how-it-works")({
   head: () => ({
     meta: [
       { title: "How Fleurmore Works | Rent or Buy Wedding Flowers" },
-      { name: "description", content: "Two ways to order: rent a full floral set and ship it back, or buy pieces outright as a made-to-order preorder. Plus shipping, returns and FAQ." },
+      { name: "description", content: "Rent a floral set and ship it back, or buy it outright and keep it. Both are made to order in a 6-8 week preorder window - see timing, shipping, returns and FAQ." },
       { property: "og:title", content: "How Fleurmore Works" },
-      { property: "og:description", content: "Rent it and send it back, or buy it and keep it forever." },
+      { property: "og:description", content: "Rent it and send it back, or buy it and keep it forever - plus exactly how preorder timing works." },
       { property: "og:url", content: "https://fleurmore.com/how-it-works" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -51,56 +52,72 @@ export const Route = createFileRoute("/how-it-works")({
 });
 
 const steps = [
-  ["Browse & reserve", "Lock in your date up to 18 months out - the rental fee is charged in full at checkout plus a 25% refundable damage deposit."],
-  ["Personalize your palette", "Swap stems, add bouts, upgrade centerpieces."],
-  ["Final review", "Your designer confirms every detail 6 weeks before the event."],
-  ["Delivered to your door", "Arrives ahead of event, styled and stem-perfect, in reusable Fleurmore crates."],
-  ["Say I do", "Carry it. Toss it. Pose with it. It's yours for the weekend."],
-  ["Ship it home", "Repack, drop off. We refresh, redesign, and rehome every single stem."],
+  ["Reserve your date", "Book up to 18 months out. The rental fee is charged in full at checkout, plus a separate 25% refundable damage deposit."],
+  ["Confirm your palette", "Work with a stylist to swap stems, add boutonnieres, or resize centerpieces until the set is exactly yours."],
+  ["Made to order for your date", "Unless the piece is marked Available now, your rental is produced in our studio after you order - a 6-8 week window. Nothing is pulled off a shelf."],
+  ["Delivered to your door", "Arrives two days before the event, styled and stem-perfect, in reusable Fleurmore crates."],
+  ["Say I do", "Carry it. Toss it. Pose with it. It's yours for the wedding weekend."],
+  ["Ship it home", "Repack, drop off with the prepaid label, and your deposit is released within 5 business days of the crate scanning back in."],
 ];
 
 const timeline = [
   ["12–18 months out", "Reserve your date. Your rental fee is charged in full, plus a 25% refundable damage deposit."],
   ["6–12 months out", "Explore lookbooks and start pinning your bouquet."],
   ["3–6 months out", "Book a virtual design call with a Fleurmore stylist."],
-  ["60 days out", "Finalize all pieces. Final invoice sent."],
-  ["Wedding week", "Florals arrive Wednesday. Styled by Thursday."],
+  ["Order-by date", "Your set enters the 6-8 week production window. Every product page shows this deadline once your event date is saved."],
+  ["Wedding week", "Florals arrive two days early. Styled the day before."],
   ["Monday after", "Repack and drop off with the prepaid label."],
 ];
 
 const buySteps = [
-  ["Choose Buy at checkout", "Every Fleurmore piece can be purchased outright - the Buy price appears next to the rental price on each product."],
-  ["Your piece goes into production", "Purchased pieces are made to order, so nothing is pulled from the rental fleet. Nothing ships from stock."],
-  ["Production window: 6-8 weeks", "Standard preorder lead time from the day your order is confirmed."],
-  // ["Rush preorder available", "Need it sooner? Rush production compresses the window to 10–14 business days for an added fee, subject to studio capacity."],
-  ["Ships once, keeps forever", "Your piece arrives in a keepsake box roughly one week before your date. There is no return crate and no return label - it is yours."],
-  ["Final sale", "Because each purchased piece is made for you, buys are final sale and cannot be exchanged or returned. Rentals are the flexible option."],
+  ["Choose Buy at checkout", "Every Fleurmore piece can be purchased outright - the buy price appears next to the rental price on each product."],
+  ["Made to order, same as a rental", "Purchased pieces are built in the same studio, to the same spec, by the same designers. Both paths are a preorder."],
+  ["Production window: 6-8 weeks", "Standard lead time from the day your order is confirmed, plus a shipping buffer before your event."],
+  ["Paid in full, no deposit", "Because nothing comes back to us, purchases skip the 25% damage deposit entirely."],
+  ["Ships once, keeps forever", "Your piece arrives in a lined keepsake box roughly a week before your date. No return crate, no return label, no drop-off deadline."],
+  ["Final sale", "Because each purchased piece is made for you, buys cannot be exchanged or returned. Renting is the flexible option."],
 ];
 
 const buyNotes = [
   { icon: Clock, t: "Order 8+ weeks out", d: "Standard preorder needs 6-8 weeks in the studio plus shipping. Order earlier for peak season." },
   { icon: Gift, t: "Arrives as a keepsake", d: "Packed in a lined presentation box, ready to display or preserve." },
-  { icon: ShieldCheck, t: "Same designers, same stems", d: "Purchased pieces are built to the exact spec as the rental originals." },
-  { icon: PackageCheck, t: "No return step", d: "Nothing to repack, no drop-off deadline, no deposit hold." },
+  { icon: ShieldCheck, t: "No damage deposit", d: "Purchases are paid in full at checkout. The 25% refundable deposit applies to rentals only." },
+  { icon: PackageCheck, t: "No return step", d: "Nothing to repack and no drop-off deadline - the piece is yours." },
+];
+
+const preorderStages = [
+  ["Order confirmed", "Your event date is locked and a production slot is reserved for your set."],
+  ["Design confirmation", "A stylist confirms stems, sizes and palette in writing before anything is built."],
+  ["Build", "Your pieces are assembled by hand in the studio - the bulk of the 6-8 week window."],
+  ["Quality check", "Every piece is inspected, photographed and approved against your confirmed spec."],
+  ["Pack & ship", "Packed into Fleurmore crates (rental) or a keepsake box (purchase) and shipped to arrive two days early."],
+];
+
+const preorderNotes = [
+  { icon: CalendarClock, t: "Rentals are preorders too", d: "Renting versus buying only changes what happens after the wedding - not how the piece is made." },
+  { icon: Zap, t: "Available now is the exception", d: "Pieces tagged Available now are already built and ship in a few days - the only same-week option." },
+  { icon: Clock, t: "One 6-8 week window", d: "The same studio window applies to rental and purchase preorders alike." },
+  { icon: ShieldCheck, t: "Your slot is protected", d: "We only accept a preorder when the calendar can safely deliver it before your date." },
 ];
 
 const shipping = [
-  ["Outbound delivery", "Your florals arrive at your door two days before the wedding via FedEx priority, in reusable Fleurmore crates. Delivery is included on rentals over $250."],
+  ["Outbound delivery", "Timing is measured from the end of production, not the day you order. Once your piece clears quality check it ships to arrive two days before the wedding via FedEx priority. Delivery is included on rentals over $250."],
   ["Unpack & stage", "Unpack on arrival, fluff the foliage, and keep everything cool and out of direct sun. Every crate ships with a stylist repair kit and 10% extra stems."],
-  ["Return window", "Rentals go back in the same crate with the prepaid label included in your box. Drop off by the Tuesday after your wedding — five days after the event."],
+  ["Return window (rentals only)", "Rentals go back in the same crate with the prepaid label included in your box. Drop off by the Tuesday after your wedding - five days after the event. Purchases have no return step."],
   ["Damaged or missing stems", "Normal wedding wear is expected and never charged. Report anything broken on arrival within 24 hours via the hotline number in your crate and we ship a replacement overnight where possible."],
-  ["Deposit release", "Rentals are charged in full at checkout plus a 25% refundable damage deposit. The deposit is refunded within 5 business days of the crate scanning back into the studio in good condition."],
-  ["Where we ship", "The United States and Canada today. Purchased pieces ship to the same regions. The UK launches in early 2027 — join the waitlist from the contact page."],
+  ["Deposit release (rentals only)", "Rentals are charged in full at checkout plus a 25% refundable damage deposit, refunded within 5 business days of the crate scanning back into the studio in good condition. Purchases carry no deposit."],
+  ["Where we ship", "The United States and Canada today. Purchased pieces ship to the same regions. The UK launches in early 2027 - join the waitlist from the contact page."],
 ];
 
 const faqs: [string, string][] = [
   ["Are the flowers real?", "Every Fleurmore piece is designed with premium faux florals — *almost* indistinguishable from fresh on camera, and made to be used again for hundreds of events."],
-  ["How does shipping work?", "Your florals arrive at your door two days before your wedding via FedEx priority. Rental returns ship in the same Fleurmore crates using the prepaid label included."],
-  ["What is the difference between renting and buying?", "Renting is the flexible, lower-cost option: you get the full set for the wedding weekend and ship it back in the prepaid crate. Buying is a made-to-order preorder — the piece is produced for you, ships in a keepsake box, and is yours to keep."],
-  // ["How long does a preorder take?", "Standard purchased pieces are produced in 3–5 weeks; installations run 5–7 weeks. Rush production is available at 10–14 business days subject to capacity."],
+  ["Are rentals made to order too?", "Yes. Unless a piece is marked Available now, both rentals and purchases are preorders produced in our studio after you order, in the same 6-8 week window. Renting versus buying only changes whether the piece comes back to us."],
+  ["What does Available now mean?", "Available now pieces are already built and in the studio, so they ship within a few days instead of entering the 6-8 week production window. They are the option to shop if your date is close."],
+  ["How long does a preorder take?", "Plan on 6-8 weeks of production from order confirmation, plus a few days in transit so the piece lands two days before your event."],
+  ["How do I know my order-by date?", "Save your event date anywhere on the site and every product shows its own order-by deadline - production time plus a shipping buffer worked backwards from your date. If your date falls inside the window, we show you Available now pieces instead."],
+  ["Is there a deposit when I buy?", "No. The 25% refundable damage deposit applies to rentals only, because a rental comes back to us. Purchases are paid in full at checkout."],
+  ["What is the difference between renting and buying?", "Renting is the flexible, lower-cost option: you get the full set for the wedding weekend and ship it back in the prepaid crate. Buying costs more but the piece is yours to keep, arrives in a keepsake box, and has no return step or deposit."],
   ["Can I return something I purchased?", "Purchased pieces are made to order, so they are final sale. If you want flexibility, rent the piece instead — rentals can be changed freely until 60 days out."],
-  // ["What if a stem arrives damaged?", "Every crate ships with a stylist repair kit and a 24/7 hotline. We also send 10% extra stems standard."],
-  // ["Do you ship internationally?", "Currently the US and Canada. UK launches early 2027 — join the waitlist."],
   ["Can I customize a set?", "Yes. Every collection is a starting point. Add, remove, resize — our stylists build the final set with you."],
 ];
 
@@ -116,7 +133,7 @@ function HowItWorks() {
       <PageHeader
         eyebrow="How It Works"
         title="Rent it, or make it yours."
-        sub="Two ways to order every Fleurmore piece - a full rental set that ships back in one prepaid crate, or a made-to-order purchase you keep forever."
+        sub="Every Fleurmore piece is made to order for your date. Rent the set and ship it back in one prepaid crate, or buy it outright and keep it forever."
       />
 
       <section className="bg-ivory">
@@ -159,7 +176,11 @@ function HowItWorks() {
         <>
           <section className="max-w-[1440px] mx-auto px-6 py-16">
             <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">The Rental Process</span>
-            <h2 className="serif text-4xl lg:text-5xl mt-3 mb-10">Six steps between you and the aisle.</h2>
+            <h2 className="serif text-4xl lg:text-5xl mt-3 mb-4">Six steps between you and the aisle.</h2>
+            <p className="text-muted-foreground max-w-2xl leading-relaxed mb-10">
+              Rentals are made to order for your date, then come home to us. Only the piece's ending differs from a purchase —{" "}
+              <Link to="/how-it-works" search={{ tab: "preorder" }} className="border-b border-bordeaux text-bordeaux">see preorder timing</Link>.
+            </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {steps.map(([t, d], i) => (
                 <div key={t} className="border-t border-border pt-6">
@@ -171,7 +192,7 @@ function HowItWorks() {
             </div>
           </section>
 
-          {/* <section className="bg-ivory">
+          <section className="bg-ivory">
             <div className="max-w-[1440px] mx-auto px-6 py-16">
               <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">The Rental Timeline</span>
               <h2 className="serif text-4xl lg:text-5xl mt-3 mb-10">From "yes" to "I do."</h2>
@@ -184,17 +205,17 @@ function HowItWorks() {
                 ))}
               </div>
             </div>
-          </section> */}
+          </section>
         </>
       )}
 
       {active === "buy" && (
         <>
           <section className="max-w-[1440px] mx-auto px-6 py-16">
-            <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">Buy & Preorder</span>
+            <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">The Purchase Process</span>
             <h2 className="serif text-4xl lg:text-5xl mt-3 mb-4">Made to order, yours to keep.</h2>
             <p className="text-muted-foreground max-w-2xl leading-relaxed mb-10">
-              Choosing Buy turns your piece into a preorder: it is produced in our studio after you order, ships once, and never comes back to us.
+              Buying uses the same 6-8 week preorder window as a rental — the difference is the ending: no crate to return, no deposit, and the piece stays with you.
             </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {buySteps.map(([t, d], i) => (
@@ -209,7 +230,7 @@ function HowItWorks() {
 
           <section className="bg-ivory">
             <div className="max-w-[1440px] mx-auto px-6 py-16">
-              <h2 className="serif text-3xl lg:text-4xl mb-10">What a preorder includes</h2>
+              <h2 className="serif text-3xl lg:text-4xl mb-10">What a purchase includes</h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
                 {buyNotes.map((v) => (
                   <div key={v.t} className="flex items-start gap-4">
@@ -231,9 +252,79 @@ function HowItWorks() {
         </>
       )}
 
+      {active === "preorder" && (
+        <>
+          <section className="max-w-[1440px] mx-auto px-6 py-16">
+            <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">Preorder &amp; Timing</span>
+            <h2 className="serif text-4xl lg:text-5xl mt-3 mb-4">Preorder applies to rentals and purchases alike.</h2>
+            <p className="text-muted-foreground max-w-2xl leading-relaxed mb-12">
+              Almost everything at Fleurmore is produced after you order, in the same 6-8 week studio window. Whether you rent or buy changes only whether the piece comes back to us — not how or when it's made. The exception is any piece marked <strong className="text-foreground">Available now</strong>, which is already built and ships within a few days.
+            </p>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {preorderNotes.map((v) => (
+                <div key={v.t} className="flex items-start gap-4">
+                  <v.icon className="w-6 h-6 text-bordeaux shrink-0 mt-1" strokeWidth={1.25} />
+                  <div>
+                    <h3 className="serif text-xl">{v.t}</h3>
+                    <p className="text-sm text-muted-foreground">{v.d}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-ivory">
+            <div className="max-w-[1440px] mx-auto px-6 py-16">
+              <h2 className="serif text-3xl lg:text-4xl mb-3">Inside the production window</h2>
+              <p className="text-muted-foreground max-w-2xl leading-relaxed mb-10">
+                What happens between checkout and your doorstep, for rentals and purchases both.
+              </p>
+              <div className="space-y-1">
+                {preorderStages.map(([t, d], i) => (
+                  <div key={t} className="grid md:grid-cols-[120px_1fr] gap-6 py-6 border-t border-border">
+                    <span className="serif text-4xl text-bordeaux leading-none">{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3 className="serif text-2xl mb-2">{t}</h3>
+                      <p className="text-muted-foreground leading-relaxed">{d}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="max-w-3xl mx-auto px-6 py-16">
+            <h2 className="serif text-3xl lg:text-4xl mb-8">Your order-by date</h2>
+            <div className="space-y-6 text-muted-foreground leading-relaxed">
+              <p>
+                Your order-by date is production time plus a shipping buffer, worked backwards from your event date. Save your event date anywhere on the site and every product shows its own deadline — no math on your end.
+              </p>
+              <p>
+                <strong className="text-foreground">If your date falls inside the window,</strong> we don't let you reserve something that can't arrive in time. Instead we surface the <strong className="text-foreground">Available now</strong> pieces that can still make your date.
+              </p>
+              <p>
+                <strong className="text-foreground">Peak season books out.</strong> Spring and fall weekends fill first, so reserve as early as you can — you can adjust the set right up until 60 days out.
+              </p>
+            </div>
+            <div className="mt-10 rounded-2xl border border-border bg-ivory/60 p-6">
+              <h3 className="serif text-2xl mb-2">Changes &amp; cancellations</h3>
+              <p className="text-muted-foreground leading-relaxed">{CANCELLATION_POLICY}</p>
+            </div>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link to="/flowers" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 text-sm uppercase tracking-widest hover:bg-bordeaux transition-colors">
+                Shop all pieces <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link to="/flowers" className="inline-flex items-center gap-2 border border-primary px-6 py-3 text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors">
+                Find Available now pieces
+              </Link>
+            </div>
+          </section>
+        </>
+      )}
+
       {active === "shipping" && (
         <section className="max-w-3xl mx-auto px-6 py-16">
-          <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">Shipping & Returns</span>
+          <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">Shipping &amp; Returns</span>
           <h2 className="serif text-4xl lg:text-5xl mt-3 mb-10">Door to door, both ways.</h2>
           <div className="space-y-1">
             {shipping.map(([t, d]) => (

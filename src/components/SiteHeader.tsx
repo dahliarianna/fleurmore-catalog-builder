@@ -50,9 +50,11 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
     to: "/how-it-works",
     children: [
       { label: "Rental Process", desc: "Reserve, receive, send back", to: "/how-it-works" },
-      { label: "Buy / Preorder", desc: "Made to order, yours to keep", to: "/how-it-works", search: { tab: "buy" } },
+      { label: "Purchase Process", desc: "Made to order, yours to keep", to: "/how-it-works", search: { tab: "buy" } },
+      { label: "Preorder & Timing", desc: "How the 6-8 week window works", to: "/how-it-works", search: { tab: "preorder" } },
       { label: "Shipping & Returns", desc: "Door to door, both ways", to: "/how-it-works", search: { tab: "shipping" } },
       { label: "FAQ", desc: "Everything couples ask us", to: "/how-it-works", search: { tab: "faq" } },
+
     ],
   },
   {
