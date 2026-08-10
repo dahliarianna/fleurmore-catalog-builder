@@ -8,7 +8,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { filterTabs, images, ProductCard } from "@/components/shop-data";
 import { getAllProducts } from "@/lib/products.functions";
-import heroBride from "@/assets/hero-bride.jpg";
+import heroBride from "@/assets/collection-noir.jpg"
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
@@ -65,7 +65,7 @@ function Home() {
               Keep the<br />memory.<br /><em className="text-bordeaux">Return the flowers.</em>
             </h1>
             <p className="text-muted-foreground max-w-md mb-8 leading-relaxed">
-              Fleurmore is the modern florist for couples who want designer wedding blooms without the last-minute panic — or the landfill afterward. Reserve today, delivered days before, returned in one prepaid box.
+              Fleurmore is the modern florist for couples who want designer wedding blooms without the last-minute panic - or the landfill afterward. Reserve today!
             </p>
             <div className="flex flex-wrap gap-3">
               <Link to="/collections" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 text-sm tracking-wider uppercase hover:bg-bordeaux transition-colors">
