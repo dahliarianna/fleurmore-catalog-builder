@@ -42,7 +42,7 @@ function CheckoutPage() {
         /* keep the original url */
       }
     }
-    window.open(url, "_blank");
+    goToCheckout(url);
   };
   const rentalSubtotal = items.filter((i) => i.mode === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const buySubtotal = items.filter((i) => i.mode !== "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
