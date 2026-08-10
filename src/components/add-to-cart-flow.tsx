@@ -111,7 +111,11 @@ export function ProductActionSheet({
   const copy = ctaCopy({ shipsInstantly: p.shipsInstantly, eventDate: draft || null });
   const label = mode === "rent" ? copy.rentLabel : copy.buyLabel;
   const price = mode === "rent" ? p.price : p.buyPrice;
-  const blocked = !draft || !check.ok || (check.instantOnly && !p.shipsInstantly);
+  // A variant Shopify reports as unsold-out is required: adding an unavailable
+  // one makes Shopify drop the line and the cart would look empty.
+  const variantId = mode === "rent" ? p.rentVariantId : p.buyVariantId;
+  const unavailable = !p.available || !variantId;
+  const blocked = unavailable || !draft || !check.ok || (check.instantOnly && !p.shipsInstantly);
 
   const confirm = async () => {
     if (blocked || busy) return;
