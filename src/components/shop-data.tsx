@@ -7,7 +7,7 @@ import { QuickViewSheet } from "@/components/quick-view";
 
 import type { MappedProduct } from "@/lib/shopify";
 
-import hero from "@/assets/hero-bride.jpg";
+import hero from "@/assets/collection-noir.jpg";
 import prodBridal from "@/assets/prod-bridal.jpg";
 import prodBridesmaid from "@/assets/prod-bridesmaid.jpg";
 import prodCenter from "@/assets/prod-centerpiece.jpg";
