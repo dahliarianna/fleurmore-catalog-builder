@@ -3,6 +3,7 @@ import { X, Minus, Plus, Trash2, ExternalLink, Loader2, ShoppingBag } from "luci
 import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
 import { depositFor, depositLine, DEPOSIT_PERCENT_LABEL } from "@/lib/deposit";
+import { goToCheckout } from "@/lib/checkout-nav";
 
 
 export function CartDrawer() {
