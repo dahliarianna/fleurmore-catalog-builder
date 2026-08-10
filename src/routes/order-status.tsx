@@ -77,17 +77,16 @@ function GuestLookup() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
 
+  const navigate = useNavigate();
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const clean = email.trim();
     if (!clean) return;
     setSent(true);
-    window.open(
-      `${SHOPIFY_LOGIN_URL}?email=${encodeURIComponent(clean)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
+    navigate({ to: "/auth" });
   };
+
 
   return (
     <div className="rounded-2xl border border-border bg-ivory/60 p-6 sm:p-7">
