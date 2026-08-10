@@ -290,14 +290,10 @@ function OrderStatusPage() {
             </Link>
             <p className="mt-4 text-[12px] text-muted-foreground">
               Prefer the full account view?{" "}
-              <a
-                href={SHOPIFY_ACCOUNT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-bordeaux underline underline-offset-2"
-              >
+              <Link to="/account" className="text-bordeaux underline underline-offset-2">
                 Open your Fleurmore account
-              </a>
+              </Link>
+
               .
             </p>
           </div>
