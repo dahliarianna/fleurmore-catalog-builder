@@ -9,6 +9,7 @@ import { useEventDate } from "@/components/event-date";
 import { validateEventDate, PREORDER_WINDOW } from "@/lib/lead-time";
 import { PolicyDisclosure } from "@/components/policy";
 import { depositFor, DEPOSIT_PERCENT_LABEL, DEPOSIT_EXPLAINER } from "@/lib/deposit";
+import { goToCheckout } from "@/lib/checkout-nav";
 
 
 export const Route = createFileRoute("/checkout")({
@@ -42,7 +43,7 @@ function CheckoutPage() {
         /* keep the original url */
       }
     }
-    window.open(url, "_blank");
+    goToCheckout(url);
   };
   const rentalSubtotal = items.filter((i) => i.mode === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const buySubtotal = items.filter((i) => i.mode !== "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
