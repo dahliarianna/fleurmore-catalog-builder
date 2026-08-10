@@ -16,7 +16,7 @@ import prodBout from "@/assets/prod-boutonniere.jpg";
 import prodCake from "@/assets/prod-cake.jpg";
 import prodSwag from "@/assets/prod-swag.jpg";
 import prodAisle from "@/assets/prod-aisle.jpg";
-import colAtelier from "@/assets/collection-noir.jpg";
+import colAtelier from "@/assets/productshot_fb1177.jpg";
 import colAiry from "@/assets/collection-airy.jpg";
 import colTerra from "@/assets/collection-terra.jpg";
 import journal1 from "@/assets/productshot_001.png";
