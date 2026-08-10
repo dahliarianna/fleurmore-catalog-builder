@@ -23,7 +23,7 @@ export function CartDrawer() {
   const handleCheckout = () => {
     const checkoutUrl = getCheckoutUrl();
     if (checkoutUrl) {
-      window.open(checkoutUrl, "_blank");
+      goToCheckout(checkoutUrl);
       setOpen(false);
     }
   };
