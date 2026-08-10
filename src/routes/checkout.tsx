@@ -9,6 +9,7 @@ import { useEventDate } from "@/components/event-date";
 import { validateEventDate, PREORDER_WINDOW } from "@/lib/lead-time";
 import { PolicyDisclosure } from "@/components/policy";
 import { depositFor, DEPOSIT_PERCENT_LABEL, DEPOSIT_EXPLAINER } from "@/lib/deposit";
+import { goToCheckout } from "@/lib/checkout-nav";
 
 
 export const Route = createFileRoute("/checkout")({
