@@ -87,10 +87,9 @@ const buyNotes = [
 
 const preorderStages = [
   ["Order confirmed", "Your event date is locked and a production slot is reserved for your set."],
-  ["Design confirmation", "A stylist confirms stems, sizes and palette in writing before anything is built."],
-  ["Build", "Your pieces are assembled by hand in the studio - the bulk of the 6-8 week window."],
-  ["Quality check", "Every piece is inspected, photographed and approved against your confirmed spec."],
-  ["Pack & ship", "Packed into Fleurmore crates (rental) or a keepsake box (purchase) and shipped to arrive two days early."],
+  ["Build", "Your pieces are assembled by hand."],
+  ["Quality check", "Every piece is inspected."],
+  ["Pack & ship", "Packed and shipped to arrive before your event."],
 ];
 
 const preorderNotes = [
@@ -101,17 +100,16 @@ const preorderNotes = [
 ];
 
 const shipping = [
-  ["Outbound delivery", "Timing is measured from the end of production, not the day you order. Once your piece clears quality check it ships to arrive two days before the wedding via FedEx priority. Delivery is included on rentals over $250."],
-  ["Unpack & stage", "Unpack on arrival, fluff the foliage, and keep everything cool and out of direct sun. Every crate ships with a stylist repair kit and 10% extra stems."],
-  ["Return window (rentals only)", "Rentals go back in the same crate with the prepaid label included in your box. Drop off by the Tuesday after your wedding - five days after the event. Purchases have no return step."],
-  ["Damaged or missing stems", "Normal wedding wear is expected and never charged. Report anything broken on arrival within 24 hours via the hotline number in your crate and we ship a replacement overnight where possible."],
+  ["Outbound delivery", "Timing is measured from the end of production, not the day you order. Once your piece clears quality check it ships to arrive before the event via FedEx priority. Delivery is included on rentals over $250."],
+  ["Unpack & stage", "Unpack on arrival, fluff the foliage, and keep everything cool and out of direct sun."],
+  ["Return window (rentals only)", "Rentals go back in the same  with the prepaid label included in your box. Drop off by the Tuesday after your wedding - five days after the event. Purchases have no return step."],
   ["Deposit release (rentals only)", "Rentals are charged in full at checkout plus a 25% refundable damage deposit, refunded within 5 business days of the crate scanning back into the studio in good condition. Purchases carry no deposit."],
-  ["Where we ship", "The United States and Canada today. Purchased pieces ship to the same regions. The UK launches in early 2027 - join the waitlist from the contact page."],
+  ["Where we ship", "The United States today. Purchased pieces ship to the same regions."],
 ];
 
 const faqs: [string, string][] = [
   ["Are the flowers real?", "Every Fleurmore piece is designed with premium faux florals — *almost* indistinguishable from fresh on camera, and made to be used again for hundreds of events."],
-  ["Are rentals made to order too?", "Yes. Unless a piece is marked Available now, both rentals and purchases are preorders produced in our studio after you order, in the same 6-8 week window. Renting versus buying only changes whether the piece comes back to us."],
+  ["Are rentals made to order too?", "Yes. Unless a piece is marked Available now, both rentals and purchases are preorders produced after you order, in the same 6-8 week window. Renting versus buying only changes whether the piece comes back to us."],
   ["What does Available now mean?", "Available now pieces are already built and in the studio, so they ship within a few days instead of entering the 6-8 week production window. They are the option to shop if your date is close."],
   ["How long does a preorder take?", "Plan on 6-8 weeks of production from order confirmation, plus a few days in transit so the piece lands two days before your event."],
   ["How do I know my order-by date?", "Save your event date anywhere on the site and every product shows its own order-by deadline - production time plus a shipping buffer worked backwards from your date. If your date falls inside the window, we show you Available now pieces instead."],
@@ -258,7 +256,7 @@ function HowItWorks() {
             <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">Preorder &amp; Timing</span>
             <h2 className="serif text-4xl lg:text-5xl mt-3 mb-4">Preorder applies to rentals and purchases alike.</h2>
             <p className="text-muted-foreground max-w-2xl leading-relaxed mb-12">
-              Almost everything at Fleurmore is produced after you order, in the same 6-8 week studio window. Whether you rent or buy changes only whether the piece comes back to us — not how or when it's made. The exception is any piece marked <strong className="text-foreground">Available now</strong>, which is already built and ships within a few days.
+              Except for items marked <strong className="text-foreground">Available now</strong> (which ship in just a few days), every piece is custom-made to order within 6 to 8 weeks. Whether you choose to rent or buy, your florals are crafted with the exact same timeline.
             </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               {preorderNotes.map((v) => (

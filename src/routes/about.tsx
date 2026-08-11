@@ -42,9 +42,9 @@ function About() {
       <SiteHeader />
       <main>
       <PageHeader
-        eyebrow="About Fleurmore"
-        title="A modern florist for the couples we grew up as."
-        sub="After watching too many friends spend over $10,000 on flowers that spent one afternoon in a photograph and the next in a compost bin."
+        eyebrow="Fleurmore"
+        title="A modern floral studio rethinking event florals for hosts who value style, convenience, and zero waste."
+        // sub="Fleurmore was born after watching too many hosts spend thousands on flowers that last for a single afternoon and head straight to the landfill the next morning."
       />
 
       <section className="max-w-[1440px] mx-auto px-6 py-20 grid lg:grid-cols-2 gap-14 items-center">
@@ -55,8 +55,8 @@ function About() {
           <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">Our story</span>
           <h2 className="serif text-4xl lg:text-5xl mt-3 mb-6">Rent the flowers. Keep the memory.</h2>
           <div className="space-y-4 text-muted-foreground leading-relaxed">
-            <p>Fleurmore was born out of a simple realization: wedding florals are one of the biggest single-day expenses of a couple's life, and 24 hours later they're gone. There had to be a smarter way.</p>
-            <p>So we built one. Every Fleurmore arrangement is crafted from high-quality, luxury botanicals that are camera-ready. Expertly designed to be restyled and shared over and over again.</p>
+            <p>Fleurmore started with a simple, frustrating truth: event flowers cost a fortune for a single afternoon, and by the next morning, they're sitting in a dumpster. We knew there had to be a better way to host beautiful events without the waste.</p>
+            <p>So we created a better system: zero-waste floral rentals. We use high-grade, realistic florals to create arrangements that deliver maximum visual impact without the single-use price tag.</p>
             {/* <p>Today, more than 41,000 couples have gotten married with Fleurmore florals in their hands. Our design studios in Nashville and Los Angeles ship weekly to every corner of the country.</p> */}
           </div>
           <Link to="/how-it-works" className="mt-8 inline-block bg-primary text-primary-foreground px-6 py-3 text-sm uppercase tracking-widest hover:bg-bordeaux transition-colors">See how it works</Link>
