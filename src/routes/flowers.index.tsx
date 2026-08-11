@@ -177,12 +177,12 @@ function FlowersIndex() {
       <PageHeader
         eyebrow="The Shop"
         title="Florals for every moment."
-        sub="Centerpieces, aisle pieces, stage arrangements, personal florals and more — shop by piece or by event type, filter by color, and build a coordinated set that arrives in one box."
+        sub="Filter by category or color palette to build your custom event set."
       />
 
       <section className="max-w-[1440px] mx-auto px-6 py-16">
         {/* Shop by Event */}
-        <div className="mb-16">
+        {/* <div className="mb-16">
           <h2 className="text-[11px] tracking-[0.24em] uppercase text-muted-foreground mb-5">Shop by Event</h2>
           <div className="grid sm:grid-cols-3 gap-3">
             {eventGroups.map((e) => (
@@ -208,7 +208,7 @@ function FlowersIndex() {
               </button>
             ))}
           </div>
-        </div>
+        </div> */}
 
         <div className="flex flex-wrap items-center gap-3 mb-5">
           <div className="relative flex-1 min-w-[200px] h-10">

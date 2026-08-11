@@ -65,7 +65,7 @@ function Home() {
               Keep the<br />memory.<br /><em className="text-bordeaux">Return the flowers.</em>
             </h1>
             <p className="text-muted-foreground max-w-md mb-8 leading-relaxed">
-              Fleurmore is the modern florist for couples who want designer wedding blooms without the last-minute panic - or the landfill afterward. Reserve today!
+              Fleurmore is the modern floral solution for anyone seeking designer event florals without the last-minute panic, or the landfill afterward.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link to="/collections" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 text-sm tracking-wider uppercase hover:bg-bordeaux transition-colors">
