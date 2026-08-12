@@ -58,6 +58,7 @@ export interface MappedProduct {
   buyVariantId: string;
   available: boolean;
   shipsInstantly: boolean;
+  sizeLabel: string; // e.g. 'Approximately 11.5" x 11.5"' derived from size tags
 }
 
 // ---- Storefront API request helper ----
