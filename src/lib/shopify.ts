@@ -313,6 +313,7 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
     buyVariantId: buyVariant?.id ?? "",
     available: (rentVariant?.availableForSale ?? true) && (buyVariant?.availableForSale ?? true),
     shipsInstantly: (node.tags || []).some((t) => t.trim().toLowerCase() === SHIPS_INSTANTLY_TAG),
+    sizeLabel: sizeLabelFromTags(node.tags || []),
   };
 }
 
