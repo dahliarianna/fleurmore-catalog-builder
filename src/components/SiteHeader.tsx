@@ -28,9 +28,9 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
     label: "Collections",
     to: "/collections",
     children: [
-      { label: "Atelier", desc: "Linen, alabaster, and soft travertine", to: "/collections/$handle", params: { handle: "atelier" } },
-      { label: "Solstice", desc: "Marigold, poppy, and wild citrus", to: "/collections/$handle", params: { handle: "solstice" } },
-      { label: "Midnight", desc: "Plum, obsidian, and deep espresso", to: "/collections/$handle", params: { handle: "midnight" } },
+      { label: "Atelier", desc: "Linen, alabaster, and soft travertine", to: "/collections/$handle", handle: "atelier" },
+      { label: "Solstice", desc: "Marigold, poppy, and wild citrus", to: "/collections/$handle", handle: "solstice" },
+      { label: "Midnight", desc: "Plum, obsidian, and deep espresso", to: "/collections/$handle", handle: "midnight" },
       { label: "Shop by Color", desc: "Browse every palette", to: "/shop-by-color" },
     ],
   },
@@ -141,7 +141,7 @@ export function SiteHeader() {
                         <Link
                           key={c.label}
                           to={c.to as any}
-                          params={c.slug ? ({ slug: c.slug } as any) : undefined}
+                          params={(c.slug ? { slug: c.slug } : c.handle ? { handle: c.handle } : undefined) as any}
                           search={(c.search ?? {}) as any}
                           className="group py-2 border-b border-border/40 last:border-0"
                         >
