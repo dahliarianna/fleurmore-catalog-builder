@@ -329,13 +329,22 @@ function ProductPage() {
                     <p className="text-muted-foreground">
 Handcrafted Variation Disclaimer: All of our arrangements are carefully hand-arranged. As a result, exact floral placement, overall arrangement dimensions, and the natural flow or curvature of individual blooms may vary slightly from the product imagery. These minor differences are a hallmark of artisanal floral design and ensure a natural, dynamic display.
                     </p>
-                    {(product.details ?? []).length > 0 && (
-                      <ul className="space-y-2 pt-1">
-                        {(product.details ?? []).map((d: string) => (
-                          <li key={d} className="flex gap-3"><span className="text-bordeaux">•</span><span>{d}</span></li>
-                        ))}
-                      </ul>
-                    )}
+                    <ul className="space-y-2 pt-1">
+                      {product.sizeLabel && (
+                        <li className="flex gap-3"><span className="text-bordeaux">•</span><span>{product.sizeLabel}</span></li>
+                      )}
+                      <li className="flex gap-3"><span className="text-bordeaux">•</span><span>Arrangement only — vase not included.</span></li>
+                      {(product.details ?? []).map((d: string) => (
+                        <li key={d} className="flex gap-3"><span className="text-bordeaux">•</span><span>{d}</span></li>
+                      ))}
+                    </ul>
+                    <p className="text-muted-foreground">
+                      Not your desired size?{" "}
+                      <Link to="/contact" className="text-bordeaux underline underline-offset-4 hover:no-underline">
+                        Contact our florist
+                      </Link>{" "}
+                      for a custom size.
+                    </p>
                   </div>
                 ),
               },
