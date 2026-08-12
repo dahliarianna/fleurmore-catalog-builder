@@ -231,12 +231,32 @@ function parseDescription(html: string): { blurb: string; details: string[] } {
 
 export const SHIPS_INSTANTLY_TAG = "ships-instantly";
 
+/** Shopify size tags mapped to the square dimension we advertise. */
+export const SIZE_TAG_DIMENSIONS: Record<string, string> = {
+  "30": '11.5"',
+  "40": '15.75"',
+  "50": '19.5"',
+  "60": '23.5"',
+};
+
+/** Returns e.g. 'Approximately 11.5" x 11.5"' when a size tag is present. */
+export function sizeLabelFromTags(tags: string[]): string {
+  const found = tags
+    .map((t) => t.trim())
+    .filter((t) => t in SIZE_TAG_DIMENSIONS)
+    .sort((a, b) => Number(a) - Number(b));
+  if (!found.length) return "";
+  const dim = SIZE_TAG_DIMENSIONS[found[0]];
+  return `Approximately ${dim} x ${dim}`;
+}
+
 function extractMeta(tags: string[], productType: string): { sub: string; tag: string; cat: string } {
   let sub = "";
   let tag = "";
   for (const t of tags.map((t) => t.trim())) {
     if (SUBCAT_SLUGS.has(t)) sub = t;
     else if (t === SHIPS_INSTANTLY_TAG) continue;
+    else if (t in SIZE_TAG_DIMENSIONS) continue;
     else if (!CATEGORY_NAMES.has(t)) tag = t;
   }
   // Fallback: if no sub found but productType matches a category, try to infer
