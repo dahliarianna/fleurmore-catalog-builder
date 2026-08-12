@@ -1,30 +1,29 @@
-# Fix product URLs and header search
+# Color tag audit + two small cleanups
 
-## 1. Why product URLs don't match the Shopify names
+## What I checked
 
-Product pages are addressed by the Shopify **handle** (`/flowers/<handle>`), not the product title. Shopify sets a handle once, when the product is created, and it does **not** change when you later rename the product. So a product renamed in Shopify keeps its original handle and the URL still shows the old wording.
+I pulled every product and its tags live from Shopify and ran them through the app's color-family matcher.
 
-Two parts to fixing this:
+- 86 products in Shopify, 41 distinct colorway tags.
+- **All 85 real products match at least one color family.** No colorway tag is orphaned: e.g. "Dusty Rose + Mauve", "Lemon + Chartreuse + Ivory", "Cerulean + White", "Multi-pastel", "Yellow + Sky Blue" all land correctly, and multi-color tags correctly appear under every family they mention.
+- The only unmatched tag belongs to **"Refundable Damage Deposit"** (tags: deposit, hidden, no-catalog, refundable) — the internal deposit line item, not a real product.
 
-- The site keeps using the handle for routing (that's correct and required — it's the stable key the Storefront API looks products up by; deriving URLs from titles would break every existing link and bookmark).
-- The handles themselves get corrected in Shopify so they match the current titles. Since the Shopify connection's token has expired, the first step is a reconnect prompt. Then I pull the full product list and show you a table of every product whose handle no longer matches its title, with the proposed new handle, before changing anything.
+So: the color filter is matching correctly. Two side issues surfaced while checking.
 
-Note: changing a handle changes that product's URL, so any previously shared link to the old URL stops working. I'll flag which products are affected so you can decide per product (or approve them all).
+## 1. Hide the deposit product from the catalog
 
-## 2. Why the header search doesn't work
+The deposit product is published to the storefront and comes back in the product feed, and nothing filters it out. Its product type is "Deposit", so it is excluded from the category tabs but still appears in the "All" grid on /flowers (and in search and counts).
 
-The search box in the header keeps what you type in local state, but on submit it navigates to `/search` **without passing the text**, and the `/search` page always starts with an empty box. So you type a term, press enter, and land on an empty search page.
+Fix: filter products tagged `no-catalog` (or product type `Deposit`) out of the product list the shop, search, color counts and category pages read, while leaving the cart/deposit logic untouched.
 
-Fixes:
+## 2. Make the color tag read order-proof
 
-1. The header form passes the typed text to `/search` as a URL query (`/search?q=bordeaux`) and clears the box after submitting.
-2. `/search` reads that query on load, pre-fills the input, and shows results immediately — so search links are shareable and back/forward works.
-3. Search matching improves: currently it only matches when the whole phrase appears in one joined string. It becomes word-based (all typed words must match somewhere) and also searches product tags and size labels, so "tall bordeaux" finds a tall bordeaux centerpiece instead of nothing.
-4. The mobile search icon keeps working the same way (goes to `/search`, empty, focused).
+The tag reader currently walks all tags and keeps the **last** one that isn't a category, subcategory, size or `ships-instantly` tag. If a product ever gets an extra non-color tag (a promo tag, `refundable`, `new`, etc.), that tag silently replaces the colorway and the piece drops out of every color filter — exactly what happened to the deposit product.
+
+Fix: treat a tag as a colorway only when it matches a known color keyword, and keep the first match rather than the last, so unrelated tags can't overwrite it.
 
 ## Technical notes
 
-- `src/routes/search.tsx`: add `validateSearch` for `{ q?: string }`, seed state from `Route.useSearch()`, and push updates with `navigate({ search: { q }, replace: true })` (debounced). Keep the existing loader + `useSuspenseQuery` on `getAllProducts`.
-- `src/components/SiteHeader.tsx`: form submit becomes `navigate({ to: "/search", search: { q: q.trim() } })`.
-- Search predicate: split the term on whitespace, require every token to match across `name`, `cat`, `sub`, `blurb`, `tag`, `details`, plus `tags`/size label if available on `MappedProduct`.
-- Shopify handles: after reconnect, read products via `shopify--list_products`, diff `handle` vs slugified `title`, then apply with the batch product update tool in one approval.
+- Color families and keyword map in `src/lib/colors.ts` need no changes.
+- `extractMeta` in `src/lib/shopify.ts` gets the colorway-detection change plus an `excludeFromCatalog` flag from the `no-catalog` tag.
+- `getAllProducts` in `src/lib/products.functions.ts` filters excluded items so every consumer (/flowers, category pages, /shop-by-color, /search) is fixed in one place.
