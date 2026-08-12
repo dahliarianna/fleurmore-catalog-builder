@@ -312,7 +312,7 @@ function ProductPage() {
             </div>
             <div className="flex flex-col items-start gap-2">
               <Flower2 className="w-4 h-4 text-bordeaux" />
-              <div><div className="serif text-base">Real florals</div><span className="text-muted-foreground">Rebloomed after</span></div>
+              <div><div className="serif text-base">Faux florals</div><span className="text-muted-foreground">Rebloomed after</span></div>
             </div>
           </div>
 
@@ -323,15 +323,11 @@ function ProductPage() {
                 label: "Details",
                 body: (
                   <div className="space-y-4 text-sm leading-relaxed">
+                    {/* <p className="text-muted-foreground">
+                      {product.blurb ?? `The ${product.name} is designed and hand-assembled to order.`} Handcrafted Variation Disclaimer: All of our arrangements are carefully hand-arranged. As a result, exact floral placement, overall arrangement dimensions, and the natural flow or curvature of individual blooms may vary slightly from the product imagery. These minor differences are a hallmark of artisanal floral design and ensure a natural, dynamic display.
+                    </p> */}
                     <p className="text-muted-foreground">
-                      {product.blurb ?? `The ${product.name} is designed and hand-assembled to order.`} Every stem is
-                      individually wired and wrapped so the silhouette holds its shape from the first look through the last dance —
-                      no drooping, no wilting, no water tubes dripping down your dress.
-                    </p>
-                    <p className="text-muted-foreground">
-                      Because this piece is part of our rental collection, it is inspected, steamed and re-shaped between every
-                      wedding. Colors read true to the photographs in daylight and under warm reception lighting, and our designers
-                      can adjust ribbon tone or stem wrap at no cost when you tell us your palette.
+Handcrafted Variation Disclaimer: All of our arrangements are carefully hand-arranged. As a result, exact floral placement, overall arrangement dimensions, and the natural flow or curvature of individual blooms may vary slightly from the product imagery. These minor differences are a hallmark of artisanal floral design and ensure a natural, dynamic display.
                     </p>
                     {(product.details ?? []).length > 0 && (
                       <ul className="space-y-2 pt-1">
@@ -348,9 +344,8 @@ function ProductPage() {
                 label: "Care",
                 body: (
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    On arrival, unbox within 24 hours and let the florals rest upright in a cool room away from direct sunlight.
-                    Fluff the outer petals gently with your fingers to restore volume after transit. Avoid perfume, hairspray and
-                    steam near the blooms. After the wedding, place everything back in the original box exactly as it arrived —
+                    On arrival, unbox within 24 hours and let the florals rest upright.
+                    Fluff the outer petals gently with your fingers to restore volume after transit. After the event, place everything back in the original box exactly as it arrived —
                     no cleaning, trimming or repacking needed on your end.
                   </p>
                 ),
@@ -360,7 +355,7 @@ function ProductPage() {
                 label: "Shipping & Returns",
                 body: (
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    Your order arrives via carbon-neutral express two days before your event date, with tracking sent the moment it
+                    Your order arrives before your event date, with tracking sent the moment it
                     leaves our studio. Returns are just as simple: seal the same box, attach the prepaid label included inside, and
                     drop it at any carrier location within three days of the wedding. Nothing to print, no trips to a florist.
                   </p>
