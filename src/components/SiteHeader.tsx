@@ -28,9 +28,9 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
     label: "Collections",
     to: "/collections",
     children: [
-      { label: "Atelier", desc: "Linen, alabaster, and soft travertine", to: "/flowers", search: { color: "ivory-white" } },
-      { label: "Solstice", desc: "Marigold, poppy, and wild citrus", to: "/flowers", search: { color: "warm-sunset" } },
-      { label: "Midnight", desc: "Plum, obsidian, and deep espresso", to: "/flowers", search: { color: "red-burgundy" } },
+      { label: "Atelier", desc: "Linen, alabaster, and soft travertine", to: "/collections/$handle", params: { handle: "atelier" } },
+      { label: "Solstice", desc: "Marigold, poppy, and wild citrus", to: "/collections/$handle", params: { handle: "solstice" } },
+      { label: "Midnight", desc: "Plum, obsidian, and deep espresso", to: "/collections/$handle", params: { handle: "midnight" } },
       { label: "Shop by Color", desc: "Browse every palette", to: "/shop-by-color" },
     ],
   },
