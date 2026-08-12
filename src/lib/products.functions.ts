@@ -4,9 +4,13 @@ import {
   storefrontApiRequest,
   PRODUCTS_QUERY,
   PRODUCT_BY_HANDLE_QUERY,
+  COLLECTIONS_QUERY,
+  COLLECTION_BY_HANDLE_QUERY,
   mapShopifyProduct,
+  mapShopifyCollection,
   type MappedProduct,
   type ShopifyProductNode,
+  type ShopifyCollectionNode,
 } from "./shopify";
 
 // Fetch all products from Shopify Storefront API (server-side)
