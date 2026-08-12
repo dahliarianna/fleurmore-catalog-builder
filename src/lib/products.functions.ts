@@ -57,7 +57,7 @@ export const getCollectionByHandle = createServerFn({ method: "GET" })
     const result = await storefrontApiRequest<{
       data: {
         collection:
-          | (ShopifyCollectionNode & {
+          | (Omit<ShopifyCollectionNode, "products"> & {
               products: { edges: Array<{ node: ShopifyProductNode }> };
             })
           | null;
