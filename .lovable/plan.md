@@ -14,8 +14,11 @@ No code edits needed later — tag a product in Shopify and the line appears in 
 ## What changes
 
 - Product detail page: the size line appears as the first bullet in the Details accordion, above the existing bullets and disclaimer.
-- If a product has no size tag, nothing extra shows.
+- A second bullet always shows: "Arrangement only — vase not included."
+- Below the bullets: "Not your desired size? Contact our florist for a custom size." with "Contact our florist" linking to the Contact page.
+- If a product has no size tag, the size bullet is skipped (the other two lines still show).
 - If more than one size tag is present, the smallest is used.
+
 
 ## Technical notes
 
