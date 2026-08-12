@@ -10,7 +10,7 @@ import { useAuth, initialsOf, displayName } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 
 
-type NavChild = { label: string; desc: string; to: string; slug?: string; search?: Record<string, string> };
+type NavChild = { label: string; desc: string; to: string; slug?: string; handle?: string; search?: Record<string, string> };
 export const primaryNav: { label: string; to: string; children?: NavChild[] }[] = [
   {
     label: "Flowers",
