@@ -4,9 +4,13 @@ import {
   storefrontApiRequest,
   PRODUCTS_QUERY,
   PRODUCT_BY_HANDLE_QUERY,
+  COLLECTIONS_QUERY,
+  COLLECTION_BY_HANDLE_QUERY,
   mapShopifyProduct,
+  mapShopifyCollection,
   type MappedProduct,
   type ShopifyProductNode,
+  type ShopifyCollectionNode,
 } from "./shopify";
 
 // Fetch all products from Shopify Storefront API (server-side)
@@ -34,3 +38,48 @@ export const getProductByHandle = createServerFn({ method: "GET" })
       ? mapShopifyProduct(result.data.productByHandle)
       : null;
   }) as (opts: { data: { handle: string } }) => Promise<MappedProduct | null>;
+
+// Fetch every Shopify collection (live curation source for /collections)
+export const getCollections = createServerFn({ method: "GET" }).handler(
+  async () => {
+    const data = await storefrontApiRequest<{
+      data: { collections: { edges: Array<{ node: ShopifyCollectionNode }> } };
+    }>(COLLECTIONS_QUERY, { first: 50 });
+
+    return data.data.collections.edges.map((e) => mapShopifyCollection(e.node));
+  },
+);
+
+// Fetch a single collection plus the products currently inside it
+export const getCollectionByHandle = createServerFn({ method: "GET" })
+  .validator((data) => z.object({ handle: z.string() }).parse(data))
+  .handler(async ({ data }) => {
+    const result = await storefrontApiRequest<{
+      data: {
+        collection:
+          | (Omit<ShopifyCollectionNode, "products"> & {
+              products: { edges: Array<{ node: ShopifyProductNode }> };
+            })
+          | null;
+      };
+    }>(COLLECTION_BY_HANDLE_QUERY, { handle: data.handle, first: 100 });
+
+    const node = result.data.collection;
+    if (!node) return null;
+
+    return {
+      id: node.id,
+      handle: node.handle,
+      title: node.title,
+      description: node.description?.trim() ?? "",
+      image: node.image?.url ?? "",
+      products: node.products.edges.map((e) => mapShopifyProduct(e.node)),
+    };
+  }) as (opts: { data: { handle: string } }) => Promise<{
+  id: string;
+  handle: string;
+  title: string;
+  description: string;
+  image: string;
+  products: MappedProduct[];
+} | null>;

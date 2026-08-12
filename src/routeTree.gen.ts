@@ -33,6 +33,7 @@ import { Route as FlowersIndexRouteImport } from './routes/flowers.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as FlowersSlugRouteImport } from './routes/flowers.$slug'
 import { Route as CollectionsSavedRouteImport } from './routes/collections_.saved'
+import { Route as CollectionsHandleRouteImport } from './routes/collections_.$handle'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as FlowersCategorySlugRouteImport } from './routes/flowers.category.$slug'
 import { Route as ApiPublicShopifyOrderRouteImport } from './routes/api/public/shopify-order'
@@ -159,6 +160,11 @@ const CollectionsSavedRoute = CollectionsSavedRouteImport.update({
   path: '/collections/saved',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CollectionsHandleRoute = CollectionsHandleRouteImport.update({
+  id: '/collections_/$handle',
+  path: '/collections/$handle',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   id: '/account',
   path: '/account',
@@ -211,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/collections/$handle': typeof CollectionsHandleRoute
   '/collections/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
@@ -240,6 +247,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/collections/$handle': typeof CollectionsHandleRoute
   '/collections/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
@@ -273,6 +281,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
+  '/collections_/$handle': typeof CollectionsHandleRoute
   '/collections_/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
@@ -306,6 +315,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/account'
+    | '/collections/$handle'
     | '/collections/saved'
     | '/flowers/$slug'
     | '/journal/$slug'
@@ -335,6 +345,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/account'
+    | '/collections/$handle'
     | '/collections/saved'
     | '/flowers/$slug'
     | '/journal/$slug'
@@ -367,6 +378,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/_authenticated/account'
+    | '/collections_/$handle'
     | '/collections_/saved'
     | '/flowers/$slug'
     | '/journal/$slug'
@@ -399,6 +411,7 @@ export interface RootRouteChildren {
   ShopByColorRoute: typeof ShopByColorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  CollectionsHandleRoute: typeof CollectionsHandleRoute
   CollectionsSavedRoute: typeof CollectionsSavedRoute
   ApiPublicShopifyOrderRoute: typeof ApiPublicShopifyOrderRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -576,6 +589,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionsSavedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/collections_/$handle': {
+      id: '/collections_/$handle'
+      path: '/collections/$handle'
+      fullPath: '/collections/$handle'
+      preLoaderRoute: typeof CollectionsHandleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/account': {
       id: '/_authenticated/account'
       path: '/account'
@@ -680,6 +700,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShopByColorRoute: ShopByColorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  CollectionsHandleRoute: CollectionsHandleRoute,
   CollectionsSavedRoute: CollectionsSavedRoute,
   ApiPublicShopifyOrderRoute: ApiPublicShopifyOrderRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
@@ -689,13 +710,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

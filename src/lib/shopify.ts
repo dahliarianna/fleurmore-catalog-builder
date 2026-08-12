@@ -298,3 +298,93 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
 // Customer accounts are served by the native Fleurmore portal (/auth, /account),
 // so no Shopify-hosted account URLs are linked from the storefront.
 
+
+// ---- Collections ----
+
+export interface MappedCollection {
+  id: string;
+  handle: string;
+  title: string;
+  description: string;
+  image: string;
+  productCount: number;
+}
+
+const PRODUCT_NODE_FIELDS = `
+  id
+  title
+  descriptionHtml
+  handle
+  productType
+  tags
+  priceRange { minVariantPrice { amount currencyCode } }
+  images(first: 5) { edges { node { url altText } } }
+  variants(first: 10) {
+    edges {
+      node {
+        id
+        title
+        price { amount currencyCode }
+        availableForSale
+        selectedOptions { name value }
+      }
+    }
+  }
+  options { name values }
+`;
+
+export const COLLECTIONS_QUERY = `
+  query GetCollections($first: Int!) {
+    collections(first: $first) {
+      edges {
+        node {
+          id
+          handle
+          title
+          description
+          image { url }
+          products(first: 250) { edges { node { id } } }
+        }
+      }
+    }
+  }
+`;
+
+export const COLLECTION_BY_HANDLE_QUERY = `
+  query GetCollectionByHandle($handle: String!, $first: Int!) {
+    collection(handle: $handle) {
+      id
+      handle
+      title
+      description
+      image { url }
+      products(first: $first) {
+        edges {
+          node {
+            ${PRODUCT_NODE_FIELDS}
+          }
+        }
+      }
+    }
+  }
+`;
+
+export interface ShopifyCollectionNode {
+  id: string;
+  handle: string;
+  title: string;
+  description: string | null;
+  image: { url: string } | null;
+  products: { edges: Array<{ node: { id: string } }> };
+}
+
+export function mapShopifyCollection(node: ShopifyCollectionNode): MappedCollection {
+  return {
+    id: node.id,
+    handle: node.handle,
+    title: node.title,
+    description: node.description?.trim() ?? "",
+    image: node.image?.url ?? "",
+    productCount: node.products?.edges.length ?? 0,
+  };
+}
