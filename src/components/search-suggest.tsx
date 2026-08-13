@@ -68,9 +68,16 @@ export function SearchSuggest({
   const [active, setActive] = useState(-1);
   const [recent, setRecent] = useState<string[]>([]);
   const wrap = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const listId = `search-suggest-list-${useId()}`;
 
   useEffect(() => setRecent(readRecent()), []);
+
+  // Focus imperatively (not the autoFocus attribute) so callers can keep the
+  // keyboard closed on touch devices, where the flag resolves after mount.
+  useEffect(() => {
+    if (autoFocus) inputRef.current?.focus();
+  }, [autoFocus]);
 
   const term = value.trim();
 
@@ -121,10 +128,14 @@ export function SearchSuggest({
 
   const words = useMemo(() => term.toLowerCase().split(/\s+/).filter(Boolean), [term]);
 
+  /** Dismiss the on-screen keyboard before navigating away on touch devices. */
+  const blurInput = () => inputRef.current?.blur();
+
   const submit = (v: string) => {
     setRecent(pushRecent(v));
     setOpen(false);
     setActive(-1);
+    blurInput();
     onSubmit(v);
   };
 
@@ -132,6 +143,7 @@ export function SearchSuggest({
     if (row.kind === "product") {
       setRecent(pushRecent(term));
       setOpen(false);
+      blurInput();
       navigate({ to: "/flowers/$slug", params: { slug: row.slug } });
       return;
     }
@@ -176,6 +188,7 @@ export function SearchSuggest({
   return (
     <div ref={wrap} className={`relative ${className ?? ""}`}>
       <input
+        ref={inputRef}
         value={value}
         onChange={(e) => {
           onChange(e.target.value);
@@ -183,7 +196,7 @@ export function SearchSuggest({
         }}
         onFocus={() => setOpen(true)}
         onKeyDown={onKeyDown}
-        autoFocus={autoFocus}
+        
         role="combobox"
         aria-expanded={panelOpen}
         aria-controls={listId}
@@ -191,7 +204,10 @@ export function SearchSuggest({
         aria-activedescendant={active >= 0 && rows[active] ? rows[active].id : undefined}
         aria-label={ariaLabel}
         placeholder={placeholder}
-        className={inputClassName ?? "bg-transparent outline-none placeholder:text-muted-foreground/60 w-48"}
+        className={
+          inputClassName ??
+          "bg-transparent outline-none placeholder:text-muted-foreground/60 w-48 text-base sm:text-sm"
+        }
       />
       {showClear && value !== "" && (
         <button
@@ -208,11 +224,11 @@ export function SearchSuggest({
         <div
           id={listId}
           role="listbox"
-          className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 max-h-[70vh] min-w-[20rem] overflow-y-auto border border-border bg-card shadow-xl"
+          className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 max-h-[60svh] overflow-y-auto overscroll-contain border border-border bg-card shadow-xl sm:min-w-[20rem]"
         >
           {rows.map((row, i) => {
             const highlighted = i === active;
-            const base = `flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors ${
+            const base = `flex w-full items-center gap-3 px-3 py-3 text-left transition-colors ${
               highlighted ? "bg-blush/50" : "hover:bg-blush/40"
             }`;
             if (row.kind === "product") {
