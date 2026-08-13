@@ -36,6 +36,9 @@ export interface ShopifyProductNode {
     edges: Array<{ node: ShopifyVariant }>;
   };
   options: Array<{ name: string; values: string[] }>;
+  collections?: {
+    edges: Array<{ node: { handle: string; title: string } }>;
+  };
 }
 
 export interface MappedProduct {
@@ -48,6 +51,8 @@ export interface MappedProduct {
   buyAmount: number; // numeric purchase price
   currencyCode: string; // e.g. "USD"
   tag: string; // color tag
+  tags: string[]; // raw Shopify tags
+  collections: Array<{ handle: string; title: string }>; // live collection membership
   img: string; // first image URL
   gallery: string[];
   cat: string; // productType
@@ -60,6 +65,7 @@ export interface MappedProduct {
   shipsInstantly: boolean;
   sizeLabel: string; // e.g. 'Approximately 11.5" x 11.5"' derived from size tags
 }
+
 
 // ---- Storefront API request helper ----
 
