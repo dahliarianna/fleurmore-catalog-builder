@@ -4,6 +4,7 @@ import { Eye, Heart, ShoppingCart } from "lucide-react";
 import { useFavorites } from "@/components/favorites";
 import { ProductActionSheet } from "@/components/add-to-cart-flow";
 import { QuickViewSheet } from "@/components/quick-view";
+import { Highlight } from "@/components/search-highlight";
 
 import type { MappedProduct } from "@/lib/shopify";
 
