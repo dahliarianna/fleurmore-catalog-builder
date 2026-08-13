@@ -8,6 +8,7 @@ import { filterTabs, ProductCard, PageHeader, eventGroups, priceLow } from "@/co
 import { ColorFilter } from "@/components/ColorFilter";
 import { colorFamilyByKey, countByFamily, matchesColors } from "@/lib/colors";
 import { getAllProducts } from "@/lib/products.functions";
+import { matchesSearch } from "@/lib/search";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 
 type FlowersSearch = { color?: string };
@@ -150,7 +151,7 @@ function FlowersIndex() {
       if (!matchesColors(p, colors)) return false;
       const low = priceLow(p.price);
       if (low < bucket.min || low > bucket.max) return false;
-      if (term && ![p.name, p.cat, p.sub, p.blurb ?? "", p.tag].join(" ").toLowerCase().includes(term)) return false;
+      if (!matchesSearch(p, term)) return false;
       return true;
     });
     if (sort === "low") list = [...list].sort((a, b) => priceLow(a.price) - priceLow(b.price));

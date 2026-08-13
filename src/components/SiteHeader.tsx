@@ -97,7 +97,7 @@ export function SiteHeader() {
                 {mobile ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
               <form
-                onSubmit={(e) => { e.preventDefault(); navigate({ to: "/search" }); }}
+                onSubmit={(e) => { e.preventDefault(); navigate({ to: "/search", search: { q: q.trim() } }); }}
                 className="hidden lg:flex items-center gap-1 text-sm text-muted-foreground"
               >
                 <button type="submit" aria-label="Search"><Search className="w-4 h-4 mr-1" /></button>
@@ -113,7 +113,7 @@ export function SiteHeader() {
             <Link to="/" className="serif text-2xl sm:text-3xl tracking-[0.02em] shrink-0 px-1">Fleurmore</Link>
             <div className="flex items-center gap-3 md:gap-5 flex-1 justify-end text-sm">
               <EventDateButton />
-              <Link to="/search" className="md:hidden hover:opacity-70" aria-label="Search"><Search className="w-4 h-4" /></Link>
+              <Link to="/search" search={{ q: "" }} className="md:hidden hover:opacity-70" aria-label="Search"><Search className="w-4 h-4" /></Link>
               {/* <a href="#" className="hidden xl:flex items-center gap-1.5 hover:opacity-70"><MapPin className="w-4 h-4" /> Ship to US</a> */}
               <AccountLink />
 

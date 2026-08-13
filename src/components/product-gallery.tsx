@@ -80,7 +80,13 @@ export function ProductGallery({
 
         <div className="relative aspect-[4/5] bg-ivory overflow-hidden p-2 ring-1 ring-border">
           <div className="relative w-full h-full overflow-hidden bg-muted">
-            <ZoomImage key={gallery[active]} src={gallery[active]} alt={`${name} — ${labelFor(active).toLowerCase()}`} />
+            <ZoomImage
+              src={gallery[active]}
+              alt={`${name} — ${labelFor(active).toLowerCase()}`}
+              gallery={gallery}
+              index={active}
+              onIndexChange={setActive}
+            />
           </div>
           <span className="pointer-events-none absolute top-0 left-0 w-6 h-6 border-t border-l border-bordeaux/50" />
           <span className="pointer-events-none absolute top-0 right-0 w-6 h-6 border-t border-r border-bordeaux/50" />
