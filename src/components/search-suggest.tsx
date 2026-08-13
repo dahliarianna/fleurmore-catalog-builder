@@ -192,7 +192,7 @@ export function SearchSuggest({
         }}
         onFocus={() => setOpen(true)}
         onKeyDown={onKeyDown}
-        autoFocus={autoFocus}
+        
         role="combobox"
         aria-expanded={panelOpen}
         aria-controls={listId}
