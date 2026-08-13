@@ -150,7 +150,7 @@ function FlowersIndex() {
       if (!matchesColors(p, colors)) return false;
       const low = priceLow(p.price);
       if (low < bucket.min || low > bucket.max) return false;
-      if (term && ![p.name, p.cat, p.sub, p.blurb ?? "", p.tag].join(" ").toLowerCase().includes(term)) return false;
+      if (!matchesSearch(p, term)) return false;
       return true;
     });
     if (sort === "low") list = [...list].sort((a, b) => priceLow(a.price) - priceLow(b.price));
