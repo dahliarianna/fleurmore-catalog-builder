@@ -24,7 +24,7 @@ export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
       { title: "Checkout | Fleurmore" },
-      { name: "description", content: "Review your Fleurmore order and check out securely via Shopify." },
+      { name: "description", content: "Review your Fleurmore order, choose guest checkout or save it to an account, then pay securely." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -97,6 +97,50 @@ function CheckoutPage() {
 
           <h1 className="serif text-5xl mb-6">Checkout</h1>
 
+          {user ? (
+            <div className="mb-10 rounded-xl border border-border bg-ivory/60 px-5 py-4 text-[13px] text-muted-foreground">
+              Checking out as <span className="text-foreground">{user.email}</span> — this order will
+              appear in your account with production and shipping updates.
+            </div>
+          ) : (
+            <div className="mb-10 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-border bg-ivory/60 p-5">
+                <p className="text-[10px] tracking-[0.22em] uppercase text-muted-foreground">Continue as guest</p>
+                <p className="serif text-xl mt-1.5">No account needed</p>
+                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+                  Just add your email at checkout and you can look up your order any time on our{" "}
+                  <Link to="/order-status" className="text-bordeaux hover:opacity-70">order status page</Link>.
+                  Simply continue below.
+                </p>
+              </div>
+              <div className="rounded-xl border border-border bg-card p-5">
+                <p className="text-[10px] tracking-[0.22em] uppercase text-bordeaux">Optional</p>
+                <p className="serif text-xl mt-1.5">Save this order to an account</p>
+                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+                  Track production and shipping, keep every order in one place, and save florals into
+                  collections. Takes a moment — your cart stays exactly as it is.
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-4 text-[11px] uppercase tracking-[0.16em]">
+                  <Link
+                    to="/auth"
+                    search={{ redirect: "/checkout" }}
+                    className="rounded-full border border-border px-4 py-2 hover:border-bordeaux hover:text-bordeaux transition-colors"
+                  >
+                    Sign in
+                  </Link>
+                  <Link
+                    to="/auth"
+                    search={{ redirect: "/checkout" }}
+                    className="text-bordeaux hover:opacity-70"
+                  >
+                    Create an account
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+
+
           <div className="mb-10 rounded-xl border border-border bg-ivory/60 px-5 py-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -125,7 +169,7 @@ function CheckoutPage() {
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Your selections are saved in your cart. Click the button on the right to proceed
-                  to Shopify's secure checkout, where you'll enter shipping and payment details.
+                  to our secure checkout, where you'll enter shipping and payment details.
                   Your florals will be reserved once payment is confirmed.
                 </p>
               </div>
@@ -133,7 +177,7 @@ function CheckoutPage() {
               <div className="border border-border p-6">
                 <h2 className="serif text-xl mb-4">What happens next?</h2>
                 <ol className="space-y-3 text-sm text-muted-foreground">
-                  <li><span className="text-bordeaux serif">1.</span> Complete payment on Shopify's secure checkout page.</li>
+                  <li><span className="text-bordeaux serif">1.</span> Complete payment on our secure checkout page.</li>
                   <li><span className="text-bordeaux serif">2.</span> Our design team confirms your palette and event date within 48 hours.</li>
                   <li><span className="text-bordeaux serif">3.</span> Your florals arrive two days before your event. Return in the same box, prepaid.</li>
                 </ol>

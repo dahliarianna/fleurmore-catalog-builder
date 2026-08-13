@@ -1,14 +1,15 @@
 import { useEffect } from "react";
-import { X, Minus, Plus, Trash2, ExternalLink, Loader2, ShoppingBag } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
+import { X, Minus, Plus, Trash2, ArrowRight, Loader2, ShoppingBag } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
 import { depositFor, depositLine, DEPOSIT_PERCENT_LABEL } from "@/lib/deposit";
-import { goToCheckout } from "@/lib/checkout-nav";
 import { CartAddOn } from "@/components/cart-addon";
 
 
 
 export function CartDrawer() {
+  const navigate = useNavigate();
   const { items, open, setOpen, isLoading, isSyncing, updateQuantity, removeItem, getCheckoutUrl, syncCart } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = items.reduce((sum, item) => sum + priceLow(item.price) * item.qty, 0);
@@ -23,12 +24,10 @@ export function CartDrawer() {
     if (open) syncCart();
   }, [open, syncCart]);
 
+  // Send shoppers to the on-site review page; the hand-off to secure checkout happens there.
   const handleCheckout = () => {
-    const checkoutUrl = getCheckoutUrl();
-    if (checkoutUrl) {
-      goToCheckout(checkoutUrl);
-      setOpen(false);
-    }
+    setOpen(false);
+    navigate({ to: "/checkout" });
   };
 
   return (
@@ -162,12 +161,12 @@ export function CartDrawer() {
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
                 <>
-                  <ExternalLink className="w-4 h-4" /> Checkout
+                  Review order <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>
             <p className="text-center text-xs text-muted-foreground">
-              Secure checkout
+              Guest checkout available — no account required
             </p>
           </div>
         )}
