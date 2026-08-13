@@ -227,10 +227,10 @@ function CheckoutPage() {
                   className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-4 text-sm uppercase tracking-widest shadow-md hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50"
                 >
                   <ExternalLink className="w-4 h-4" />
-                  {isLoading ? "Loading…" : "Checkout with Shopify"}
+                  {isLoading ? "Loading…" : "Checkout"}
                 </button>
                 <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-                  <Lock className="w-3 h-3" /> Secure checkout via Shopify
+                  <Lock className="w-3 h-3" /> Secure checkout
                 </p>
                 <Link to="/receipt" className="block text-center text-xs uppercase tracking-widest text-muted-foreground hover:text-bordeaux">
                   Printable receipt

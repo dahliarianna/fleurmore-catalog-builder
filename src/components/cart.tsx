@@ -162,12 +162,12 @@ export function CartDrawer() {
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
                 <>
-                  <ExternalLink className="w-4 h-4" /> Checkout with Shopify
+                  <ExternalLink className="w-4 h-4" /> Checkout
                 </>
               )}
             </button>
             <p className="text-center text-xs text-muted-foreground">
-              Secure checkout powered by Shopify
+              Secure checkout
             </p>
           </div>
         )}
