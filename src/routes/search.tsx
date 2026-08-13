@@ -140,26 +140,18 @@ function SearchPage() {
       <PageHeader eyebrow="Search" title="Find your florals." sub="Search by bouquet, palette, category, or vibe." />
       <section className="max-w-[1440px] mx-auto px-6 py-12">
         <div className="relative max-w-2xl mx-auto mb-6">
-          <SearchIcon className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
-          <input
+          <SearchIcon className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground z-10" />
+          <SearchSuggest
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={setQ}
+            onSubmit={(v) => navigate({ search: (prev) => ({ ...prev, q: v }), replace: true })}
             autoFocus
-            aria-label="Search Fleurmore florals"
+            showClear
             placeholder="Try 'bordeaux', 'centerpiece', 'boutonniere'…"
-            className="w-full border border-border bg-transparent pl-11 pr-11 py-4 text-sm focus:border-bordeaux outline-none"
+            inputClassName="w-full border border-border bg-transparent pl-11 pr-11 py-4 text-sm focus:border-bordeaux outline-none"
           />
-          {q !== "" && (
-            <button
-              type="button"
-              onClick={() => setQ("")}
-              aria-label="Clear search"
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
         </div>
+
 
         {term !== "" && matched.length > 0 && (
           <div className="max-w-4xl mx-auto mb-10 flex flex-wrap items-center justify-center gap-2">
