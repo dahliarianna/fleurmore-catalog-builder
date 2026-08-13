@@ -89,6 +89,7 @@ function Chip({
 function SearchPage() {
   const { q: urlQ, cat, color, instant } = Route.useSearch();
   const navigate = useNavigate({ from: "/search" });
+  const isMobile = useIsMobile();
   const [q, setQ] = useState(urlQ);
 
   // keep the input in sync when the URL changes (back/forward, header search)
