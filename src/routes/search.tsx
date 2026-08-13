@@ -6,13 +6,17 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PageHeader, ProductCard } from "@/components/shop-data";
 import { getAllProducts } from "@/lib/products.functions";
-import { searchProducts } from "@/lib/search";
+import { searchProducts, searchWords, matchFields } from "@/lib/search";
+import { colorFamilies, colorFamiliesOf, colorFamilyByKey } from "@/lib/colors";
 
-type SearchParams = { q: string };
+type SearchParams = { q: string; cat?: string; color?: string; instant?: boolean };
 
 export const Route = createFileRoute("/search")({
   validateSearch: (s: Record<string, unknown>): SearchParams => ({
     q: typeof s.q === "string" ? s.q : "",
+    cat: typeof s.cat === "string" && s.cat !== "" ? s.cat : undefined,
+    color: typeof s.color === "string" && s.color !== "" ? s.color : undefined,
+    instant: s.instant === true || s.instant === "true" ? true : undefined,
   }),
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData({
@@ -33,8 +37,42 @@ export const Route = createFileRoute("/search")({
   component: SearchPage,
 });
 
+function Chip({
+  label,
+  count,
+  active,
+  onClick,
+  onRemove,
+}: {
+  label: string;
+  count?: number;
+  active?: boolean;
+  onClick?: () => void;
+  onRemove?: () => void;
+}) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] transition-colors ${
+        active
+          ? "border-bordeaux bg-bordeaux text-primary-foreground"
+          : "border-border text-muted-foreground hover:border-bordeaux hover:text-bordeaux"
+      }`}
+    >
+      <button type="button" onClick={onClick} aria-pressed={!!active} className="inline-flex items-center gap-1.5">
+        {label}
+        {count !== undefined && <span className={active ? "opacity-80" : "opacity-60"}>{count}</span>}
+      </button>
+      {onRemove && (
+        <button type="button" onClick={onRemove} aria-label={`Remove ${label}`} className="opacity-70 hover:opacity-100">
+          <X className="h-3 w-3" />
+        </button>
+      )}
+    </span>
+  );
+}
+
 function SearchPage() {
-  const { q: urlQ } = Route.useSearch();
+  const { q: urlQ, cat, color, instant } = Route.useSearch();
   const navigate = useNavigate({ from: "/search" });
   const [q, setQ] = useState(urlQ);
 
@@ -45,7 +83,7 @@ function SearchPage() {
   useEffect(() => {
     if (q === urlQ) return;
     const t = setTimeout(() => {
-      navigate({ search: { q }, replace: true });
+      navigate({ search: (prev) => ({ ...prev, q }), replace: true });
     }, 250);
     return () => clearTimeout(t);
   }, [q, urlQ, navigate]);
@@ -56,7 +94,44 @@ function SearchPage() {
   });
 
   const term = q.trim();
-  const results = useMemo(() => searchProducts(products, term), [products, term]);
+  const words = useMemo(() => searchWords(term), [term]);
+  const matched = useMemo(() => searchProducts(products, term), [products, term]);
+
+  const catCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const p of matched) m.set(p.cat, (m.get(p.cat) ?? 0) + 1);
+    return [...m.entries()].sort((a, b) => b[1] - a[1]);
+  }, [matched]);
+
+  const colorCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const p of matched) for (const k of colorFamiliesOf(p)) m.set(k, (m.get(k) ?? 0) + 1);
+    return colorFamilies.filter((f) => m.has(f.key)).map((f) => [f.key, m.get(f.key)!] as const);
+  }, [matched]);
+
+  const instantCount = useMemo(() => matched.filter((p) => p.shipsInstantly).length, [matched]);
+
+  const results = useMemo(
+    () =>
+      matched.filter((p) => {
+        if (cat && p.cat !== cat) return false;
+        if (color && !colorFamiliesOf(p).includes(color)) return false;
+        if (instant && !p.shipsInstantly) return false;
+        return true;
+      }),
+    [matched, cat, color, instant],
+  );
+
+  const setParam = (patch: Partial<SearchParams>) =>
+    navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true });
+
+  const dropWord = (w: string) => {
+    const next = words.filter((x) => x !== w).join(" ");
+    setQ(next);
+    navigate({ search: (prev) => ({ ...prev, q: next }), replace: true });
+  };
+
+  const facetsActive = !!cat || !!color || !!instant;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -64,7 +139,7 @@ function SearchPage() {
       <main>
       <PageHeader eyebrow="Search" title="Find your florals." sub="Search by bouquet, palette, category, or vibe." />
       <section className="max-w-[1440px] mx-auto px-6 py-12">
-        <div className="relative max-w-2xl mx-auto mb-12">
+        <div className="relative max-w-2xl mx-auto mb-6">
           <SearchIcon className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input
             value={q}
@@ -86,6 +161,48 @@ function SearchPage() {
           )}
         </div>
 
+        {term !== "" && matched.length > 0 && (
+          <div className="max-w-4xl mx-auto mb-10 flex flex-wrap items-center justify-center gap-2">
+            {words.length > 1 &&
+              words.map((w) => <Chip key={`w-${w}`} label={w} active onRemove={() => dropWord(w)} />)}
+            {catCounts.map(([c, n]) => (
+              <Chip
+                key={`c-${c}`}
+                label={c}
+                count={n}
+                active={cat === c}
+                onClick={() => setParam({ cat: cat === c ? undefined : c })}
+              />
+            ))}
+            {colorCounts.map(([k, n]) => (
+              <Chip
+                key={`f-${k}`}
+                label={colorFamilyByKey[k]?.label ?? k}
+                count={n}
+                active={color === k}
+                onClick={() => setParam({ color: color === k ? undefined : k })}
+              />
+            ))}
+            {instantCount > 0 && (
+              <Chip
+                label="Available now"
+                count={instantCount}
+                active={!!instant}
+                onClick={() => setParam({ instant: instant ? undefined : true })}
+              />
+            )}
+            {facetsActive && (
+              <button
+                type="button"
+                onClick={() => setParam({ cat: undefined, color: undefined, instant: undefined })}
+                className="text-[11px] uppercase tracking-widest underline underline-offset-4 text-muted-foreground hover:text-foreground"
+              >
+                Clear all
+              </button>
+            )}
+          </div>
+        )}
+
         {term === "" ? (
           <p className="text-center text-muted-foreground py-16">Start typing to see matching pieces.</p>
         ) : results.length === 0 ? (
@@ -98,9 +215,23 @@ function SearchPage() {
           </div>
         ) : (
           <>
-            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-6">{results.length} results for "{q}"</p>
+            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-6">
+              {results.length === matched.length
+                ? `${results.length} results for "${q}"`
+                : `${results.length} of ${matched.length} results for "${q}"`}
+            </p>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
-              {results.map((p) => <ProductCard key={p.slug} p={p} />)}
+              {results.map((p) => {
+                const hit = matchFields(p, words).filter((f) => f !== "name");
+                return (
+                  <ProductCard
+                    key={p.slug}
+                    p={p}
+                    highlight={words}
+                    matchNote={hit.length ? `Matched in ${hit.join(", ")}` : undefined}
+                  />
+                );
+              })}
             </div>
           </>
         )}
