@@ -191,7 +191,10 @@ export function SearchSuggest({
         aria-activedescendant={active >= 0 && rows[active] ? rows[active].id : undefined}
         aria-label={ariaLabel}
         placeholder={placeholder}
-        className={inputClassName ?? "bg-transparent outline-none placeholder:text-muted-foreground/60 w-48"}
+        className={
+          inputClassName ??
+          "bg-transparent outline-none placeholder:text-muted-foreground/60 w-48 text-base sm:text-sm"
+        }
       />
       {showClear && value !== "" && (
         <button
