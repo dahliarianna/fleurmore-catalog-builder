@@ -8,6 +8,8 @@ import { EventDateButton } from "@/components/event-date";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useAuth, initialsOf, displayName } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import { SearchSuggest } from "@/components/search-suggest";
+
 
 
 type NavChild = { label: string; desc: string; to: string; slug?: string; handle?: string; search?: Record<string, string> };
@@ -101,14 +103,15 @@ export function SiteHeader() {
                 className="hidden lg:flex items-center gap-1 text-sm text-muted-foreground"
               >
                 <button type="submit" aria-label="Search"><Search className="w-4 h-4 mr-1" /></button>
-                <input
+                <SearchSuggest
                   value={q}
-                  onChange={(e) => setQ(e.target.value)}
-                  className="bg-transparent outline-none placeholder:text-muted-foreground/60 w-48"
+                  onChange={setQ}
+                  onSubmit={(v) => navigate({ to: "/search", search: { q: v.trim() } })}
                   placeholder="Search bouquets, palettes…"
-                  aria-label="Search bouquets and palettes"
+                  ariaLabel="Search bouquets and palettes"
                 />
               </form>
+
             </div>
             <Link to="/" className="serif text-2xl sm:text-3xl tracking-[0.02em] shrink-0 px-1">Fleurmore</Link>
             <div className="flex items-center gap-3 md:gap-5 flex-1 justify-end text-sm">
