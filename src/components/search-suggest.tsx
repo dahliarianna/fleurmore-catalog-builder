@@ -68,6 +68,7 @@ export function SearchSuggest({
   const [active, setActive] = useState(-1);
   const [recent, setRecent] = useState<string[]>([]);
   const wrap = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const listId = `search-suggest-list-${useId()}`;
 
   useEffect(() => setRecent(readRecent()), []);
