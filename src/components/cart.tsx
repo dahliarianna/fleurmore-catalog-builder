@@ -161,12 +161,12 @@ export function CartDrawer() {
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
                 <>
-                  <ExternalLink className="w-4 h-4" /> Checkout
+                  Review order <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>
             <p className="text-center text-xs text-muted-foreground">
-              Secure checkout
+              Guest checkout available — no account required
             </p>
           </div>
         )}
