@@ -1,13 +1,19 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Search as SearchIcon } from "lucide-react";
+import { Search as SearchIcon, X } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PageHeader, ProductCard } from "@/components/shop-data";
 import { getAllProducts } from "@/lib/products.functions";
+import { searchProducts } from "@/lib/search";
+
+type SearchParams = { q: string };
 
 export const Route = createFileRoute("/search")({
+  validateSearch: (s: Record<string, unknown>): SearchParams => ({
+    q: typeof s.q === "string" ? s.q : "",
+  }),
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData({
       queryKey: ["shopify-products"],
@@ -18,25 +24,39 @@ export const Route = createFileRoute("/search")({
     meta: [
       { title: "Search | Fleurmore" },
       { name: "description", content: "Search Fleurmore's rental florals by name, palette, or category." },
+      { property: "og:title", content: "Search | Fleurmore" },
+      { property: "og:description", content: "Find the bouquet, palette, or centerpiece you have in mind." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: SearchPage,
 });
 
 function SearchPage() {
-  const [q, setQ] = useState("");
+  const { q: urlQ } = Route.useSearch();
+  const navigate = useNavigate({ from: "/search" });
+  const [q, setQ] = useState(urlQ);
+
+  // keep the input in sync when the URL changes (back/forward, header search)
+  useEffect(() => setQ(urlQ), [urlQ]);
+
+  // push the typed term into the URL (debounced) so results are shareable
+  useEffect(() => {
+    if (q === urlQ) return;
+    const t = setTimeout(() => {
+      navigate({ search: { q }, replace: true });
+    }, 250);
+    return () => clearTimeout(t);
+  }, [q, urlQ, navigate]);
+
   const { data: products } = useSuspenseQuery({
     queryKey: ["shopify-products"],
     queryFn: () => getAllProducts(),
   });
 
-  const term = q.trim().toLowerCase();
-  const results = term
-    ? products.filter((p) =>
-        [p.name, p.cat, p.sub, p.blurb ?? "", p.tag, ...(p.details ?? [])]
-          .join(" ").toLowerCase().includes(term)
-      )
-    : [];
+  const term = q.trim();
+  const results = useMemo(() => searchProducts(products, term), [products, term]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -52,8 +72,18 @@ function SearchPage() {
             autoFocus
             aria-label="Search Fleurmore florals"
             placeholder="Try 'bordeaux', 'centerpiece', 'boutonniere'…"
-            className="w-full border border-border bg-transparent pl-11 pr-4 py-4 text-sm focus:border-bordeaux outline-none"
+            className="w-full border border-border bg-transparent pl-11 pr-11 py-4 text-sm focus:border-bordeaux outline-none"
           />
+          {q !== "" && (
+            <button
+              type="button"
+              onClick={() => setQ("")}
+              aria-label="Clear search"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
 
         {term === "" ? (
