@@ -121,10 +121,17 @@ export function SearchSuggest({
 
   const words = useMemo(() => term.toLowerCase().split(/\s+/).filter(Boolean), [term]);
 
+  /** Dismiss the on-screen keyboard before navigating away on touch devices. */
+  const blurInput = () => {
+    const el = wrap.current?.querySelector("input");
+    (el as HTMLInputElement | null)?.blur();
+  };
+
   const submit = (v: string) => {
     setRecent(pushRecent(v));
     setOpen(false);
     setActive(-1);
+    blurInput();
     onSubmit(v);
   };
 
@@ -132,6 +139,7 @@ export function SearchSuggest({
     if (row.kind === "product") {
       setRecent(pushRecent(term));
       setOpen(false);
+      blurInput();
       navigate({ to: "/flowers/$slug", params: { slug: row.slug } });
       return;
     }
