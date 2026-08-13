@@ -1,9 +1,9 @@
 import { useEffect } from "react";
-import { X, Minus, Plus, Trash2, ExternalLink, Loader2, ShoppingBag } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
+import { X, Minus, Plus, Trash2, ArrowRight, Loader2, ShoppingBag } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
 import { depositFor, depositLine, DEPOSIT_PERCENT_LABEL } from "@/lib/deposit";
-import { goToCheckout } from "@/lib/checkout-nav";
 import { CartAddOn } from "@/components/cart-addon";
 
 
