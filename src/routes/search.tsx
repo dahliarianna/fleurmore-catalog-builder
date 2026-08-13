@@ -152,23 +152,23 @@ function SearchPage() {
       <SiteHeader />
       <main>
       <PageHeader eyebrow="Search" title="Find your florals." sub="Search by bouquet, palette, category, or vibe." />
-      <section className="max-w-[1440px] mx-auto px-6 py-12">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="relative max-w-2xl mx-auto mb-6">
           <SearchIcon className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground z-10" />
           <SearchSuggest
             value={q}
             onChange={setQ}
             onSubmit={(v) => navigate({ search: (prev) => ({ ...prev, q: v }), replace: true })}
-            autoFocus
+            autoFocus={!isMobile}
             showClear
             placeholder="Try 'bordeaux', 'centerpiece', 'boutonniere'…"
-            inputClassName="w-full border border-border bg-transparent pl-11 pr-11 py-4 text-sm focus:border-bordeaux outline-none"
+            inputClassName="w-full border border-border bg-transparent pl-11 pr-11 py-3.5 sm:py-4 text-base sm:text-sm focus:border-bordeaux outline-none"
           />
         </div>
 
 
         {term !== "" && matched.length > 0 && (
-          <div className="max-w-4xl mx-auto mb-10 flex flex-wrap items-center justify-center gap-2">
+          <div className="max-w-4xl mx-auto mb-8 sm:mb-10 -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
             {words.length > 1 &&
               words.map((w) => <Chip key={`w-${w}`} label={w} active onRemove={() => dropWord(w)} />)}
             {catCounts.map(([c, n]) => (
