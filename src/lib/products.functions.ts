@@ -14,6 +14,9 @@ import {
   type ShopifyCollectionNode,
 } from "./shopify";
 
+/** Service SKUs that must never appear in the shoppable catalog. */
+const HIDDEN_HANDLES = new Set(["refundable-damage-deposit", "extended-rental-5-days"]);
+
 
 // Fetch all products from Shopify Storefront API (server-side)
 export const getAllProducts = createServerFn({ method: "GET" }).handler(
@@ -22,7 +25,9 @@ export const getAllProducts = createServerFn({ method: "GET" }).handler(
       data: { products: { edges: Array<{ node: ShopifyProductNode }> } };
     }>(PRODUCTS_QUERY, { first: 100 });
 
-    return data.data.products.edges.map((e) => mapShopifyProduct(e.node));
+    return data.data.products.edges
+      .filter((e) => !HIDDEN_HANDLES.has(e.node.handle))
+      .map((e) => mapShopifyProduct(e.node));
   },
 );
 
