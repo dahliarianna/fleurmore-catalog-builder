@@ -184,6 +184,7 @@ export function SearchSuggest({
   return (
     <div ref={wrap} className={`relative ${className ?? ""}`}>
       <input
+        ref={inputRef}
         value={value}
         onChange={(e) => {
           onChange(e.target.value);
