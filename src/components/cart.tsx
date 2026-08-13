@@ -24,12 +24,10 @@ export function CartDrawer() {
     if (open) syncCart();
   }, [open, syncCart]);
 
+  // Send shoppers to the on-site review page; the hand-off to secure checkout happens there.
   const handleCheckout = () => {
-    const checkoutUrl = getCheckoutUrl();
-    if (checkoutUrl) {
-      goToCheckout(checkoutUrl);
-      setOpen(false);
-    }
+    setOpen(false);
+    navigate({ to: "/checkout" });
   };
 
   return (
