@@ -227,6 +227,23 @@ export function SiteHeader() {
         </div>
         {mobile && (
           <div className="lg:hidden border-t border-border bg-card">
+            <div className="px-6 py-4 border-b border-border">
+              {user ? (
+                <Link to="/account" onClick={() => setMobile(false)} className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-blush/60 text-sm tracking-[0.06em] text-bordeaux">
+                    {initialsOf(user)}
+                  </span>
+                  <div className="flex flex-col">
+                    <span className="text-sm font-medium">{displayName(user).split(" ")[0]}</span>
+                    <span className="text-xs text-muted-foreground">My account</span>
+                  </div>
+                </Link>
+              ) : (
+                <Link to="/auth" onClick={() => setMobile(false)} className="flex items-center gap-2 text-sm font-medium">
+                  <User className="w-4 h-4" /> Sign in / Create account
+                </Link>
+              )}
+            </div>
             {primaryNav.map((i) => (
               <Link key={i.label} to={i.to} onClick={() => setMobile(false)} className="block px-6 py-3 border-b border-border text-sm uppercase tracking-widest">{i.label}</Link>
             ))}
