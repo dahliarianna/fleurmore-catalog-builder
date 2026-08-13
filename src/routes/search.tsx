@@ -8,6 +8,8 @@ import { PageHeader, ProductCard } from "@/components/shop-data";
 import { getAllProducts } from "@/lib/products.functions";
 import { searchProducts, searchWords, matchFields } from "@/lib/search";
 import { colorFamilies, colorFamiliesOf, colorFamilyByKey } from "@/lib/colors";
+import { SearchSuggest } from "@/components/search-suggest";
+
 
 type SearchParams = { q: string; cat?: string; color?: string; instant?: boolean };
 
