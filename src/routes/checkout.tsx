@@ -24,7 +24,7 @@ export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
       { title: "Checkout | Fleurmore" },
-      { name: "description", content: "Review your Fleurmore order and check out securely via Shopify." },
+      { name: "description", content: "Review your Fleurmore order, choose guest checkout or save it to an account, then pay securely." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -169,7 +169,7 @@ function CheckoutPage() {
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Your selections are saved in your cart. Click the button on the right to proceed
-                  to Shopify's secure checkout, where you'll enter shipping and payment details.
+                  to our secure checkout, where you'll enter shipping and payment details.
                   Your florals will be reserved once payment is confirmed.
                 </p>
               </div>
@@ -177,7 +177,7 @@ function CheckoutPage() {
               <div className="border border-border p-6">
                 <h2 className="serif text-xl mb-4">What happens next?</h2>
                 <ol className="space-y-3 text-sm text-muted-foreground">
-                  <li><span className="text-bordeaux serif">1.</span> Complete payment on Shopify's secure checkout page.</li>
+                  <li><span className="text-bordeaux serif">1.</span> Complete payment on our secure checkout page.</li>
                   <li><span className="text-bordeaux serif">2.</span> Our design team confirms your palette and event date within 48 hours.</li>
                   <li><span className="text-bordeaux serif">3.</span> Your florals arrive two days before your event. Return in the same box, prepaid.</li>
                 </ol>
