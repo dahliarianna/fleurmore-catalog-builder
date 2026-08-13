@@ -92,10 +92,15 @@ export function SiteHeader() {
         {/* </div> */}
       </div>
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
-        <div className="max-w-[1440px] mx-auto px-6">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-6 flex-1">
-              <button className="lg:hidden" onClick={() => setMobile(!mobile)} aria-label="Menu">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center h-16">
+            {/* Left — mobile hamburger + desktop search */}
+            <div className="flex items-center gap-1">
+              <button
+                className="lg:hidden grid h-11 w-11 place-items-center -ml-2 hover:opacity-70"
+                onClick={() => setMobile(!mobile)}
+                aria-label="Menu"
+              >
                 {mobile ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
               <form
@@ -111,22 +116,51 @@ export function SiteHeader() {
                   ariaLabel="Search bouquets and palettes"
                 />
               </form>
-
             </div>
-            <Link to="/" className="serif text-2xl sm:text-3xl tracking-[0.02em] shrink-0 px-1">Fleurmore</Link>
-            <div className="flex items-center gap-3 md:gap-5 flex-1 justify-end text-sm">
-              <EventDateButton />
-              <Link to="/search" search={{ q: "" }} className="md:hidden -mr-2 grid h-11 w-11 place-items-center hover:opacity-70" aria-label="Search"><Search className="w-4 h-4" /></Link>
-              {/* <a href="#" className="hidden xl:flex items-center gap-1.5 hover:opacity-70"><MapPin className="w-4 h-4" /> Ship to US</a> */}
+
+            {/* Center — brand name, always centered */}
+            <Link to="/" className="serif text-2xl sm:text-3xl tracking-[0.02em] px-1 text-center">Fleurmore</Link>
+
+            {/* Right — utilities */}
+            <div className="flex items-center justify-end gap-0.5 sm:gap-2 text-sm">
+              <div className="hidden lg:block">
+                <EventDateButton />
+              </div>
+              <Link
+                to="/search"
+                search={{ q: "" }}
+                className="md:hidden grid h-11 w-11 place-items-center hover:opacity-70"
+                aria-label="Search"
+              >
+                <Search className="w-4 h-4" />
+              </Link>
               <AccountLink />
 
-              <Link to="/favorites" className="flex items-center gap-1 hover:opacity-70" aria-label="Favorites">
+              <Link
+                to="/favorites"
+                className="relative grid h-11 w-11 place-items-center hover:opacity-70"
+                aria-label="Favorites"
+              >
                 <Heart className="w-4 h-4" />
-                {favCount > 0 && <span className="text-xs">({favCount})</span>}
+                {favCount > 0 && (
+                  <span className="absolute top-1.5 right-1 grid h-4 min-w-4 place-items-center rounded-full bg-bordeaux text-[9px] text-white px-1">
+                    {favCount}
+                  </span>
+                )}
               </Link>
-              <button onClick={() => setOpen(true)} className="flex items-center gap-1 md:gap-1.5 hover:opacity-70" aria-label="Open cart"><ShoppingBag className="w-4 h-4" /><span className="text-xs">({count})</span></button>
+              <button
+                onClick={() => setOpen(true)}
+                className="relative grid h-11 w-11 place-items-center hover:opacity-70"
+                aria-label="Open cart"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                {count > 0 && (
+                  <span className="absolute top-1.5 right-1 grid h-4 min-w-4 place-items-center rounded-full bg-bordeaux text-[9px] text-white px-1">
+                    {count}
+                  </span>
+                )}
+              </button>
             </div>
-
           </div>
           <nav className="hidden lg:flex items-center justify-center gap-8 h-11 border-t border-border/60 text-[13px] tracking-[0.14em] uppercase">
             {primaryNav.map((item) => (
