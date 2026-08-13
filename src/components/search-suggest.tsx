@@ -73,6 +73,12 @@ export function SearchSuggest({
 
   useEffect(() => setRecent(readRecent()), []);
 
+  // Focus imperatively (not the autoFocus attribute) so callers can keep the
+  // keyboard closed on touch devices, where the flag resolves after mount.
+  useEffect(() => {
+    if (autoFocus) inputRef.current?.focus();
+  }, [autoFocus]);
+
   const term = value.trim();
 
   const { data: all } = useQuery({
