@@ -107,7 +107,7 @@ export function SiteHeader() {
             </div>
             <Link
               to="/"
-              className="serif text-2xl sm:text-3xl tracking-[0.02em] text-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+              className="serif text-xl min-[420px]:text-2xl tracking-[0.02em] text-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
             >
               Fleurmore
             </Link>
