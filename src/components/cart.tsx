@@ -9,6 +9,7 @@ import { CartAddOn } from "@/components/cart-addon";
 
 
 export function CartDrawer() {
+  const navigate = useNavigate();
   const { items, open, setOpen, isLoading, isSyncing, updateQuantity, removeItem, getCheckoutUrl, syncCart } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = items.reduce((sum, item) => sum + priceLow(item.price) * item.qty, 0);
