@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Search as SearchIcon, Clock, Plus, X } from "lucide-react";
@@ -68,6 +68,7 @@ export function SearchSuggest({
   const [active, setActive] = useState(-1);
   const [recent, setRecent] = useState<string[]>([]);
   const wrap = useRef<HTMLDivElement>(null);
+  const listId = `search-suggest-list-${useId()}`;
 
   useEffect(() => setRecent(readRecent()), []);
 
@@ -185,7 +186,7 @@ export function SearchSuggest({
         autoFocus={autoFocus}
         role="combobox"
         aria-expanded={panelOpen}
-        aria-controls="search-suggest-list"
+        aria-controls={listId}
         aria-autocomplete="list"
         aria-activedescendant={active >= 0 && rows[active] ? rows[active].id : undefined}
         aria-label={ariaLabel}
@@ -205,7 +206,7 @@ export function SearchSuggest({
 
       {panelOpen && (
         <div
-          id="search-suggest-list"
+          id={listId}
           role="listbox"
           className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 max-h-[70vh] min-w-[20rem] overflow-y-auto border border-border bg-card shadow-xl"
         >
