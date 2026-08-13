@@ -4,6 +4,7 @@ import {
   storefrontApiRequest,
   PRODUCTS_QUERY,
   PRODUCT_BY_HANDLE_QUERY,
+  PRODUCT_RECOMMENDATIONS_QUERY,
   COLLECTIONS_QUERY,
   COLLECTION_BY_HANDLE_QUERY,
   mapShopifyProduct,
@@ -12,6 +13,7 @@ import {
   type ShopifyProductNode,
   type ShopifyCollectionNode,
 } from "./shopify";
+
 
 // Fetch all products from Shopify Storefront API (server-side)
 export const getAllProducts = createServerFn({ method: "GET" }).handler(
