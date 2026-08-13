@@ -228,7 +228,7 @@ function SearchPage() {
                 ? `${results.length} results for "${q}"`
                 : `${results.length} of ${matched.length} results for "${q}"`}
             </p>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-12">
               {results.map((p) => {
                 const hit = matchFields(p, words).filter((f) => f !== "name");
                 return (
