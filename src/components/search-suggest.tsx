@@ -129,10 +129,7 @@ export function SearchSuggest({
   const words = useMemo(() => term.toLowerCase().split(/\s+/).filter(Boolean), [term]);
 
   /** Dismiss the on-screen keyboard before navigating away on touch devices. */
-  const blurInput = () => {
-    const el = wrap.current?.querySelector("input");
-    (el as HTMLInputElement | null)?.blur();
-  };
+  const blurInput = () => inputRef.current?.blur();
 
   const submit = (v: string) => {
     setRecent(pushRecent(v));
