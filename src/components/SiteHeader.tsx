@@ -295,7 +295,7 @@ function AccountLink() {
           <span className="grid h-7 w-7 place-items-center rounded-full bg-blush/60 text-[10px] tracking-[0.06em] text-bordeaux">
             {initialsOf(user)}
           </span>
-          <span className="hidden xl:inline text-[13px]">{displayName(user).split(" ")[0]}</span>
+          <span className="text-[13px]">{displayName(user).split(" ")[0]}</span>
         </button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-60 p-2">
