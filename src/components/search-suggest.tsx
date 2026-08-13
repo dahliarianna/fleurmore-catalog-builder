@@ -223,7 +223,7 @@ export function SearchSuggest({
         >
           {rows.map((row, i) => {
             const highlighted = i === active;
-            const base = `flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors ${
+            const base = `flex w-full items-center gap-3 px-3 py-3 text-left transition-colors ${
               highlighted ? "bg-blush/50" : "hover:bg-blush/40"
             }`;
             if (row.kind === "product") {
