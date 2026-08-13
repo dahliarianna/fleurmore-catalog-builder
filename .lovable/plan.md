@@ -1,29 +1,37 @@
-# Color tag audit + two small cleanups
+# Working search bar + a real mobile zoom
 
-## What I checked
+## 1. Search bar actually searches everything
 
-I pulled every product and its tags live from Shopify and ran them through the app's color-family matcher.
+Right now the header search box submits to `/search` without carrying your typed text, so the results page always opens blank. The `/search` page also only matches one exact substring across a few fields, so "blush centerpiece" finds nothing even when both words apply.
 
-- 86 products in Shopify, 41 distinct colorway tags.
-- **All 85 real products match at least one color family.** No colorway tag is orphaned: e.g. "Dusty Rose + Mauve", "Lemon + Chartreuse + Ivory", "Cerulean + White", "Multi-pastel", "Yellow + Sky Blue" all land correctly, and multi-color tags correctly appear under every family they mention.
-- The only unmatched tag belongs to **"Refundable Damage Deposit"** (tags: deposit, hidden, no-catalog, refundable) — the internal deposit line item, not a real product.
+Changes:
 
-So: the color filter is matching correctly. Two side issues surfaced while checking.
+- Typing and pressing enter (or tapping the magnifier) navigates to `/search?q=your+text`, on desktop and on the mobile search icon.
+- The search page reads `?q=` from the URL, pre-fills the input, and updates the URL as you type so results are shareable and back/forward works.
+- Matching becomes multi-word and tag-aware: every word must appear somewhere in the product's name, category, subcategory, description, badge, detail bullets, color tags/families, and size — instead of one literal phrase. Word order stops mattering.
+- Results stay scoped to real catalog items (the internal deposit line item never shows up).
+- Empty-state and result-count copy stay as they are.
 
-## 1. Hide the deposit product from the catalog
+## 2. Mobile zoom rebuilt
 
-The deposit product is published to the storefront and comes back in the product feed, and nothing filters it out. Its product type is "Deposit", so it is excluded from the category tabs but still appears in the "All" grid on /flowers (and in search and counts).
+The current zoom is desktop-first: hover-magnify plus a lightbox driven by a slider and mouse-move. On a phone there is no hover, the slider is fiddly, and you can't pinch.
 
-Fix: filter products tagged `no-catalog` (or product type `Deposit`) out of the product list the shop, search, color counts and category pages read, while leaving the cart/deposit logic untouched.
+The mobile experience becomes:
 
-## 2. Make the color tag read order-proof
+- Tap the photo to open a full-screen viewer.
+- Pinch to zoom with two fingers, anchored at the point between your fingers so the flower under your fingers stays put.
+- Double-tap to zoom in at that spot, double-tap again to reset.
+- Drag with one finger to pan while zoomed; when fully zoomed out, dragging does nothing and the page doesn't scroll behind the viewer.
+- Swipe left/right at 1x to move between the product's photos, with the image counter visible.
+- Clear close button, plus swipe-down-to-close and Escape on desktop.
+- Zoom is capped so the image can't be dragged off screen, and it snaps back if you overshoot.
 
-The tag reader currently walks all tags and keeps the **last** one that isn't a category, subcategory, size or `ships-instantly` tag. If a product ever gets an extra non-color tag (a promo tag, `refundable`, `new`, etc.), that tag silently replaces the colorway and the piece drops out of every color filter — exactly what happened to the deposit product.
-
-Fix: treat a tag as a colorway only when it matches a known color keyword, and keep the first match rather than the last, so unrelated tags can't overwrite it.
+Desktop keeps hover-to-magnify and gains scroll-wheel zoom anchored at the cursor in the lightbox; the manual slider is replaced by +/- buttons and a reset.
 
 ## Technical notes
 
-- Color families and keyword map in `src/lib/colors.ts` need no changes.
-- `extractMeta` in `src/lib/shopify.ts` gets the colorway-detection change plus an `excludeFromCatalog` flag from the `no-catalog` tag.
-- `getAllProducts` in `src/lib/products.functions.ts` filters excluded items so every consumer (/flowers, category pages, /shop-by-color, /search) is fixed in one place.
+- `src/components/SiteHeader.tsx`: submit with `navigate({ to: "/search", search: { q } })`; mobile icon link carries the same param.
+- `src/routes/search.tsx`: add `validateSearch` for `q` (plain string with fallback), read via `Route.useSearch()`, keep a local input state synced to the URL, and move matching into a shared helper.
+- New `src/lib/search.ts`: `searchProducts(products, term)` doing per-word AND matching over a haystack that includes `colorFamilies`/tags and size; reused by `/flowers` in-shop search so both behave the same.
+- `src/components/zoom-image.tsx`: rewrite the lightbox using Pointer Events (`touch-action: none`, non-passive `wheel` listener, pointer map for pinch) with `scale`/`offset` state and clamped pan; the anchor math keeps the pinch/cursor point fixed. Accepts optional `gallery` + `index` props so swipe-between-photos works.
+- `src/components/product-gallery.tsx`: pass the full gallery and active index into `ZoomImage` so the viewer can page through shots and report the index back.
