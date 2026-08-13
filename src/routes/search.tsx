@@ -203,7 +203,7 @@ function SearchPage() {
               <button
                 type="button"
                 onClick={() => setParam({ cat: undefined, color: undefined, instant: undefined })}
-                className="text-[11px] uppercase tracking-widest underline underline-offset-4 text-muted-foreground hover:text-foreground"
+                className="shrink-0 whitespace-nowrap px-1 text-[11px] uppercase tracking-widest underline underline-offset-4 text-muted-foreground hover:text-foreground"
               >
                 Clear all
               </button>
