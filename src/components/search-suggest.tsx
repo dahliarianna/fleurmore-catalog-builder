@@ -219,7 +219,7 @@ export function SearchSuggest({
         <div
           id={listId}
           role="listbox"
-          className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 max-h-[70vh] min-w-[20rem] overflow-y-auto border border-border bg-card shadow-xl"
+          className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 max-h-[60svh] overflow-y-auto overscroll-contain border border-border bg-card shadow-xl sm:min-w-[20rem]"
         >
           {rows.map((row, i) => {
             const highlighted = i === active;
