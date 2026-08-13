@@ -4,6 +4,8 @@ import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
 import { depositFor, depositLine, DEPOSIT_PERCENT_LABEL } from "@/lib/deposit";
 import { goToCheckout } from "@/lib/checkout-nav";
+import { CartAddOn } from "@/components/cart-addon";
+
 
 
 export function CartDrawer() {
@@ -120,7 +122,9 @@ export function CartDrawer() {
         {/* Footer */}
         {items.length > 0 && (
           <div className="flex-shrink-0 border-t border-border px-6 py-5 space-y-4 bg-background">
+            <CartAddOn />
             <div className="space-y-2 text-sm">
+
               <div className="flex items-baseline justify-between">
                 <span className="text-muted-foreground">
                   {totalItems} {totalItems === 1 ? "item" : "items"}

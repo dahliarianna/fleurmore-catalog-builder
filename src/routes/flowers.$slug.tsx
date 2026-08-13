@@ -14,8 +14,11 @@ import { depositLine } from "@/lib/deposit";
 import { PolicyDisclosure, PolicyList } from "@/components/policy";
 import { AddToCollectionMenu } from "@/components/collections-store";
 import { ProductGallery } from "@/components/product-gallery";
+import { CompleteTheLook } from "@/components/complete-the-look";
+import { ReserveFullSet } from "@/components/full-set-bundle";
 import { getProductByHandle, getAllProducts } from "@/lib/products.functions";
 import type { MappedProduct } from "@/lib/shopify";
+
 
 export const Route = createFileRoute("/flowers/$slug")({
   loader: async ({ params, context }) => {
@@ -397,6 +400,10 @@ Handcrafted Variation Disclaimer: All of our arrangements are carefully hand-arr
         </div>
       </section>
 
+      <ReserveFullSet product={product} allProducts={allProducts} />
+
+      <CompleteTheLook product={product} allProducts={allProducts} />
+
       {related.length > 0 && (
         <section className="max-w-[1440px] mx-auto px-6 py-20 border-t border-border">
           <h2 className="serif text-3xl mb-10">You might also love</h2>
@@ -405,6 +412,7 @@ Handcrafted Variation Disclaimer: All of our arrangements are carefully hand-arr
           </div>
         </section>
       )}
+
 
       <div
         className={`lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-background/95 backdrop-blur px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] transition-all duration-300 ${

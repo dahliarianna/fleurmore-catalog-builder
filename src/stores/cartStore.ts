@@ -8,6 +8,7 @@ import {
   CART_LINES_UPDATE_MUTATION,
   CART_LINES_REMOVE_MUTATION,
   CART_QUERY,
+  CART_DISCOUNT_CODES_UPDATE_MUTATION,
 } from "@/lib/shopify";
 import { DEPOSIT_VARIANT_ID, depositLineQuantity } from "@/lib/deposit";
 
@@ -35,6 +36,9 @@ interface CartStore {
   isLoading: boolean;
   isSyncing: boolean;
   addItem: (item: Omit<CartItem, "lineId">) => Promise<void>;
+  addItems: (items: Array<Omit<CartItem, "lineId">>, discountCode?: string) => Promise<void>;
+  applyDiscountCode: (code: string) => Promise<boolean>;
+  discountCode: string | null;
   updateQuantity: (variantId: string, quantity: number) => Promise<void>;
   removeItem: (variantId: string) => Promise<void>;
   clearCart: () => void;
@@ -253,6 +257,7 @@ export const useCartStore = create<CartStore>()(
       checkoutUrl: null,
       depositLineId: null,
       depositQty: 0,
+      discountCode: null,
       isLoading: false,
       isSyncing: false,
       open: false,
@@ -353,6 +358,45 @@ export const useCartStore = create<CartStore>()(
       },
 
 
+      /** Adds several pieces in one go (bundle offers), then applies a code. */
+      addItems: async (newItems, discountCode) => {
+        for (const item of newItems) {
+          await get().addItem(item);
+        }
+        if (discountCode) await get().applyDiscountCode(discountCode);
+      },
+
+      /** Applies a Shopify discount code to the live cart. */
+      applyDiscountCode: async (code) => {
+        const { cartId } = get();
+        if (!cartId) return false;
+        try {
+          const data = await storefrontApiRequest<{
+            data: {
+              cartDiscountCodesUpdate: {
+                cart: { id: string; discountCodes: Array<{ code: string; applicable: boolean }> } | null;
+                userErrors: Array<{ field: string[] | null; message: string }>;
+              };
+            };
+          }>(CART_DISCOUNT_CODES_UPDATE_MUTATION, { cartId, discountCodes: [code] });
+
+          const payload = data?.data?.cartDiscountCodesUpdate;
+          if (payload?.userErrors?.length) {
+            console.error("Discount code failed:", payload.userErrors);
+            return false;
+          }
+          const applied = payload?.cart?.discountCodes?.find((d) => d.code === code);
+          if (applied?.applicable) {
+            set({ discountCode: code });
+            return true;
+          }
+          return false;
+        } catch (error) {
+          console.error("Failed to apply discount code:", error);
+          return false;
+        }
+      },
+
       updateQuantity: async (variantId, quantity) => {
         if (quantity <= 0) {
           await get().removeItem(variantId);
@@ -421,6 +465,7 @@ export const useCartStore = create<CartStore>()(
           checkoutUrl: null,
           depositLineId: null,
           depositQty: 0,
+          discountCode: null,
         }),
       getCheckoutUrl: () => get().checkoutUrl,
       setOpen: (v) => set({ open: v }),
@@ -501,7 +546,9 @@ export const useCartStore = create<CartStore>()(
         checkoutUrl: state.checkoutUrl,
         depositLineId: state.depositLineId,
         depositQty: state.depositQty,
+        discountCode: state.discountCode,
       }),
+
     },
   ),
 );
