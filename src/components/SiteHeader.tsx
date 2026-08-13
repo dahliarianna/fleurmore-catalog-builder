@@ -82,6 +82,7 @@ export function SiteHeader() {
   const setOpen = useCartStore((s) => s.setOpen);
   const count = items.reduce((n, i) => n + i.qty, 0);
   const { count: favCount } = useFavorites();
+  const { user } = useAuth();
   return (
     <>
       <div className="bg-primary text-primary-foreground text-[11px] tracking-[0.18em] uppercase">
@@ -93,19 +94,53 @@ export function SiteHeader() {
       </div>
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center h-16">
-            {/* Left — mobile hamburger + desktop search */}
-            <div className="flex items-center gap-1">
+          {/* Mobile / tablet header */}
+          <div className="lg:hidden relative flex items-center h-16">
+            <div className="absolute left-0 top-1/2 -translate-y-1/2">
               <button
-                className="lg:hidden grid h-11 w-11 place-items-center -ml-2 hover:opacity-70"
+                className="grid h-11 w-11 place-items-center -ml-2 hover:opacity-70"
                 onClick={() => setMobile(!mobile)}
                 aria-label="Menu"
               >
                 {mobile ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
+            </div>
+            <Link
+              to="/"
+              className="serif text-xl min-[420px]:text-2xl tracking-[0.02em] text-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+            >
+              Fleurmore
+            </Link>
+            <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-3">
+              <Link
+                to="/search"
+                search={{ q: "" }}
+                className="grid h-11 w-11 place-items-center hover:opacity-70"
+                aria-label="Search"
+              >
+                <Search className="w-4 h-4" />
+              </Link>
+              <button
+                onClick={() => setOpen(true)}
+                className="relative grid h-11 w-11 place-items-center hover:opacity-70"
+                aria-label="Open cart"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                {count > 0 && (
+                  <span className="absolute top-1.5 right-1 grid h-4 min-w-4 place-items-center rounded-full bg-bordeaux text-[9px] text-white px-1">
+                    {count}
+                  </span>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Desktop header */}
+          <div className="hidden lg:grid lg:grid-cols-[1fr_auto_1fr] items-center h-16">
+            <div className="flex items-center gap-1">
               <form
                 onSubmit={(e) => { e.preventDefault(); navigate({ to: "/search", search: { q: q.trim() } }); }}
-                className="hidden lg:flex items-center gap-1 text-sm text-muted-foreground"
+                className="flex items-center gap-1 text-sm text-muted-foreground"
               >
                 <button type="submit" aria-label="Search"><Search className="w-4 h-4 mr-1" /></button>
                 <SearchSuggest
@@ -117,25 +152,10 @@ export function SiteHeader() {
                 />
               </form>
             </div>
-
-            {/* Center — brand name, always centered */}
-            <Link to="/" className="serif text-2xl sm:text-3xl tracking-[0.02em] px-1 text-center">Fleurmore</Link>
-
-            {/* Right — utilities */}
-            <div className="flex items-center justify-end gap-0.5 sm:gap-2 text-sm">
-              <div className="hidden lg:block">
-                <EventDateButton />
-              </div>
-              <Link
-                to="/search"
-                search={{ q: "" }}
-                className="md:hidden grid h-11 w-11 place-items-center hover:opacity-70"
-                aria-label="Search"
-              >
-                <Search className="w-4 h-4" />
-              </Link>
+            <Link to="/" className="serif text-3xl tracking-[0.02em] px-1 text-center">Fleurmore</Link>
+            <div className="flex items-center justify-end gap-2 text-sm">
+              <EventDateButton />
               <AccountLink />
-
               <Link
                 to="/favorites"
                 className="relative grid h-11 w-11 place-items-center hover:opacity-70"
@@ -195,6 +215,27 @@ export function SiteHeader() {
         </div>
         {mobile && (
           <div className="lg:hidden border-t border-border bg-card">
+            <div className="px-6 py-4 border-b border-border">
+              {user ? (
+                <Link to="/account" onClick={() => setMobile(false)} className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-blush/60 text-sm tracking-[0.06em] text-bordeaux">
+                    {initialsOf(user)}
+                  </span>
+                  <div className="flex flex-col">
+                    <span className="text-sm font-medium">{displayName(user).split(" ")[0]}</span>
+                    <span className="text-xs text-muted-foreground">My account</span>
+                  </div>
+                </Link>
+              ) : (
+                <Link to="/auth" onClick={() => setMobile(false)} className="flex items-center gap-2 text-sm font-medium">
+                  <User className="w-4 h-4" /> Sign in / Create account
+                </Link>
+              )}
+            </div>
+            <Link to="/favorites" onClick={() => setMobile(false)} className="flex items-center gap-3 px-6 py-3 border-b border-border text-sm font-medium">
+              <Heart className="w-4 h-4" /> Favorites
+              {favCount > 0 && <span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-bordeaux text-[10px] text-white px-1">{favCount}</span>}
+            </Link>
             {primaryNav.map((i) => (
               <Link key={i.label} to={i.to} onClick={() => setMobile(false)} className="block px-6 py-3 border-b border-border text-sm uppercase tracking-widest">{i.label}</Link>
             ))}
@@ -227,17 +268,12 @@ function AccountLink() {
 
   if (!user) {
     return (
-      <>
-        <Link
-          to="/auth"
-          className={`hidden xl:flex items-center gap-1.5 hover:opacity-70 ${loading ? "opacity-60" : ""}`}
-        >
-          <User className="w-4 h-4" /> Sign in
-        </Link>
-        <Link to="/auth" className="xl:hidden hover:opacity-70" aria-label="Sign in">
-          <User className="w-4 h-4" />
-        </Link>
-      </>
+      <Link
+        to="/auth"
+        className={`flex items-center gap-1.5 hover:opacity-70 ${loading ? "opacity-60" : ""}`}
+      >
+        <User className="w-4 h-4" /> Sign in
+      </Link>
     );
   }
 
@@ -251,7 +287,7 @@ function AccountLink() {
           <span className="grid h-7 w-7 place-items-center rounded-full bg-blush/60 text-[10px] tracking-[0.06em] text-bordeaux">
             {initialsOf(user)}
           </span>
-          <span className="hidden xl:inline text-[13px]">{displayName(user).split(" ")[0]}</span>
+          <span className="text-[13px]">{displayName(user).split(" ")[0]}</span>
         </button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-60 p-2">
