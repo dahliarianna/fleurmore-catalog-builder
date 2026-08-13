@@ -83,11 +83,11 @@ export function SiteHeader() {
   return (
     <>
       <div className="bg-primary text-primary-foreground text-[11px] tracking-[0.18em] uppercase">
-        <div className="max-w-[1440px] mx-auto px-6 py-2.5 flex items-center justify-center gap-4">
-          <span className="hidden md:inline opacity-75">Complimentary shipping on order over $250</span>
+        {/* <div className="max-w-[1440px] mx-auto px-6 py-2.5 flex items-center justify-center gap-4"> */}
+          {/* <span className="hidden md:inline opacity-75">Complimentary shipping on order over $250</span> */}
           {/* <span className="mx-auto md:mx-0">Planning a Fall wedding? Reserve now — Spring dates closing soon</span> */}
           {/* <span className="hidden md:inline opacity-75">Trusted by 41,000+ couples</span> */}
-        </div>
+        {/* </div> */}
       </div>
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
         <div className="max-w-[1440px] mx-auto px-6">
