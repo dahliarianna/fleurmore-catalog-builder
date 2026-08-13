@@ -60,3 +60,39 @@ export function matchesSearch(p: MappedProduct, term: string): boolean {
   const hay = haystack(p);
   return words.every((w) => hay.includes(w));
 }
+
+/** A word the shopper can append to narrow the current result set. */
+export type FacetSuggestion = { label: string; word: string; count: number };
+
+/** Refinement words derived from the products that currently match `term`. */
+export function suggestFacets(
+  products: MappedProduct[],
+  term: string,
+  limit = 4,
+): FacetSuggestion[] {
+  const words = searchWords(term);
+  if (words.length === 0) return [];
+  const matched = searchProducts(products, term);
+  if (matched.length === 0) return [];
+
+  const seen = new Map<string, FacetSuggestion>();
+  const add = (label: string, count: number) => {
+    const word = label.toLowerCase();
+    if (!word || count === 0 || count === matched.length) return;
+    if (words.some((w) => word.includes(w) || w.includes(word))) return;
+    const prev = seen.get(word);
+    if (!prev || prev.count < count) seen.set(word, { label, word, count });
+  };
+
+  const tally = (pick: (p: MappedProduct) => string[]) => {
+    const m = new Map<string, number>();
+    for (const p of matched) for (const v of pick(p)) if (v) m.set(v, (m.get(v) ?? 0) + 1);
+    for (const [label, count] of m) add(label, count);
+  };
+
+  tally((p) => [p.cat]);
+  tally((p) => colorFamiliesOf(p).map((k) => colorFamilyByKey[k]?.label ?? k));
+  tally((p) => (p.sub ? [p.sub.replace(/-/g, " ")] : []));
+
+  return [...seen.values()].sort((a, b) => b.count - a.count).slice(0, limit);
+}
