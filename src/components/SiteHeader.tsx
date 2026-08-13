@@ -276,17 +276,12 @@ function AccountLink() {
 
   if (!user) {
     return (
-      <>
-        <Link
-          to="/auth"
-          className={`hidden xl:flex items-center gap-1.5 hover:opacity-70 ${loading ? "opacity-60" : ""}`}
-        >
-          <User className="w-4 h-4" /> Sign in
-        </Link>
-        <Link to="/auth" className="xl:hidden hover:opacity-70" aria-label="Sign in">
-          <User className="w-4 h-4" />
-        </Link>
-      </>
+      <Link
+        to="/auth"
+        className={`flex items-center gap-1.5 hover:opacity-70 ${loading ? "opacity-60" : ""}`}
+      >
+        <User className="w-4 h-4" /> Sign in
+      </Link>
     );
   }
 
