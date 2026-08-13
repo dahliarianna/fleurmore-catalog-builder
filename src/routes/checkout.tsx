@@ -10,6 +10,14 @@ import { validateEventDate, PREORDER_WINDOW } from "@/lib/lead-time";
 import { PolicyDisclosure } from "@/components/policy";
 import { depositFor, DEPOSIT_PERCENT_LABEL, DEPOSIT_EXPLAINER } from "@/lib/deposit";
 import { goToCheckout } from "@/lib/checkout-nav";
+import { RentalTermsBand } from "@/components/rental-terms-band";
+import {
+  extendedRentalFee,
+  EXTENSION_LABEL,
+  EXTENSION_SUMMARY_LABEL,
+  EXTENSION_TOOLTIP,
+  EXTENSION_PERCENT_LABEL,
+} from "@/lib/rental-terms";
 
 
 export const Route = createFileRoute("/checkout")({
@@ -24,7 +32,7 @@ export const Route = createFileRoute("/checkout")({
 });
 
 function CheckoutPage() {
-  const { items, getCheckoutUrl, isLoading } = useCartStore();
+  const { items, getCheckoutUrl, isLoading, extendedRental, setExtendedRental } = useCartStore();
   const { date: eventDate, setOpen: setDateOpen, label: eventLabel } = useEventDate();
   const dateCheck = validateEventDate(eventDate);
   const checkoutUrl = getCheckoutUrl();
@@ -50,7 +58,8 @@ function CheckoutPage() {
   const subtotal = rentalSubtotal + buySubtotal;
   const shipping = items.length ? 45 : 0;
   const deposit = depositFor(rentalSubtotal);
-  const total = subtotal + shipping + deposit;
+  const extension = extendedRental ? extendedRentalFee(rentalSubtotal) : 0;
+  const total = subtotal + shipping + deposit + extension;
 
 
   if (items.length === 0) {
@@ -83,6 +92,8 @@ function CheckoutPage() {
             <span className="mx-2">/</span>
             <span className="text-foreground">Checkout</span>
           </div>
+
+          <RentalTermsBand className="mb-8" />
 
           <h1 className="serif text-5xl mb-6">Checkout</h1>
 
@@ -149,6 +160,22 @@ function CheckoutPage() {
               </ul>
               <div className="p-6 space-y-3 border-t border-border text-sm">
                 {rentalSubtotal > 0 && (
+                  <label className="flex items-start gap-3 rounded-xl bg-ivory/60 p-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={extendedRental}
+                      onChange={(e) => setExtendedRental(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-bordeaux"
+                    />
+                    <span>
+                      <span className="block leading-snug">{EXTENSION_LABEL}</span>
+                      <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                        {EXTENSION_TOOLTIP}
+                      </span>
+                    </span>
+                  </label>
+                )}
+                {rentalSubtotal > 0 && (
                   <div className="flex items-center justify-between">
                     <span className="text-muted-foreground">Rental fee (charged in full)</span>
                     <span>${rentalSubtotal.toFixed(2)}</span>
@@ -158,6 +185,14 @@ function CheckoutPage() {
                   <div className="flex items-center justify-between">
                     <span className="text-muted-foreground">Purchases</span>
                     <span>${buySubtotal.toFixed(2)}</span>
+                  </div>
+                )}
+                {extension > 0 && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">
+                      {EXTENSION_SUMMARY_LABEL} ({EXTENSION_PERCENT_LABEL} of rental)
+                    </span>
+                    <span>${extension.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex items-center justify-between">
