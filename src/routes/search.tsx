@@ -54,18 +54,30 @@ function Chip({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] transition-colors ${
+      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border pl-3 pr-1 text-[11px] uppercase tracking-[0.14em] transition-colors ${
+        onRemove ? "" : "pr-3"
+      } ${
         active
           ? "border-bordeaux bg-bordeaux text-primary-foreground"
           : "border-border text-muted-foreground hover:border-bordeaux hover:text-bordeaux"
       }`}
     >
-      <button type="button" onClick={onClick} aria-pressed={!!active} className="inline-flex items-center gap-1.5">
+      <button
+        type="button"
+        onClick={onClick}
+        aria-pressed={!!active}
+        className="inline-flex min-h-9 items-center gap-1.5 sm:min-h-0 sm:py-1.5"
+      >
         {label}
         {count !== undefined && <span className={active ? "opacity-80" : "opacity-60"}>{count}</span>}
       </button>
       {onRemove && (
-        <button type="button" onClick={onRemove} aria-label={`Remove ${label}`} className="opacity-70 hover:opacity-100">
+        <button
+          type="button"
+          onClick={onRemove}
+          aria-label={`Remove ${label}`}
+          className="grid h-9 w-8 place-items-center opacity-70 hover:opacity-100 sm:h-7 sm:w-6"
+        >
           <X className="h-3 w-3" />
         </button>
       )}
