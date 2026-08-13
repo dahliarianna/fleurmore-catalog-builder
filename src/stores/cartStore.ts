@@ -546,7 +546,9 @@ export const useCartStore = create<CartStore>()(
         checkoutUrl: state.checkoutUrl,
         depositLineId: state.depositLineId,
         depositQty: state.depositQty,
+        discountCode: state.discountCode,
       }),
+
     },
   ),
 );
