@@ -8,6 +8,7 @@ import { filterTabs, ProductCard, PageHeader, eventGroups, priceLow } from "@/co
 import { ColorFilter } from "@/components/ColorFilter";
 import { colorFamilyByKey, countByFamily, matchesColors } from "@/lib/colors";
 import { getAllProducts } from "@/lib/products.functions";
+import { matchesSearch } from "@/lib/search";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 
 type FlowersSearch = { color?: string };
