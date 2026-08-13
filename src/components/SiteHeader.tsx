@@ -232,6 +232,10 @@ export function SiteHeader() {
                 </Link>
               )}
             </div>
+            <Link to="/favorites" onClick={() => setMobile(false)} className="flex items-center gap-3 px-6 py-3 border-b border-border text-sm font-medium">
+              <Heart className="w-4 h-4" /> Favorites
+              {favCount > 0 && <span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-bordeaux text-[10px] text-white px-1">{favCount}</span>}
+            </Link>
             {primaryNav.map((i) => (
               <Link key={i.label} to={i.to} onClick={() => setMobile(false)} className="block px-6 py-3 border-b border-border text-sm uppercase tracking-widest">{i.label}</Link>
             ))}
