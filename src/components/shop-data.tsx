@@ -113,7 +113,17 @@ export function StockBadge({ shipsInstantly, className = "" }: { shipsInstantly:
   );
 }
 
-export function ProductCard({ p }: { p: MappedProduct }) {
+export function ProductCard({
+  p,
+  highlight,
+  matchNote,
+}: {
+  p: MappedProduct;
+  /** Search words to highlight in the product name. */
+  highlight?: string[];
+  /** Small "matched in …" line explaining why this product was returned. */
+  matchNote?: string;
+}) {
   const { isFav, toggle } = useFavorites();
   const [sheet, setSheet] = useState<null | "cart" | "quick">(null);
   const fav = isFav(p.slug);
@@ -141,11 +151,16 @@ export function ProductCard({ p }: { p: MappedProduct }) {
 
 
         <div className="mt-1 flex-1">
-          <h3 className="serif text-lg leading-snug line-clamp-2 min-h-[2.75rem]">{p.name}</h3>
+          <h3 className="serif text-lg leading-snug line-clamp-2 min-h-[2.75rem]">
+            <Highlight text={p.name} words={highlight} />
+          </h3>
           <p className="mt-1 text-sm text-muted-foreground">{formatPriceRange(p.price, p.buyPrice)}</p>
           <p className="mt-1 text-[10px] tracking-[0.16em] uppercase text-muted-foreground/80">
             {p.shipsInstantly ? "Ships instantly" : "Made to order"}
           </p>
+          {matchNote && (
+            <p className="mt-1 text-[10px] tracking-[0.12em] uppercase text-bordeaux/70">{matchNote}</p>
+          )}
         </div>
       </Link>
 
