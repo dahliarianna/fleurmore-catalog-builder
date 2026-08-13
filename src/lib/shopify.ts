@@ -122,6 +122,7 @@ export const PRODUCTS_QUERY = `
             }
           }
           options { name values }
+          collections(first: 5) { edges { node { handle title } } }
         }
       }
     }
@@ -151,6 +152,7 @@ export const PRODUCT_BY_HANDLE_QUERY = `
         }
       }
       options { name values }
+      collections(first: 5) { edges { node { handle title } } }
     }
   }
 `;
@@ -194,6 +196,43 @@ export const CART_LINES_REMOVE_MUTATION = `
   mutation cartLinesRemove($cartId: ID!, $lineIds: [ID!]!) {
     cartLinesRemove(cartId: $cartId, lineIds: $lineIds) {
       cart { id }
+      userErrors { field message }
+    }
+  }
+`;
+
+export const PRODUCT_RECOMMENDATIONS_QUERY = `
+  query GetRecommendations($productId: ID!) {
+    productRecommendations(productId: $productId) {
+      id
+      title
+      descriptionHtml
+      handle
+      productType
+      tags
+      priceRange { minVariantPrice { amount currencyCode } }
+      images(first: 5) { edges { node { url altText } } }
+      variants(first: 10) {
+        edges {
+          node {
+            id
+            title
+            price { amount currencyCode }
+            availableForSale
+            selectedOptions { name value }
+          }
+        }
+      }
+      options { name values }
+      collections(first: 5) { edges { node { handle title } } }
+    }
+  }
+`;
+
+export const CART_DISCOUNT_CODES_UPDATE_MUTATION = `
+  mutation cartDiscountCodesUpdate($cartId: ID!, $discountCodes: [String!]) {
+    cartDiscountCodesUpdate(cartId: $cartId, discountCodes: $discountCodes) {
+      cart { id discountCodes { code applicable } }
       userErrors { field message }
     }
   }
@@ -314,6 +353,8 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
       node.priceRange.minVariantPrice.currencyCode ||
       "USD",
     tag: tag || "",
+    tags: (node.tags || []).map((t) => t.trim()),
+    collections: (node.collections?.edges || []).map((e) => e.node),
     img: images[0] || "",
     gallery: images.length ? images : [images[0] || ""],
     cat,
@@ -364,6 +405,7 @@ const PRODUCT_NODE_FIELDS = `
     }
   }
   options { name values }
+  collections(first: 5) { edges { node { handle title } } }
 `;
 
 export const COLLECTIONS_QUERY = `
