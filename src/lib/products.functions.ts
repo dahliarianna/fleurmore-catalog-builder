@@ -85,3 +85,14 @@ export const getCollectionByHandle = createServerFn({ method: "GET" })
   image: string;
   products: MappedProduct[];
 } | null>;
+
+// Shopify's native Product Recommendations for cross-sell modules
+export const getProductRecommendations = createServerFn({ method: "GET" })
+  .validator((data) => z.object({ productId: z.string() }).parse(data))
+  .handler(async ({ data }) => {
+    const result = await storefrontApiRequest<{
+      data: { productRecommendations: ShopifyProductNode[] | null };
+    }>(PRODUCT_RECOMMENDATIONS_QUERY, { productId: data.productId });
+
+    return (result.data.productRecommendations ?? []).map(mapShopifyProduct);
+  }) as (opts: { data: { productId: string } }) => Promise<MappedProduct[]>;
