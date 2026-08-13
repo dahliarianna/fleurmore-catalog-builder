@@ -111,7 +111,7 @@ export function SiteHeader() {
             >
               Fleurmore
             </Link>
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-2">
+            <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-3">
               <Link
                 to="/search"
                 search={{ q: "" }}
@@ -119,18 +119,6 @@ export function SiteHeader() {
                 aria-label="Search"
               >
                 <Search className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/favorites"
-                className="relative grid h-11 w-11 place-items-center hover:opacity-70"
-                aria-label="Favorites"
-              >
-                <Heart className="w-4 h-4" />
-                {favCount > 0 && (
-                  <span className="absolute top-1.5 right-1 grid h-4 min-w-4 place-items-center rounded-full bg-bordeaux text-[9px] text-white px-1">
-                    {favCount}
-                  </span>
-                )}
               </Link>
               <button
                 onClick={() => setOpen(true)}
