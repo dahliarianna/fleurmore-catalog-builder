@@ -234,9 +234,14 @@ export const SHIPS_INSTANTLY_TAG = "ships-instantly";
 /** Shopify size tags mapped to the square dimension we advertise. */
 export const SIZE_TAG_DIMENSIONS: Record<string, string> = {
   "30": '11.5"',
+  "35": '13.75"',
   "40": '15.75"',
   "50": '19.5"',
   "60": '23.5"',
+  "70": '27.5"',
+  "80": '31.5"',
+  "90": '35.5"',
+  "100": '39.5"',
 };
 
 /** Returns e.g. 'Approximately 11.5" x 11.5"' when a size tag is present. */
