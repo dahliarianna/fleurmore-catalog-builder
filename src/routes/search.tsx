@@ -9,6 +9,7 @@ import { getAllProducts } from "@/lib/products.functions";
 import { searchProducts, searchWords, matchFields } from "@/lib/search";
 import { colorFamilies, colorFamiliesOf, colorFamilyByKey } from "@/lib/colors";
 import { SearchSuggest } from "@/components/search-suggest";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 
 type SearchParams = { q: string; cat?: string; color?: string; instant?: boolean };
