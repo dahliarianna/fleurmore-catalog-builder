@@ -8,6 +8,8 @@ import { EventDateButton } from "@/components/event-date";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useAuth, initialsOf, displayName } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import { SearchSuggest } from "@/components/search-suggest";
+
 
 
 type NavChild = { label: string; desc: string; to: string; slug?: string; handle?: string; search?: Record<string, string> };
