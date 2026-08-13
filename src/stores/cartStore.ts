@@ -11,6 +11,11 @@ import {
   CART_DISCOUNT_CODES_UPDATE_MUTATION,
 } from "@/lib/shopify";
 import { DEPOSIT_VARIANT_ID, depositLineQuantity } from "@/lib/deposit";
+import {
+  EXTENSION_VARIANT_ID,
+  EXTENDED_RENTAL_DAYS,
+  extensionLineQuantity,
+} from "@/lib/rental-terms";
 
 export type PurchaseMode = "rent" | "buy";
 
@@ -33,6 +38,9 @@ interface CartStore {
   checkoutUrl: string | null;
   depositLineId: string | null;
   depositQty: number;
+  extendedRental: boolean;
+  extensionLineId: string | null;
+  extensionQty: number;
   isLoading: boolean;
   isSyncing: boolean;
   addItem: (item: Omit<CartItem, "lineId">) => Promise<void>;
@@ -44,6 +52,8 @@ interface CartStore {
   clearCart: () => void;
   syncCart: () => Promise<void>;
   syncDepositLine: () => Promise<void>;
+  setExtendedRental: (v: boolean) => Promise<void>;
+  syncExtensionLine: () => Promise<void>;
   getCheckoutUrl: () => string | null;
   open: boolean;
   setOpen: (v: boolean) => void;
@@ -257,6 +267,9 @@ export const useCartStore = create<CartStore>()(
       checkoutUrl: null,
       depositLineId: null,
       depositQty: 0,
+      extendedRental: false,
+      extensionLineId: null,
+      extensionQty: 0,
       discountCode: null,
       isLoading: false,
       isSyncing: false,
@@ -354,6 +367,7 @@ export const useCartStore = create<CartStore>()(
         } finally {
           set({ isLoading: false });
           await get().syncDepositLine();
+          await get().syncExtensionLine();
         }
       },
 
@@ -429,6 +443,7 @@ export const useCartStore = create<CartStore>()(
         } finally {
           set({ isLoading: false });
           await get().syncDepositLine();
+          await get().syncExtensionLine();
         }
       },
 
@@ -455,6 +470,7 @@ export const useCartStore = create<CartStore>()(
         } finally {
           set({ isLoading: false });
           await get().syncDepositLine();
+          await get().syncExtensionLine();
         }
       },
 
@@ -465,6 +481,9 @@ export const useCartStore = create<CartStore>()(
           checkoutUrl: null,
           depositLineId: null,
           depositQty: 0,
+          extendedRental: false,
+          extensionLineId: null,
+          extensionQty: 0,
           discountCode: null,
         }),
       getCheckoutUrl: () => get().checkoutUrl,
@@ -518,6 +537,60 @@ export const useCartStore = create<CartStore>()(
         }
       },
 
+      /** Toggles the +5 day extended rental and bills it on the Shopify cart. */
+      setExtendedRental: async (v) => {
+        set({ extendedRental: v });
+        await get().syncExtensionLine();
+      },
+
+      /**
+       * Keeps the extended-rental line in the Shopify cart in step with the
+       * toggle and the rental subtotal: quantity = fee in whole dollars.
+       */
+      syncExtensionLine: async () => {
+        const { cartId, items, extendedRental, extensionLineId, extensionQty } = get();
+        if (!cartId) return;
+
+        const wanted = extendedRental ? extensionLineQuantity(rentalSubtotalOf(items)) : 0;
+        if (wanted === extensionQty && (wanted === 0) === (extensionLineId === null)) return;
+
+        try {
+          if (wanted === 0) {
+            if (!extensionLineId) return;
+            const result = await removeLineFromShopifyCart(cartId, extensionLineId);
+            if (result.success || result.cartNotFound) {
+              set({ extensionLineId: null, extensionQty: 0 });
+            }
+            return;
+          }
+
+          if (extensionLineId) {
+            const result = await updateShopifyCartLine(cartId, extensionLineId, wanted);
+            if (result.success) set({ extensionQty: wanted });
+            else if (result.cartNotFound) set({ extensionLineId: null, extensionQty: 0 });
+            return;
+          }
+
+          const result = await addLineToShopifyCart(cartId, {
+            lineId: null,
+            variantId: EXTENSION_VARIANT_ID,
+            productId: "extended-rental",
+            slug: "extended-rental-5-days",
+            name: `Extended Rental (${EXTENDED_RENTAL_DAYS} days)`,
+            price: "$1",
+            img: "",
+            qty: wanted,
+            mode: "rent",
+            selectedOptions: [],
+          });
+          if (result.success && result.lineId) {
+            set({ extensionLineId: result.lineId, extensionQty: wanted });
+          }
+        } catch (error) {
+          console.error("Failed to sync extended rental line:", error);
+        }
+      },
+
       syncCart: async () => {
         const { cartId, isSyncing, clearCart } = get();
         if (!cartId || isSyncing) return;
@@ -534,7 +607,10 @@ export const useCartStore = create<CartStore>()(
         } finally {
           set({ isSyncing: false });
         }
-        if (get().cartId) await get().syncDepositLine();
+        if (get().cartId) {
+          await get().syncDepositLine();
+          await get().syncExtensionLine();
+        }
       },
     }),
     {
@@ -546,6 +622,9 @@ export const useCartStore = create<CartStore>()(
         checkoutUrl: state.checkoutUrl,
         depositLineId: state.depositLineId,
         depositQty: state.depositQty,
+        extendedRental: state.extendedRental,
+        extensionLineId: state.extensionLineId,
+        extensionQty: state.extensionQty,
         discountCode: state.discountCode,
       }),
 

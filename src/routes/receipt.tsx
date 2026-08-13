@@ -14,6 +14,11 @@ import {
   formatMoney,
 } from "@/lib/deposit";
 import { DepositStatus } from "@/components/deposit-status";
+import {
+  extendedRentalFee,
+  EXTENSION_SUMMARY_LABEL,
+  EXTENSION_PERCENT_LABEL,
+} from "@/lib/rental-terms";
 
 export const Route = createFileRoute("/receipt")({
   head: () => ({
@@ -31,7 +36,7 @@ export const Route = createFileRoute("/receipt")({
 });
 
 function ReceiptPage() {
-  const { items } = useCartStore();
+  const { items, extendedRental } = useCartStore();
   const { date, label: eventLabel } = useEventDate();
   const timeline = orderTimeline(date);
 
@@ -43,7 +48,8 @@ function ReceiptPage() {
     .reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const shipping = items.length ? 45 : 0;
   const deposit = depositFor(rentalSubtotal);
-  const charged = rentalSubtotal + buySubtotal + shipping + deposit;
+  const extension = extendedRental ? extendedRentalFee(rentalSubtotal) : 0;
+  const charged = rentalSubtotal + buySubtotal + shipping + deposit + extension;
   const state = depositState({ amount: deposit, returnBy: timeline.returnBy });
 
   return (
@@ -129,6 +135,12 @@ function ReceiptPage() {
                 <Row label="Rental fee (charged in full)" value={formatMoney(rentalSubtotal)} />
               )}
               {buySubtotal > 0 && <Row label="Purchases" value={formatMoney(buySubtotal)} />}
+              {extension > 0 && (
+                <Row
+                  label={`${EXTENSION_SUMMARY_LABEL} (${EXTENSION_PERCENT_LABEL} of rental)`}
+                  value={formatMoney(extension)}
+                />
+              )}
               <Row label="Shipping (both ways)" value={formatMoney(shipping)} />
               {deposit > 0 && (
                 <Row
