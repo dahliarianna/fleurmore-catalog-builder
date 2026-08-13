@@ -97,7 +97,7 @@ export function SiteHeader() {
                 {mobile ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
               <form
-                onSubmit={(e) => { e.preventDefault(); navigate({ to: "/search" }); }}
+                onSubmit={(e) => { e.preventDefault(); navigate({ to: "/search", search: { q: q.trim() } }); }}
                 className="hidden lg:flex items-center gap-1 text-sm text-muted-foreground"
               >
                 <button type="submit" aria-label="Search"><Search className="w-4 h-4 mr-1" /></button>
