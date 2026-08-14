@@ -340,7 +340,7 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
                       {product.sizeLabel && (
                         <li className="flex gap-3"><span className="text-bordeaux">•</span><span>{product.sizeLabel}</span></li>
                       )}
-                      <li className="flex gap-3"><span className="text-bordeaux">•</span><span>Arrangement only — vase not included.</span></li>
+                      <li className="flex gap-3"><span className="text-bordeaux">•</span><span>{product.vaseIncluded ? "Vase included." : "Arrangement only — vase not included."}</span></li>
                       {(product.details ?? []).map((d: string) => (
                         <li key={d} className="flex gap-3"><span className="text-bordeaux">•</span><span>{d}</span></li>
                       ))}

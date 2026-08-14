@@ -63,6 +63,7 @@ export interface MappedProduct {
   buyVariantId: string;
   available: boolean;
   shipsInstantly: boolean;
+  vaseIncluded: boolean; // true when tagged vase_included
   sizeLabel: string; // e.g. 'Approximately 11.5" x 11.5"' derived from size tags
 }
 
@@ -275,6 +276,18 @@ function parseDescription(html: string): { blurb: string; details: string[] } {
 }
 
 export const SHIPS_INSTANTLY_TAG = "ships-instantly";
+export const AVAILABLE_NOW_TAG = "available_now";
+export const VASE_INCLUDED_TAG = "vase_included";
+
+/** Lowercase and treat - and _ the same so tag spelling variants all match. */
+const normTag = (t: string) => t.trim().toLowerCase().replace(/[\s_]+/g, "-");
+
+const AVAILABILITY_TAGS = new Set([normTag(SHIPS_INSTANTLY_TAG), normTag(AVAILABLE_NOW_TAG)]);
+
+export function hasTag(tags: string[], tag: string): boolean {
+  const target = normTag(tag);
+  return (tags || []).some((t) => normTag(t) === target);
+}
 
 /** Shopify size tags mapped to the square dimension we advertise. */
 export const SIZE_TAG_DIMENSIONS: Record<string, string> = {
@@ -305,7 +318,8 @@ function extractMeta(tags: string[], productType: string): { sub: string; tag: s
   let tag = "";
   for (const t of tags.map((t) => t.trim())) {
     if (SUBCAT_SLUGS.has(t)) sub = t;
-    else if (t === SHIPS_INSTANTLY_TAG) continue;
+    else if (AVAILABILITY_TAGS.has(normTag(t))) continue;
+    else if (normTag(t) === normTag(VASE_INCLUDED_TAG)) continue;
     else if (t in SIZE_TAG_DIMENSIONS) continue;
     else if (!CATEGORY_NAMES.has(t)) tag = t;
   }
@@ -364,7 +378,8 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
     rentVariantId: rentVariant?.id ?? "",
     buyVariantId: buyVariant?.id ?? "",
     available: (rentVariant?.availableForSale ?? true) && (buyVariant?.availableForSale ?? true),
-    shipsInstantly: (node.tags || []).some((t) => t.trim().toLowerCase() === SHIPS_INSTANTLY_TAG),
+    shipsInstantly: (node.tags || []).some((t) => AVAILABILITY_TAGS.has(normTag(t))),
+    vaseIncluded: hasTag(node.tags || [], VASE_INCLUDED_TAG),
     sizeLabel: sizeLabelFromTags(node.tags || []),
   };
 }
