@@ -461,14 +461,34 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
             <p className="text-[11px] text-muted-foreground truncate">{cta.urgency ?? cta.line}</p>
           </div>
           <button
-            onClick={() => addItem({ variantId: product.rentVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] })}
+            onClick={() => {
+              trackMetaEvent("AddToCart", {
+                content_ids: [product.id],
+                content_name: product.name,
+                content_type: "product",
+                value: priceLow(product.price) * qty,
+                currency: "USD",
+                quantity: qty,
+              });
+              addItem({ variantId: product.rentVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] });
+            }}
             title={ctaTooltip(product.shipsInstantly, "rent")}
             className="inline-flex items-center gap-1.5 rounded-full border border-primary/60 px-4 py-2.5 text-[11px] uppercase tracking-widest active:scale-[0.97] transition-transform"
           >
             <ShoppingBag className="w-3.5 h-3.5" /> {cta.rentShort}
           </button>
           <button
-            onClick={() => addItem({ variantId: product.buyVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] })}
+            onClick={() => {
+              trackMetaEvent("AddToCart", {
+                content_ids: [product.id],
+                content_name: product.name,
+                content_type: "product",
+                value: priceLow(product.buyPrice) * qty,
+                currency: "USD",
+                quantity: qty,
+              });
+              addItem({ variantId: product.buyVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] });
+            }}
             title={ctaTooltip(product.shipsInstantly, "buy")}
             className="rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-4 py-2.5 text-[11px] uppercase tracking-widest shadow-sm active:scale-[0.97] transition-transform"
           >
