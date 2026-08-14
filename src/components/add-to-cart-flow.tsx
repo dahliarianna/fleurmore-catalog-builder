@@ -6,6 +6,7 @@ import { useEventDate } from "@/components/event-date";
 import { EventCalendar } from "@/components/event-date";
 import { ctaCopy, validateEventDate } from "@/lib/lead-time";
 import { DEPOSIT_PERCENT_LABEL, DEPOSIT_RELEASE_DAYS, depositFor } from "@/lib/deposit";
+import { trackMetaEvent } from "@/components/meta-pixel";
 import type { MappedProduct } from "@/lib/shopify";
 
 type Mode = "rent" | "buy";
@@ -131,6 +132,17 @@ export function ProductActionSheet({
       qty,
       mode,
       selectedOptions: [],
+    });
+    const numericPrice = parseFloat(
+      (mode === "rent" ? p.price : p.buyPrice).replace(/[^0-9.]/g, ""),
+    ) || 0;
+    trackMetaEvent("AddToCart", {
+      content_ids: [p.id],
+      content_name: p.name,
+      content_type: "product",
+      value: numericPrice * qty,
+      currency: "USD",
+      quantity: qty,
     });
     setBusy(false);
     onClose();
