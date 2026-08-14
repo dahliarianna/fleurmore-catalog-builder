@@ -57,6 +57,7 @@ function CheckoutPage() {
       currency: "USD",
       num_items: items.reduce((n, i) => n + i.qty, 0),
       content_ids: items.map((i) => i.productId),
+      content_type: "product",
     });
     goToCheckout(url);
   };

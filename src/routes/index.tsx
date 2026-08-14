@@ -17,6 +17,25 @@ export const Route = createFileRoute("/")({
       queryFn: () => getAllProducts(),
     });
   },
+  head: () => ({
+    meta: [
+      { title: "Fleurmore | Rent Wedding Flowers, Keep the Memories" },
+      { name: "description", content: "Fleurmore delivers designer wedding florals to your door for a fraction of fresh. Bouquets, centerpieces, ceremony decor and more — rented, returned, remembered." },
+      { name: "facebook-domain-verification", content: "7ghamghqcjzr6rz11pvmbpzgs7gp8x" },
+      { property: "og:title", content: "Fleurmore | Rent Wedding Flowers, Keep the Memories" },
+      { property: "og:description", content: "Fleurmore delivers designer wedding florals to your door for a fraction of fresh. Bouquets, centerpieces, ceremony decor and more — rented, returned, remembered." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://fleurmore.com/" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Fleurmore | Rent Wedding Flowers, Keep the Memories" },
+      { name: "twitter:description", content: "Fleurmore delivers designer wedding florals to your door for a fraction of fresh. Bouquets, centerpieces, ceremony decor and more — rented, returned, remembered." },
+      { property: "og:image", content: "https://fleurmore.com/fleurmorelogo.jpg" },
+      { name: "twitter:image", content: "https://fleurmore.com/fleurmorelogo.jpg" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://fleurmore.com/" },
+    ],
+  }),
   component: Home,
 });
 
