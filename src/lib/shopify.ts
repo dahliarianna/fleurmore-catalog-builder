@@ -378,7 +378,8 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
     rentVariantId: rentVariant?.id ?? "",
     buyVariantId: buyVariant?.id ?? "",
     available: (rentVariant?.availableForSale ?? true) && (buyVariant?.availableForSale ?? true),
-    shipsInstantly: (node.tags || []).some((t) => t.trim().toLowerCase() === SHIPS_INSTANTLY_TAG),
+    shipsInstantly: (node.tags || []).some((t) => AVAILABILITY_TAGS.has(normTag(t))),
+    vaseIncluded: hasTag(node.tags || [], VASE_INCLUDED_TAG),
     sizeLabel: sizeLabelFromTags(node.tags || []),
   };
 }
