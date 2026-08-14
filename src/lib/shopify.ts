@@ -63,6 +63,7 @@ export interface MappedProduct {
   buyVariantId: string;
   available: boolean;
   shipsInstantly: boolean;
+  vaseIncluded: boolean; // true when tagged vase_included
   sizeLabel: string; // e.g. 'Approximately 11.5" x 11.5"' derived from size tags
 }
 
