@@ -22,7 +22,7 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
       { label: "Centerpieces", desc: "Low, tall, & pedestal", to: "/flowers/category/$slug", slug: "low-centerpieces" },
       { label: "Ceremony", desc: "Aisle & ceremony arrangements", to: "/flowers/category/$slug", slug: "aisle-arrangements" },
       { label: "Head Table & Stage", desc: "Head table, stage & podium pieces", to: "/flowers/category/$slug", slug: "sweetheart-table" },
-      { label: "Bar & Accent", desc: "Bar tops & cake florals", to: "/flowers/category/$slug", slug: "bar-arrangements" },
+      { label: "Bar & Accent", desc: "Bar tops", to: "/flowers/category/$slug", slug: "bar-arrangements" },
       { label: "Entryway", desc: "Welcome table, columns & entry pieces", to: "/flowers/category/$slug", slug: "welcome-table" },
     ],
   },

@@ -249,9 +249,9 @@ export const CART_QUERY = `
 const SUBCAT_SLUGS = new Set([
   "low-centerpieces", "tall-centerpieces", "pedestal-arrangements",
   "aisle-arrangements", "altar-arrangements",
-  "sweetheart-table", "stage-arrangements", "podium-pieces",
-  "bar-arrangements", "cake-florals",
-  "welcome-table", "entry-arrangements", "floral-columns",
+  "sweetheart-table", "stage-arrangements",
+  "bar-arrangements",
+  "welcome-table", "entry-arrangements",
 ]);
 
 const CATEGORY_NAMES = new Set([

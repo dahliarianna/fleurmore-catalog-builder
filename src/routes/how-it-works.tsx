@@ -101,7 +101,7 @@ const preorderNotes = [
 
 const shipping = [
   ["Outbound delivery", "Timing is measured from the end of production, not the day you order. Once your piece clears quality check it ships to arrive before the event via FedEx priority. Delivery is included on rentals over $250."],
-  ["Unpack & stage", "Unpack on arrival, fluff the foliage, and keep everything cool and out of direct sun."],
+  ["Unpack & stage", "Unpack on arrival and fluff the foliage."],
   ["Return window (rentals only)", "Rentals go back in the same  with the prepaid label included in your box. Drop off by the Tuesday after your wedding - five days after the event. Purchases have no return step."],
   ["Deposit release (rentals only)", "Rentals are charged in full at checkout plus a 25% refundable damage deposit, refunded within 5 business days of the crate scanning back into the studio in good condition. Purchases carry no deposit."],
   ["Where we ship", "The United States today. Purchased pieces ship to the same regions."],
