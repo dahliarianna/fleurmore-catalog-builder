@@ -93,7 +93,7 @@ export function ctaCopy({
   if (!by) {
     return {
       ...base,
-      line: "Made to order — 6-8 weeks to prepare. Add your event date to see your order-by deadline.",
+      line: "Made to order: 6-8 weeks to prepare. Add your event date to see your order-by deadline.",
       urgency: null,
       tooSoon: false,
     };

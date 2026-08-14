@@ -92,7 +92,7 @@ export function ProductGallery({
           <span className="pointer-events-none absolute top-0 right-0 w-6 h-6 border-t border-r border-bordeaux/50" />
           <span className="pointer-events-none absolute bottom-0 left-0 w-6 h-6 border-b border-l border-bordeaux/50" />
           <span className="pointer-events-none absolute bottom-0 right-0 w-6 h-6 border-b border-r border-bordeaux/50" />
-          <span className="absolute top-5 left-5 bg-background/90 backdrop-blur px-3 py-1.5 text-[10px] tracking-widest uppercase pointer-events-none">{tag}</span>
+          {/* <span className="absolute top-5 left-5 bg-background/90 backdrop-blur px-3 py-1.5 text-[10px] tracking-widest uppercase pointer-events-none">{tag}</span> */}
           <button
             onClick={onToggleFav}
             className="absolute top-5 right-5 w-10 h-10 grid place-items-center bg-background/90 backdrop-blur rounded-full hover:bg-background"

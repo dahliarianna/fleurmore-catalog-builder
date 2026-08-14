@@ -330,8 +330,12 @@ function ProductPage() {
                       {product.blurb ?? `The ${product.name} is designed and hand-assembled to order.`} Handcrafted Variation Disclaimer: All of our arrangements are carefully hand-arranged. As a result, exact floral placement, overall arrangement dimensions, and the natural flow or curvature of individual blooms may vary slightly from the product imagery. These minor differences are a hallmark of artisanal floral design and ensure a natural, dynamic display.
                     </p> */}
                     <p className="text-muted-foreground">
-Handcrafted Variation Disclaimer: All of our arrangements are carefully hand-arranged. As a result, exact floral placement, overall arrangement dimensions, and the natural flow or curvature of individual blooms may vary slightly from the product imagery. These minor differences are a hallmark of artisanal floral design and ensure a natural, dynamic display.
+Disclaimer: All of our arrangements are carefully hand-arranged. As a result, exact floral placement, overall arrangement dimensions, and the natural flow or curvature of individual blooms may vary slightly from the product imagery. These minor differences are a hallmark of artisanal floral design and ensure a natural, dynamic display.
                     </p>
+                    <p className="text-muted-foreground">
+
+                    Items may appear smaller in pictures than their actual size.
+                     </p>
                     <ul className="space-y-2 pt-1">
                       {product.sizeLabel && (
                         <li className="flex gap-3"><span className="text-bordeaux">•</span><span>{product.sizeLabel}</span></li>
@@ -351,17 +355,17 @@ Handcrafted Variation Disclaimer: All of our arrangements are carefully hand-arr
                   </div>
                 ),
               },
-              {
-                id: "care" as const,
-                label: "Care",
-                body: (
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    On arrival, unbox within 24 hours and let the florals rest upright.
-                    Fluff the outer petals gently with your fingers to restore volume after transit. After the event, place everything back in the original box exactly as it arrived —
-                    no cleaning, trimming or repacking needed on your end.
-                  </p>
-                ),
-              },
+              // {
+              //   id: "care" as const,
+              //   label: "Care",
+              //   body: (
+              //     <p className="text-sm leading-relaxed text-muted-foreground">
+              //       On arrival, unbox within 24 hours and let the florals rest upright.
+              //       Fluff the outer petals gently with your fingers to restore volume after transit. After the event, place everything back in the original box exactly as it arrived —
+              //       no cleaning, trimming or repacking needed on your end.
+              //     </p>
+              //   ),
+              // },
               {
                 id: "shipping" as const,
                 label: "Shipping & Returns",

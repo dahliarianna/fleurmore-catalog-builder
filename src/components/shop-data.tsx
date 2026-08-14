@@ -56,7 +56,7 @@ export const categoryGroups: CategoryGroup[] = [
   ]},
   { title: "Bar & Accent", sub: "Bar tops, cake & accent pieces", items: [
     { label: "Bar Arrangements", slug: "bar-arrangements" },
-    { label: "Cake Florals", slug: "cake-florals" },
+    // { label: "Cake Florals", slug: "cake-florals" },
   ]},
   { title: "Entryway", sub: "Welcome tables & entry statements", items: [
     { label: "Welcome Table", slug: "welcome-table" },
@@ -216,7 +216,7 @@ export function PageHeader({ eyebrow, title, sub }: { eyebrow: string; title: st
       <div className="max-w-[1440px] mx-auto px-6 py-16 lg:py-24 text-center">
         <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">{eyebrow}</span>
         <h1 className="serif text-4xl lg:text-6xl mt-4">{title}</h1>
-        {sub && <p className="text-muted-foreground max-w-2xl mx-auto mt-5">{sub}</p>}
+        {/* {sub && <p className="text-muted-foreground max-w-2xl mx-auto mt-5">{sub}</p>} */}
       </div>
     </section>
   );
