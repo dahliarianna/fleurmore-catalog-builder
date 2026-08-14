@@ -19,6 +19,7 @@ import { CollectionsProvider } from "@/components/collections-store";
 import { EventDateProvider } from "@/components/event-date";
 import { WelcomeOffer } from "@/components/welcome-offer";
 import { MetaPixel, PIXEL_ID } from "@/components/meta-pixel";
+import { Clarity } from "@/components/clarity";
 import { supabase } from "@/integrations/supabase/client";
 
 
