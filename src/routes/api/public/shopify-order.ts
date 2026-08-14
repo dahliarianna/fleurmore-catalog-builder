@@ -326,6 +326,17 @@ export const Route = createFileRoute('/api/public/shopify-order')({
           console.error(`${tag} order=${orderRef} portal record failed:`, error)
         }
 
+        if (topic === 'orders/create' || topic === 'orders/paid') {
+          try {
+            const capi = await sendMetaPurchase(order)
+            console.log(`${tag} order=${orderRef} meta-capi=${capi}`)
+          } catch (error) {
+            console.error(`${tag} order=${orderRef} meta-capi failed:`, error)
+          }
+        }
+
+
+
         const templateName = templateFor(topic, order)
         if (!templateName) {
           console.log(`${tag} order=${orderRef} ignored: no template maps to this topic/tags`)
