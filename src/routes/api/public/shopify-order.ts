@@ -13,6 +13,18 @@ interface ShopifyLineItem {
   properties?: Array<{ name?: string; value?: string }>
 }
 
+interface ShopifyAddress {
+  first_name?: string
+  last_name?: string
+  city?: string
+  province?: string
+  province_code?: string
+  zip?: string
+  country?: string
+  country_code?: string
+  phone?: string
+}
+
 interface ShopifyOrder {
   id?: number
   financial_status?: string
@@ -21,9 +33,13 @@ interface ShopifyOrder {
   name?: string
   email?: string
   contact_email?: string
+  phone?: string
   tags?: string
   note_attributes?: Array<{ name?: string; value?: string }>
-  customer?: { first_name?: string; email?: string }
+  customer?: { first_name?: string; last_name?: string; email?: string; phone?: string; id?: number }
+  billing_address?: ShopifyAddress
+  shipping_address?: ShopifyAddress
+  client_details?: { user_agent?: string; browser_ip?: string }
   line_items?: ShopifyLineItem[]
   fulfillments?: Array<{
     tracking_company?: string
