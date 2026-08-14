@@ -10,6 +10,7 @@ import { searchProducts, searchWords, matchFields } from "@/lib/search";
 import { colorFamilies, colorFamiliesOf, colorFamilyByKey } from "@/lib/colors";
 import { SearchSuggest } from "@/components/search-suggest";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { trackMetaEvent } from "@/components/meta-pixel";
 
 
 type SearchParams = { q: string; cat?: string; color?: string; instant?: boolean };
@@ -94,6 +95,16 @@ function SearchPage() {
 
   // keep the input in sync when the URL changes (back/forward, header search)
   useEffect(() => setQ(urlQ), [urlQ]);
+
+  // Track search events for the Meta Pixel once the term is finalized.
+  useEffect(() => {
+    const trimmed = q.trim();
+    if (!trimmed) return;
+    const t = setTimeout(() => {
+      trackMetaEvent("Search", { search_string: trimmed });
+    }, 600);
+    return () => clearTimeout(t);
+  }, [q]);
 
   // push the typed term into the URL (debounced) so results are shareable
   useEffect(() => {

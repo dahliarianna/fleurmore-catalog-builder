@@ -11,6 +11,7 @@ import { PolicyDisclosure } from "@/components/policy";
 import { depositFor, DEPOSIT_PERCENT_LABEL, DEPOSIT_EXPLAINER } from "@/lib/deposit";
 import { goToCheckout } from "@/lib/checkout-nav";
 import { RentalTermsBand } from "@/components/rental-terms-band";
+import { trackMetaEvent } from "@/components/meta-pixel";
 import {
   extendedRentalFee,
   EXTENSION_LABEL,
@@ -51,6 +52,12 @@ function CheckoutPage() {
         /* keep the original url */
       }
     }
+    trackMetaEvent("InitiateCheckout", {
+      value: subtotal + shipping + deposit + (extendedRental ? extendedRentalFee(rentalSubtotal) : 0),
+      currency: "USD",
+      num_items: items.reduce((n, i) => n + i.qty, 0),
+      content_ids: items.map((i) => i.productId),
+    });
     goToCheckout(url);
   };
   const rentalSubtotal = items.filter((i) => i.mode === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
