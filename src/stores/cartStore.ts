@@ -10,6 +10,7 @@ import {
   CART_QUERY,
   CART_DISCOUNT_CODES_UPDATE_MUTATION,
 } from "@/lib/shopify";
+import { captureMetaParams, metaPurchaseEventId } from "@/lib/meta-params";
 import { DEPOSIT_VARIANT_ID, depositLineQuantity } from "@/lib/deposit";
 import {
   EXTENSION_VARIANT_ID,
