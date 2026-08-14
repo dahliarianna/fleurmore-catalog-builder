@@ -16,6 +16,7 @@ import {
 } from "@/lib/deposit";
 import { DepositStatus } from "@/components/deposit-status";
 import { trackMetaEvent } from "@/components/meta-pixel";
+import { metaPurchaseEventId } from "@/lib/meta-params";
 import {
   extendedRentalFee,
   EXTENSION_SUMMARY_LABEL,
