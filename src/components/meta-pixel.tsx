@@ -87,26 +87,21 @@ export function trackMetaCustomEvent(event: string, params?: MetaPixelEventParam
 
 
 /**
- * Client-side route-change tracking for TanStack Router.
- * The base pixel code in the document head fires the initial PageView;
- * this component fires PageView only when the pathname actually changes
- * (ignoring query-string-only updates such as filters).
+ * Client-side PageView tracking for TanStack Router.
+ * The base pixel code in the head only calls fbq('init'); this component fires
+ * the initial PageView (so browser + Conversions API share one event id) and
+ * again whenever the pathname changes (ignoring query-string-only updates).
  */
 export function MetaPixel() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const lastPathnameRef = useRef<string>(pathname);
-  const isFirst = useRef(true);
+  const lastPathnameRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (isFirst.current) {
-      isFirst.current = false;
-      lastPathnameRef.current = pathname;
-      return;
-    }
     if (pathname === lastPathnameRef.current) return;
     lastPathnameRef.current = pathname;
     trackMetaEvent("PageView");
   }, [pathname]);
+
 
   return null;
 }
