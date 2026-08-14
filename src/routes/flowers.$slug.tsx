@@ -17,6 +17,7 @@ import { ProductGallery } from "@/components/product-gallery";
 import { CompleteTheLook } from "@/components/complete-the-look";
 import { ReserveFullSet } from "@/components/full-set-bundle";
 import { getProductByHandle, getAllProducts } from "@/lib/products.functions";
+import { trackMetaEvent } from "@/components/meta-pixel";
 import type { MappedProduct } from "@/lib/shopify";
 
 
@@ -161,6 +162,17 @@ function ProductPage() {
       router.navigate({ to: "/flowers" });
     }
   };
+
+  useEffect(() => {
+    trackMetaEvent("ViewContent", {
+      content_ids: [product.id],
+      content_name: product.name,
+      content_type: "product",
+      value: priceLow(product.price),
+      currency: "USD",
+    });
+  }, [product.id, product.name, product.price]);
+
 
 
   return (
