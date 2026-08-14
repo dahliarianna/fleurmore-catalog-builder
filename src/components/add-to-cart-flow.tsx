@@ -157,7 +157,7 @@ export function ProductActionSheet({
             <h3 className="serif text-xl leading-snug">{p.name}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{price} {mode === "rent" ? "rental" : "purchase"}</p>
             <p className="mt-1 text-[11px] tracking-[0.14em] uppercase text-bordeaux">
-              {p.shipsInstantly ? "Ships instantly" : "Made to order"}
+              {p.shipsInstantly ? "Ready to ship" : "Made to order"}
             </p>
           </div>
         </div>
