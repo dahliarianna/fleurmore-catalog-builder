@@ -112,6 +112,11 @@ export function MetaPixel() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const lastPathnameRef = useRef<string | null>(null);
 
+  // Capture fbclid/_fbc and _fbp on the landing page, before any event fires.
+  useEffect(() => {
+    captureMetaParams();
+  }, []);
+
   useEffect(() => {
     if (pathname === lastPathnameRef.current) return;
     lastPathnameRef.current = pathname;
