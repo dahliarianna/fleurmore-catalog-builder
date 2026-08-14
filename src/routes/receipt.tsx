@@ -16,6 +16,7 @@ import {
 } from "@/lib/deposit";
 import { DepositStatus } from "@/components/deposit-status";
 import { trackMetaEvent } from "@/components/meta-pixel";
+import { metaPurchaseEventId } from "@/lib/meta-params";
 import {
   extendedRentalFee,
   EXTENSION_SUMMARY_LABEL,
@@ -56,18 +57,23 @@ function ReceiptPage() {
 
   useEffect(() => {
     if (items.length === 0) return;
-    trackMetaEvent("Purchase", {
-      value: charged,
-      currency: "USD",
-      num_items: items.reduce((n, i) => n + i.qty, 0),
-      content_ids: items.map((i) => i.productId),
-      content_type: "product",
-      contents: items.map((i) => ({
-        id: i.productId,
-        quantity: i.qty,
-        item_price: priceLow(i.price),
-      })),
-    });
+    trackMetaEvent(
+      "Purchase",
+      {
+        value: charged,
+        currency: "USD",
+        num_items: items.reduce((n, i) => n + i.qty, 0),
+        content_ids: items.map((i) => i.productId),
+        content_type: "product",
+        contents: items.map((i) => ({
+          id: i.productId,
+          quantity: i.qty,
+          item_price: priceLow(i.price),
+        })),
+      },
+      // Shared with the server Purchase fired from the Shopify order webhook.
+      metaPurchaseEventId(),
+    );
   }, [items, charged]);
 
   return (

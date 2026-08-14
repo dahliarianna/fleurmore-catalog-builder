@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { sendMetaConversion } from "@/lib/meta-capi.functions";
+import { captureMetaParams } from "@/lib/meta-params";
 import { supabase } from "@/integrations/supabase/client";
 
 export const PIXEL_ID = "2004180390245798";
@@ -26,13 +27,16 @@ function generateEventId(event: string): string {
 async function mirrorToServer(event: string, eventId: string, params?: MetaPixelEventParams) {
   if (typeof window === "undefined") return;
   try {
+    const { fbp, fbc } = captureMetaParams();
     let email: string | undefined;
+    let externalId: string | undefined;
     try {
       const session = await Promise.race([
         supabase.auth.getSession().then((r) => r.data.session),
         new Promise<null>((resolve) => setTimeout(() => resolve(null), 1500)),
       ]);
       email = session?.user?.email ?? undefined;
+      externalId = session?.user?.id ?? undefined;
     } catch {
       // signed out or auth unavailable
     }
@@ -45,6 +49,9 @@ async function mirrorToServer(event: string, eventId: string, params?: MetaPixel
         eventSourceUrl: window.location.href,
         ...(customData && Object.keys(customData).length ? { customData } : {}),
         ...(email ? { email } : {}),
+        ...(externalId ? { externalId } : {}),
+        ...(fbp ? { fbp } : {}),
+        ...(fbc ? { fbc } : {}),
       },
     });
   } catch (e) {
@@ -54,9 +61,13 @@ async function mirrorToServer(event: string, eventId: string, params?: MetaPixel
 }
 
 /** Fire a standard Meta Pixel event only when the browser API is ready. */
-export function trackMetaEvent(event: string, params?: MetaPixelEventParams) {
+export function trackMetaEvent(
+  event: string,
+  params?: MetaPixelEventParams,
+  explicitEventId?: string,
+) {
   if (typeof window === "undefined") return;
-  const eventId = generateEventId(event);
+  const eventId = explicitEventId || generateEventId(event);
   if (typeof window.fbq === "function") {
     try {
       window.fbq(
@@ -71,6 +82,7 @@ export function trackMetaEvent(event: string, params?: MetaPixelEventParams) {
   }
   void mirrorToServer(event, eventId, params);
 }
+
 
 /** Fire a custom Meta Pixel event only when the browser API is ready. */
 export function trackMetaCustomEvent(event: string, params?: MetaPixelEventParams) {
@@ -99,6 +111,11 @@ export function trackMetaCustomEvent(event: string, params?: MetaPixelEventParam
 export function MetaPixel() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const lastPathnameRef = useRef<string | null>(null);
+
+  // Capture fbclid/_fbc and _fbp on the landing page, before any event fires.
+  useEffect(() => {
+    captureMetaParams();
+  }, []);
 
   useEffect(() => {
     if (pathname === lastPathnameRef.current) return;

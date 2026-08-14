@@ -13,6 +13,18 @@ interface ShopifyLineItem {
   properties?: Array<{ name?: string; value?: string }>
 }
 
+interface ShopifyAddress {
+  first_name?: string
+  last_name?: string
+  city?: string
+  province?: string
+  province_code?: string
+  zip?: string
+  country?: string
+  country_code?: string
+  phone?: string
+}
+
 interface ShopifyOrder {
   id?: number
   financial_status?: string
@@ -21,9 +33,13 @@ interface ShopifyOrder {
   name?: string
   email?: string
   contact_email?: string
+  phone?: string
   tags?: string
   note_attributes?: Array<{ name?: string; value?: string }>
-  customer?: { first_name?: string; email?: string }
+  customer?: { first_name?: string; last_name?: string; email?: string; phone?: string; id?: number }
+  billing_address?: ShopifyAddress
+  shipping_address?: ShopifyAddress
+  client_details?: { user_agent?: string; browser_ip?: string }
   line_items?: ShopifyLineItem[]
   fulfillments?: Array<{
     tracking_company?: string
@@ -189,6 +205,76 @@ function templateFor(topic: string, order: ShopifyOrder): string | null {
   return null
 }
 
+/**
+ * Server-side Purchase for Meta's Conversions API, built from the Shopify order —
+ * the only place that holds full billing details. Deduplicates against the browser
+ * Purchase through the `_meta_event_id` cart attribute set at checkout.
+ */
+async function sendMetaPurchase(order: ShopifyOrder): Promise<string> {
+  const value = order.total_price ? parseFloat(order.total_price) : NaN
+  if (!Number.isFinite(value)) return 'skipped: no order total'
+
+  const eventId = attr(order, '_meta_event_id') || `order-${order.id ?? order.name}`
+  const address = order.shipping_address ?? order.billing_address ?? {}
+  const products = (order.line_items ?? []).filter((li) => !isDepositLine(li))
+
+  const { sendMetaEvent } = await import('@/lib/meta-capi.server')
+  const result = await sendMetaEvent(
+    {
+      eventName: 'Purchase',
+      eventId,
+      eventSourceUrl: `${SITE}/receipt`,
+      customData: {
+        value,
+        currency: order.currency ?? 'USD',
+        num_items: products.reduce((n, li) => n + (li.quantity ?? 1), 0),
+        content_type: 'product',
+        contents: products.map((li) => ({
+          id: li.title ?? 'product',
+          quantity: li.quantity ?? 1,
+          item_price: li.price ? parseFloat(li.price) : undefined,
+        })),
+      },
+      customer: {
+        ...(order.email || order.contact_email || order.customer?.email
+          ? { email: (order.email ?? order.contact_email ?? order.customer?.email)! }
+          : {}),
+        ...(order.phone || order.customer?.phone || address.phone
+          ? { phone: (order.phone ?? order.customer?.phone ?? address.phone)! }
+          : {}),
+        ...(address.first_name || order.customer?.first_name
+          ? { firstName: (address.first_name ?? order.customer?.first_name)! }
+          : {}),
+        ...(address.last_name || order.customer?.last_name
+          ? { lastName: (address.last_name ?? order.customer?.last_name)! }
+          : {}),
+        ...(address.city ? { city: address.city } : {}),
+        ...(address.province_code || address.province
+          ? { state: (address.province_code ?? address.province)! }
+          : {}),
+        ...(address.zip ? { zip: address.zip } : {}),
+        ...(address.country_code || address.country
+          ? { country: (address.country_code ?? address.country)! }
+          : {}),
+        ...(order.customer?.id ? { externalId: String(order.customer.id) } : {}),
+      },
+    },
+    {
+      host: 'www.fleurmore.com',
+      ...(attr(order, '_fbp') ? { fbp: attr(order, '_fbp')! } : {}),
+      ...(attr(order, '_fbc') ? { fbc: attr(order, '_fbc')! } : {}),
+      ...(order.client_details?.browser_ip
+        ? { remoteAddress: order.client_details.browser_ip }
+        : {}),
+      ...(order.client_details?.user_agent
+        ? { userAgent: order.client_details.user_agent }
+        : {}),
+    },
+  )
+  return result.ok ? `sent event_id=${eventId}` : `failed: ${result.reason}`
+}
+
+
 export const Route = createFileRoute('/api/public/shopify-order')({
   server: {
     handlers: {
@@ -239,6 +325,17 @@ export const Route = createFileRoute('/api/public/shopify-order')({
         } catch (error) {
           console.error(`${tag} order=${orderRef} portal record failed:`, error)
         }
+
+        if (topic === 'orders/create' || topic === 'orders/paid') {
+          try {
+            const capi = await sendMetaPurchase(order)
+            console.log(`${tag} order=${orderRef} meta-capi=${capi}`)
+          } catch (error) {
+            console.error(`${tag} order=${orderRef} meta-capi failed:`, error)
+          }
+        }
+
+
 
         const templateName = templateFor(topic, order)
         if (!templateName) {

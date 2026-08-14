@@ -10,6 +10,7 @@ import {
   CART_QUERY,
   CART_DISCOUNT_CODES_UPDATE_MUTATION,
 } from "@/lib/shopify";
+import { captureMetaParams, metaPurchaseEventId } from "@/lib/meta-params";
 import { DEPOSIT_VARIANT_ID, depositLineQuantity } from "@/lib/deposit";
 import {
   EXTENSION_VARIANT_ID,
@@ -96,7 +97,16 @@ function lineAttributes(item: CartItem) {
 /** Cart-level attributes (order note fields in Shopify). */
 function cartAttributes() {
   const eventDate = storedEventDate();
-  return eventDate ? [{ key: "Event date", value: eventDate }] : [];
+  const attrs: Array<{ key: string; value: string }> = [];
+  if (eventDate) attrs.push({ key: "Event date", value: eventDate });
+  // Hidden attributes so the Shopify order webhook can send a high-quality,
+  // deduplicated Purchase to Meta's Conversions API.
+  const { fbp, fbc } = captureMetaParams();
+  const purchaseId = metaPurchaseEventId();
+  if (fbp) attrs.push({ key: "_fbp", value: fbp });
+  if (fbc) attrs.push({ key: "_fbc", value: fbc });
+  if (purchaseId) attrs.push({ key: "_meta_event_id", value: purchaseId });
+  return attrs;
 }
 
 function formatCheckoutUrl(checkoutUrl: string): string {
