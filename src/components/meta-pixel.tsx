@@ -28,8 +28,11 @@ async function mirrorToServer(event: string, eventId: string, params?: MetaPixel
   try {
     let email: string | undefined;
     try {
-      const { data } = await supabase.auth.getSession();
-      email = data.session?.user?.email ?? undefined;
+      const session = await Promise.race([
+        supabase.auth.getSession().then((r) => r.data.session),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 1500)),
+      ]);
+      email = session?.user?.email ?? undefined;
     } catch {
       // signed out or auth unavailable
     }
@@ -44,9 +47,10 @@ async function mirrorToServer(event: string, eventId: string, params?: MetaPixel
         ...(email ? { email } : {}),
       },
     });
-  } catch {
-    // never surface tracking failures to shoppers
+  } catch (e) {
+    console.debug("Meta CAPI mirror skipped", e);
   }
+
 }
 
 /** Fire a standard Meta Pixel event only when the browser API is ready. */
