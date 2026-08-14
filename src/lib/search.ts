@@ -19,7 +19,7 @@ function fields(p: MappedProduct): { label: string; text: string }[] {
     { label: "description", text: `${p.blurb ?? ""} ${(p.details ?? []).join(" ")}` },
     {
       label: "availability",
-      text: p.shipsInstantly ? "ships instantly available now in stock" : "made to order preorder",
+      text: p.shipsInstantly ? "available now in stock" : "made to order preorder",
     },
   ];
 }

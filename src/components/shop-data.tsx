@@ -109,7 +109,7 @@ export function StockBadge({ shipsInstantly, className = "" }: { shipsInstantly:
       } ${className}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${shipsInstantly ? "bg-primary-foreground" : "bg-bordeaux/60"}`} />
-      {shipsInstantly ? "Ships instantly" : "Made to order"}
+      {shipsInstantly ? "Ready to ship" : "Made to order"}
     </span>
   );
 }
@@ -157,7 +157,7 @@ export function ProductCard({
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">{formatPriceRange(p.price, p.buyPrice)}</p>
           <p className="mt-1 text-[10px] tracking-[0.16em] uppercase text-muted-foreground/80">
-            {p.shipsInstantly ? "Ships instantly" : "Made to order"}
+            {p.shipsInstantly ? "Ready to ship" : "Made to order"}
           </p>
           {matchNote && (
             <p className="mt-1 text-[10px] tracking-[0.12em] uppercase text-bordeaux/70">{matchNote}</p>

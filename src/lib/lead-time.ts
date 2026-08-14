@@ -179,7 +179,7 @@ export function validateEventDate(d: string | null | undefined): DateValidation 
       error: null,
       instantOnly: true,
       orderBy: null,
-      note: `Inside our ${PREORDER_WINDOW} studio window — shop "Ships instantly" pieces for this date.`,
+      note: `Inside our ${PREORDER_WINDOW} studio window — shop "Available Now" pieces for this date.`,
     };
   }
   return {
