@@ -1,19 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest, getRequestHeader } from "@tanstack/react-start/server";
-
-const PIXEL_ID = "2004180390245798";
-
-const ALLOWED_EVENTS = [
-  "PageView",
-  "ViewContent",
-  "AddToCart",
-  "InitiateCheckout",
-  "Purchase",
-  "Search",
-  "CompleteRegistration",
-] as const;
-
-type AllowedEvent = (typeof ALLOWED_EVENTS)[number];
+import { ALLOWED_EVENTS, sendMetaEvent, type AllowedEvent } from "./meta-capi.server";
 
 export interface CapiInput {
   eventName: string;
@@ -21,17 +8,27 @@ export interface CapiInput {
   eventSourceUrl?: string;
   customData?: Record<string, unknown>;
   email?: string;
+  phone?: string;
+  firstName?: string;
+  lastName?: string;
+  city?: string;
+  state?: string;
+  zip?: string;
+  country?: string;
+  externalId?: string;
+  fbp?: string;
+  fbc?: string;
 }
 
 const MAX_JSON_BYTES = 8_000;
 
-function validate(input: CapiInput): {
-  eventName: AllowedEvent;
-  eventId: string;
-  eventSourceUrl?: string;
-  customData?: Record<string, unknown>;
-  email?: string;
-} {
+type ValidatedCapiInput = Omit<CapiInput, "eventName"> & { eventName: AllowedEvent };
+
+function str(value: unknown, max: number): string | undefined {
+  return typeof value === "string" && value.trim() ? value.trim().slice(0, max) : undefined;
+}
+
+function validate(input: CapiInput): ValidatedCapiInput {
   if (!input || typeof input !== "object") throw new Error("Invalid payload");
   const eventName = String(input.eventName ?? "");
   if (!(ALLOWED_EVENTS as readonly string[]).includes(eventName)) {
@@ -48,28 +45,23 @@ function validate(input: CapiInput): {
     }
   }
 
-  const eventSourceUrl =
-    typeof input.eventSourceUrl === "string" ? input.eventSourceUrl.slice(0, 1000) : undefined;
-  const email = typeof input.email === "string" ? input.email.slice(0, 320) : undefined;
-
-  return { eventName: eventName as AllowedEvent, eventId, eventSourceUrl, customData, email };
-}
-
-async function sha256Hex(value: string): Promise<string> {
-  const bytes = new TextEncoder().encode(value);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-function readCookie(cookieHeader: string | undefined, name: string): string | undefined {
-  if (!cookieHeader) return undefined;
-  for (const part of cookieHeader.split(";")) {
-    const [k, ...rest] = part.trim().split("=");
-    if (k === name) return decodeURIComponent(rest.join("="));
-  }
-  return undefined;
+  return {
+    eventName: eventName as AllowedEvent,
+    eventId,
+    ...(str(input.eventSourceUrl, 1000) ? { eventSourceUrl: str(input.eventSourceUrl, 1000) } : {}),
+    ...(customData ? { customData } : {}),
+    ...(str(input.email, 320) ? { email: str(input.email, 320) } : {}),
+    ...(str(input.phone, 40) ? { phone: str(input.phone, 40) } : {}),
+    ...(str(input.firstName, 100) ? { firstName: str(input.firstName, 100) } : {}),
+    ...(str(input.lastName, 100) ? { lastName: str(input.lastName, 100) } : {}),
+    ...(str(input.city, 100) ? { city: str(input.city, 100) } : {}),
+    ...(str(input.state, 60) ? { state: str(input.state, 60) } : {}),
+    ...(str(input.zip, 20) ? { zip: str(input.zip, 20) } : {}),
+    ...(str(input.country, 60) ? { country: str(input.country, 60) } : {}),
+    ...(str(input.externalId, 120) ? { externalId: str(input.externalId, 120) } : {}),
+    ...(str(input.fbp, 200) ? { fbp: str(input.fbp, 200) } : {}),
+    ...(str(input.fbc, 400) ? { fbc: str(input.fbc, 400) } : {}),
+  };
 }
 
 /**
@@ -80,80 +72,50 @@ function readCookie(cookieHeader: string | undefined, name: string): string | un
 export const sendMetaConversion = createServerFn({ method: "POST" })
   .inputValidator((data: CapiInput) => validate(data))
   .handler(async ({ data }) => {
-    const accessToken = process.env["META_CAPI_ACCESS_TOKEN"];
-    if (!accessToken) return { ok: false as const, reason: "not_configured" };
-
-    const testEventCode = process.env["META_TEST_EVENT_CODE"];
-
-    let clientIp: string | undefined;
-    let userAgent: string | undefined;
+    let host: string | undefined;
     let cookieHeader: string | undefined;
+    let xForwardedFor: string | undefined;
+    let remoteAddress: string | undefined;
+    let userAgent: string | undefined;
     let referer: string | undefined;
     try {
-      const forwarded = getRequestHeader("x-forwarded-for");
-      clientIp =
-        forwarded?.split(",")[0]?.trim() ||
-        getRequestHeader("cf-connecting-ip") ||
-        undefined;
-      userAgent = getRequestHeader("user-agent") ?? undefined;
+      host = getRequestHeader("host") ?? undefined;
       cookieHeader = getRequestHeader("cookie") ?? undefined;
-      referer = getRequestHeader("referer") ?? undefined;
-      if (!referer) {
-        const req = getRequest();
-        referer = req?.url;
-      }
+      xForwardedFor = getRequestHeader("x-forwarded-for") ?? undefined;
+      remoteAddress = getRequestHeader("cf-connecting-ip") ?? undefined;
+      userAgent = getRequestHeader("user-agent") ?? undefined;
+      referer = getRequestHeader("referer") ?? getRequest()?.url;
     } catch {
       // request context unavailable — send what we have
     }
 
-    const userData: Record<string, unknown> = {};
-    if (clientIp) userData["client_ip_address"] = clientIp;
-    if (userAgent) userData["client_user_agent"] = userAgent;
-
-    const fbp = readCookie(cookieHeader, "_fbp");
-    const fbc = readCookie(cookieHeader, "_fbc");
-    if (fbp) userData["fbp"] = fbp;
-    if (fbc) userData["fbc"] = fbc;
-
-    if (data.email) {
-      const normalized = data.email.trim().toLowerCase();
-      if (normalized.includes("@")) {
-        userData["em"] = [await sha256Hex(normalized)];
-      }
-    }
-
-    const body: Record<string, unknown> = {
-      data: [
-        {
-          event_name: data.eventName,
-          event_time: Math.floor(Date.now() / 1000),
-          event_id: data.eventId,
-          event_source_url: data.eventSourceUrl ?? referer,
-          action_source: "website",
-          user_data: userData,
-          ...(data.customData ? { custom_data: data.customData } : {}),
+    return sendMetaEvent(
+      {
+        eventName: data.eventName,
+        eventId: data.eventId,
+        ...(data.eventSourceUrl ? { eventSourceUrl: data.eventSourceUrl } : {}),
+        ...(data.customData ? { customData: data.customData } : {}),
+        customer: {
+          ...(data.email ? { email: data.email } : {}),
+          ...(data.phone ? { phone: data.phone } : {}),
+          ...(data.firstName ? { firstName: data.firstName } : {}),
+          ...(data.lastName ? { lastName: data.lastName } : {}),
+          ...(data.city ? { city: data.city } : {}),
+          ...(data.state ? { state: data.state } : {}),
+          ...(data.zip ? { zip: data.zip } : {}),
+          ...(data.country ? { country: data.country } : {}),
+          ...(data.externalId ? { externalId: data.externalId } : {}),
         },
-      ],
-    };
-    if (testEventCode) body["test_event_code"] = testEventCode;
-
-    try {
-      const res = await fetch(
-        `https://graph.facebook.com/v21.0/${PIXEL_ID}/events?access_token=${encodeURIComponent(accessToken)}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-        },
-      );
-      if (!res.ok) {
-        const text = await res.text();
-        console.error("Meta CAPI error", res.status, text.slice(0, 500));
-        return { ok: false as const, reason: "provider_error" };
-      }
-      return { ok: true as const };
-    } catch (e) {
-      console.error("Meta CAPI request failed", e);
-      return { ok: false as const, reason: "network_error" };
-    }
+      },
+      {
+        ...(host ? { host } : {}),
+        ...(cookieHeader ? { cookieHeader } : {}),
+        ...(xForwardedFor ? { xForwardedFor } : {}),
+        ...(remoteAddress ? { remoteAddress } : {}),
+        ...(userAgent ? { userAgent } : {}),
+        ...(referer ? { referer } : {}),
+        ...(data.fbp ? { fbp: data.fbp } : {}),
+        ...(data.fbc ? { fbc: data.fbc } : {}),
+      },
+    );
   });
