@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
+import { trackMetaEvent } from "@/components/meta-pixel";
 
 type Search = { redirect?: string };
 
@@ -61,6 +62,7 @@ function AuthPage() {
     });
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) {
+        trackMetaEvent("CompleteRegistration", { method: session.user.app_metadata?.provider || "email" });
         navigate({ to: dest, replace: true });
       }
     });
