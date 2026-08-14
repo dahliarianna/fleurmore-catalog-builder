@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { Printer, ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -14,6 +15,7 @@ import {
   formatMoney,
 } from "@/lib/deposit";
 import { DepositStatus } from "@/components/deposit-status";
+import { trackMetaEvent } from "@/components/meta-pixel";
 import {
   extendedRentalFee,
   EXTENSION_SUMMARY_LABEL,
@@ -51,6 +53,21 @@ function ReceiptPage() {
   const extension = extendedRental ? extendedRentalFee(rentalSubtotal) : 0;
   const charged = rentalSubtotal + buySubtotal + shipping + deposit + extension;
   const state = depositState({ amount: deposit, returnBy: timeline.returnBy });
+
+  useEffect(() => {
+    if (items.length === 0) return;
+    trackMetaEvent("Purchase", {
+      value: charged,
+      currency: "USD",
+      num_items: items.reduce((n, i) => n + i.qty, 0),
+      content_ids: items.map((i) => i.productId),
+      contents: items.map((i) => ({
+        id: i.productId,
+        quantity: i.qty,
+        item_price: priceLow(i.price),
+      })),
+    });
+  }, [items, charged]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
