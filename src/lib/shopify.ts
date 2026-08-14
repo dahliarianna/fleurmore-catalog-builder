@@ -276,6 +276,18 @@ function parseDescription(html: string): { blurb: string; details: string[] } {
 }
 
 export const SHIPS_INSTANTLY_TAG = "ships-instantly";
+export const AVAILABLE_NOW_TAG = "available_now";
+export const VASE_INCLUDED_TAG = "vase_included";
+
+/** Lowercase and treat - and _ the same so tag spelling variants all match. */
+const normTag = (t: string) => t.trim().toLowerCase().replace(/[\s_]+/g, "-");
+
+const AVAILABILITY_TAGS = new Set([normTag(SHIPS_INSTANTLY_TAG), normTag(AVAILABLE_NOW_TAG)]);
+
+export function hasTag(tags: string[], tag: string): boolean {
+  const target = normTag(tag);
+  return (tags || []).some((t) => normTag(t) === target);
+}
 
 /** Shopify size tags mapped to the square dimension we advertise. */
 export const SIZE_TAG_DIMENSIONS: Record<string, string> = {
