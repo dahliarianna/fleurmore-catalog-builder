@@ -209,6 +209,7 @@ function RootComponent() {
           <CartDrawer />
           <WelcomeOffer />
           <MetaPixel />
+          <Clarity />
           <Toaster position="top-center" />
         </EventDateProvider>
         </CollectionsProvider>
