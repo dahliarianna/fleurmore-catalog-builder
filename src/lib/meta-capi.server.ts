@@ -5,7 +5,6 @@
  * information, build/refresh the `fbc`/`fbp` parameters, and pick the best
  * client IP — all with the appendix format Meta uses to measure the library.
  */
-// @ts-expect-error - the SDK ships JS with hand-written types under a CJS entry
 import { ParamBuilder, PII_DATA_TYPE } from "capi-param-builder-nodejs";
 
 export const PIXEL_ID = "2004180390245798";
