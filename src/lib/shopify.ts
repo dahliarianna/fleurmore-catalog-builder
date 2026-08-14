@@ -318,7 +318,8 @@ function extractMeta(tags: string[], productType: string): { sub: string; tag: s
   let tag = "";
   for (const t of tags.map((t) => t.trim())) {
     if (SUBCAT_SLUGS.has(t)) sub = t;
-    else if (t === SHIPS_INSTANTLY_TAG) continue;
+    else if (AVAILABILITY_TAGS.has(normTag(t))) continue;
+    else if (normTag(t) === normTag(VASE_INCLUDED_TAG)) continue;
     else if (t in SIZE_TAG_DIMENSIONS) continue;
     else if (!CATEGORY_NAMES.has(t)) tag = t;
   }
