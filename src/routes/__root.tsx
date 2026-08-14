@@ -18,6 +18,7 @@ import { FavoritesProvider } from "@/components/favorites";
 import { CollectionsProvider } from "@/components/collections-store";
 import { EventDateProvider } from "@/components/event-date";
 import { WelcomeOffer } from "@/components/welcome-offer";
+import { MetaPixel, PIXEL_ID } from "@/components/meta-pixel";
 import { supabase } from "@/integrations/supabase/client";
 
 
