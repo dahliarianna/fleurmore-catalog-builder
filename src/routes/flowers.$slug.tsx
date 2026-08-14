@@ -256,7 +256,17 @@ function ProductPage() {
 
             <div ref={ctaRef} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
-                onClick={() => addItem({ variantId: product.rentVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] })}
+                onClick={() => {
+                  trackMetaEvent("AddToCart", {
+                    content_ids: [product.id],
+                    content_name: product.name,
+                    content_type: "product",
+                    value: priceLow(product.price) * qty,
+                    currency: "USD",
+                    quantity: qty,
+                  });
+                  addItem({ variantId: product.rentVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] });
+                }}
                 title={ctaTooltip(product.shipsInstantly, "rent")}
                 className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full border border-primary/60 bg-background px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:bg-primary hover:text-primary-foreground hover:shadow-md active:scale-[0.98] transition-all duration-300"
               >
@@ -264,7 +274,17 @@ function ProductPage() {
                 <span className="text-[10px] tracking-wider opacity-70 normal-case">{product.price} rental</span>
               </button>
               <button
-                onClick={() => addItem({ variantId: product.buyVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] })}
+                onClick={() => {
+                  trackMetaEvent("AddToCart", {
+                    content_ids: [product.id],
+                    content_name: product.name,
+                    content_type: "product",
+                    value: priceLow(product.buyPrice) * qty,
+                    currency: "USD",
+                    quantity: qty,
+                  });
+                  addItem({ variantId: product.buyVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] });
+                }}
                 title={ctaTooltip(product.shipsInstantly, "buy")}
                 className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300"
               >
