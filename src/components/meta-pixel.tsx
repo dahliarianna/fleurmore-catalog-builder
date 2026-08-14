@@ -58,20 +58,20 @@ export function trackMetaCustomEvent(event: string, params?: MetaPixelEventParam
  * (ignoring query-string-only updates such as filters).
  */
 export function MetaPixel() {
-  const location = useRouterState({ select: (s) => s.location });
-  const lastPathnameRef = useRef<string>(location.pathname);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const lastPathnameRef = useRef<string>(pathname);
   const isFirst = useRef(true);
 
   useEffect(() => {
     if (isFirst.current) {
       isFirst.current = false;
-      lastPathnameRef.current = location.pathname;
+      lastPathnameRef.current = pathname;
       return;
     }
-    if (location.pathname === lastPathnameRef.current) return;
-    lastPathnameRef.current = location.pathname;
+    if (pathname === lastPathnameRef.current) return;
+    lastPathnameRef.current = pathname;
     trackMetaEvent("PageView");
-  }, [location.pathname, location.search]);
+  }, [pathname]);
 
   return null;
 }
