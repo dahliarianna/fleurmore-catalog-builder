@@ -163,14 +163,20 @@ function ProductPage() {
     }
   };
 
+  const firedProductRef = useRef<string | null>(null);
   useEffect(() => {
-    trackMetaEvent("ViewContent", {
-      content_ids: [product.id],
-      content_name: product.name,
-      content_type: "product",
-      value: priceLow(product.price),
-      currency: "USD",
-    });
+    if (firedProductRef.current === product.id) return;
+    firedProductRef.current = product.id;
+    const timer = setTimeout(() => {
+      trackMetaEvent("ViewContent", {
+        content_ids: [product.id],
+        content_name: product.name,
+        content_type: "product",
+        value: priceLow(product.price),
+        currency: "USD",
+      });
+    }, 120);
+    return () => clearTimeout(timer);
   }, [product.id, product.name, product.price]);
 
 
