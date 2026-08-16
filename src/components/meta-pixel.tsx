@@ -5,6 +5,7 @@ import { captureMetaParams } from "@/lib/meta-params";
 import { supabase } from "@/integrations/supabase/client";
 
 export const PIXEL_ID = "2004180390245798";
+const ALLOWED_HOSTS = ["fleurmore.com", "www.fleurmore.com"];
 
 export interface MetaPixelEventParams {
   [key: string]: unknown;
@@ -14,6 +15,11 @@ declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void;
   }
+}
+
+export function isProductionMetaDomain(): boolean {
+  if (typeof window === "undefined") return false;
+  return ALLOWED_HOSTS.includes(window.location.hostname);
 }
 
 function generateEventId(event: string): string {
@@ -60,13 +66,14 @@ async function mirrorToServer(event: string, eventId: string, params?: MetaPixel
 
 }
 
-/** Fire a standard Meta Pixel event only when the browser API is ready. */
+/** Fire a standard Meta Pixel event only when the browser API is ready and on production domains. */
 export function trackMetaEvent(
   event: string,
   params?: MetaPixelEventParams,
   explicitEventId?: string,
 ) {
   if (typeof window === "undefined") return;
+  if (!isProductionMetaDomain()) return;
   const eventId = explicitEventId || generateEventId(event);
   if (typeof window.fbq === "function") {
     try {
@@ -84,9 +91,10 @@ export function trackMetaEvent(
 }
 
 
-/** Fire a custom Meta Pixel event only when the browser API is ready. */
+/** Fire a custom Meta Pixel event only when the browser API is ready and on production domains. */
 export function trackMetaCustomEvent(event: string, params?: MetaPixelEventParams) {
   if (typeof window === "undefined") return;
+  if (!isProductionMetaDomain()) return;
   if (typeof window.fbq !== "function") return;
   try {
     const eventId = generateEventId(event);
@@ -118,6 +126,7 @@ export function MetaPixel() {
   }, []);
 
   useEffect(() => {
+    if (!isProductionMetaDomain()) return;
     if (pathname === lastPathnameRef.current) return;
     lastPathnameRef.current = pathname;
     trackMetaEvent("PageView");
