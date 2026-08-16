@@ -1,57 +1,40 @@
-# Where the myshopify.com → fleurmore.com redirect comes from
+# Setting the External Redirect theme's customRedirects
 
-## Finding: it is not in this project's code
+## Short answer: I can't do this one
 
-I searched the whole codebase for the Shopify domain and for any redirect logic. The only places this project references the store are:
+My Shopify access is limited to products, variants, price rules, and discount codes, plus store metadata (domain, storefront token, admin link). There is no theme / asset / `settings_data.json` capability in that toolset, so I cannot write the `customRedirects` value programmatically. It has to be set on the Shopify side.
 
-- `src/lib/shopify.ts` — the Storefront API domain constant (`fleurmore-catalog-builder-kw5ji-s9dc6dhh.myshopify.com`) used for API calls and cart/checkout.
-- `src/routes/products.$slug.ts` — a redirect **on fleurmore.com only**: `/products/{handle}` → `/flowers/{handle}` (308).
+## Exact change to make
 
-Nothing in this project can redirect a request made to `*.myshopify.com`; that traffic never reaches our server.
-
-## What is actually happening
-
-Live checks just now:
-
-1. `https://fleurmore-catalog-builder-kw5ji-s9dc6dhh.myshopify.com/products/florence-verdant-white`
-   returns `301` with `x-redirect-reason: primary_domain_redirection` to
-   `https://fleurmore.myshopify.com/products/florence-verdant-white`.
-   So the store's primary domain is `fleurmore.myshopify.com`.
-
-2. `https://fleurmore.myshopify.com/products/florence-verdant-white` returns **200** and serves a minimal Shopify theme (`theme;desc="165582733562"`). Its HTML contains a client-side redirect script:
-
-```text
-storefrontConfigHostname = "go.to.lovable.app/?t=<token>"
-redirectUrl = new URL(storefrontUrl)   // pathname is "/" — the original path is dropped
-customRedirectsStr = ""                // empty: no path mapping configured
-window.location.replace(redirectUrl)
-```
-
-That script (part of the Lovable headless redirect theme installed **in the Shopify store**, not in this repo) sends every myshopify URL to the storefront host, which resolves to `https://fleurmore.com/` — the bare root. The path is discarded because `redirectUrl` starts from the storefront URL and only keeps the path when a `customRedirects` rule matches.
-
-The same theme also emits `<link rel="canonical" href="https://go.to.lovable.app/?t=...">` on product pages, which is undesirable for SEO.
-
-## The fix (Shopify-side, not code)
-
-The theme already supports path mapping through its `customRedirects` setting, formatted as `from>to` entries separated by `<br/>`. It is currently empty. Setting it to:
+Target: theme `165582733562` ("External Redirect") on `fleurmore.myshopify.com`.
+Setting name: `customRedirects` (a theme setting, currently an empty string).
+New value:
 
 ```text
 /products>/flowers
 ```
 
-makes `https://fleurmore.myshopify.com/products/florence-verdant-white` land on
-`https://fleurmore.com/flowers/florence-verdant-white`.
+Format is `from>to`, multiple rules separated by `<br/>`. Optionally add collections too:
 
-Optionally add `/collections>/collections` if collection URLs matter too.
+```text
+/products>/flowers<br/>/collections>/collections
+```
 
-Because this value lives in the Shopify theme's settings (theme `165582733562` on `fleurmore.myshopify.com`), it has to be changed in the Shopify admin theme customizer / theme settings for that redirect theme — there is no file in this project to edit. I can point you to the exact field in the admin.
+## Route around the broken theme editor
 
-Also worth doing while in there: keep `/products/{handle}` links working on our own domain (already handled by `src/routes/products.$slug.ts`), and consider pointing Meta's catalog links directly at `https://fleurmore.com/flowers/{handle}` so shoppers skip the double hop entirely.
+The customizer UI being dead (and the 500) is a Shopify-side glitch. Two ways that avoid it entirely:
 
-## Proposed next steps
+1. Edit the theme file directly — Admin > Online Store > Themes > find "External Redirect" > ... > **Edit code** > `config/settings_data.json`, then set the `customRedirects` key inside `current` to `/products>/flowers` and Save. The code editor is a separate surface from the customizer and usually still loads when the customizer breaks.
+2. If Edit code is also unresponsive: try an incognito window with extensions disabled, or a different browser. If it still fails, it's a Shopify platform issue for their support.
 
-1. Set the redirect theme's custom-redirects setting to `/products>/flowers` in Shopify admin (I'll guide you; no code change).
-2. Re-test the myshopify product URL and confirm it lands on `/flowers/{handle}`.
-3. If desired, switch the Meta catalog feed's link field to `https://fleurmore.com/flowers/{handle}` as the canonical destination.
+Verification after saving: open
+`https://fleurmore.myshopify.com/products/florence-verdant-white`
+and confirm it lands on `https://fleurmore.com/flowers/florence-verdant-white` rather than the bare root.
 
-No changes to this project's code are required for this issue.
+## Recommended alternative (no Shopify work at all)
+
+Point the Meta catalog feed's `link` field directly at `https://fleurmore.com/flowers/{handle}`. Shoppers then skip the myshopify hop entirely, Meta crawls a 200 instead of a redirect chain, and the theme setting stops mattering. `/products/{handle}` on our own domain already 308s to `/flowers/{handle}` via `src/routes/products.$slug.ts`, so existing catalog links keep working meanwhile.
+
+## Code changes in this project
+
+None required for this issue.
