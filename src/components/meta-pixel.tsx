@@ -66,13 +66,14 @@ async function mirrorToServer(event: string, eventId: string, params?: MetaPixel
 
 }
 
-/** Fire a standard Meta Pixel event only when the browser API is ready. */
+/** Fire a standard Meta Pixel event only when the browser API is ready and on production domains. */
 export function trackMetaEvent(
   event: string,
   params?: MetaPixelEventParams,
   explicitEventId?: string,
 ) {
   if (typeof window === "undefined") return;
+  if (!isProductionMetaDomain()) return;
   const eventId = explicitEventId || generateEventId(event);
   if (typeof window.fbq === "function") {
     try {
@@ -90,9 +91,10 @@ export function trackMetaEvent(
 }
 
 
-/** Fire a custom Meta Pixel event only when the browser API is ready. */
+/** Fire a custom Meta Pixel event only when the browser API is ready and on production domains. */
 export function trackMetaCustomEvent(event: string, params?: MetaPixelEventParams) {
   if (typeof window === "undefined") return;
+  if (!isProductionMetaDomain()) return;
   if (typeof window.fbq !== "function") return;
   try {
     const eventId = generateEventId(event);
