@@ -30,6 +30,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as FlowersIndexRouteImport } from './routes/flowers.index'
+import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as FlowersSlugRouteImport } from './routes/flowers.$slug'
 import { Route as CollectionsSavedRouteImport } from './routes/collections_.saved'
@@ -145,6 +146,11 @@ const FlowersIndexRoute = FlowersIndexRouteImport.update({
   path: '/',
   getParentRoute: () => FlowersRoute,
 } as any)
+const ProductsSlugRoute = ProductsSlugRouteImport.update({
+  id: '/products/$slug',
+  path: '/products/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JournalSlugRoute = JournalSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -221,6 +227,7 @@ export interface FileRoutesByFullPath {
   '/collections/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/flowers/': typeof FlowersIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/api/public/shopify-order': typeof ApiPublicShopifyOrderRoute
@@ -251,6 +258,7 @@ export interface FileRoutesByTo {
   '/collections/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/flowers': typeof FlowersIndexRoute
   '/journal': typeof JournalIndexRoute
   '/api/public/shopify-order': typeof ApiPublicShopifyOrderRoute
@@ -285,6 +293,7 @@ export interface FileRoutesById {
   '/collections_/saved': typeof CollectionsSavedRoute
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/flowers/': typeof FlowersIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/api/public/shopify-order': typeof ApiPublicShopifyOrderRoute
@@ -319,6 +328,7 @@ export interface FileRouteTypes {
     | '/collections/saved'
     | '/flowers/$slug'
     | '/journal/$slug'
+    | '/products/$slug'
     | '/flowers/'
     | '/journal/'
     | '/api/public/shopify-order'
@@ -349,6 +359,7 @@ export interface FileRouteTypes {
     | '/collections/saved'
     | '/flowers/$slug'
     | '/journal/$slug'
+    | '/products/$slug'
     | '/flowers'
     | '/journal'
     | '/api/public/shopify-order'
@@ -382,6 +393,7 @@ export interface FileRouteTypes {
     | '/collections_/saved'
     | '/flowers/$slug'
     | '/journal/$slug'
+    | '/products/$slug'
     | '/flowers/'
     | '/journal/'
     | '/api/public/shopify-order'
@@ -413,6 +425,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   CollectionsHandleRoute: typeof CollectionsHandleRoute
   CollectionsSavedRoute: typeof CollectionsSavedRoute
+  ProductsSlugRoute: typeof ProductsSlugRoute
   ApiPublicShopifyOrderRoute: typeof ApiPublicShopifyOrderRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -568,6 +581,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FlowersIndexRouteImport
       parentRoute: typeof FlowersRoute
     }
+    '/products/$slug': {
+      id: '/products/$slug'
+      path: '/products/$slug'
+      fullPath: '/products/$slug'
+      preLoaderRoute: typeof ProductsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/journal/$slug': {
       id: '/journal/$slug'
       path: '/$slug'
@@ -702,6 +722,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   CollectionsHandleRoute: CollectionsHandleRoute,
   CollectionsSavedRoute: CollectionsSavedRoute,
+  ProductsSlugRoute: ProductsSlugRoute,
   ApiPublicShopifyOrderRoute: ApiPublicShopifyOrderRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
