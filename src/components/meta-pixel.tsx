@@ -5,6 +5,7 @@ import { captureMetaParams } from "@/lib/meta-params";
 import { supabase } from "@/integrations/supabase/client";
 
 export const PIXEL_ID = "2004180390245798";
+const ALLOWED_HOSTS = ["fleurmore.com", "www.fleurmore.com"];
 
 export interface MetaPixelEventParams {
   [key: string]: unknown;
@@ -14,6 +15,11 @@ declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void;
   }
+}
+
+export function isProductionMetaDomain(): boolean {
+  if (typeof window === "undefined") return false;
+  return ALLOWED_HOSTS.includes(window.location.hostname);
 }
 
 function generateEventId(event: string): string {
