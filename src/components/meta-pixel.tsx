@@ -126,6 +126,7 @@ export function MetaPixel() {
   }, []);
 
   useEffect(() => {
+    if (!isProductionMetaDomain()) return;
     if (pathname === lastPathnameRef.current) return;
     lastPathnameRef.current = pathname;
     trackMetaEvent("PageView");
