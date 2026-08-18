@@ -238,12 +238,15 @@ function CollectionRow({
             >
               <ShoppingBag className="h-3.5 w-3.5" /> Rent this set · ${rentTotal}
             </button>
-            <button
-              onClick={() => addAll("buy")}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-bordeaux to-primary px-6 py-2.5 text-[11px] uppercase tracking-[0.16em] text-primary-foreground shadow-sm hover:shadow-lg hover:brightness-110 transition-all"
-            >
-              Buy this set · ${buyTotal}
-            </button>
+            {canBuyAll && (
+              <button
+                onClick={() => addAll("buy")}
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-bordeaux to-primary px-6 py-2.5 text-[11px] uppercase tracking-[0.16em] text-primary-foreground shadow-sm hover:shadow-lg hover:brightness-110 transition-all"
+              >
+                Buy this set · ${buyTotal}
+              </button>
+            )}
+
           </div>
         </>
       )}
