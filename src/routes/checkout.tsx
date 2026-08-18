@@ -12,6 +12,7 @@ import { depositFor, DEPOSIT_PERCENT_LABEL, DEPOSIT_EXPLAINER } from "@/lib/depo
 import { goToCheckout } from "@/lib/checkout-nav";
 import { RentalTermsBand } from "@/components/rental-terms-band";
 import { trackMetaEvent } from "@/components/meta-pixel";
+import { gidToNumericId } from "@/lib/shopify";
 import {
   extendedRentalFee,
   EXTENSION_LABEL,
@@ -56,7 +57,7 @@ function CheckoutPage() {
       value: subtotal + shipping + deposit + (extendedRental ? extendedRentalFee(rentalSubtotal) : 0),
       currency: "USD",
       num_items: items.reduce((n, i) => n + i.qty, 0),
-      content_ids: items.map((i) => i.productId),
+      content_ids: items.map((i) => gidToNumericId(i.productId)),
       content_type: "product",
     });
     goToCheckout(url);

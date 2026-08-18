@@ -75,7 +75,7 @@ function FavoritesPage() {
     for (const p of chosen) {
       await addItem({
         variantId: p.rentVariantId,
-        productId: p.id,
+        productId: p.rentVariantId,
         slug: p.slug,
         name: p.name,
         price: p.price,

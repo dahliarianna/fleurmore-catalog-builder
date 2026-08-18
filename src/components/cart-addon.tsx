@@ -31,7 +31,7 @@ export function CartAddOn() {
     setBusy(true);
     await addItem({
       variantId: pick.rentVariantId,
-      productId: pick.id,
+      productId: pick.rentVariantId,
       slug: pick.slug,
       name: pick.name,
       price: pick.price,

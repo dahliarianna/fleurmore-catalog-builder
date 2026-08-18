@@ -19,6 +19,7 @@ import { ReserveFullSet } from "@/components/full-set-bundle";
 import { getProductByHandle, getAllProducts } from "@/lib/products.functions";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import type { MappedProduct } from "@/lib/shopify";
+import { gidToNumericId } from "@/lib/shopify";
 
 
 export const Route = createFileRoute("/flowers/$slug")({
@@ -169,7 +170,7 @@ function ProductPage() {
     firedProductRef.current = product.id;
     const timer = setTimeout(() => {
       trackMetaEvent("ViewContent", {
-        content_ids: [product.id],
+        content_ids: [gidToNumericId(product.rentVariantId || product.buyVariantId)],
         content_name: product.name,
         content_type: "product",
         value: priceLow(product.price),
@@ -264,14 +265,14 @@ function ProductPage() {
               <button
                 onClick={() => {
                   trackMetaEvent("AddToCart", {
-                    content_ids: [product.id],
+                    content_ids: [gidToNumericId(product.rentVariantId)],
                     content_name: product.name,
                     content_type: "product",
                     value: priceLow(product.price) * qty,
                     currency: "USD",
                     quantity: qty,
                   });
-                  addItem({ variantId: product.rentVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] });
+                  addItem({ variantId: product.rentVariantId, productId: product.rentVariantId, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] });
                 }}
                 title={ctaTooltip(product.shipsInstantly, "rent")}
                 className={`group inline-flex flex-col items-center justify-center gap-0.5 rounded-full px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm active:scale-[0.98] transition-all duration-300 ${
@@ -287,14 +288,14 @@ function ProductPage() {
                 <button
                   onClick={() => {
                     trackMetaEvent("AddToCart", {
-                      content_ids: [product.id],
+                      content_ids: [gidToNumericId(product.buyVariantId)],
                       content_name: product.name,
                       content_type: "product",
                       value: priceLow(product.buyPrice) * qty,
                       currency: "USD",
                       quantity: qty,
                     });
-                    addItem({ variantId: product.buyVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] });
+                    addItem({ variantId: product.buyVariantId, productId: product.buyVariantId, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] });
                   }}
                   title={ctaTooltip(product.shipsInstantly, "buy")}
                   className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300"
@@ -476,14 +477,14 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
           <button
             onClick={() => {
               trackMetaEvent("AddToCart", {
-                content_ids: [product.id],
+                content_ids: [gidToNumericId(product.rentVariantId)],
                 content_name: product.name,
                 content_type: "product",
                 value: priceLow(product.price) * qty,
                 currency: "USD",
                 quantity: qty,
               });
-              addItem({ variantId: product.rentVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] });
+              addItem({ variantId: product.rentVariantId, productId: product.rentVariantId, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] });
             }}
             title={ctaTooltip(product.shipsInstantly, "rent")}
             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[11px] uppercase tracking-widest active:scale-[0.97] transition-transform ${
@@ -498,14 +499,14 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
             <button
               onClick={() => {
                 trackMetaEvent("AddToCart", {
-                  content_ids: [product.id],
+                  content_ids: [gidToNumericId(product.buyVariantId)],
                   content_name: product.name,
                   content_type: "product",
                   value: priceLow(product.buyPrice) * qty,
                   currency: "USD",
                   quantity: qty,
                 });
-                addItem({ variantId: product.buyVariantId, productId: product.id, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] });
+                addItem({ variantId: product.buyVariantId, productId: product.buyVariantId, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] });
               }}
               title={ctaTooltip(product.shipsInstantly, "buy")}
               className="rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-4 py-2.5 text-[11px] uppercase tracking-widest shadow-sm active:scale-[0.97] transition-transform"

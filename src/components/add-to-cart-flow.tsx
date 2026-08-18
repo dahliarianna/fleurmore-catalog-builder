@@ -8,6 +8,7 @@ import { ctaCopy, validateEventDate } from "@/lib/lead-time";
 import { DEPOSIT_PERCENT_LABEL, DEPOSIT_RELEASE_DAYS, depositFor } from "@/lib/deposit";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import type { MappedProduct } from "@/lib/shopify";
+import { gidToNumericId } from "@/lib/shopify";
 
 type Mode = "rent" | "buy";
 
@@ -125,9 +126,10 @@ export function ProductActionSheet({
     if (blocked || busy) return;
     setBusy(true);
     setDate(draft);
+    const selectedVariantId = mode === "rent" ? p.rentVariantId : p.buyVariantId;
     await addItem({
-      variantId: mode === "rent" ? p.rentVariantId : p.buyVariantId,
-      productId: p.id,
+      variantId: selectedVariantId,
+      productId: selectedVariantId,
       slug: p.slug,
       name: p.name,
       price: mode === "rent" ? p.price : p.buyPrice,
@@ -140,7 +142,7 @@ export function ProductActionSheet({
       (mode === "rent" ? p.price : p.buyPrice).replace(/[^0-9.]/g, ""),
     ) || 0;
     trackMetaEvent("AddToCart", {
-      content_ids: [p.id],
+      content_ids: [gidToNumericId(selectedVariantId)],
       content_name: p.name,
       content_type: "product",
       value: numericPrice * qty,
