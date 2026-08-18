@@ -139,7 +139,7 @@ function CollectionRow({
     for (const p of items) {
       await addItem({
         variantId: mode === "rent" ? p.rentVariantId : p.buyVariantId,
-        productId: p.id,
+        productId: mode === "rent" ? p.rentVariantId : p.buyVariantId,
         slug: p.slug,
         name: p.name,
         price: mode === "rent" ? p.price : p.buyPrice,

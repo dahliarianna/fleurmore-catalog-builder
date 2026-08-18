@@ -394,6 +394,17 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
   };
 }
 
+/**
+ * Extracts the numeric ID from a Shopify GID.
+ * e.g. "gid://shopify/ProductVariant/49971307512058" → "49971307512058"
+ * Meta's catalog feed uses numeric variant IDs as content_id, so pixel events
+ * must send this value rather than the full GID or the parent product GID.
+ */
+export function gidToNumericId(gid: string): string {
+  const parts = gid.split("/");
+  return parts[parts.length - 1] ?? gid;
+}
+
 // Customer accounts are served by the native Fleurmore portal (/auth, /account),
 // so no Shopify-hosted account URLs are linked from the storefront.
 

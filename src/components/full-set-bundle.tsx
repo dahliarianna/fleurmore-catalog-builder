@@ -41,7 +41,7 @@ export function ReserveFullSet({
     await addItems(
       set.map((p) => ({
         variantId: p.rentVariantId,
-        productId: p.id,
+        productId: p.rentVariantId,
         slug: p.slug,
         name: p.name,
         price: p.price,

@@ -16,6 +16,7 @@ import {
 } from "@/lib/deposit";
 import { DepositStatus } from "@/components/deposit-status";
 import { trackMetaEvent } from "@/components/meta-pixel";
+import { gidToNumericId } from "@/lib/shopify";
 import { metaPurchaseEventId } from "@/lib/meta-params";
 import {
   extendedRentalFee,
@@ -63,10 +64,10 @@ function ReceiptPage() {
         value: charged,
         currency: "USD",
         num_items: items.reduce((n, i) => n + i.qty, 0),
-        content_ids: items.map((i) => i.productId),
+        content_ids: items.map((i) => gidToNumericId(i.productId)),
         content_type: "product",
         contents: items.map((i) => ({
-          id: i.productId,
+          id: gidToNumericId(i.productId),
           quantity: i.qty,
           item_price: priceLow(i.price),
         })),
