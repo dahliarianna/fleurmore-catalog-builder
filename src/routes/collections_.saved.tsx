@@ -131,6 +131,9 @@ function CollectionRow({
   const items = c.slugs.map((s) => bySlug.get(s)).filter(Boolean) as MappedProduct[];
   const rentTotal = items.reduce((s, p) => s + priceLow(p.price), 0);
   const buyTotal = items.reduce((s, p) => s + priceLow(p.buyPrice), 0);
+  // Rent-only pieces have no purchase variant, so a whole-set buy can't be offered.
+  const canBuyAll = items.length > 0 && items.every((p) => p.canBuy);
+
 
   const addAll = async (mode: "rent" | "buy") => {
     for (const p of items) {
@@ -178,7 +181,7 @@ function CollectionRow({
           )}
           <p className="mt-1 text-[12px] text-muted-foreground">
             {items.length} {items.length === 1 ? "piece" : "pieces"}
-            {items.length > 0 && ` · $${rentTotal} to rent · $${buyTotal} to keep`}
+            {items.length > 0 && ` · $${rentTotal} to rent${canBuyAll ? ` · $${buyTotal} to keep` : ""}`}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -238,12 +241,15 @@ function CollectionRow({
             >
               <ShoppingBag className="h-3.5 w-3.5" /> Rent this set · ${rentTotal}
             </button>
-            <button
-              onClick={() => addAll("buy")}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-bordeaux to-primary px-6 py-2.5 text-[11px] uppercase tracking-[0.16em] text-primary-foreground shadow-sm hover:shadow-lg hover:brightness-110 transition-all"
-            >
-              Buy this set · ${buyTotal}
-            </button>
+            {canBuyAll && (
+              <button
+                onClick={() => addAll("buy")}
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-bordeaux to-primary px-6 py-2.5 text-[11px] uppercase tracking-[0.16em] text-primary-foreground shadow-sm hover:shadow-lg hover:brightness-110 transition-all"
+              >
+                Buy this set · ${buyTotal}
+              </button>
+            )}
+
           </div>
         </>
       )}

@@ -65,6 +65,8 @@ export function ProductActionSheet({
   const addItem = useCartStore((s) => s.addItem);
   const setCartOpen = useCartStore((s) => s.setOpen);
   const [mode, setMode] = useState<Mode>(() => {
+    // Rent-only products have no Buy variant, so the choice never applies.
+    if (!p.canBuy) return "rent";
     if (initialMode) return initialMode;
     try {
       const saved = localStorage.getItem(MODE_KEY);
@@ -72,6 +74,7 @@ export function ProductActionSheet({
     } catch {}
     return "rent";
   });
+
   // Prefilled from the shopper's saved event date so the step opens ready.
   const [draft, setDraft] = useState(date ?? "");
   const [qty, setQty] = useState(1);
@@ -176,21 +179,28 @@ export function ProductActionSheet({
 
 
         <div className="px-5 pt-5 sm:px-7">
-          <div className="grid grid-cols-2 gap-2 rounded-full bg-ivory p-1">
-            {(["rent", "buy"] as Mode[]).map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => pickMode(m)}
-                aria-pressed={mode === m}
-                className={`rounded-full px-3 py-2 text-[11px] uppercase tracking-widest transition-all ${
-                  mode === m ? "bg-bordeaux text-primary-foreground shadow-sm" : "text-foreground/70 hover:text-bordeaux"
-                }`}
-              >
-                {m === "rent" ? `Rent ${p.price}` : `Buy ${p.buyPrice}`}
-              </button>
-            ))}
-          </div>
+          {p.canBuy ? (
+            <div className="grid grid-cols-2 gap-2 rounded-full bg-ivory p-1">
+              {(["rent", "buy"] as Mode[]).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => pickMode(m)}
+                  aria-pressed={mode === m}
+                  className={`rounded-full px-3 py-2 text-[11px] uppercase tracking-widest transition-all ${
+                    mode === m ? "bg-bordeaux text-primary-foreground shadow-sm" : "text-foreground/70 hover:text-bordeaux"
+                  }`}
+                >
+                  {m === "rent" ? `Rent ${p.price}` : `Buy ${p.buyPrice}`}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="rounded-full bg-ivory px-4 py-2.5 text-center text-[11px] uppercase tracking-widest text-foreground/70">
+              Rental only — {p.price}
+            </p>
+          )}
+
           <div className="mt-4 rounded-2xl border border-border bg-ivory/60 px-4 py-3">
             <div className="flex items-center justify-between">
               <span className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
