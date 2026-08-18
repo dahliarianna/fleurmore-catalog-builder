@@ -181,7 +181,7 @@ function CollectionRow({
           )}
           <p className="mt-1 text-[12px] text-muted-foreground">
             {items.length} {items.length === 1 ? "piece" : "pieces"}
-            {items.length > 0 && ` · $${rentTotal} to rent · $${buyTotal} to keep`}
+            {items.length > 0 && ` · $${rentTotal} to rent${canBuyAll ? ` · $${buyTotal} to keep` : ""}`}
           </p>
         </div>
         <div className="flex items-center gap-2">
