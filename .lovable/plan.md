@@ -1,40 +1,34 @@
-# Setting the External Redirect theme's customRedirects
+# Rent-only products show a single Rent button
 
-## Short answer: I can't do this one
+## What changes for the shopper
 
-My Shopify access is limited to products, variants, price rules, and discount codes, plus store metadata (domain, storefront token, admin link). There is no theme / asset / `settings_data.json` capability in that toolset, so I cannot write the `customRedirects` value programmatically. It has to be set on the Shopify side.
+Products that only have a Rent variant in Shopify will show **only** the Rent action — everywhere:
 
-## Exact change to make
+- **Product page**: one full-width "Rent Now" / "Reserve to Rent" button instead of the side-by-side pair. Same for the mobile sticky bar.
+- **Price display**: a single price (`$62`) instead of a fake range, since there is no purchase price.
+- **Product cards / quick look / hover actions**: single rent price, and the add-to-cart sheet opens straight in Rent mode with the Rent/Buy toggle hidden.
+- **Bundle ("Reserve the Full Set") and cart add-on modules**: rent-only items add as rentals, no buy path offered.
 
-Target: theme `165582733562` ("External Redirect") on `fleurmore.myshopify.com`.
-Setting name: `customRedirects` (a theme setting, currently an empty string).
-New value:
+Products with both variants keep the current two-button, price-range behavior. There is no buy-only case.
 
-```text
-/products>/flowers
-```
+## Why it happens today
 
-Format is `from>to`, multiple rules separated by `<br/>`. Optionally add collections too:
+The product mapper only checks for a variant with Ownership = "Buy". When none exists it *invents* a buy price (rent × 2.5) and leaves the buy button rendered with an empty variant id — so every product looks buyable.
 
-```text
-/products>/flowers<br/>/collections>/collections
-```
+## Shipping profiles
 
-## Route around the broken theme editor
+Shipping rates are calculated by Shopify at checkout; this site never sets or overrides them, so the cause is on the Shopify side. Two things I can check and report on before touching anything:
 
-The customizer UI being dead (and the 500) is a Shopify-side glitch. Two ways that avoid it entirely:
+1. Whether the helper line items our cart creates — the refundable damage deposit and the "Extended Rental" add-on — are products that fall outside your custom shipping profiles. A line item in the General profile drags the whole order onto General rates, which looks exactly like "profiles not linked".
+2. Whether the products you assigned to custom profiles are the same handles the storefront actually sells.
 
-1. Edit the theme file directly — Admin > Online Store > Themes > find "External Redirect" > ... > **Edit code** > `config/settings_data.json`, then set the `customRedirects` key inside `current` to `/products>/flowers` and Save. The code editor is a separate surface from the customizer and usually still loads when the customizer breaks.
-2. If Edit code is also unresponsive: try an incognito window with extensions disabled, or a different browser. If it still fails, it's a Shopify platform issue for their support.
+Assigning products to a shipping profile itself has to happen in Shopify admin (my Shopify access covers products, variants and discounts, not shipping settings). I'll tell you the exact products to move once I've checked which line items are landing in the wrong profile.
 
-Verification after saving: open
-`https://fleurmore.myshopify.com/products/florence-verdant-white`
-and confirm it lands on `https://fleurmore.com/flowers/florence-verdant-white` rather than the bare root.
+## Technical notes
 
-## Recommended alternative (no Shopify work at all)
-
-Point the Meta catalog feed's `link` field directly at `https://fleurmore.com/flowers/{handle}`. Shoppers then skip the myshopify hop entirely, Meta crawls a 200 instead of a redirect chain, and the theme setting stops mattering. `/products/{handle}` on our own domain already 308s to `/flowers/{handle}` via `src/routes/products.$slug.ts`, so existing catalog links keep working meanwhile.
-
-## Code changes in this project
-
-None required for this issue.
+- `src/lib/shopify.ts`: add `canRent` / `canBuy` to `MappedProduct`, derived from actual Ownership variants. Drop the `rentAmount * 2.5` fallback — when there is no buy variant, `buyPrice`/`buyAmount` become empty/0 and `canBuy` is false. `available` stops requiring the missing buy variant to be sellable.
+- `src/components/shop-data.tsx`: `formatPriceRange` already collapses to one value when a price is missing; pass `undefined` for buy on rent-only items. `ProductCard` hover actions open the sheet with `initialMode="rent"`.
+- `src/routes/flowers.$slug.tsx`: gate the buy button and the sticky-bar buy button on `product.canBuy`; the rent button spans full width when alone.
+- `src/components/add-to-cart-flow.tsx`: hide the mode toggle and force `mode = "rent"` when `!canBuy`.
+- `src/components/quick-view.tsx`, `full-set-bundle.tsx`, `cart-addon.tsx`, `search-suggest.tsx`, `favorites.tsx`, `collections_.saved.tsx`: use the single-price label and rent-only actions.
+- No changes to cart, checkout, or Shopify data.
