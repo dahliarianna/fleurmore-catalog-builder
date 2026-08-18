@@ -131,6 +131,9 @@ function CollectionRow({
   const items = c.slugs.map((s) => bySlug.get(s)).filter(Boolean) as MappedProduct[];
   const rentTotal = items.reduce((s, p) => s + priceLow(p.price), 0);
   const buyTotal = items.reduce((s, p) => s + priceLow(p.buyPrice), 0);
+  // Rent-only pieces have no purchase variant, so a whole-set buy can't be offered.
+  const canBuyAll = items.length > 0 && items.every((p) => p.canBuy);
+
 
   const addAll = async (mode: "rent" | "buy") => {
     for (const p of items) {
