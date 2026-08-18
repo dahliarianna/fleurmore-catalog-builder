@@ -4,7 +4,7 @@ import { sendTemplateEmail } from '@/lib/email-templates/send-email'
 
 const SITE = 'https://www.fleurmore.com'
 // Legacy helper lines (retired damage deposit, extended rental) are not products.
-const HELPER_TITLE_MATCH = /deposit/i
+const HELPER_TITLE_MATCH = /deposit|extended rental/i
 
 interface ShopifyLineItem {
   title?: string
