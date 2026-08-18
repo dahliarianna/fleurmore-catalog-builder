@@ -7,8 +7,6 @@ import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
 import { useEventDate } from "@/components/event-date";
 import { validateEventDate, PREORDER_WINDOW } from "@/lib/lead-time";
-import { PolicyDisclosure } from "@/components/policy";
-import { depositFor, DEPOSIT_PERCENT_LABEL, DEPOSIT_EXPLAINER } from "@/lib/deposit";
 import { goToCheckout } from "@/lib/checkout-nav";
 import { RentalTermsBand } from "@/components/rental-terms-band";
 import { trackMetaEvent } from "@/components/meta-pixel";
@@ -54,7 +52,7 @@ function CheckoutPage() {
       }
     }
     trackMetaEvent("InitiateCheckout", {
-      value: subtotal + shipping + deposit + (extendedRental ? extendedRentalFee(rentalSubtotal) : 0),
+      value: subtotal + (extendedRental ? extendedRentalFee(rentalSubtotal) : 0),
       currency: "USD",
       num_items: items.reduce((n, i) => n + i.qty, 0),
       content_ids: items.map((i) => gidToNumericId(i.productId)),
@@ -65,10 +63,8 @@ function CheckoutPage() {
   const rentalSubtotal = items.filter((i) => i.mode === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const buySubtotal = items.filter((i) => i.mode !== "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const subtotal = rentalSubtotal + buySubtotal;
-  const shipping = items.length ? 45 : 0;
-  const deposit = depositFor(rentalSubtotal);
   const extension = extendedRental ? extendedRentalFee(rentalSubtotal) : 0;
-  const total = subtotal + shipping + deposit + extension;
+  const total = subtotal + extension;
 
 
   if (items.length === 0) {
@@ -166,7 +162,6 @@ function CheckoutPage() {
             <p className={`mt-3 text-[13px] leading-relaxed ${dateCheck.instantOnly ? "text-bordeaux" : "text-muted-foreground"}`}>
               {dateCheck.note ?? `Made-to-order pieces take ${PREORDER_WINDOW} plus shipping. Add your event date to see your order-by deadline.`}
             </p>
-            <PolicyDisclosure className="mt-3" />
           </div>
 
           <div className="grid lg:grid-cols-[1fr_420px] gap-12">
@@ -248,31 +243,13 @@ function CheckoutPage() {
                     <span>${extension.toFixed(2)}</span>
                   </div>
                 )}
-                <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Shipping (both ways)</span>
-                  <span>${shipping.toFixed(2)}</span>
-                </div>
-                {deposit > 0 && (
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">
-                      Refundable damage deposit ({DEPOSIT_PERCENT_LABEL} of rental)
-                    </span>
-                    <span>${deposit.toFixed(2)}</span>
-                  </div>
-                )}
                 <div className="border-t border-border pt-3 flex items-center justify-between">
-                  <span className="uppercase tracking-widest text-xs">Total due today</span>
+                  <span className="uppercase tracking-widest text-xs">Subtotal before tax &amp; shipping</span>
                   <span className="serif text-2xl">${total.toFixed(2)}</span>
                 </div>
-                {deposit > 0 && (
-                  <>
-                    <p className="text-xs leading-relaxed text-muted-foreground">{DEPOSIT_EXPLAINER}</p>
-                    <p className="text-xs leading-relaxed text-muted-foreground">
-                      On Shopify's checkout the deposit appears as its own line, "Refundable Damage
-                      Deposit", so you can see exactly what is refundable.
-                    </p>
-                  </>
-                )}
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  Tax and shipping are calculated at checkout.
+                </p>
 
                 <button
                   onClick={openCheckout}

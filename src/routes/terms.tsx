@@ -86,7 +86,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    title: "Rentals: deposit, use, and return",
+    title: "Rentals: payment, use, and return",
     body: (
       <ul className="space-y-2">
         <li>
@@ -94,22 +94,16 @@ const sections: { title: string; body: React.ReactNode }[] = [
           for the whole rental period.
         </li>
         <li>
-          <strong>A separate refundable damage deposit of 25% of the rental fee</strong> is authorized on your card at
-          the time of booking. It is not a rental charge.
-        </li>
-        <li>
-          <strong>Release.</strong> The deposit is released in full within 5 days of us receiving your return in
-          acceptable condition. How quickly it appears on your statement depends on your bank.
-        </li>
-        <li>
           <strong>Return window.</strong> Ship the rental back using the prepaid label and packaging provided,
-          postmarked by the return date in your confirmation email. Late returns may forfeit part or all of the deposit
-          and, past 7 days, be charged as a purchase at the full purchase price.
+          postmarked by the return date in your confirmation email. Late returns past 5 days may incur an extended
+          rental fee of up to 25% of the original rental price.
         </li>
         <li>
-          <strong>Damage and loss.</strong> Normal handling wear is expected and never charged. We may deduct from the
-          deposit for missing pieces, broken stems or hard goods, water, smoke, mud, or pet damage, and permanent stains.
-          Deductions are itemized and emailed to you.
+          <strong>Damage and loss.</strong> Normal handling wear is expected and never charged. Items returned with
+          significant damage (bent stems, crushed structures, broken vessels, heavy staining, or missing components)
+          will incur a damage fee of 50% of the rental price for the affected piece. Lost or unreturned items are
+          charged at 100% of the retail replacement value. Deductions are itemized and emailed within 48 hours of
+          inspection.
         </li>
         <li>
           <strong>Please don't alter rentals.</strong> No cutting, gluing, painting, dyeing, or re-wiring. Rentals may

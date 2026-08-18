@@ -19,9 +19,7 @@ import { PageHeader } from "@/components/shop-data";
 import { useFavorites } from "@/components/favorites";
 import { useCartStore } from "@/stores/cartStore";
 import { useEventDate } from "@/components/event-date";
-import { DepositStatus } from "@/components/deposit-status";
 import { rentalSubtotalOf } from "@/stores/cartStore";
-import { depositFor } from "@/lib/deposit";
 import { orderTimeline } from "@/lib/lead-time";
 import { supabase } from "@/integrations/supabase/client";
 import { displayName, useAuth } from "@/hooks/useAuth";
@@ -82,7 +80,7 @@ function AccountPage() {
   const { items } = useCartStore();
   const { date: eventDate, label: eventLabel, setOpen, setDate } = useEventDate();
   const timeline = orderTimeline(eventDate);
-  const depositAmount = depositFor(rentalSubtotalOf(items));
+  const cartItems = useCartStore((s) => s.items);
   const cartCount = items.reduce((s, i) => s + i.qty, 0);
 
   const profileQuery = useQuery({
@@ -324,7 +322,6 @@ function AccountPage() {
             />
           </div>
 
-          <DepositStatus amount={depositAmount} returnBy={timeline.returnBy} className="mt-4" />
           <div className="mt-4">
             <Link
               to="/receipt"
@@ -382,13 +379,6 @@ function OrderCard({ order }: { order: OrderRow }) {
           <span>
             <span className="text-muted-foreground">Total </span>
             {money(order.total)}
-          </span>
-        )}
-        {money(order.deposit_amount) && (
-          <span>
-            <span className="text-muted-foreground">Refundable deposit </span>
-            {money(order.deposit_amount)}
-            {order.deposit_state ? ` · ${order.deposit_state}` : ""}
           </span>
         )}
       </div>

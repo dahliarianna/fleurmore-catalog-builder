@@ -1,13 +1,14 @@
 // Lead-time + reserve messaging helpers.
-// Pre-order production window is 4-6 weeks; we plan against the 6-week edge
-// plus a 3-day shipping buffer so the "order by" date is always safe.
+// Made-to-order production window is ~6 weeks; the order deadline is 2 calendar
+// months before the event so there is always a safe buffer for production + shipping.
 
 export const PREORDER_WEEKS_MIN = 4;
 export const PREORDER_WEEKS_MAX = 6;
 export const PREORDER_WINDOW = `${PREORDER_WEEKS_MIN}-${PREORDER_WEEKS_MAX} weeks`;
-export const PREORDER_LEAD_DAYS = PREORDER_WEEKS_MAX * 7 + 3; // 45
-/** In-stock items still need a few days in transit. */
-export const INSTANT_LEAD_DAYS = 5;
+/** Made-to-order: must order at least 2 months (60 days) before the event. */
+export const PREORDER_LEAD_DAYS = 60;
+/** Available-now items: must order at least 2 weeks (14 days) before the event. */
+export const INSTANT_LEAD_DAYS = 14;
 /** How far ahead an event date may be booked. */
 export const MAX_MONTHS_AHEAD = 18;
 
@@ -31,6 +32,13 @@ export function orderByDate(eventDate: string | null | undefined): Date | null {
   const ev = parseEventDate(eventDate);
   if (!ev) return null;
   return new Date(ev.getTime() - PREORDER_LEAD_DAYS * DAY);
+}
+
+/** Latest date an available-now order can be placed (2 weeks before event). */
+export function instantOrderByDate(eventDate: string | null | undefined): Date | null {
+  const ev = parseEventDate(eventDate);
+  if (!ev) return null;
+  return new Date(ev.getTime() - INSTANT_LEAD_DAYS * DAY);
 }
 
 /** Whole days from today until the given date (negative if in the past). */
@@ -93,7 +101,7 @@ export function ctaCopy({
   if (!by) {
     return {
       ...base,
-      line: "Made to order: 6-8 weeks to prepare. Add your event date to see your order-by deadline.",
+      line: "Made to order — select your event date to see your order deadline.",
       urgency: null,
       tooSoon: false,
     };
@@ -105,7 +113,7 @@ export function ctaCopy({
   if (left < 0) {
     return {
       ...base,
-      line: `Your ${formatShort(ev)} date falls inside our 6-8 week production window.`,
+      line: `This item needs 2 months to prepare — your ${formatShort(ev)} date is too soon for made-to-order. Contact us to check availability.`,
       urgency: null,
       tooSoon: true,
     };
@@ -113,7 +121,7 @@ export function ctaCopy({
 
   return {
     ...base,
-    line: `Order by ${formatShort(by)} to guarantee arrival before your ${formatShort(ev)} event.`,
+    line: `Order by ${formatShort(by)} to arrive in time for your ${formatShort(ev)} event.`,
     urgency:
       left <= 21
         ? `Only ${left} ${left === 1 ? "day" : "days"} left to reserve for a ${formatMonth(ev)} date.`
@@ -157,7 +165,7 @@ export function validateEventDate(d: string | null | undefined): DateValidation 
   if (ev < min) {
     return {
       ok: false,
-      error: `We need at least ${INSTANT_LEAD_DAYS} days to get flowers to you — choose ${formatShort(min)} or later.`,
+      error: `We need at least 2 weeks to get flowers to you — choose ${formatShort(min)} or later.`,
       instantOnly: false,
       orderBy: null,
       note: null,
@@ -173,13 +181,14 @@ export function validateEventDate(d: string | null | undefined): DateValidation 
     };
   }
   const by = orderByDate(d)!;
+  const instantBy = instantOrderByDate(d)!;
   if ((daysUntil(by) ?? 0) < 0) {
     return {
       ok: true,
       error: null,
       instantOnly: true,
-      orderBy: null,
-      note: `Inside our ${PREORDER_WINDOW} studio window — shop "Available Now" pieces for this date.`,
+      orderBy: instantBy,
+      note: `Order by ${formatShort(instantBy)} to arrive in time for your event.`,
     };
   }
   return {
@@ -187,7 +196,7 @@ export function validateEventDate(d: string | null | undefined): DateValidation 
     error: null,
     instantOnly: false,
     orderBy: by,
-    note: `Order by ${formatShort(by)} to guarantee arrival before your event.`,
+    note: `Order by ${formatShort(by)} to arrive in time for your event.`,
   };
 }
 

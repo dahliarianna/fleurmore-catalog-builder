@@ -8,10 +8,9 @@ import { ProductCard, priceLow, StockBadge, formatPriceRange } from "@/component
 import { useCartStore } from "@/stores/cartStore";
 import { useFavorites } from "@/components/favorites";
 import { EventDatePicker, useEventDate } from "@/components/event-date";
-import { ctaCopy, ctaTooltip } from "@/lib/lead-time";
-import { depositLine } from "@/lib/deposit";
+import { ctaCopy, ctaTooltip, validateEventDate } from "@/lib/lead-time";
 
-import { PolicyDisclosure, PolicyList } from "@/components/policy";
+import { PolicyList, DamagePolicyList } from "@/components/policy";
 import { AddToCollectionMenu } from "@/components/collections-store";
 import { ProductGallery } from "@/components/product-gallery";
 import { CompleteTheLook } from "@/components/complete-the-look";
@@ -132,8 +131,13 @@ function ProductPage() {
   const addItem = useCartStore((s) => s.addItem);
   const { date: eventDate } = useEventDate();
   const cta = ctaCopy({ shipsInstantly: product.shipsInstantly, eventDate });
+  const check = validateEventDate(eventDate);
+  // Buttons are disabled until a date is set and valid for this product type.
+  // Made-to-order needs 2 months out; available-now needs 2 weeks out.
+  const noDate = !eventDate;
+  const canOrder = !noDate && check.ok && !(check.instantOnly && !product.shipsInstantly);
   const { isFav, toggle } = useFavorites();
-  const [openSection, setOpenSection] = useState<"details" | "care" | "shipping" | "policy" | null>("details");
+  const [openSection, setOpenSection] = useState<"details" | "care" | "shipping" | "policy" | "damage" | null>("details");
   const fav = isFav(product.slug);
   const gallery = product.gallery;
 
@@ -178,7 +182,7 @@ function ProductPage() {
       });
     }, 120);
     return () => clearTimeout(timer);
-  }, [product.id, product.name, product.price]);
+  }, [product.id, product.name, product.price, product.rentVariantId, product.buyVariantId]);
 
 
 
@@ -263,7 +267,9 @@ function ProductPage() {
 
             <div ref={ctaRef} className={`grid grid-cols-1 gap-3 ${product.canBuy ? "sm:grid-cols-2" : ""}`}>
               <button
+                disabled={!canOrder}
                 onClick={() => {
+                  if (!canOrder) return;
                   trackMetaEvent("AddToCart", {
                     content_ids: [gidToNumericId(product.rentVariantId)],
                     content_name: product.name,
@@ -274,8 +280,8 @@ function ProductPage() {
                   });
                   addItem({ variantId: product.rentVariantId, productId: product.rentVariantId, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] });
                 }}
-                title={ctaTooltip(product.shipsInstantly, "rent")}
-                className={`group inline-flex flex-col items-center justify-center gap-0.5 rounded-full px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm active:scale-[0.98] transition-all duration-300 ${
+                title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "rent")}
+                className={`group inline-flex flex-col items-center justify-center gap-0.5 rounded-full px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm active:scale-[0.98] transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none ${
                   product.canBuy
                     ? "border border-primary/60 bg-background hover:bg-primary hover:text-primary-foreground hover:shadow-md"
                     : "bg-gradient-to-r from-bordeaux to-primary text-primary-foreground hover:shadow-lg hover:brightness-110"
@@ -286,7 +292,9 @@ function ProductPage() {
               </button>
               {product.canBuy && (
                 <button
+                  disabled={!canOrder}
                   onClick={() => {
+                    if (!canOrder) return;
                     trackMetaEvent("AddToCart", {
                       content_ids: [gidToNumericId(product.buyVariantId)],
                       content_name: product.name,
@@ -297,8 +305,8 @@ function ProductPage() {
                     });
                     addItem({ variantId: product.buyVariantId, productId: product.buyVariantId, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] });
                   }}
-                  title={ctaTooltip(product.shipsInstantly, "buy")}
-                  className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300"
+                  title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "buy")}
+                  className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
                 >
                   <span>{cta.buyLabel}</span>
                   <span className="text-[10px] tracking-wider opacity-80 normal-case">{product.buyPrice} to keep</span>
@@ -309,21 +317,25 @@ function ProductPage() {
 
 
             <div className="space-y-1.5">
-              <p className="text-[13px] leading-relaxed text-muted-foreground">
-                {cta.line}
-                {cta.tooSoon && (
-                  <>
-                    {" "}
-                    <Link to="/contact" className="text-bordeaux underline underline-offset-2">
-                      Ask us about rush production
-                    </Link>
-                    .
-                  </>
-                )}
-              </p>
-              <p className="text-[12px] leading-relaxed text-muted-foreground">
-                {depositLine(priceLow(product.price) * qty)}
-              </p>
+              {noDate && (
+                <p className="text-[13px] leading-relaxed text-bordeaux font-medium">
+                  Select your event date below to unlock ordering.
+                </p>
+              )}
+              {!noDate && (
+                <p className="text-[13px] leading-relaxed text-muted-foreground">
+                  {cta.line}
+                  {cta.tooSoon && (
+                    <>
+                      {" "}
+                      <Link to="/contact" className="text-bordeaux underline underline-offset-2">
+                        Ask us about rush production
+                      </Link>
+                      .
+                    </>
+                  )}
+                </p>
+              )}
               {cta.urgency && (
                 <p className="text-[11px] tracking-[0.14em] uppercase text-bordeaux">{cta.urgency}</p>
               )}
@@ -331,8 +343,6 @@ function ProductPage() {
 
 
             <EventDatePicker />
-
-            <PolicyDisclosure />
 
             <button
               onClick={() => toggle(product.slug)}
@@ -430,6 +440,13 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
                   <PolicyList />
                 ),
               },
+              {
+                id: "damage" as const,
+                label: "Damage & Returns",
+                body: (
+                  <DamagePolicyList />
+                ),
+              },
             ]).map((s) => {
               const isOpen = openSection === s.id;
               return (
@@ -475,7 +492,9 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
             <p className="text-[11px] text-muted-foreground truncate">{cta.urgency ?? cta.line}</p>
           </div>
           <button
+            disabled={!canOrder}
             onClick={() => {
+              if (!canOrder) return;
               trackMetaEvent("AddToCart", {
                 content_ids: [gidToNumericId(product.rentVariantId)],
                 content_name: product.name,
@@ -486,18 +505,20 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
               });
               addItem({ variantId: product.rentVariantId, productId: product.rentVariantId, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] });
             }}
-            title={ctaTooltip(product.shipsInstantly, "rent")}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[11px] uppercase tracking-widest active:scale-[0.97] transition-transform ${
+            title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "rent")}
+            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[11px] uppercase tracking-widest active:scale-[0.97] transition-transform disabled:opacity-40 disabled:cursor-not-allowed ${
               product.canBuy
                 ? "border border-primary/60"
                 : "bg-gradient-to-r from-bordeaux to-primary text-primary-foreground shadow-sm"
             }`}
           >
-            <ShoppingBag className="w-3.5 h-3.5" /> {cta.rentShort}
+            <ShoppingBag className="w-3.5 h-3.5" /> {noDate ? "Select date" : cta.rentShort}
           </button>
           {product.canBuy && (
             <button
+              disabled={!canOrder}
               onClick={() => {
+                if (!canOrder) return;
                 trackMetaEvent("AddToCart", {
                   content_ids: [gidToNumericId(product.buyVariantId)],
                   content_name: product.name,
@@ -508,10 +529,10 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
                 });
                 addItem({ variantId: product.buyVariantId, productId: product.buyVariantId, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] });
               }}
-              title={ctaTooltip(product.shipsInstantly, "buy")}
-              className="rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-4 py-2.5 text-[11px] uppercase tracking-widest shadow-sm active:scale-[0.97] transition-transform"
+              title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "buy")}
+              className="rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-4 py-2.5 text-[11px] uppercase tracking-widest shadow-sm active:scale-[0.97] transition-transform disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              {cta.buyShort}
+              {noDate ? "Select date" : cta.buyShort}
             </button>
           )}
 
