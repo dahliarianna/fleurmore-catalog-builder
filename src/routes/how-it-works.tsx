@@ -73,7 +73,7 @@ const buySteps = [
   ["Choose Buy at checkout", "Every Fleurmore piece can be purchased outright - the buy price appears next to the rental price on each product."],
   ["Made to order, same as a rental", "Purchased pieces are built in the same studio, to the same spec, by the same designers. Both paths are a preorder."],
   ["Production window: 6-8 weeks", "Standard lead time from the day your order is confirmed, plus a shipping buffer before your event."],
-  ["Paid in full, no deposit", "Because nothing comes back to us, purchases have no damage deposit."],
+  ["Paid in full, no deposit", "Purchases are charged once at checkout. Fleurmore never holds a damage deposit — on purchases or rentals."],
   ["Ships once, keeps forever", "Your piece arrives in a lined keepsake box roughly a week before your date. No return crate, no return label, no drop-off deadline."],
   ["Final sale", "Because each purchased piece is made for you, buys cannot be exchanged or returned. Renting is the flexible option."],
 ];
@@ -81,7 +81,7 @@ const buySteps = [
 const buyNotes = [
   { icon: Clock, t: "Order 8+ weeks out", d: "Standard preorder needs 6-8 weeks in the studio plus shipping. Order earlier for peak season." },
   { icon: Gift, t: "Arrives as a keepsake", d: "Packed in a lined presentation box, ready to display or preserve." },
-  { icon: ShieldCheck, t: "No damage deposit", d: "Purchases are paid in full at checkout. No deposit applies." },
+  { icon: ShieldCheck, t: "No damage deposit", d: "Paid in full at checkout, with tax and shipping. Nothing is held on your card." },
   { icon: PackageCheck, t: "No return step", d: "Nothing to repack and no drop-off deadline - the piece is yours." },
 ];
 
@@ -112,7 +112,7 @@ const faqs: [string, string][] = [
   ["Are rentals made to order too?", "Yes. Unless a piece is marked Available now, both rentals and purchases are preorders produced after you order, in the same 6-8 week window. Renting versus buying only changes whether the piece comes back to us."],  ["What does Available now mean?", "Available now pieces are already built and in the studio, so they ship within a few days instead of entering the 6-8 week production window. They are the option to shop if your date is close."],
   ["How long does a preorder take?", "Plan on 6-8 weeks of production from order confirmation, plus a few days in transit so the piece lands two days before your event."],
   ["How do I know my order-by date?", "Save your event date anywhere on the site and every product shows its own order-by deadline - production time plus a shipping buffer worked backwards from your date. If your date falls inside the window, we show you Available now pieces instead."],
-  ["Is there a deposit when I buy?", "No. Purchases are paid in full at checkout. Because a purchased piece never comes back to us, no damage deposit applies."],
+  ["Is there a deposit?", "No. Rentals and purchases are both charged in full at checkout, with tax and shipping calculated there. We never hold a damage deposit."],
   ["What is the difference between renting and buying?", "Renting is the flexible, lower-cost option: you get the full set for the event and ship it back in the prepaid crate. Buying costs more but the piece is yours to keep, arrives in a keepsake box, and has no return step."],
   ["Can I return something I purchased?", "Purchased pieces are made to order, so they are final sale. If you want flexibility, rent the piece instead — rentals can be changed freely until 60 days out."],
   ["Can I customize a set?", "Yes. Every collection is a starting point. Add, remove, resize — our stylists build the final set with you."],
