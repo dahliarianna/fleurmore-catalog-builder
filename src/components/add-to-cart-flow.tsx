@@ -65,6 +65,8 @@ export function ProductActionSheet({
   const addItem = useCartStore((s) => s.addItem);
   const setCartOpen = useCartStore((s) => s.setOpen);
   const [mode, setMode] = useState<Mode>(() => {
+    // Rent-only products have no Buy variant, so the choice never applies.
+    if (!p.canBuy) return "rent";
     if (initialMode) return initialMode;
     try {
       const saved = localStorage.getItem(MODE_KEY);
@@ -72,6 +74,7 @@ export function ProductActionSheet({
     } catch {}
     return "rent";
   });
+
   // Prefilled from the shopper's saved event date so the step opens ready.
   const [draft, setDraft] = useState(date ?? "");
   const [qty, setQty] = useState(1);
