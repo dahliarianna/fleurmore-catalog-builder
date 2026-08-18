@@ -8,9 +8,7 @@ import { PageHeader } from "@/components/shop-data";
 import { PREORDER_WINDOW, formatShort, orderTimeline } from "@/lib/lead-time";
 import { PolicyList } from "@/components/policy";
 import { useEventDate } from "@/components/event-date";
-import { DepositStatus } from "@/components/deposit-status";
-import { useCartStore, rentalSubtotalOf } from "@/stores/cartStore";
-import { depositFor } from "@/lib/deposit";
+import { useCartStore } from "@/stores/cartStore";
 
 export const Route = createFileRoute("/order-status")({
   head: () => ({
@@ -149,7 +147,6 @@ function OrderStatusPage() {
   const { date, label: eventLabel, setOpen } = useEventDate();
   const timeline = orderTimeline(date);
   const cartItems = useCartStore((s) => s.items);
-  const depositAmount = depositFor(rentalSubtotalOf(cartItems));
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -246,28 +243,13 @@ function OrderStatusPage() {
             })}
           </ol>
 
-          <div className="mt-10">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <h2 className="serif text-3xl">Your damage deposit</h2>
-                <p className="text-[13px] text-muted-foreground mt-2">
-                  {depositAmount > 0
-                    ? "Tracked separately from your rental fee — here is where it sits right now."
-                    : "Rentals carry a 25% refundable damage deposit. Once you have a rental in your cart, its status shows here."}
-                </p>
-              </div>
-              <Link
-                to="/receipt"
-                className="rounded-full border border-border px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] hover:border-bordeaux hover:text-bordeaux transition-colors"
-              >
-                View printable receipt
-              </Link>
-            </div>
-            <DepositStatus
-              amount={depositAmount}
-              returnBy={timeline.returnBy}
-              className="mt-6"
-            />
+          <div className="mt-10 flex justify-end">
+            <Link
+              to="/receipt"
+              className="rounded-full border border-border px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] hover:border-bordeaux hover:text-bordeaux transition-colors"
+            >
+              View printable receipt
+            </Link>
           </div>
         </section>
 

@@ -7,14 +7,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
 import { useEventDate } from "@/components/event-date";
 import { orderTimeline, formatShort, CANCELLATION_POLICY_FULL } from "@/lib/lead-time";
-import {
-  depositFor,
-  depositState,
-  DEPOSIT_PERCENT_LABEL,
-  DEPOSIT_POLICY,
-  formatMoney,
-} from "@/lib/deposit";
-import { DepositStatus } from "@/components/deposit-status";
+import { formatMoney } from "@/lib/deposit";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import { gidToNumericId } from "@/lib/shopify";
 import { metaPurchaseEventId } from "@/lib/meta-params";
@@ -30,8 +23,7 @@ export const Route = createFileRoute("/receipt")({
       { title: "Order Receipt | Fleurmore" },
       {
         name: "description",
-        content:
-          "A printable Fleurmore receipt itemising rental fees, purchases, shipping and your refundable damage deposit.",
+        content: "A printable Fleurmore receipt for your order.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -50,11 +42,8 @@ function ReceiptPage() {
   const buySubtotal = items
     .filter((i) => i.mode !== "rent")
     .reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
-  const shipping = items.length ? 45 : 0;
-  const deposit = depositFor(rentalSubtotal);
   const extension = extendedRental ? extendedRentalFee(rentalSubtotal) : 0;
-  const charged = rentalSubtotal + buySubtotal + shipping + deposit + extension;
-  const state = depositState({ amount: deposit, returnBy: timeline.returnBy });
+  const charged = rentalSubtotal + buySubtotal + extension;
 
   useEffect(() => {
     if (items.length === 0) return;
@@ -166,47 +155,16 @@ function ReceiptPage() {
                   value={formatMoney(extension)}
                 />
               )}
-              <Row label="Shipping (both ways)" value={formatMoney(shipping)} />
-              {deposit > 0 && (
-                <Row
-                  label={`Refundable damage deposit (${DEPOSIT_PERCENT_LABEL} of rental)`}
-                  value={formatMoney(deposit)}
-                />
-              )}
               <div className="border-t border-border pt-3 flex items-baseline justify-between">
-                <span className="text-xs uppercase tracking-widest">Total charged</span>
+                <span className="text-xs uppercase tracking-widest">Subtotal before tax &amp; shipping</span>
                 <span className="serif text-2xl">{formatMoney(charged)}</span>
               </div>
-              {deposit > 0 && (
-                <div className="flex items-baseline justify-between text-bordeaux">
-                  <span className="text-xs uppercase tracking-widest">Refundable portion</span>
-                  <span className="serif text-lg">{formatMoney(deposit)}</span>
-                </div>
-              )}
-              {deposit > 0 && state.releaseDate && (
-                <p className="text-[12px] text-muted-foreground pt-1">
-                  Deposit release expected {formatShort(state.releaseDate)}.
-                </p>
-              )}
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Tax and shipping are calculated at checkout.
+              </p>
             </div>
 
-            {deposit > 0 && (
-              <DepositStatus
-                amount={deposit}
-                returnBy={timeline.returnBy}
-                className="mt-10 print:border print:bg-transparent"
-              />
-            )}
-
             <section className="mt-10 grid md:grid-cols-2 gap-8 border-t border-border pt-8">
-              <div>
-                <h2 className="serif text-xl">Deposit terms</h2>
-                <ul className="mt-3 space-y-2 text-[13px] text-muted-foreground leading-relaxed">
-                  {DEPOSIT_POLICY.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </div>
               <div>
                 <h2 className="serif text-xl">Changes &amp; cancellations</h2>
                 <ul className="mt-3 space-y-2 text-[13px] text-muted-foreground leading-relaxed">

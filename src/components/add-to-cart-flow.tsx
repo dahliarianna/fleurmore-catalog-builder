@@ -5,7 +5,6 @@ import { useCartStore } from "@/stores/cartStore";
 import { useEventDate } from "@/components/event-date";
 import { EventCalendar } from "@/components/event-date";
 import { ctaCopy, validateEventDate } from "@/lib/lead-time";
-import { DEPOSIT_PERCENT_LABEL, DEPOSIT_RELEASE_DAYS, depositFor } from "@/lib/deposit";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import type { MappedProduct } from "@/lib/shopify";
 import { gidToNumericId } from "@/lib/shopify";
@@ -92,8 +91,6 @@ export function ProductActionSheet({
   const currency = p.currencyCode || "USD";
   const unit = mode === "rent" ? p.rentAmount : p.buyAmount;
   const subtotal = unit * qty;
-  const deposit = mode === "rent" ? depositFor(subtotal) : 0;
-  const dueToday = subtotal + deposit;
 
   useEffect(() => {
     writePricing(p.slug, mode, { mode, qty, date: draft });
@@ -237,27 +234,14 @@ export function ProductActionSheet({
                 </dt>
                 <dd className="tabular-nums">{money(subtotal, currency)}</dd>
               </div>
-              {mode === "rent" && (
-                <div className="flex items-center justify-between">
-                  <dt className="text-muted-foreground">
-                    Refundable deposit ({DEPOSIT_PERCENT_LABEL})
-                  </dt>
-                  <dd className="tabular-nums">{money(deposit, currency)}</dd>
-                </div>
-              )}
               <div className="flex items-center justify-between border-t border-border pt-1.5">
-                <dt className="text-[11px] uppercase tracking-[0.16em]">Due today</dt>
+                <dt className="text-[11px] uppercase tracking-[0.16em]">Subtotal</dt>
                 <dd className="tabular-nums">
-                  {money(dueToday, currency)}{" "}
+                  {money(subtotal, currency)}{" "}
                   <span className="text-[11px] text-muted-foreground">{currency}</span>
                 </dd>
               </div>
             </dl>
-            {mode === "rent" && (
-              <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-                Deposit is released within {DEPOSIT_RELEASE_DAYS} business days of return.
-              </p>
-            )}
           </div>
 
           <p className="mt-4 text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground">

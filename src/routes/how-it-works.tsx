@@ -52,20 +52,20 @@ export const Route = createFileRoute("/how-it-works")({
 });
 
 const steps = [
-  ["Reserve your date", "Book up to 18 months out. The rental fee is charged in full at checkout, plus a separate 25% refundable damage deposit."],
+  ["Reserve your date", "Book up to 18 months out. Your rental fee is charged in full at checkout — no deposit required."],
   ["Confirm your palette", "Work with a stylist to swap stems, add boutonnieres, or resize centerpieces until the set is exactly yours."],
-  ["Made to order for your date", "Unless the piece is marked Available now, your rental is produced in our studio after you order - a 6-8 week window. Nothing is pulled off a shelf."],
+  ["Made to order for your date", "Unless the piece is marked Available now, your rental is produced in our studio after you order — a 6-8 week window. Nothing is pulled off a shelf."],
   ["Delivered to your door", "Arrives two days before the event, styled and stem-perfect, in reusable Fleurmore crates."],
-  ["Say I do", "Carry it. Toss it. Pose with it. It's yours for the wedding weekend."],
-  ["Ship it home", "Repack, drop off with the prepaid label, and your deposit is released within 5 business days of the crate scanning back in."],
+  ["Say I do", "Carry it. Toss it. Pose with it. It's yours for the event."],
+  ["Ship it back", "Repack, drop off with the prepaid label. That's it — no deposit to wait on."],
 ];
 
 const timeline = [
-  ["12–18 months out", "Reserve your date. Your rental fee is charged in full, plus a 25% refundable damage deposit."],
+  ["12–18 months out", "Reserve your date. Your rental fee is charged in full at checkout."],
   ["6–12 months out", "Explore lookbooks and start pinning your bouquet."],
   ["3–6 months out", "Book a virtual design call with a Fleurmore stylist."],
   ["Order-by date", "Your set enters the 6-8 week production window. Every product page shows this deadline once your event date is saved."],
-  ["Wedding week", "Florals arrive two days early. Styled the day before."],
+  ["Event week", "Florals arrive two days early. Styled the day before."],
   ["Monday after", "Repack and drop off with the prepaid label."],
 ];
 
@@ -73,7 +73,7 @@ const buySteps = [
   ["Choose Buy at checkout", "Every Fleurmore piece can be purchased outright - the buy price appears next to the rental price on each product."],
   ["Made to order, same as a rental", "Purchased pieces are built in the same studio, to the same spec, by the same designers. Both paths are a preorder."],
   ["Production window: 6-8 weeks", "Standard lead time from the day your order is confirmed, plus a shipping buffer before your event."],
-  ["Paid in full, no deposit", "Because nothing comes back to us, purchases skip the 25% damage deposit entirely."],
+  ["Paid in full, no deposit", "Because nothing comes back to us, purchases have no damage deposit."],
   ["Ships once, keeps forever", "Your piece arrives in a lined keepsake box roughly a week before your date. No return crate, no return label, no drop-off deadline."],
   ["Final sale", "Because each purchased piece is made for you, buys cannot be exchanged or returned. Renting is the flexible option."],
 ];
@@ -81,7 +81,7 @@ const buySteps = [
 const buyNotes = [
   { icon: Clock, t: "Order 8+ weeks out", d: "Standard preorder needs 6-8 weeks in the studio plus shipping. Order earlier for peak season." },
   { icon: Gift, t: "Arrives as a keepsake", d: "Packed in a lined presentation box, ready to display or preserve." },
-  { icon: ShieldCheck, t: "No damage deposit", d: "Purchases are paid in full at checkout. The 25% refundable deposit applies to rentals only." },
+  { icon: ShieldCheck, t: "No damage deposit", d: "Purchases are paid in full at checkout. No deposit applies." },
   { icon: PackageCheck, t: "No return step", d: "Nothing to repack and no drop-off deadline - the piece is yours." },
 ];
 
@@ -102,19 +102,18 @@ const preorderNotes = [
 const shipping = [
   ["Outbound delivery", "Timing is measured from the end of production, not the day you order. Once your piece clears quality check it ships to arrive before the event via FedEx priority. Delivery is included on rentals over $250."],
   ["Unpack & stage", "Unpack on arrival and fluff the foliage."],
-  ["Return window (rentals only)", "Rentals go back in the same  with the prepaid label included in your box. Drop off by the Tuesday after your wedding - five days after the event. Purchases have no return step."],
-  ["Deposit release (rentals only)", "Rentals are charged in full at checkout plus a 25% refundable damage deposit, refunded within 5 business days of the crate scanning back into the studio in good condition. Purchases carry no deposit."],
+  ["Return window (rentals only)", "Rentals go back in the same crate with the prepaid label included in your box. Drop off by the Tuesday after your event — five days after the event date. Purchases have no return step."],
+  ["Damage policy (rentals only)", "Items returned with significant damage will incur a fee of 50% of the rental price for the affected piece. Normal wear is expected and covered. See the Damage & Returns policy on any product page for full details."],
   ["Where we ship", "The United States today. Purchased pieces ship to the same regions."],
 ];
 
 const faqs: [string, string][] = [
   ["Are the flowers real?", "Every Fleurmore piece is designed with premium faux florals — *almost* indistinguishable from fresh on camera, and made to be used again for hundreds of events."],
-  ["Are rentals made to order too?", "Yes. Unless a piece is marked Available now, both rentals and purchases are preorders produced after you order, in the same 6-8 week window. Renting versus buying only changes whether the piece comes back to us."],
-  ["What does Available now mean?", "Available now pieces are already built and in the studio, so they ship within a few days instead of entering the 6-8 week production window. They are the option to shop if your date is close."],
+  ["Are rentals made to order too?", "Yes. Unless a piece is marked Available now, both rentals and purchases are preorders produced after you order, in the same 6-8 week window. Renting versus buying only changes whether the piece comes back to us."],  ["What does Available now mean?", "Available now pieces are already built and in the studio, so they ship within a few days instead of entering the 6-8 week production window. They are the option to shop if your date is close."],
   ["How long does a preorder take?", "Plan on 6-8 weeks of production from order confirmation, plus a few days in transit so the piece lands two days before your event."],
   ["How do I know my order-by date?", "Save your event date anywhere on the site and every product shows its own order-by deadline - production time plus a shipping buffer worked backwards from your date. If your date falls inside the window, we show you Available now pieces instead."],
-  ["Is there a deposit when I buy?", "No. The 25% refundable damage deposit applies to rentals only, because a rental comes back to us. Purchases are paid in full at checkout."],
-  ["What is the difference between renting and buying?", "Renting is the flexible, lower-cost option: you get the full set for the wedding weekend and ship it back in the prepaid crate. Buying costs more but the piece is yours to keep, arrives in a keepsake box, and has no return step or deposit."],
+  ["Is there a deposit when I buy?", "No. Purchases are paid in full at checkout. Because a purchased piece never comes back to us, no damage deposit applies."],
+  ["What is the difference between renting and buying?", "Renting is the flexible, lower-cost option: you get the full set for the event and ship it back in the prepaid crate. Buying costs more but the piece is yours to keep, arrives in a keepsake box, and has no return step."],
   ["Can I return something I purchased?", "Purchased pieces are made to order, so they are final sale. If you want flexibility, rent the piece instead — rentals can be changed freely until 60 days out."],
   ["Can I customize a set?", "Yes. Every collection is a starting point. Add, remove, resize — our stylists build the final set with you."],
 ];

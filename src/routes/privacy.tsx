@@ -89,9 +89,8 @@ const sections: { title: string; body: React.ReactNode }[] = [
         <li>
           Fulfilling rentals and purchases, including production scheduling around your event date and return shipping.
         </li>
-        <li>Authorizing, charging, and releasing the refundable rental damage deposit.</li>
         <li>
-          Sending transactional email: order confirmation, in production, shipped, return reminders, and deposit release.
+          Sending transactional email: order confirmation, in production, shipped, and return reminders.
         </li>
         <li>Providing your account: order history, saved collections, and favorites.</li>
         <li>Answering support requests and resolving damage or loss claims.</li>
