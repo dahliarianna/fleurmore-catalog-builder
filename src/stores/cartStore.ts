@@ -11,7 +11,6 @@ import {
   CART_DISCOUNT_CODES_UPDATE_MUTATION,
 } from "@/lib/shopify";
 import { captureMetaParams, metaPurchaseEventId } from "@/lib/meta-params";
-import { DEPOSIT_VARIANT_ID, depositLineQuantity } from "@/lib/deposit";
 import {
   EXTENSION_VARIANT_ID,
   EXTENDED_RENTAL_DAYS,
@@ -37,8 +36,6 @@ interface CartStore {
   items: CartItem[];
   cartId: string | null;
   checkoutUrl: string | null;
-  depositLineId: string | null;
-  depositQty: number;
   extendedRental: boolean;
   extensionLineId: string | null;
   extensionQty: number;
@@ -52,7 +49,6 @@ interface CartStore {
   removeItem: (variantId: string) => Promise<void>;
   clearCart: () => void;
   syncCart: () => Promise<void>;
-  syncDepositLine: () => Promise<void>;
   setExtendedRental: (v: boolean) => Promise<void>;
   syncExtensionLine: () => Promise<void>;
   getCheckoutUrl: () => string | null;
@@ -68,7 +64,7 @@ function priceValue(p: string): number {
   return m ? parseFloat(m[1]) : 0;
 }
 
-/** Rental-only subtotal, which the damage deposit is calculated from. */
+/** Rental-only subtotal, used for the extended-rental fee. */
 export function rentalSubtotalOf(items: CartItem[]): number {
   return items
     .filter((i) => i.mode === "rent")
@@ -275,8 +271,6 @@ export const useCartStore = create<CartStore>()(
       items: [],
       cartId: null,
       checkoutUrl: null,
-      depositLineId: null,
-      depositQty: 0,
       extendedRental: false,
       extensionLineId: null,
       extensionQty: 0,
@@ -376,7 +370,6 @@ export const useCartStore = create<CartStore>()(
           });
         } finally {
           set({ isLoading: false });
-          await get().syncDepositLine();
           await get().syncExtensionLine();
         }
       },
@@ -452,7 +445,6 @@ export const useCartStore = create<CartStore>()(
           console.error("Failed to update quantity:", error);
         } finally {
           set({ isLoading: false });
-          await get().syncDepositLine();
           await get().syncExtensionLine();
         }
       },
@@ -479,7 +471,6 @@ export const useCartStore = create<CartStore>()(
           console.error("Failed to remove item:", error);
         } finally {
           set({ isLoading: false });
-          await get().syncDepositLine();
           await get().syncExtensionLine();
         }
       },
@@ -489,8 +480,6 @@ export const useCartStore = create<CartStore>()(
           items: [],
           cartId: null,
           checkoutUrl: null,
-          depositLineId: null,
-          depositQty: 0,
           extendedRental: false,
           extensionLineId: null,
           extensionQty: 0,
@@ -498,54 +487,6 @@ export const useCartStore = create<CartStore>()(
         }),
       getCheckoutUrl: () => get().checkoutUrl,
       setOpen: (v) => set({ open: v }),
-
-      /**
-       * Keeps the refundable damage deposit line in the Shopify cart in step
-       * with the rental subtotal: quantity = deposit in whole dollars.
-       */
-      syncDepositLine: async () => {
-        const { cartId, items, depositLineId, depositQty } = get();
-        if (!cartId) return;
-
-        const wanted = depositLineQuantity(rentalSubtotalOf(items));
-        if (wanted === depositQty && (wanted === 0) === (depositLineId === null)) return;
-
-        try {
-          if (wanted === 0) {
-            if (!depositLineId) return;
-            const result = await removeLineFromShopifyCart(cartId, depositLineId);
-            if (result.success || result.cartNotFound) {
-              set({ depositLineId: null, depositQty: 0 });
-            }
-            return;
-          }
-
-          if (depositLineId) {
-            const result = await updateShopifyCartLine(cartId, depositLineId, wanted);
-            if (result.success) set({ depositQty: wanted });
-            else if (result.cartNotFound) set({ depositLineId: null, depositQty: 0 });
-            return;
-          }
-
-          const result = await addLineToShopifyCart(cartId, {
-            lineId: null,
-            variantId: DEPOSIT_VARIANT_ID,
-            productId: "deposit",
-            slug: "refundable-damage-deposit",
-            name: "Refundable Damage Deposit",
-            price: "$1",
-            img: "",
-            qty: wanted,
-            mode: "rent",
-            selectedOptions: [],
-          });
-          if (result.success && result.lineId) {
-            set({ depositLineId: result.lineId, depositQty: wanted });
-          }
-        } catch (error) {
-          console.error("Failed to sync damage deposit line:", error);
-        }
-      },
 
       /** Toggles the +5 day extended rental and bills it on the Shopify cart. */
       setExtendedRental: async (v) => {
@@ -618,7 +559,6 @@ export const useCartStore = create<CartStore>()(
           set({ isSyncing: false });
         }
         if (get().cartId) {
-          await get().syncDepositLine();
           await get().syncExtensionLine();
         }
       },
@@ -630,8 +570,6 @@ export const useCartStore = create<CartStore>()(
         items: state.items,
         cartId: state.cartId,
         checkoutUrl: state.checkoutUrl,
-        depositLineId: state.depositLineId,
-        depositQty: state.depositQty,
         extendedRental: state.extendedRental,
         extensionLineId: state.extensionLineId,
         extensionQty: state.extensionQty,
