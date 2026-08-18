@@ -57,8 +57,8 @@ const sections: { title: string; body: React.ReactNode }[] = [
         </li>
         <li>
           <strong>Payment details.</strong> Card data is entered on our checkout provider's hosted, PCI-compliant pages.
-          Fleurmore never sees or stores your full card number — including the refundable rental deposit, which is held
-          and released by the payment processor, not by us.
+          Fleurmore never sees or stores your full card number; charges and refunds are handled by the payment
+          processor, not by us.
         </li>
         <li>
           <strong>Things you save.</strong> Favorites, saved collections, and event dates, so they follow you between
@@ -107,7 +107,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
         <ul className="mt-3 space-y-2">
           <li>
             <strong>Commerce and payments</strong> — our storefront and checkout platform and its payment processors, to
-            take orders, process cards, and handle deposits and refunds.
+            take orders, process cards, and handle charges and refunds.
           </li>
           <li>
             <strong>Hosting, database, and authentication</strong> — the cloud infrastructure that runs this site and
@@ -146,7 +146,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
     title: "How long we keep it",
     body: (
       <p>
-        Account, order, and deposit records are kept while your account is active and afterwards for as long as we need
+        Account and order records are kept while your account is active and afterwards for as long as we need
         them for warranty, tax, and accounting purposes — generally seven years for order and payment records. Marketing
         contacts are kept until you unsubscribe. Favorites and saved collections are deleted with your account.
       </p>

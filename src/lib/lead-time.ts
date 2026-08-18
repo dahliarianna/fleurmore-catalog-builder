@@ -208,7 +208,7 @@ export const CANCELLATION_POLICY_FULL: string[] = [
   "Orders may be canceled for a full refund within 72 hours of being placed.",
   "After the 72-hour cancellation window, orders are non-refundable, as inventory is reserved and preparation may begin.",
   "Once an order has shipped, it cannot be canceled or refunded, but rental returns follow the standard return process outlined at checkout.",
-  "Rentals are charged in full at checkout plus a separate 25% refundable damage deposit, refunded within 5 business days of the crate scanning back into the studio in good condition.",
+  "Rentals are charged in full at checkout — there is no damage deposit and nothing is held on your card. Tax and shipping are calculated at checkout.",
 ];
 
 export type TimelineDates = {

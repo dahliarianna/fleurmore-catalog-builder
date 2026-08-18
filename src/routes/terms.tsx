@@ -11,12 +11,12 @@ export const Route = createFileRoute("/terms")({
       {
         name: "description",
         content:
-          "The terms for renting and buying Fleurmore event florals: pre-orders, lead times, the refundable rental deposit, returns, damage, and cancellations.",
+          "The terms for renting and buying Fleurmore event florals: pre-orders, lead times, returns, damage, and cancellations.",
       },
       { property: "og:title", content: "Terms of Service | Fleurmore" },
       {
         property: "og:description",
-        content: "Rental and purchase terms, deposits, returns, damage, and cancellation rules for Fleurmore orders.",
+        content: "Rental and purchase terms, returns, damage, and cancellation rules for Fleurmore orders.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://fleurmore.com/terms" },
@@ -127,8 +127,8 @@ const sections: { title: string; body: React.ReactNode }[] = [
     body: (
       <p>
         Checkout and payment are handled by our commerce and payment providers on their hosted pages; Fleurmore never
-        stores your full card details. You authorize us to charge the order total, applicable tax and shipping, the
-        refundable rental deposit, and any documented late-return or damage amounts to the card you provide. Failed
+        stores your full card details. You authorize us to charge the order total plus applicable tax and shipping, and
+        any documented late-return or damage amounts, to the card you provide. We do not hold a damage deposit. Failed
         authorizations may cancel a reservation.
       </p>
     ),
@@ -220,7 +220,7 @@ function Terms() {
         <PageHeader
           eyebrow="Legal"
           title="Terms of Service"
-          sub={`Renting, buying, deposits, and returns — in plain language. Effective ${EFFECTIVE}.`}
+          sub={`Renting, buying, and returns — in plain language. Effective ${EFFECTIVE}.`}
         />
 
         <div className="max-w-[820px] mx-auto px-6 py-16">

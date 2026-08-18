@@ -7,7 +7,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
 import { useEventDate } from "@/components/event-date";
 import { orderTimeline, formatShort, CANCELLATION_POLICY_FULL } from "@/lib/lead-time";
-import { formatMoney } from "@/lib/deposit";
+import { formatMoney } from "@/lib/utils";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import { gidToNumericId } from "@/lib/shopify";
 import { metaPurchaseEventId } from "@/lib/meta-params";

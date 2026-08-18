@@ -3,7 +3,6 @@ import { useNavigate } from "@tanstack/react-router";
 import { X, Minus, Plus, Trash2, ArrowRight, Loader2, ShoppingBag } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
-import { depositFor, depositLine, DEPOSIT_PERCENT_LABEL } from "@/lib/deposit";
 import { CartAddOn } from "@/components/cart-addon";
 
 
@@ -13,10 +12,6 @@ export function CartDrawer() {
   const { items, open, setOpen, isLoading, isSyncing, updateQuantity, removeItem, getCheckoutUrl, syncCart } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = items.reduce((sum, item) => sum + priceLow(item.price) * item.qty, 0);
-  const rentalSubtotal = items
-    .filter((item) => item.mode === "rent")
-    .reduce((sum, item) => sum + priceLow(item.price) * item.qty, 0);
-  const deposit = depositFor(rentalSubtotal);
   const currencyLabel = items[0]?.price?.match(/^\$/)?.[0] ?? "$";
 
 
@@ -130,27 +125,16 @@ export function CartDrawer() {
                 </span>
                 <span className="tabular-nums">{currencyLabel}{totalPrice.toFixed(2)}</span>
               </div>
-              {deposit > 0 && (
-                <div className="flex items-baseline justify-between">
-                  <span className="text-muted-foreground">
-                    Refundable damage deposit ({DEPOSIT_PERCENT_LABEL})
-                  </span>
-                  <span className="tabular-nums">{currencyLabel}{deposit.toFixed(2)}</span>
-                </div>
-              )}
               <div className="border-t border-border pt-2 flex items-baseline justify-between">
-                <span className="text-xs uppercase tracking-widest">Total due today</span>
+                <span className="text-xs uppercase tracking-widest">Subtotal</span>
                 <span className="serif text-2xl">
-                  {currencyLabel}{(totalPrice + deposit).toFixed(2)}
+                  {currencyLabel}{totalPrice.toFixed(2)}
                 </span>
               </div>
             </div>
-            {deposit > 0 && (
-              <p className="text-[11px] leading-relaxed text-muted-foreground">
-                {depositLine(rentalSubtotal)}
-              </p>
-            )}
-
+            <p className="text-[11px] leading-relaxed text-muted-foreground">
+              Tax and shipping are calculated at checkout.
+            </p>
 
             <button
               onClick={handleCheckout}
