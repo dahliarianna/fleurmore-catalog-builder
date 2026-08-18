@@ -354,14 +354,17 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
 
   const images = node.images.edges.map((e) => e.node.url);
   const rentAmount = rentVariant ? parseFloat(rentVariant.price.amount) : parseFloat(node.priceRange.minVariantPrice.amount);
-  const buyAmount = buyVariant ? parseFloat(buyVariant.price.amount) : Math.round(rentAmount * 2.5);
+  // No Buy Ownership variant means the product is rent-only: never invent a
+  // purchase price, or the storefront renders a buy button that cannot check out.
+  const canBuy = Boolean(buyVariant);
+  const buyAmount = buyVariant ? parseFloat(buyVariant.price.amount) : 0;
 
   return {
     id: node.id,
     slug: node.handle,
     name: node.title,
     price: `$${rentAmount}`,
-    buyPrice: `$${buyAmount}`,
+    buyPrice: canBuy ? `$${buyAmount}` : "",
     rentAmount,
     buyAmount,
     currencyCode:
@@ -380,7 +383,11 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
     details,
     rentVariantId: rentVariant?.id ?? "",
     buyVariantId: buyVariant?.id ?? "",
-    available: (rentVariant?.availableForSale ?? true) && (buyVariant?.availableForSale ?? true),
+    canRent: Boolean(rentVariant),
+    canBuy,
+    available:
+      (rentVariant?.availableForSale ?? false) || (buyVariant?.availableForSale ?? false),
+
     shipsInstantly: (node.tags || []).some((t) => AVAILABILITY_TAGS.has(normTag(t))),
     vaseIncluded: hasTag(node.tags || [], VASE_INCLUDED_TAG),
     sizeLabel: sizeLabelFromTags(node.tags || []),
