@@ -52,7 +52,7 @@ export const Route = createFileRoute("/how-it-works")({
 });
 
 const steps = [
-  ["Reserve your date", "Book up to 18 months out. Your rental fee is charged in full at checkout — no deposit required."],
+  ["Reserve your date", "Book up to 18 months out. Your rental fee is charged in full at checkout, plus tax and shipping — no deposit required."],
   ["Confirm your palette", "Work with a stylist to swap stems, add boutonnieres, or resize centerpieces until the set is exactly yours."],
   ["Made to order for your date", "Unless the piece is marked Available now, your rental is produced in our studio after you order — a 6-8 week window. Nothing is pulled off a shelf."],
   ["Delivered to your door", "Arrives two days before the event, styled and stem-perfect, in reusable Fleurmore crates."],

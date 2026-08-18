@@ -31,7 +31,7 @@ export const Route = createFileRoute("/_authenticated/account")({
       {
         name: "description",
         content:
-          "Your Fleurmore portal: order and production status, tracking, deposits, saved florals, collections and your wedding details.",
+          "Your Fleurmore portal: order and production status, tracking, saved florals, collections and your wedding details.",
       },
       { property: "og:title", content: "Your Fleurmore Account & Orders" },
       {
@@ -57,8 +57,6 @@ type OrderRow = {
   order_status_url: string | null;
   currency: string;
   total: number | null;
-  deposit_amount: number | null;
-  deposit_state: string | null;
   event_date: string | null;
   items: unknown;
   placed_at: string;
@@ -69,7 +67,6 @@ const STATUS_LABEL: Record<string, string> = {
   "in-production": "In production",
   shipped: "Shipped",
   delivered: "Delivered",
-  "deposit-released": "Deposit released",
 };
 
 function AccountPage() {
@@ -104,7 +101,7 @@ function AccountPage() {
       const { data, error } = await supabase
         .from("orders")
         .select(
-          "id, order_number, status, fulfillment_status, tracking_url, tracking_number, carrier, order_status_url, currency, total, deposit_amount, deposit_state, event_date, items, placed_at",
+          "id, order_number, status, fulfillment_status, tracking_url, tracking_number, carrier, order_status_url, currency, total, event_date, items, placed_at",
         )
         .order("placed_at", { ascending: false });
       if (error) throw error;
