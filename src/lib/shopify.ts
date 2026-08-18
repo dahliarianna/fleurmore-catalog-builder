@@ -61,7 +61,10 @@ export interface MappedProduct {
   details: string[];
   rentVariantId: string;
   buyVariantId: string;
+  canRent: boolean; // a Rent Ownership variant exists
+  canBuy: boolean; // a Buy Ownership variant exists
   available: boolean;
+
   shipsInstantly: boolean;
   vaseIncluded: boolean; // true when tagged vase_included
   sizeLabel: string; // e.g. 'Approximately 11.5" x 11.5"' derived from size tags
