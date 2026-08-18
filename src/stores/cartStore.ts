@@ -265,6 +265,24 @@ async function removeLineFromShopifyCart(
   return { success: true };
 }
 
+/**
+ * Carts saved before the damage deposit was retired may still carry the old
+ * deposit line in Shopify. Remove it once, then forget the legacy keys.
+ */
+const LEGACY_DEPOSIT_KEY = "fleurmore-legacy-deposit-cleared";
+async function purgeLegacyDepositLine(cartId: string) {
+  if (typeof window === "undefined") return;
+  try {
+    if (localStorage.getItem(LEGACY_DEPOSIT_KEY)) return;
+    const raw = localStorage.getItem("shopify-cart");
+    const lineId = raw ? JSON.parse(raw)?.state?.depositLineId : null;
+    if (lineId) await removeLineFromShopifyCart(cartId, lineId);
+    localStorage.setItem(LEGACY_DEPOSIT_KEY, "1");
+  } catch {
+    // Non-critical cleanup — never block the cart on it.
+  }
+}
+
 export const useCartStore = create<CartStore>()(
   persist(
     (set, get) => ({
