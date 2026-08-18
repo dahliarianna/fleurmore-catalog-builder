@@ -6,7 +6,6 @@ import { getAllProducts } from "@/lib/products.functions";
 import { searchProducts, suggestFacets } from "@/lib/search";
 import { Highlight } from "@/components/search-highlight";
 import { formatPriceRange } from "@/components/shop-data";
-import { DEPOSIT_PRODUCT_HANDLE } from "@/lib/deposit";
 
 const RECENT_KEY = "fleurmore:recent-searches";
 const MAX_RECENT = 5;
@@ -89,7 +88,7 @@ export function SearchSuggest({
   });
 
   const catalog = useMemo(
-    () => (all ?? []).filter((p) => p.slug !== DEPOSIT_PRODUCT_HANDLE),
+    () => (all ?? []).filter((p) => p.slug !== "refundable-damage-deposit"),
     [all],
   );
 
