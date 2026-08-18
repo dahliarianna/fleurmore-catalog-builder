@@ -27,9 +27,7 @@ interface Props {
   rentalSubtotal?: string
   purchaseSubtotal?: string
   shipping?: string
-  deposit?: string
   total?: string
-  depositReleaseNote?: string
   orderStatusUrl?: string
   receiptUrl?: string
 }
@@ -43,9 +41,7 @@ const Email = ({
   rentalSubtotal,
   purchaseSubtotal,
   shipping,
-  deposit,
   total,
-  depositReleaseNote,
   orderStatusUrl,
   receiptUrl,
 }: Props) => (
@@ -83,16 +79,8 @@ const Email = ({
           {rentalSubtotal ? <Row name="Rental fee" value={rentalSubtotal} /> : null}
           {purchaseSubtotal ? <Row name="Purchases" value={purchaseSubtotal} /> : null}
           {shipping ? <Row name="Shipping" value={shipping} /> : null}
-          {deposit ? <Row name="Refundable damage deposit" value={deposit} /> : null}
           {total ? <Row name="Total charged" value={total} strong /> : null}
         </Section>
-
-        {deposit ? (
-          <Text style={small}>
-            {depositReleaseNote ??
-              'The refundable damage deposit is held against your rental only and is refunded within 5 business days of your crate scanning back into the studio. Normal wedding wear is expected and never charged.'}
-          </Text>
-        ) : null}
 
         <Section style={{ padding: '14px 0 6px' }}>
           <a href={orderStatusUrl ?? `${brand.site}/order-status`} style={button}>
@@ -131,7 +119,6 @@ export const template = {
     rentalSubtotal: '$268.00',
     purchaseSubtotal: '$96.00',
     shipping: '$0.00',
-    deposit: '$67.00',
-    total: '$431.00',
+    total: '$364.00',
   },
 } satisfies TemplateEntry

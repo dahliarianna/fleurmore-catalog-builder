@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { sendTemplateEmail } from '@/lib/email-templates/send-email'
-import { DEPOSIT_RATE } from '@/lib/deposit'
 
 const SITE = 'https://www.fleurmore.com'
-const DEPOSIT_TITLE_MATCH = /deposit/i
+// Legacy helper lines (retired damage deposit, extended rental) are not products.
+const HELPER_TITLE_MATCH = /deposit/i
 
 interface ShopifyLineItem {
   title?: string
@@ -82,8 +82,8 @@ function formatDate(iso?: string): string | undefined {
   })
 }
 
-function isDepositLine(li: ShopifyLineItem): boolean {
-  return DEPOSIT_TITLE_MATCH.test(li.title ?? '')
+function isHelperLine(li: ShopifyLineItem): boolean {
+  return HELPER_TITLE_MATCH.test(li.title ?? '')
 }
 
 function lineMode(li: ShopifyLineItem): 'rent' | 'buy' {
@@ -95,9 +95,7 @@ function lineMode(li: ShopifyLineItem): 'rent' | 'buy' {
 
 function buildContext(order: ShopifyOrder) {
   const currency = order.currency ?? 'USD'
-  const productLines = (order.line_items ?? []).filter((li) => !isDepositLine(li))
-  const depositLines = (order.line_items ?? []).filter(isDepositLine)
-
+  const productLines = (order.line_items ?? []).filter((li) => !isHelperLine(li))
   const items = productLines.map((li) => ({
     title: li.title ?? 'Fleurmore floral',
     quantity: li.quantity ?? 1,
@@ -109,11 +107,6 @@ function buildContext(order: ShopifyOrder) {
     .filter((li) => lineMode(li) === 'rent')
     .reduce((sum, li) => sum + parseFloat(li.price ?? '0') * (li.quantity ?? 1), 0)
 
-  const depositFromLines = depositLines.reduce(
-    (sum, li) => sum + parseFloat(li.price ?? '0') * (li.quantity ?? 1),
-    0,
-  )
-  const depositValue = depositFromLines || rentalSubtotal * DEPOSIT_RATE
   const eventDateISO = attr(order, 'Event date')
   const fulfillment = order.fulfillments?.[0]
 
@@ -126,8 +119,6 @@ function buildContext(order: ShopifyOrder) {
     hasRental: rentalSubtotal > 0,
     eventDate: formatDate(eventDateISO),
     total: order.total_price ? money(parseFloat(order.total_price), currency) : undefined,
-    depositAmount: depositValue > 0 ? money(depositValue, currency) : undefined,
-    refundedAmount: depositValue > 0 ? money(depositValue, currency) : undefined,
     carrier: fulfillment?.tracking_company,
     trackingNumber: fulfillment?.tracking_number,
     trackingUrl: fulfillment?.tracking_url ?? fulfillment?.tracking_urls?.[0],
@@ -138,7 +129,6 @@ function buildContext(order: ShopifyOrder) {
 /** Statuses the portal shows, derived from topic and tags. */
 function statusFor(topic: string, order: ShopifyOrder): string {
   const tags = (order.tags ?? '').toLowerCase()
-  if (tags.includes('deposit-released')) return 'deposit-released'
   if (topic.startsWith('fulfillments/') || topic === 'orders/fulfilled') return 'shipped'
   if (order.fulfillment_status === 'fulfilled') return 'shipped'
   if (tags.includes('in-production')) return 'in-production'
@@ -152,12 +142,6 @@ async function recordOrder(topic: string, order: ShopifyOrder, ctx: ReturnType<t
   if (!email || !shopifyOrderId) return 'skipped: no email or order id'
 
   const parseMoney = (v?: string) => (v ? Number.parseFloat(v) : null)
-  const depositLines = (order.line_items ?? []).filter(isDepositLine)
-  const deposit = depositLines.reduce(
-    (sum, li) => sum + parseFloat(li.price ?? '0') * (li.quantity ?? 1),
-    0,
-  )
-
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
   const { error } = await supabaseAdmin.from('orders').upsert(
     {
@@ -173,15 +157,9 @@ async function recordOrder(topic: string, order: ShopifyOrder, ctx: ReturnType<t
       order_status_url: order.order_status_url ?? null,
       currency: order.currency ?? 'USD',
       total: parseMoney(order.total_price),
-      deposit_amount: deposit > 0 ? deposit : null,
-      deposit_state: (order.tags ?? '').toLowerCase().includes('deposit-released')
-        ? 'released'
-        : deposit > 0
-          ? 'held'
-          : null,
       event_date: attr(order, 'Event date') ?? null,
       items: (order.line_items ?? [])
-        .filter((li) => !isDepositLine(li))
+        .filter((li) => !isHelperLine(li))
         .map((li) => ({ title: li.title, quantity: li.quantity ?? 1, mode: lineMode(li) })),
       placed_at: order.created_at ?? new Date().toISOString(),
       updated_at: new Date().toISOString(),
@@ -197,8 +175,6 @@ function templateFor(topic: string, order: ShopifyOrder): string | null {
   if (topic === 'orders/create' || topic === 'orders/paid') return 'order-confirmed'
   if (topic.startsWith('fulfillments/') || topic === 'orders/fulfilled') return 'shipped'
   if (topic === 'orders/updated') {
-    if (tags.includes('deposit-released') || tags.includes('deposit-deducted'))
-      return 'deposit-released'
     if (tags.includes('in-production')) return 'in-production'
     return null
   }
@@ -216,7 +192,7 @@ async function sendMetaPurchase(order: ShopifyOrder): Promise<string> {
 
   const eventId = attr(order, '_meta_event_id') || `order-${order.id ?? order.name}`
   const address = order.shipping_address ?? order.billing_address ?? {}
-  const products = (order.line_items ?? []).filter((li) => !isDepositLine(li))
+  const products = (order.line_items ?? []).filter((li) => !isHelperLine(li))
 
   const { sendMetaEvent } = await import('@/lib/meta-capi.server')
   const result = await sendMetaEvent(
@@ -349,14 +325,6 @@ export const Route = createFileRoute('/api/public/shopify-order')({
             `${tag} order=${orderRef} template=${templateName} ignored: no recipient email on order`,
           )
           return new Response('no recipient', { status: 200 })
-        }
-
-        // Deposit emails only make sense for orders that contained a rental.
-        if (templateName === 'deposit-released' && !ctx.hasRental && !ctx.depositAmount) {
-          console.log(
-            `${tag} order=${orderRef} template=${templateName} ignored: order has no rental or deposit`,
-          )
-          return new Response('ignored', { status: 200 })
         }
 
         const { recipient, hasRental, ...templateData } = ctx
