@@ -260,7 +260,7 @@ function ProductPage() {
               </div>
             </div>
 
-            <div className={`grid grid-cols-1 gap-3 ${product.canBuy ? "sm:grid-cols-2" : ""}`}>
+            <div ref={ctaRef} className={`grid grid-cols-1 gap-3 ${product.canBuy ? "sm:grid-cols-2" : ""}`}>
               <button
                 onClick={() => {
                   trackMetaEvent("AddToCart", {
