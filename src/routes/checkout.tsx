@@ -229,6 +229,7 @@ function CheckoutPage() {
                   </span>
                   <span>${extension.toFixed(2)}</span>
                 </div>
+              )}
               {discountCode ? (
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">Promo code</span>
