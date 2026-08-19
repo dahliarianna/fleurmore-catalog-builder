@@ -107,6 +107,27 @@ function CheckoutPage() {
               </p>
             </div>
 
+            {/* Event date — kept inside the summary so it never gets lost. */}
+            <div className="px-5 py-3 border-b border-border bg-ivory/50">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <CalendarDays className="w-4 h-4 shrink-0 text-bordeaux" strokeWidth={1.8} />
+                  <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Event date</span>
+                  <span className="serif text-sm truncate">{eventLabel || "Not set yet"}</span>
+                </div>
+                <button
+                  onClick={() => setDateOpen(true)}
+                  className="shrink-0 text-[11px] uppercase tracking-[0.16em] text-bordeaux hover:opacity-70 transition-opacity"
+                >
+                  {eventLabel ? "Change" : "Add date"}
+                </button>
+              </div>
+              <p className={`mt-1.5 text-[11px] leading-relaxed ${dateCheck.instantOnly ? "text-bordeaux" : "text-muted-foreground"}`}>
+                {dateCheck.note ?? `Made-to-order pieces take ${PREORDER_WINDOW} plus shipping. Add your event date to see your order-by deadline.`}
+              </p>
+            </div>
+
+
             <ul className="divide-y divide-border">
               {items.map((i) => (
                 <li key={i.variantId} className="px-5 py-3 flex gap-3">
