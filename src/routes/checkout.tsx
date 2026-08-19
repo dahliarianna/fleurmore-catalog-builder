@@ -32,7 +32,7 @@ export const Route = createFileRoute("/checkout")({
 });
 
 function CheckoutPage() {
-  const { items, getCheckoutUrl, isLoading, extendedRental, setExtendedRental, updateQuantity } = useCartStore();
+  const { items, getCheckoutUrl, isLoading, extendedRental, setExtendedRental, updateQuantity, removeItem, applyDiscountCode, discountCode } = useCartStore();
   const { date: eventDate, setOpen: setDateOpen, label: eventLabel } = useEventDate();
   const dateCheck = validateEventDate(eventDate);
   const checkoutUrl = getCheckoutUrl();
