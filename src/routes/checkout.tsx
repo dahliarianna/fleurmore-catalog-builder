@@ -183,7 +183,7 @@ function CheckoutPage() {
                 <ol className="space-y-3 text-sm text-muted-foreground">
                   <li><span className="text-bordeaux serif">1.</span> Complete payment on our secure checkout page.</li>
                   <li><span className="text-bordeaux serif">2.</span> Our design team confirms your palette and event date within 48 hours.</li>
-                  <li><span className="text-bordeaux serif">3.</span> Your florals arrive two days before your event. Return in the same box, prepaid.</li>
+                  <li><span className="text-bordeaux serif">3.</span> Rentals arrive three days before your event; return the same box with the prepaid label on the next business day after your event. Purchases arrive about a week before.</li>
                 </ol>
               </div> */}
             </div>
