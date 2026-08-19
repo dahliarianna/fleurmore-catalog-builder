@@ -107,8 +107,23 @@ function CheckoutPage() {
               </p>
             </div>
 
-            {/* Event date — kept inside the summary so it never gets lost. */}
-            <div className="px-5 py-3 border-b border-border bg-ivory/50">
+            <ul className="divide-y divide-border">
+              {items.map((i) => (
+                <li key={i.variantId} className="px-5 py-3 flex gap-3">
+                  <img src={i.img} alt={i.name} className="w-14 h-[4.5rem] object-cover bg-muted shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <div className="serif text-sm leading-snug">{i.name}</div>
+                    <div className="text-xs text-muted-foreground mt-1">
+                      {i.mode === "buy" ? "Purchase" : "Rental"} · Qty {i.qty}
+                    </div>
+                  </div>
+                  <div className="text-sm shrink-0">{i.price}</div>
+                </li>
+              ))}
+            </ul>
+
+            {/* Event date — placed right under the items so it sits next to the extended-rental option. */}
+            <div className="px-5 py-3 border-y border-border bg-ivory/50">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 min-w-0">
                   <CalendarDays className="w-4 h-4 shrink-0 text-bordeaux" strokeWidth={1.8} />
@@ -126,22 +141,6 @@ function CheckoutPage() {
                 {dateCheck.note ?? `Made-to-order pieces take ${PREORDER_WINDOW} plus shipping. Add your event date to see your order-by deadline.`}
               </p>
             </div>
-
-
-            <ul className="divide-y divide-border">
-              {items.map((i) => (
-                <li key={i.variantId} className="px-5 py-3 flex gap-3">
-                  <img src={i.img} alt={i.name} className="w-14 h-[4.5rem] object-cover bg-muted shrink-0" />
-                  <div className="flex-1 min-w-0">
-                    <div className="serif text-sm leading-snug">{i.name}</div>
-                    <div className="text-xs text-muted-foreground mt-1">
-                      {i.mode === "buy" ? "Purchase" : "Rental"} · Qty {i.qty}
-                    </div>
-                  </div>
-                  <div className="text-sm shrink-0">{i.price}</div>
-                </li>
-              ))}
-            </ul>
 
             <div className="px-5 py-4 space-y-3 border-t border-border text-sm">
               {rentalSubtotal > 0 && (
