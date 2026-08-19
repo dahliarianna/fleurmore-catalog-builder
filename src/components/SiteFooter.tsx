@@ -104,7 +104,7 @@ export function SiteFooter() {
           <div key={title}>
             <h4 className="text-xs tracking-widest uppercase text-blush mb-4">{title}</h4>
             <ul className="space-y-2.5 text-sm text-primary-foreground/80">
-              {links.map((l) => (<li key={l.label}><Link to={l.to} className="hover:text-primary-foreground">{l.label}</Link></li>))}
+              {links.map((l) => (<li key={l.label}><Link to={l.to} search={l.search as never} className="hover:text-primary-foreground">{l.label}</Link></li>))}
             </ul>
           </div>
         ))}
