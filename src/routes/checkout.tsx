@@ -155,6 +155,16 @@ function CheckoutPage() {
                         >
                           <Plus className="w-3.5 h-3.5" strokeWidth={2} />
                         </button>
+                        <span className="mx-1 h-4 w-px bg-border" />
+                        <button
+                          type="button"
+                          onClick={() => removeItem(i.variantId)}
+                          disabled={isLoading}
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border bg-background text-muted-foreground hover:text-bordeaux hover:bg-muted disabled:opacity-40 transition-colors"
+                          aria-label="Remove item"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
+                        </button>
                       </div>
                     </div>
                   </div>
