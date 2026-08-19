@@ -10,7 +10,7 @@ import { useFavorites } from "@/components/favorites";
 import { EventDatePicker, useEventDate } from "@/components/event-date";
 import { ctaCopy, ctaTooltip, validateEventDate } from "@/lib/lead-time";
 
-import { PolicyList, DamagePolicyList } from "@/components/policy";
+import { PolicyList, DamagePolicyList, PurchaseReturnPolicyList } from "@/components/policy";
 import { AddToCollectionMenu } from "@/components/collections-store";
 import { ProductGallery } from "@/components/product-gallery";
 import { CompleteTheLook } from "@/components/complete-the-look";
@@ -137,7 +137,7 @@ function ProductPage() {
   const noDate = !eventDate;
   const canOrder = !noDate && check.ok && !(check.instantOnly && !product.shipsInstantly);
   const { isFav, toggle } = useFavorites();
-  const [openSection, setOpenSection] = useState<"details" | "care" | "shipping" | "policy" | "damage" | null>("details");
+  const [openSection, setOpenSection] = useState<"details" | "care" | "shipping" | "policy" | "damage" | "purchase-return" | null>("details");
   const fav = isFav(product.slug);
   const gallery = product.gallery;
 
@@ -426,11 +426,17 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
                 id: "shipping" as const,
                 label: "Shipping & Returns",
                 body: (
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    Your order arrives before your event date, with tracking sent the moment it
-                    leaves our studio. Returns are just as simple: seal the same box, attach the prepaid label included inside, and
-                    drop it at any carrier location within three days of the wedding. Nothing to print, no trips to a florist.
-                  </p>
+                  <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+                    <p>
+                      Rentals arrive three days before your event date. Purchases ship within 5–7 business days and
+                      arrive in a lined keepsake box about a week before your date.
+                    </p>
+                    <p>
+                      Renting? Your order ships with a prepaid return label. Put everything back in the same crate and
+                      drop it at any FedEx location on the next business day after your event. A $25 per day late fee
+                      applies to orders not initiated on the return date.
+                    </p>
+                  </div>
                 ),
               },
               {
@@ -445,6 +451,13 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
                 label: "Damage & Returns",
                 body: (
                   <DamagePolicyList />
+                ),
+              },
+              {
+                id: "purchase-return" as const,
+                label: "Purchase Returns",
+                body: (
+                  <PurchaseReturnPolicyList />
                 ),
               },
             ]).map((s) => {

@@ -91,19 +91,19 @@ const sections: { title: string; body: React.ReactNode }[] = [
       <ul className="space-y-2">
         <li>
           <strong>The full rental fee is charged at checkout.</strong> Rented florals remain the property of Fleurmore
-          for the whole rental period.
+          for the whole rental period. We do not hold a damage deposit.
         </li>
         <li>
-          <strong>Return window.</strong> Ship the rental back using the prepaid label and packaging provided,
-          postmarked by the return date in your confirmation email. Late returns past 5 days may incur an extended
-          rental fee of up to 25% of the original rental price.
+          <strong>Return window.</strong> Rentals are for five days, beginning three days before your event date and
+          ending the next business day after your event. Put everything back in the same crate with the prepaid label
+          inside and drop it at any FedEx location on the next business day. Late returns not initiated on the return
+          date incur a $25 per day late fee.
         </li>
         <li>
-          <strong>Damage and loss.</strong> Normal handling wear is expected and never charged. Items returned with
-          significant damage (bent stems, crushed structures, broken vessels, heavy staining, or missing components)
-          will incur a damage fee of 50% of the rental price for the affected piece. Lost or unreturned items are
-          charged at 100% of the retail replacement value. Deductions are itemized and emailed within 48 hours of
-          inspection.
+          <strong>Damage and loss.</strong> Normal wear and tear is expected and covered. Damage beyond ordinary wear
+          — such as disassembled arrangements, burns, excessive staining, water or fire damage — will incur a damage fee
+          of 50% of the rental price for the affected piece. Lost or unreturned items are charged at 150% of the retail
+          replacement value.
         </li>
         <li>
           <strong>Please don't alter rentals.</strong> No cutting, gluing, painting, dyeing, or re-wiring. Rentals may
@@ -115,11 +115,17 @@ const sections: { title: string; body: React.ReactNode }[] = [
   {
     title: "Purchases",
     body: (
-      <p>
-        Purchased designs are yours to keep. Because they're made to your event date, purchases are final sale once
-        production begins. If an item arrives damaged in transit or is not what you ordered, email us photos within 3
-        days of delivery and we'll repair, replace, or refund it.
-      </p>
+      <>
+        <p>
+          Purchased designs are yours to keep. They are made to order and ship within 5–7 business days. Purchased goods
+          may be returned within 7 days of delivery, in original packaging and new, unused condition, for a refund to
+          the original payment method less the original shipping cost. Contact{" "}
+          <a href="mailto:support@fleurmore.com" className="text-bordeaux underline underline-offset-4">
+            support@fleurmore.com
+          </a>{" "}
+          to start a return. A $15 return shipping cost applies; toss bouquets are not eligible for return.
+        </p>
+      </>
     ),
   },
   {
@@ -137,10 +143,10 @@ const sections: { title: string; body: React.ReactNode }[] = [
     title: "Shipping and delivery",
     body: (
       <p>
-        We ship nationwide within the United States and time arrival ahead of your event date, typically 2–5 days
-        before. Title and risk of loss for purchases pass on delivery; rentals remain ours throughout. We're not
-        responsible for delays caused by carriers, weather, or an incorrect address supplied at checkout, but we will
-        always work with you on a fix.
+        We ship nationwide within the United States and time arrival ahead of your event date. Rentals arrive three
+        days before your event; purchases arrive in a lined keepsake box about a week before your date. Title and risk
+        of loss for purchases pass on delivery; rentals remain ours throughout. We're not responsible for delays caused
+        by carriers, weather, or an incorrect address supplied at checkout, but we will always work with you on a fix.
       </p>
     ),
   },
