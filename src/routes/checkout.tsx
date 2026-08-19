@@ -98,7 +98,10 @@ function CheckoutPage() {
 
           <h1 className="serif text-4xl mt-4 mb-6">Checkout</h1>
 
-          {/* Order summary — placed first so it stays visible on mobile. */}
+          {/* Rental terms — placed at the top for reassurance before the order summary. */}
+          <RentalTermsBand className="mb-6" />
+
+          {/* Order summary — placed after the rental terms so shoppers still see it first on mobile. */}
           <section className="rounded-2xl border border-border bg-card overflow-hidden mb-6" aria-label="Order summary">
             <div className="px-5 py-4 border-b border-border">
               <h2 className="serif text-xl">Order summary</h2>
@@ -110,14 +113,14 @@ function CheckoutPage() {
             <ul className="divide-y divide-border">
               {items.map((i) => (
                 <li key={i.variantId} className="px-5 py-3 flex gap-3">
-                  <img src={i.img} alt={i.name} className="w-14 h-[4.5rem] object-cover bg-muted shrink-0" />
+                  <img src={i.img} alt={i.name} className="w-16 h-20 object-cover bg-muted shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <div className="serif text-sm leading-snug">{i.name}</div>
-                    <div className="text-xs text-muted-foreground mt-1">
+                    <div className="serif text-base leading-snug">{i.name}</div>
+                    <div className="text-sm text-muted-foreground mt-1">
                       {i.mode === "buy" ? "Purchase" : "Rental"} · Qty {i.qty}
                     </div>
                   </div>
-                  <div className="text-sm shrink-0">{i.price}</div>
+                  <div className="text-base shrink-0">{i.price}</div>
                 </li>
               ))}
             </ul>
