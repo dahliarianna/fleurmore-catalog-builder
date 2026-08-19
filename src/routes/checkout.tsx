@@ -229,6 +229,33 @@ function CheckoutPage() {
                   </span>
                   <span>${extension.toFixed(2)}</span>
                 </div>
+              {discountCode ? (
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-muted-foreground">Promo code</span>
+                  <span className="font-medium text-foreground uppercase tracking-wide">{discountCode}</span>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={promoInput}
+                    onChange={(e) => setPromoInput(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && handleApplyPromo()}
+                    placeholder="Promo code"
+                    className="flex-1 min-w-0 rounded-full border border-border bg-background px-4 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-bordeaux/30"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleApplyPromo}
+                    disabled={promoApplying || !promoInput.trim()}
+                    className="shrink-0 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium uppercase tracking-wider text-foreground hover:bg-muted disabled:opacity-50 transition-colors"
+                  >
+                    {promoApplying ? "..." : "Apply"}
+                  </button>
+                </div>
+              )}
+              {promoError && (
+                <p className="text-xs text-bordeaux">{promoError}</p>
               )}
               <div className="border-t border-border pt-3 flex items-center justify-between">
                 <span className="text-foreground">Total</span>
