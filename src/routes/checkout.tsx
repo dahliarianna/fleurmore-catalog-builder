@@ -219,8 +219,6 @@ function CheckoutPage() {
               </p>
             </div>
           </section>
-
-          <RentalTermsBand className="mb-8" />
         </div>
 
       </main>
