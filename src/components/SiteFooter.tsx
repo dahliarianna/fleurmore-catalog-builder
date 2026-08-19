@@ -29,7 +29,7 @@ function IconTikTok({ className }: { className?: string }) {
 }
 
 export function SiteFooter() {
-  const cols: [string, { label: string; to: string }[]][] = [
+  const cols: [string, { label: string; to: string; search?: Record<string, string> }[]][] = [
     ["Shop", [
       { label: "Shop All Florals", to: "/flowers" },
       { label: "Centerpieces", to: "/flowers/category/low-centerpieces" },
@@ -41,9 +41,12 @@ export function SiteFooter() {
     ]],
     ["Learn", [
       { label: "How It Works", to: "/how-it-works" },
-      { label: "FAQ", to: "/how-it-works" },
-      { label: "Shipping & Returns", to: "/how-it-works" },
-      { label: "Rental Process", to: "/how-it-works" },
+      { label: "Rental Process", to: "/how-it-works", search: { tab: "rent" } },
+      { label: "Purchase Process", to: "/how-it-works", search: { tab: "buy" } },
+      { label: "Preorder & Timing", to: "/how-it-works", search: { tab: "preorder" } },
+      { label: "Shipping & Returns", to: "/how-it-works", search: { tab: "shipping" } },
+      { label: "Policies", to: "/how-it-works", search: { tab: "policies" } },
+      { label: "FAQ", to: "/how-it-works", search: { tab: "faq" } },
       // { label: "Sustainability", to: "/about" },
       // { label: "Design Trade", to: "/contact" },
     ]],
@@ -101,7 +104,7 @@ export function SiteFooter() {
           <div key={title}>
             <h4 className="text-xs tracking-widest uppercase text-blush mb-4">{title}</h4>
             <ul className="space-y-2.5 text-sm text-primary-foreground/80">
-              {links.map((l) => (<li key={l.label}><Link to={l.to} className="hover:text-primary-foreground">{l.label}</Link></li>))}
+              {links.map((l) => (<li key={l.label}><Link to={l.to} search={l.search as never} className="hover:text-primary-foreground">{l.label}</Link></li>))}
             </ul>
           </div>
         ))}
