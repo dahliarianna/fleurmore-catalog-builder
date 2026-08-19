@@ -29,7 +29,7 @@ function IconTikTok({ className }: { className?: string }) {
 }
 
 export function SiteFooter() {
-  const cols: [string, { label: string; to: string }[]][] = [
+  const cols: [string, { label: string; to: string; search?: Record<string, string> }[]][] = [
     ["Shop", [
       { label: "Shop All Florals", to: "/flowers" },
       { label: "Centerpieces", to: "/flowers/category/low-centerpieces" },
