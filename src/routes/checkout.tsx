@@ -74,7 +74,7 @@ function CheckoutPage() {
       value: subtotal + (extendedRental ? extendedRentalFee(rentalSubtotal) : 0),
       currency: "USD",
       num_items: items.reduce((n, i) => n + i.qty, 0),
-      content_ids: items.map((i) => gidToNumericId(i.productId)),
+      content_ids: items.map((i) => gidToNumericId(i.variantId)),
       content_type: "product",
     });
     goToCheckout(url);

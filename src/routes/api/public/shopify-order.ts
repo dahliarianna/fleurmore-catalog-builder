@@ -10,6 +10,7 @@ interface ShopifyLineItem {
   title?: string
   quantity?: number
   price?: string
+  variant_id?: number
   properties?: Array<{ name?: string; value?: string }>
 }
 
