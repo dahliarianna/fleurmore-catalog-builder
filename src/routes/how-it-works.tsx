@@ -65,7 +65,7 @@ const timeline = [
   ["6–12 months out", "Explore lookbooks and start pinning your bouquet."],
   ["3–6 months out", "Book a virtual design call with a Fleurmore stylist."],
   ["Order-by date", "Your set enters the 6-8 week production window. Every product page shows this deadline once your event date is saved."],
-  ["Event week", "Florals arrive two days early. Styled the day before."],
+  ["Event week", "Florals arrive few days early. Styled the day before."],
   ["Monday after", "Repack and drop off with the prepaid label."],
 ];
 
