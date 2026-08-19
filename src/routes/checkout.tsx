@@ -1,6 +1,6 @@
 import { useAuth } from "@/hooks/useAuth";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ExternalLink, Lock, ChevronLeft, CalendarDays } from "lucide-react";
+import { ExternalLink, Lock, ChevronLeft, CalendarDays, Minus, Plus } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useCartStore } from "@/stores/cartStore";
