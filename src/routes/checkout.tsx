@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
-import { useEventDate, formatEventDate } from "@/components/event-date";
+import { useEventDate } from "@/components/event-date";
 import { validateEventDate, PREORDER_WINDOW } from "@/lib/lead-time";
 import { goToCheckout } from "@/lib/checkout-nav";
 import { RentalTermsBand } from "@/components/rental-terms-band";
