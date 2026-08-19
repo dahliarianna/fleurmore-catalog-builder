@@ -122,7 +122,6 @@ function CheckoutPage() {
                   </div>
                   <div className="text-lg shrink-0 py-0.5">{i.price}</div>
                 </li>
-                </li>
               ))}
             </ul>
 
