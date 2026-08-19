@@ -120,6 +120,48 @@ export function MetaPixel() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const lastPathnameRef = useRef<string | null>(null);
 
+  // Inject the base pixel client-side so it can't be lost during hydration.
+  useEffect(() => {
+    if (!isProductionMetaDomain()) return;
+    const w = window as Window & {
+      _fbq?: unknown;
+      __fleurmorePixelInit?: boolean;
+    };
+    if (!w.fbq) {
+      const n = function (...args: unknown[]) {
+        const self = n as unknown as {
+          callMethod?: (...a: unknown[]) => void;
+          queue: unknown[];
+        };
+        if (self.callMethod) self.callMethod.apply(self, args);
+        else self.queue.push(args);
+      } as unknown as {
+        (...args: unknown[]): void;
+        push: unknown;
+        loaded: boolean;
+        version: string;
+        queue: unknown[];
+      };
+      n.push = n;
+      n.loaded = true;
+      n.version = "2.0";
+      n.queue = [];
+      w.fbq = n as unknown as Window["fbq"];
+      if (!w._fbq) w._fbq = n;
+    }
+    if (!document.querySelector('script[src*="connect.facebook.net/en_US/fbevents.js"]')) {
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://connect.facebook.net/en_US/fbevents.js";
+      const first = document.getElementsByTagName("script")[0];
+      first?.parentNode?.insertBefore(s, first) ?? document.head.appendChild(s);
+    }
+    if (!w.__fleurmorePixelInit) {
+      w.__fleurmorePixelInit = true;
+      w.fbq?.("init", PIXEL_ID);
+    }
+  }, []);
+
   // Capture fbclid/_fbc and _fbp on the landing page, before any event fires.
   useEffect(() => {
     captureMetaParams();
