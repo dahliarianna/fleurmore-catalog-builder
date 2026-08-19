@@ -51,10 +51,11 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
     label: "How It Works",
     to: "/how-it-works",
     children: [
-      { label: "Rental Process", desc: "Reserve, receive, send back", to: "/how-it-works" },
+      { label: "Rental Process", desc: "Reserve, receive, send back", to: "/how-it-works", search: { tab: "rent" } },
       { label: "Purchase Process", desc: "Made to order, yours to keep", to: "/how-it-works", search: { tab: "buy" } },
       { label: "Preorder & Timing", desc: "How the 6-8 week window works", to: "/how-it-works", search: { tab: "preorder" } },
       { label: "Shipping & Returns", desc: "Door to door, both ways", to: "/how-it-works", search: { tab: "shipping" } },
+      { label: "Policies", desc: "Damage, rental & purchase returns", to: "/how-it-works", search: { tab: "policies" } },
       { label: "FAQ", desc: "Everything couples ask us", to: "/how-it-works", search: { tab: "faq" } },
 
     ],
@@ -237,7 +238,26 @@ export function SiteHeader() {
               {favCount > 0 && <span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-bordeaux text-[10px] text-white px-1">{favCount}</span>}
             </Link>
             {primaryNav.map((i) => (
-              <Link key={i.label} to={i.to} onClick={() => setMobile(false)} className="block px-6 py-3 border-b border-border text-sm uppercase tracking-widest">{i.label}</Link>
+              <div key={i.label} className="border-b border-border">
+                <Link to={i.to} onClick={() => setMobile(false)} className="block px-6 py-3 text-sm uppercase tracking-widest">{i.label}</Link>
+                {i.children && (
+                  <ul className="pb-3">
+                    {i.children.map((c) => (
+                      <li key={c.label}>
+                        <Link
+                          to={c.to as any}
+                          search={(c.search ?? {}) as any}
+                          params={(c.slug ? { slug: c.slug } : c.handle ? { handle: c.handle } : {}) as any}
+                          onClick={() => setMobile(false)}
+                          className="block pl-10 pr-6 py-2 text-[13px] text-muted-foreground"
+                        >
+                          {c.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             ))}
             <div className="px-6 py-4 border-b border-border">
               <EventDateButton full className="text-sm" />
