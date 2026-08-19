@@ -166,7 +166,7 @@ function CheckoutPage() {
 
           <div className="grid lg:grid-cols-[1fr_420px] gap-12">
             <div>
-              <div className="border border-border bg-card p-8 mb-6">
+              {/* <div className="border border-border bg-card p-8 mb-6">
                 <div className="flex items-center gap-3 mb-4">
                   <ShoppingBag className="w-5 h-5 text-bordeaux" />
                   <h2 className="serif text-2xl">Your order is ready</h2>
@@ -176,16 +176,16 @@ function CheckoutPage() {
                   to our secure checkout, where you'll enter shipping and payment details.
                   Your florals will be reserved once payment is confirmed.
                 </p>
-              </div>
+              </div> */}
 
-              <div className="border border-border p-6">
+              {/* <div className="border border-border p-6">
                 <h2 className="serif text-xl mb-4">What happens next?</h2>
                 <ol className="space-y-3 text-sm text-muted-foreground">
                   <li><span className="text-bordeaux serif">1.</span> Complete payment on our secure checkout page.</li>
                   <li><span className="text-bordeaux serif">2.</span> Our design team confirms your palette and event date within 48 hours.</li>
                   <li><span className="text-bordeaux serif">3.</span> Your florals arrive two days before your event. Return in the same box, prepaid.</li>
                 </ol>
-              </div>
+              </div> */}
             </div>
 
             <aside className="lg:sticky lg:top-24 self-start border border-border bg-card">
@@ -243,10 +243,10 @@ function CheckoutPage() {
                     <span>${extension.toFixed(2)}</span>
                   </div>
                 )}
-                <div className="border-t border-border pt-3 flex items-center justify-between">
+                {/* <div className="border-t border-border pt-3 flex items-center justify-between">
                   <span className="uppercase tracking-widest text-xs">Subtotal before tax &amp; shipping</span>
                   <span className="serif text-2xl">${total.toFixed(2)}</span>
-                </div>
+                </div> */}
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   Tax and shipping are calculated at checkout.
                 </p>
@@ -262,9 +262,9 @@ function CheckoutPage() {
                 <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
                   <Lock className="w-3 h-3" /> Secure checkout
                 </p>
-                <Link to="/receipt" className="block text-center text-xs uppercase tracking-widest text-muted-foreground hover:text-bordeaux">
+                {/* <Link to="/receipt" className="block text-center text-xs uppercase tracking-widest text-muted-foreground hover:text-bordeaux">
                   Printable receipt
-                </Link>
+                </Link> */}
                 <Link to="/flowers" className="block text-center text-xs uppercase tracking-widest text-muted-foreground hover:text-bordeaux">
                   Continue shopping
                 </Link>

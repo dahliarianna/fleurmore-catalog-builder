@@ -188,7 +188,7 @@ function EventDateDialog() {
           <span className="text-[10px] tracking-[0.28em] uppercase text-bordeaux">Your wedding</span>
           <h2 className="serif text-3xl mt-2 leading-tight">Choose your date</h2>
           <p className="text-[13px] text-muted-foreground mt-2 leading-relaxed pr-6">
-            Rentals arrive two days early and return the week after. Buying? We ship well ahead of the day.
+            Rentals arrive a few days early and return the week after. Buying? We ship as soon as production is completed.
           </p>
         </div>
 
