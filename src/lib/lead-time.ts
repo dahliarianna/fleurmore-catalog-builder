@@ -201,14 +201,14 @@ export function validateEventDate(d: string | null | undefined): DateValidation 
 }
 
 export const CANCELLATION_POLICY =
-  "Free date changes within 72 hours of being placed. Cancel anytime before that for a full refund.";
+  "Rental orders canceled more than 100 days before the event date receive a full refund; orders canceled within 100 days forfeit any amount paid toward the order. Purchase orders ship within 5–7 business days and cannot be canceled once shipped.";
 
 /** Full Changes & Cancellations policy — single source of truth. */
 export const CANCELLATION_POLICY_FULL: string[] = [
-  "Orders may be canceled for a full refund within 72 hours of being placed.",
-  "After the 72-hour cancellation window, orders are non-refundable, as inventory is reserved and preparation may begin.",
+  "Rental orders canceled more than 100 days before the event date will receive a full refund of monies paid.",
+  "Rental orders canceled within 100 days of the event date will forfeit any amount paid toward the order. To cancel within this window, contact us by phone or email.",
+  "Purchase orders ship within 5–7 business days and cannot be canceled once shipped.",
   "Once an order has shipped, it cannot be canceled or refunded, but rental returns follow the standard return process outlined at checkout.",
-  "Rentals are charged in full at checkout — there is no damage deposit and nothing is held on your card. Tax and shipping are calculated at checkout.",
 ];
 
 export type TimelineDates = {
