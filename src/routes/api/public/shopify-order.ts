@@ -10,6 +10,7 @@ interface ShopifyLineItem {
   title?: string
   quantity?: number
   price?: string
+  variant_id?: number
   properties?: Array<{ name?: string; value?: string }>
 }
 
@@ -193,6 +194,8 @@ async function sendMetaPurchase(order: ShopifyOrder): Promise<string> {
   const eventId = attr(order, '_meta_event_id') || `order-${order.id ?? order.name}`
   const address = order.shipping_address ?? order.billing_address ?? {}
   const products = (order.line_items ?? []).filter((li) => !isHelperLine(li))
+  // Meta matches catalog items on numeric variant ids; drop lines without one.
+  const trackable = products.filter((li) => typeof li.variant_id === 'number')
 
   const { sendMetaEvent } = await import('@/lib/meta-capi.server')
   const result = await sendMetaEvent(
@@ -205,8 +208,9 @@ async function sendMetaPurchase(order: ShopifyOrder): Promise<string> {
         currency: order.currency ?? 'USD',
         num_items: products.reduce((n, li) => n + (li.quantity ?? 1), 0),
         content_type: 'product',
-        contents: products.map((li) => ({
-          id: li.title ?? 'product',
+        content_ids: trackable.map((li) => String(li.variant_id)),
+        contents: trackable.map((li) => ({
+          id: String(li.variant_id),
           quantity: li.quantity ?? 1,
           item_price: li.price ? parseFloat(li.price) : undefined,
         })),

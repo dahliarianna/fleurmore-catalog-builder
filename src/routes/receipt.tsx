@@ -53,10 +53,10 @@ function ReceiptPage() {
         value: charged,
         currency: "USD",
         num_items: items.reduce((n, i) => n + i.qty, 0),
-        content_ids: items.map((i) => gidToNumericId(i.productId)),
+        content_ids: items.map((i) => gidToNumericId(i.variantId)),
         content_type: "product",
         contents: items.map((i) => ({
-          id: gidToNumericId(i.productId),
+          id: gidToNumericId(i.variantId),
           quantity: i.qty,
           item_price: priceLow(i.price),
         })),
