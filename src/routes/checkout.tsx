@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ExternalLink, Lock, ChevronLeft, CalendarDays, Minus, Plus } from "lucide-react";
+import { ExternalLink, Lock, ChevronLeft, CalendarDays, Minus, Plus, Trash2 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useCartStore } from "@/stores/cartStore";
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/checkout")({
 });
 
 function CheckoutPage() {
-  const { items, getCheckoutUrl, isLoading, extendedRental, setExtendedRental, updateQuantity } = useCartStore();
+  const { items, getCheckoutUrl, isLoading, extendedRental, setExtendedRental, updateQuantity, removeItem, applyDiscountCode, discountCode } = useCartStore();
   const { date: eventDate, setOpen: setDateOpen, label: eventLabel } = useEventDate();
   const dateCheck = validateEventDate(eventDate);
   const checkoutUrl = getCheckoutUrl();
@@ -42,6 +43,20 @@ function CheckoutPage() {
   const subtotal = rentalSubtotal + buySubtotal;
   const extension = extendedRental ? extendedRentalFee(rentalSubtotal) : 0;
   const total = subtotal + extension;
+  const [promoInput, setPromoInput] = useState("");
+  const [promoError, setPromoError] = useState<string | null>(null);
+  const [promoApplying, setPromoApplying] = useState(false);
+
+  const handleApplyPromo = async () => {
+    const code = promoInput.trim();
+    if (!code) return;
+    setPromoApplying(true);
+    setPromoError(null);
+    const ok = await applyDiscountCode(code);
+    setPromoApplying(false);
+    if (!ok) setPromoError("Promo code couldn't be applied.");
+  };
+
 
   const openCheckout = () => {
     if (!checkoutUrl) return;
@@ -140,6 +155,16 @@ function CheckoutPage() {
                         >
                           <Plus className="w-3.5 h-3.5" strokeWidth={2} />
                         </button>
+                        <span className="mx-1 h-4 w-px bg-border" />
+                        <button
+                          type="button"
+                          onClick={() => removeItem(i.variantId)}
+                          disabled={isLoading}
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border bg-background text-muted-foreground hover:text-bordeaux hover:bg-muted disabled:opacity-40 transition-colors"
+                          aria-label="Remove item"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -204,6 +229,34 @@ function CheckoutPage() {
                   </span>
                   <span>${extension.toFixed(2)}</span>
                 </div>
+              )}
+              {discountCode ? (
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-muted-foreground">Promo code</span>
+                  <span className="font-medium text-foreground uppercase tracking-wide">{discountCode}</span>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={promoInput}
+                    onChange={(e) => setPromoInput(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && handleApplyPromo()}
+                    placeholder="Promo code"
+                    className="flex-1 min-w-0 rounded-full border border-border bg-background px-4 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-bordeaux/30"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleApplyPromo}
+                    disabled={promoApplying || !promoInput.trim()}
+                    className="shrink-0 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium uppercase tracking-wider text-foreground hover:bg-muted disabled:opacity-50 transition-colors"
+                  >
+                    {promoApplying ? "..." : "Apply"}
+                  </button>
+                </div>
+              )}
+              {promoError && (
+                <p className="text-xs text-bordeaux">{promoError}</p>
               )}
               <div className="border-t border-border pt-3 flex items-center justify-between">
                 <span className="text-foreground">Total</span>
