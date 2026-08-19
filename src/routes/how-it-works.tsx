@@ -56,9 +56,9 @@ const steps = [
   ["Reserve your date", "Book up to 18 months out. Your rental fee is charged in full at checkout, plus tax and shipping — no deposit required."],
   ["Confirm your palette", "Work with a stylist to swap stems, add boutonnieres, or resize centerpieces until the set is exactly yours."],
   ["Made to order for your date", "Unless the piece is marked Available now, your rental is produced in our studio after you order — a 6-8 week window. Nothing is pulled off a shelf."],
-  ["Delivered to your door", "Arrives two days before the event, styled and stem-perfect, in reusable Fleurmore crates."],
+  ["Delivered to your door", "Arrives three days before your event, styled and stem-perfect, in reusable Fleurmore crates."],
   ["Say I do", "Carry it. Toss it. Pose with it. It's yours for the event."],
-  ["Ship it back", "Repack, drop off with the prepaid label. That's it — no deposit to wait on."],
+  ["Ship it back", "Repack in the same crate and drop it at any FedEx location on the next business day after your event with the prepaid label."],
 ];
 
 const timeline = [
@@ -66,8 +66,8 @@ const timeline = [
   ["6–12 months out", "Explore lookbooks and start pinning your bouquet."],
   ["3–6 months out", "Book a virtual design call with a Fleurmore stylist."],
   ["Order-by date", "Your set enters the 6-8 week production window. Every product page shows this deadline once your event date is saved."],
-  ["Event week", "Florals arrive few days early. Styled the day before."],
-  ["Monday after", "Repack and drop off with the prepaid label."],
+  ["Event week", "Florals arrive three days early. Styled the day before."],
+  ["Next business day after", "Repack and drop off with the prepaid label."],
 ];
 
 const buySteps = [
@@ -76,7 +76,7 @@ const buySteps = [
   ["Production window: 6-8 weeks", "Standard lead time from the day your order is confirmed, plus a shipping buffer before your event."],
   ["Paid in full, no deposit", "Purchases are charged once at checkout. Fleurmore never holds a damage deposit — on purchases or rentals."],
   ["Ships once, keeps forever", "Your piece arrives in a lined keepsake box roughly a week before your date. No return crate, no return label, no drop-off deadline."],
-  ["Final sale", "Because each purchased piece is made for you, buys cannot be exchanged or returned. Renting is the flexible option."],
+  ["7-day return window", "Purchased goods may be returned within 7 days of delivery, in original packaging and new, unused condition. Refunds go back to the original payment method, less the original shipping cost. Toss bouquets are not eligible."],
 ];
 
 const buyNotes = [
