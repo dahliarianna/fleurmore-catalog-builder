@@ -1,11 +1,11 @@
 import { useAuth } from "@/hooks/useAuth";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ShoppingBag, ExternalLink, Lock } from "lucide-react";
+import { ExternalLink, Lock, ChevronLeft, User, CalendarDays } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
-import { useEventDate } from "@/components/event-date";
+import { useEventDate, formatEventDate } from "@/components/event-date";
 import { validateEventDate, PREORDER_WINDOW } from "@/lib/lead-time";
 import { goToCheckout } from "@/lib/checkout-nav";
 import { RentalTermsBand } from "@/components/rental-terms-band";
@@ -18,7 +18,6 @@ import {
   EXTENSION_TOOLTIP,
   EXTENSION_PERCENT_LABEL,
 } from "@/lib/rental-terms";
-
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -38,7 +37,12 @@ function CheckoutPage() {
   const checkoutUrl = getCheckoutUrl();
   const { user } = useAuth();
 
-  // Prefill the shopper's email on Shopify's checkout so their order matches their account.
+  const rentalSubtotal = items.filter((i) => i.mode === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
+  const buySubtotal = items.filter((i) => i.mode !== "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
+  const subtotal = rentalSubtotal + buySubtotal;
+  const extension = extendedRental ? extendedRentalFee(rentalSubtotal) : 0;
+  const total = subtotal + extension;
+
   const openCheckout = () => {
     if (!checkoutUrl) return;
     let url = checkoutUrl;
@@ -60,12 +64,6 @@ function CheckoutPage() {
     });
     goToCheckout(url);
   };
-  const rentalSubtotal = items.filter((i) => i.mode === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
-  const buySubtotal = items.filter((i) => i.mode !== "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
-  const subtotal = rentalSubtotal + buySubtotal;
-  const extension = extendedRental ? extendedRentalFee(rentalSubtotal) : 0;
-  const total = subtotal + extension;
-
 
   if (items.length === 0) {
     return (
@@ -89,187 +87,154 @@ function CheckoutPage() {
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main>
-        <div className="max-w-[1200px] mx-auto px-6 py-12">
-          <div className="text-xs uppercase tracking-widest text-muted-foreground mb-8">
-            <Link to="/" className="hover:text-bordeaux">Home</Link>
-            <span className="mx-2">/</span>
-            <Link to="/flowers" className="hover:text-bordeaux">Flowers</Link>
-            <span className="mx-2">/</span>
-            <span className="text-foreground">Checkout</span>
+        <div className="max-w-[720px] mx-auto px-4 py-8 sm:px-6 lg:py-12">
+          <Link
+            to="/flowers"
+            className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-bordeaux transition-colors"
+          >
+            <ChevronLeft className="w-3.5 h-3.5" />
+            Continue shopping
+          </Link>
+
+          <h1 className="serif text-4xl mt-4 mb-6">Checkout</h1>
+
+          {/* Order summary — placed first so it stays visible on mobile. */}
+          <section className="rounded-2xl border border-border bg-card overflow-hidden mb-6" aria-label="Order summary">
+            <div className="px-5 py-4 border-b border-border">
+              <h2 className="serif text-xl">Order summary</h2>
+              <p className="text-[11px] text-muted-foreground mt-0.5">
+                {items.length} {items.length === 1 ? "item" : "items"} · Total ${total.toFixed(2)}
+              </p>
+            </div>
+
+            <ul className="divide-y divide-border">
+              {items.map((i) => (
+                <li key={i.variantId} className="px-5 py-3 flex gap-3">
+                  <img src={i.img} alt={i.name} className="w-14 h-[4.5rem] object-cover bg-muted shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <div className="serif text-sm leading-snug">{i.name}</div>
+                    <div className="text-xs text-muted-foreground mt-1">
+                      {i.mode === "buy" ? "Purchase" : "Rental"} · Qty {i.qty}
+                    </div>
+                  </div>
+                  <div className="text-sm shrink-0">{i.price}</div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="px-5 py-4 space-y-3 border-t border-border text-sm">
+              {rentalSubtotal > 0 && (
+                <label className="flex items-start gap-3 rounded-xl bg-ivory/60 p-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={extendedRental}
+                    onChange={(e) => setExtendedRental(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-bordeaux"
+                  />
+                  <span>
+                    <span className="block leading-snug">{EXTENSION_LABEL}</span>
+                    <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                      {EXTENSION_TOOLTIP}
+                    </span>
+                  </span>
+                </label>
+              )}
+              {rentalSubtotal > 0 && (
+                <div className="flex items-center justify-between">
+                  <span className="text-muted-foreground">Rental fee</span>
+                  <span>${rentalSubtotal.toFixed(2)}</span>
+                </div>
+              )}
+              {buySubtotal > 0 && (
+                <div className="flex items-center justify-between">
+                  <span className="text-muted-foreground">Purchases</span>
+                  <span>${buySubtotal.toFixed(2)}</span>
+                </div>
+              )}
+              {extension > 0 && (
+                <div className="flex items-center justify-between">
+                  <span className="text-muted-foreground">
+                    {EXTENSION_SUMMARY_LABEL} ({EXTENSION_PERCENT_LABEL} of rental)
+                  </span>
+                  <span>${extension.toFixed(2)}</span>
+                </div>
+              )}
+              <div className="border-t border-border pt-3 flex items-center justify-between">
+                <span className="text-foreground">Total</span>
+                <span className="serif text-2xl">${total.toFixed(2)}</span>
+              </div>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Tax and shipping are calculated at checkout.
+              </p>
+
+              <button
+                onClick={openCheckout}
+                disabled={isLoading || !checkoutUrl}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-4 text-sm uppercase tracking-widest shadow-md hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50"
+              >
+                <ExternalLink className="w-4 h-4" />
+                {isLoading ? "Loading…" : "Checkout"}
+              </button>
+              <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+                <Lock className="w-3 h-3" /> Secure checkout
+              </p>
+            </div>
+          </section>
+
+          <RentalTermsBand className="mb-4" />
+
+          {/* Account / guest status */}
+          <div className="mb-4 rounded-xl border border-border bg-ivory/60 px-4 py-3.5">
+            {user ? (
+              <div className="flex items-center gap-3 text-[13px]">
+                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blush/60 text-bordeaux">
+                  <User className="w-4 h-4" strokeWidth={1.8} />
+                </div>
+                <p className="text-muted-foreground">
+                  Checking out as <span className="text-foreground">{user.email}</span>. This order will appear in your account.
+                </p>
+              </div>
+            ) : (
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 text-[13px]">
+                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blush/60 text-bordeaux">
+                    <User className="w-4 h-4" strokeWidth={1.8} />
+                  </div>
+                  <p className="text-muted-foreground">Checking out as guest.</p>
+                </div>
+                <Link
+                  to="/auth"
+                  search={{ redirect: "/checkout" }}
+                  className="shrink-0 text-[11px] uppercase tracking-[0.16em] text-bordeaux hover:opacity-70"
+                >
+                  Sign in
+                </Link>
+              </div>
+            )}
           </div>
 
-          <RentalTermsBand className="mb-8" />
-
-          <h1 className="serif text-5xl mb-6">Checkout</h1>
-
-          {user ? (
-            <div className="mb-10 rounded-xl border border-border bg-ivory/60 px-5 py-4 text-[13px] text-muted-foreground">
-              Checking out as <span className="text-foreground">{user.email}</span> — this order will
-              appear in your account with production and shipping updates.
-            </div>
-          ) : (
-            <div className="mb-10 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-border bg-ivory/60 p-5">
-                <p className="text-[10px] tracking-[0.22em] uppercase text-muted-foreground">Continue as guest</p>
-                <p className="serif text-xl mt-1.5">No account needed</p>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-                  Just add your email at checkout and you can look up your order any time on our{" "}
-                  <Link to="/order-status" className="text-bordeaux hover:opacity-70">order status page</Link>.
-                  Simply continue below.
-                </p>
-              </div>
-              <div className="rounded-xl border border-border bg-card p-5">
-                <p className="text-[10px] tracking-[0.22em] uppercase text-bordeaux">Optional</p>
-                <p className="serif text-xl mt-1.5">Save this order to an account</p>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-                  Track production and shipping, keep every order in one place, and save florals into
-                  collections. Takes a moment — your cart stays exactly as it is.
-                </p>
-                <div className="mt-3 flex flex-wrap items-center gap-4 text-[11px] uppercase tracking-[0.16em]">
-                  <Link
-                    to="/auth"
-                    search={{ redirect: "/checkout" }}
-                    className="rounded-full border border-border px-4 py-2 hover:border-bordeaux hover:text-bordeaux transition-colors"
-                  >
-                    Sign in
-                  </Link>
-                  <Link
-                    to="/auth"
-                    search={{ redirect: "/checkout" }}
-                    className="text-bordeaux hover:opacity-70"
-                  >
-                    Create an account
-                  </Link>
+          {/* Event date */}
+          <div className="mb-8 rounded-xl border border-border bg-ivory/60 px-4 py-3.5">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 text-[13px]">
+                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blush/60 text-bordeaux">
+                  <CalendarDays className="w-4 h-4" strokeWidth={1.8} />
                 </div>
-              </div>
-            </div>
-          )}
-
-
-          <div className="mb-10 rounded-xl border border-border bg-ivory/60 px-5 py-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="text-[10px] tracking-[0.22em] uppercase text-muted-foreground">Event date</p>
-                <p className="serif text-lg mt-0.5">{eventLabel || "Not set yet"}</p>
+                <div className="min-w-0">
+                  <p className="text-[10px] tracking-[0.18em] uppercase text-muted-foreground">Event date</p>
+                  <p className="serif text-base">{eventLabel || "Not set yet"}</p>
+                </div>
               </div>
               <button
                 onClick={() => setDateOpen(true)}
-                className="rounded-full border border-border px-4 py-2 text-[11px] uppercase tracking-[0.16em] hover:border-bordeaux hover:text-bordeaux transition-colors"
+                className="shrink-0 rounded-full border border-border px-4 py-2 text-[11px] uppercase tracking-[0.16em] hover:border-bordeaux hover:text-bordeaux transition-colors"
               >
-                {eventLabel ? "Change date" : "Add date"}
+                {eventLabel ? "Change" : "Add date"}
               </button>
             </div>
-            <p className={`mt-3 text-[13px] leading-relaxed ${dateCheck.instantOnly ? "text-bordeaux" : "text-muted-foreground"}`}>
+            <p className={`mt-2 text-[12px] leading-relaxed ${dateCheck.instantOnly ? "text-bordeaux" : "text-muted-foreground"}`}>
               {dateCheck.note ?? `Made-to-order pieces take ${PREORDER_WINDOW} plus shipping. Add your event date to see your order-by deadline.`}
             </p>
-          </div>
-
-          <div className="grid lg:grid-cols-[1fr_420px] gap-12">
-            <div>
-              {/* <div className="border border-border bg-card p-8 mb-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <ShoppingBag className="w-5 h-5 text-bordeaux" />
-                  <h2 className="serif text-2xl">Your order is ready</h2>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Your selections are saved in your cart. Click the button on the right to proceed
-                  to our secure checkout, where you'll enter shipping and payment details.
-                  Your florals will be reserved once payment is confirmed.
-                </p>
-              </div> */}
-
-              {/* <div className="border border-border p-6">
-                <h2 className="serif text-xl mb-4">What happens next?</h2>
-                <ol className="space-y-3 text-sm text-muted-foreground">
-                  <li><span className="text-bordeaux serif">1.</span> Complete payment on our secure checkout page.</li>
-                  <li><span className="text-bordeaux serif">2.</span> Our design team confirms your palette and event date within 48 hours.</li>
-                  <li><span className="text-bordeaux serif">3.</span> Rentals arrive three days before your event; return the same box with the prepaid label on the next business day after your event. Purchases arrive about a week before.</li>
-                </ol>
-              </div> */}
-            </div>
-
-            <aside className="lg:sticky lg:top-24 self-start border border-border bg-card">
-              <div className="p-6 border-b border-border">
-                <h2 className="serif text-2xl">Order summary</h2>
-              </div>
-              <ul className="divide-y divide-border max-h-80 overflow-y-auto">
-                {items.map((i) => (
-                  <li key={i.variantId} className="p-4 flex gap-3">
-                    <img src={i.img} alt={i.name} className="w-16 h-20 object-cover bg-muted" />
-                    <div className="flex-1 min-w-0">
-                      <div className="serif text-sm leading-snug">{i.name}</div>
-                      <div className="text-xs text-muted-foreground mt-1">
-                        {i.mode === "buy" ? "Purchase" : "Rental"} · Qty {i.qty}
-                      </div>
-                    </div>
-                    <div className="text-sm">{i.price}</div>
-                  </li>
-                ))}
-              </ul>
-              <div className="p-6 space-y-3 border-t border-border text-sm">
-                {rentalSubtotal > 0 && (
-                  <label className="flex items-start gap-3 rounded-xl bg-ivory/60 p-3 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={extendedRental}
-                      onChange={(e) => setExtendedRental(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-bordeaux"
-                    />
-                    <span>
-                      <span className="block leading-snug">{EXTENSION_LABEL}</span>
-                      <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                        {EXTENSION_TOOLTIP}
-                      </span>
-                    </span>
-                  </label>
-                )}
-                {rentalSubtotal > 0 && (
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">Rental fee (charged in full)</span>
-                    <span>${rentalSubtotal.toFixed(2)}</span>
-                  </div>
-                )}
-                {buySubtotal > 0 && (
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">Purchases</span>
-                    <span>${buySubtotal.toFixed(2)}</span>
-                  </div>
-                )}
-                {extension > 0 && (
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">
-                      {EXTENSION_SUMMARY_LABEL} ({EXTENSION_PERCENT_LABEL} of rental)
-                    </span>
-                    <span>${extension.toFixed(2)}</span>
-                  </div>
-                )}
-                {/* <div className="border-t border-border pt-3 flex items-center justify-between">
-                  <span className="uppercase tracking-widest text-xs">Subtotal before tax &amp; shipping</span>
-                  <span className="serif text-2xl">${total.toFixed(2)}</span>
-                </div> */}
-                <p className="text-xs leading-relaxed text-muted-foreground">
-                  Tax and shipping are calculated at checkout.
-                </p>
-
-                <button
-                  onClick={openCheckout}
-                  disabled={isLoading || !checkoutUrl}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-4 text-sm uppercase tracking-widest shadow-md hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  {isLoading ? "Loading…" : "Checkout"}
-                </button>
-                <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-                  <Lock className="w-3 h-3" /> Secure checkout
-                </p>
-                {/* <Link to="/receipt" className="block text-center text-xs uppercase tracking-widest text-muted-foreground hover:text-bordeaux">
-                  Printable receipt
-                </Link> */}
-                <Link to="/flowers" className="block text-center text-xs uppercase tracking-widest text-muted-foreground hover:text-bordeaux">
-                  Continue shopping
-                </Link>
-              </div>
-            </aside>
           </div>
         </div>
       </main>
