@@ -116,8 +116,31 @@ function CheckoutPage() {
                   <img src={i.img} alt={i.name} className="w-20 h-24 object-cover bg-muted shrink-0" />
                   <div className="flex-1 min-w-0 py-0.5">
                     <div className="serif text-lg leading-relaxed">{i.name}</div>
-                    <div className="text-base text-muted-foreground mt-1.5 leading-relaxed">
-                      {i.mode === "buy" ? "Purchase" : "Rental"} · Qty {i.qty}
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+                      <span className="text-base text-muted-foreground leading-relaxed">
+                        {i.mode === "buy" ? "Purchase" : "Rental"}
+                      </span>
+                      <div className="flex items-center gap-1.5" aria-label="Quantity">
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(i.variantId, i.qty - 1)}
+                          disabled={isLoading || i.qty <= 1}
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border bg-background text-foreground hover:bg-muted disabled:opacity-40 transition-colors"
+                          aria-label="Decrease quantity"
+                        >
+                          <Minus className="w-3.5 h-3.5" strokeWidth={2} />
+                        </button>
+                        <span className="text-base font-medium w-5 text-center">{i.qty}</span>
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(i.variantId, i.qty + 1)}
+                          disabled={isLoading}
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border bg-background text-foreground hover:bg-muted disabled:opacity-40 transition-colors"
+                          aria-label="Increase quantity"
+                        >
+                          <Plus className="w-3.5 h-3.5" strokeWidth={2} />
+                        </button>
+                      </div>
                     </div>
                   </div>
                   <div className="text-lg shrink-0 py-0.5">{i.price}</div>
