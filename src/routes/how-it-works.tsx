@@ -4,10 +4,10 @@ import { ChevronDown, Truck, Recycle, Sparkles, CalendarDays, ArrowRight, Packag
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CANCELLATION_POLICY } from "@/lib/lead-time";
-import { PolicyList } from "@/components/policy";
+import { PolicyList, DamagePolicyList } from "@/components/policy";
 import { PageHeader } from "@/components/shop-data";
 
-const TABS = ["rent", "buy", "preorder", "shipping", "faq"] as const;
+const TABS = ["rent", "buy", "preorder", "shipping", "policies", "faq"] as const;
 type Tab = (typeof TABS)[number];
 
 const TAB_LABELS: Record<Tab, string> = {
@@ -15,6 +15,7 @@ const TAB_LABELS: Record<Tab, string> = {
   buy: "Purchase Process",
   preorder: "Preorder & Timing",
   shipping: "Shipping & Returns",
+  policies: "Policies",
   faq: "FAQ",
 };
 
@@ -116,6 +117,23 @@ const faqs: [string, string][] = [
   ["What is the difference between renting and buying?", "Renting is the flexible, lower-cost option: you get the full set for the event and ship it back in the prepaid crate. Buying costs more but the piece is yours to keep, arrives in a keepsake box, and has no return step."],
   ["Can I return something I purchased?", "Purchased pieces are made to order, so they are final sale. If you want flexibility, rent the piece instead — rentals can be changed freely until 60 days out."],
   ["Can I customize a set?", "Yes. Every collection is a starting point. Add, remove, resize — our stylists build the final set with you."],
+];
+
+const rentalPolicy: string[] = [
+  "The full rental fee is charged at checkout, with tax and shipping calculated there. We never hold a damage deposit.",
+  "Rented pieces remain the property of Fleurmore for the whole rental period.",
+  "Your set arrives before your event and must be shipped back with the prepaid label included in the crate, dropped off within 5 days of your event date.",
+  "Need longer? Add the extended rental option at checkout before your order ships.",
+  "Please don't alter rentals — no cutting, gluing, painting, dyeing or re-wiring — and don't sublet, resell or forward them to a third party.",
+  "Rentals can be changed freely until 60 days before your event.",
+];
+
+const purchasePolicy: string[] = [
+  "Purchased pieces are made to order for your date, so they are final sale once production begins.",
+  "There is no return crate, no return label and no drop-off deadline on a purchase.",
+  "If a piece arrives damaged in transit, or isn't what you ordered, email support@fleurmore.com photos within 3 days of delivery and we'll repair, replace or refund it.",
+  "Handmade variation in stems, tones and dimensions is normal and isn't considered a defect.",
+  "Want flexibility instead? Rent the piece — rentals can be changed up to 60 days out.",
 ];
 
 function HowItWorks() {
@@ -335,6 +353,62 @@ function HowItWorks() {
             <h3 className="serif text-2xl mb-2">Changes &amp; cancellations</h3>
             <p className="text-muted-foreground leading-relaxed">{CANCELLATION_POLICY}</p>
             <PolicyList className="mt-4" />
+          </div>
+        </section>
+      )}
+
+      {active === "policies" && (
+        <section className="max-w-3xl mx-auto px-6 py-16">
+          <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">Policies</span>
+          <h2 className="serif text-4xl lg:text-5xl mt-3 mb-4">Damage, rentals &amp; purchase returns.</h2>
+          <p className="text-muted-foreground leading-relaxed mb-12 max-w-2xl">
+            The plain-language version of the rules that apply to every Fleurmore order. The full legal wording lives in our{" "}
+            <Link to="/terms" className="border-b border-bordeaux text-bordeaux">Terms of Service</Link>.
+          </p>
+
+          <div className="space-y-12">
+            <div>
+              <h3 className="serif text-2xl mb-4">Damage, returns &amp; late returns (rentals)</h3>
+              <DamagePolicyList />
+            </div>
+
+            <div>
+              <h3 className="serif text-2xl mb-4">Rental policy</h3>
+              <ul className="space-y-2 text-[13px] leading-relaxed text-muted-foreground">
+                {rentalPolicy.map((c) => (
+                  <li key={c} className="flex gap-2.5">
+                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-bordeaux/60" />
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="serif text-2xl mb-4">Purchase return policy</h3>
+              <ul className="space-y-2 text-[13px] leading-relaxed text-muted-foreground">
+                {purchasePolicy.map((c) => (
+                  <li key={c} className="flex gap-2.5">
+                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-bordeaux/60" />
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="serif text-2xl mb-4">Changes &amp; cancellations</h3>
+              <PolicyList />
+            </div>
+          </div>
+
+          <div className="mt-12 flex flex-wrap gap-3">
+            <Link to="/how-it-works" search={{ tab: "shipping" }} className="inline-flex items-center gap-2 border border-primary px-6 py-3 text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors">
+              Shipping &amp; returns
+            </Link>
+            <Link to="/contact" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 text-sm uppercase tracking-widest hover:bg-bordeaux transition-colors">
+              Ask us about a policy <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </section>
       )}
