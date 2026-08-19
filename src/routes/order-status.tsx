@@ -64,7 +64,7 @@ const STAGES = [
     label: "Delivered & returned",
     when: "Return label included",
     body:
-      "Rentals include a prepaid return label — drop the box off within three days of your wedding. Purchases are yours to keep.",
+      "Rentals arrive three days before your event and are due back the next business day after your event. Seal the same box, attach the prepaid label inside, and drop it at any FedEx location on that next business day. A $25 per day late fee applies to orders not initiated on the return date. Purchases are yours to keep.",
     dateKey: "returnBy" as const,
     dateLabel: "Return by",
   },
