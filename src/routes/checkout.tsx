@@ -1,6 +1,6 @@
 import { useAuth } from "@/hooks/useAuth";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ExternalLink, Lock, ChevronLeft, User, CalendarDays } from "lucide-react";
+import { ExternalLink, Lock, ChevronLeft, CalendarDays } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useCartStore } from "@/stores/cartStore";
@@ -107,6 +107,27 @@ function CheckoutPage() {
               </p>
             </div>
 
+            {/* Event date — kept inside the summary so it never gets lost. */}
+            <div className="px-5 py-3 border-b border-border bg-ivory/50">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <CalendarDays className="w-4 h-4 shrink-0 text-bordeaux" strokeWidth={1.8} />
+                  <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Event date</span>
+                  <span className="serif text-sm truncate">{eventLabel || "Not set yet"}</span>
+                </div>
+                <button
+                  onClick={() => setDateOpen(true)}
+                  className="shrink-0 text-[11px] uppercase tracking-[0.16em] text-bordeaux hover:opacity-70 transition-opacity"
+                >
+                  {eventLabel ? "Change" : "Add date"}
+                </button>
+              </div>
+              <p className={`mt-1.5 text-[11px] leading-relaxed ${dateCheck.instantOnly ? "text-bordeaux" : "text-muted-foreground"}`}>
+                {dateCheck.note ?? `Made-to-order pieces take ${PREORDER_WINDOW} plus shipping. Add your event date to see your order-by deadline.`}
+              </p>
+            </div>
+
+
             <ul className="divide-y divide-border">
               {items.map((i) => (
                 <li key={i.variantId} className="px-5 py-3 flex gap-3">
@@ -175,68 +196,31 @@ function CheckoutPage() {
                 <ExternalLink className="w-4 h-4" />
                 {isLoading ? "Loading…" : "Checkout"}
               </button>
-              <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+              <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-xs text-muted-foreground">
                 <Lock className="w-3 h-3" /> Secure checkout
+                {user ? (
+                  <span>
+                    · Checking out as <span className="text-foreground">{user.email}</span>
+                  </span>
+                ) : (
+                  <span>
+                    · Checking out as guest ·{" "}
+                    <Link
+                      to="/auth"
+                      search={{ redirect: "/checkout" }}
+                      className="text-bordeaux underline underline-offset-2 hover:opacity-70"
+                    >
+                      Sign in to save this order
+                    </Link>
+                  </span>
+                )}
               </p>
             </div>
           </section>
 
-          <RentalTermsBand className="mb-4" />
-
-          {/* Account / guest status */}
-          <div className="mb-4 rounded-xl border border-border bg-ivory/60 px-4 py-3.5">
-            {user ? (
-              <div className="flex items-center gap-3 text-[13px]">
-                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blush/60 text-bordeaux">
-                  <User className="w-4 h-4" strokeWidth={1.8} />
-                </div>
-                <p className="text-muted-foreground">
-                  Checking out as <span className="text-foreground">{user.email}</span>. This order will appear in your account.
-                </p>
-              </div>
-            ) : (
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 text-[13px]">
-                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blush/60 text-bordeaux">
-                    <User className="w-4 h-4" strokeWidth={1.8} />
-                  </div>
-                  <p className="text-muted-foreground">Checking out as guest.</p>
-                </div>
-                <Link
-                  to="/auth"
-                  search={{ redirect: "/checkout" }}
-                  className="shrink-0 text-[11px] uppercase tracking-[0.16em] text-bordeaux hover:opacity-70"
-                >
-                  Sign in
-                </Link>
-              </div>
-            )}
-          </div>
-
-          {/* Event date */}
-          <div className="mb-8 rounded-xl border border-border bg-ivory/60 px-4 py-3.5">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 text-[13px]">
-                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blush/60 text-bordeaux">
-                  <CalendarDays className="w-4 h-4" strokeWidth={1.8} />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[10px] tracking-[0.18em] uppercase text-muted-foreground">Event date</p>
-                  <p className="serif text-base">{eventLabel || "Not set yet"}</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setDateOpen(true)}
-                className="shrink-0 rounded-full border border-border px-4 py-2 text-[11px] uppercase tracking-[0.16em] hover:border-bordeaux hover:text-bordeaux transition-colors"
-              >
-                {eventLabel ? "Change" : "Add date"}
-              </button>
-            </div>
-            <p className={`mt-2 text-[12px] leading-relaxed ${dateCheck.instantOnly ? "text-bordeaux" : "text-muted-foreground"}`}>
-              {dateCheck.note ?? `Made-to-order pieces take ${PREORDER_WINDOW} plus shipping. Add your event date to see your order-by deadline.`}
-            </p>
-          </div>
+          <RentalTermsBand className="mb-8" />
         </div>
+
       </main>
       <SiteFooter />
     </div>
