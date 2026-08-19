@@ -43,6 +43,20 @@ function CheckoutPage() {
   const subtotal = rentalSubtotal + buySubtotal;
   const extension = extendedRental ? extendedRentalFee(rentalSubtotal) : 0;
   const total = subtotal + extension;
+  const [promoInput, setPromoInput] = useState("");
+  const [promoError, setPromoError] = useState<string | null>(null);
+  const [promoApplying, setPromoApplying] = useState(false);
+
+  const handleApplyPromo = async () => {
+    const code = promoInput.trim();
+    if (!code) return;
+    setPromoApplying(true);
+    setPromoError(null);
+    const ok = await applyDiscountCode(code);
+    setPromoApplying(false);
+    if (!ok) setPromoError("Promo code couldn't be applied.");
+  };
+
 
   const openCheckout = () => {
     if (!checkoutUrl) return;
