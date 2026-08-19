@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExternalLink, Lock, ChevronLeft, CalendarDays, Minus, Plus, Trash2 } from "lucide-react";
