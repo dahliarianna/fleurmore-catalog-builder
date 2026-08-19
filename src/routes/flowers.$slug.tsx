@@ -137,7 +137,7 @@ function ProductPage() {
   const noDate = !eventDate;
   const canOrder = !noDate && check.ok && !(check.instantOnly && !product.shipsInstantly);
   const { isFav, toggle } = useFavorites();
-  const [openSection, setOpenSection] = useState<"details" | "care" | "shipping" | "policy" | "damage" | null>("details");
+  const [openSection, setOpenSection] = useState<"details" | "care" | "shipping" | "policy" | "damage" | "purchase-return" | null>("details");
   const fav = isFav(product.slug);
   const gallery = product.gallery;
 
