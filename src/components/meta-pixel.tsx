@@ -67,6 +67,29 @@ async function mirrorToServer(event: string, eventId: string, params?: MetaPixel
 
 }
 
+/** Diagnostic-only: mirror the call into the local dedupe monitor log. */
+function logForMonitor(
+  event: string,
+  eventId: string,
+  suppressed: boolean,
+  mirrored: boolean,
+  params?: MetaPixelEventParams,
+) {
+  const rawIds = params?.["content_ids"];
+  const contentIds = Array.isArray(rawIds) ? rawIds.map((v) => String(v)).slice(0, 20) : [];
+  const rawValue = params?.["value"];
+  recordMetaEvent({
+    event,
+    eventId,
+    at: Date.now(),
+    suppressed,
+    mirrored,
+    path: window.location.pathname,
+    contentIds,
+    ...(typeof rawValue === "number" ? { value: rawValue } : {}),
+  });
+}
+
 /** Fire a standard Meta Pixel event only when the browser API is ready and on production domains. */
 export function trackMetaEvent(
   event: string,
@@ -74,7 +97,10 @@ export function trackMetaEvent(
   explicitEventId?: string,
 ) {
   if (typeof window === "undefined") return;
-  if (!isProductionMetaDomain()) return;
+  if (!isProductionMetaDomain()) {
+    logForMonitor(event, explicitEventId || generateEventId(event), true, false, params);
+    return;
+  }
   const eventId = explicitEventId || generateEventId(event);
   if (typeof window.fbq === "function") {
     try {
@@ -85,6 +111,7 @@ export function trackMetaEvent(
       console.error("Meta Pixel tracking error:", e);
     }
   }
+  logForMonitor(event, eventId, false, true, params);
   void mirrorToServer(event, eventId, params);
 }
 
@@ -97,6 +124,7 @@ export function trackMetaCustomEvent(event: string, params?: MetaPixelEventParam
   try {
     const eventId = generateEventId(event);
     window.fbq("trackCustom", event, { ...params }, { eventID: eventId });
+    logForMonitor(event, eventId, false, false, params);
   } catch (e) {
     console.error("Meta Pixel tracking error:", e);
   }
