@@ -66,6 +66,7 @@ export interface MappedProduct {
   available: boolean;
 
   shipsInstantly: boolean;
+  giftBouquet: boolean; // tagged gift-bouquet: stocked, buy-only, no event date needed
   vaseIncluded: boolean; // true when tagged vase_included
   sizeLabel: string; // e.g. 'Approximately 11.5" x 11.5"' derived from size tags
 }
