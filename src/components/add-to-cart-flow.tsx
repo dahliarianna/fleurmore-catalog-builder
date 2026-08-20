@@ -119,12 +119,14 @@ export function ProductActionSheet({
   // one makes Shopify drop the line and the cart would look empty.
   const variantId = mode === "rent" ? p.rentVariantId : p.buyVariantId;
   const unavailable = !p.available || !variantId;
-  const blocked = unavailable || !draft || !check.ok || (check.instantOnly && !p.shipsInstantly);
+  const blocked = bouquet
+    ? unavailable
+    : unavailable || !draft || !check.ok || (check.instantOnly && !p.shipsInstantly);
 
   const confirm = async () => {
     if (blocked || busy) return;
     setBusy(true);
-    setDate(draft);
+    if (draft) setDate(draft);
     const selectedVariantId = mode === "rent" ? p.rentVariantId : p.buyVariantId;
     await addItem({
       variantId: selectedVariantId,
