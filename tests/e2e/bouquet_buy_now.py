@@ -24,6 +24,8 @@ API_VERSION = "2025-07"
 STOREFRONT_TOKEN = "1dc052d896d79e80a27a2dd4e8d9098e"
 COLLECTION_HANDLE = "bouquet"
 CART_STORAGE_KEY = "shopify-cart"
+# Suppressing the welcome-offer modal keeps it from covering the CTA.
+WELCOME_OFFER_KEY = "fleurmore_welcome_offer"
 
 COLLECTION_QUERY = """
 query BouquetFixtures($handle: String!) {
@@ -91,17 +93,15 @@ def fetch_bouquet_fixtures():
 
 
 async def dismiss_overlays(page):
-    """The welcome-offer popup and cart drawer can cover the CTA."""
-    for name in ("Close", "No thanks", "Dismiss"):
-        try:
-            button = page.get_by_role("button", name=name).first
-            if await button.is_visible():
-                await button.click()
-                await page.wait_for_timeout(300)
-        except Exception:
-            pass
+    """Close the welcome-offer modal if it still rendered, plus any drawer."""
     try:
-        await page.keyboard.press("Escape")
+        dialog = page.get_by_role("dialog", name="Fleurmore welcome offer")
+        if await dialog.count() and await dialog.is_visible():
+            await page.keyboard.press("Escape")
+            await page.wait_for_timeout(400)
+            if await dialog.is_visible():
+                await dialog.get_by_role("button").first.click()
+                await page.wait_for_timeout(400)
     except Exception:
         pass
 
@@ -123,6 +123,10 @@ async def check_bouquet(browser, fixture):
     result = {"handle": fixture["handle"], "ok": False, "problems": []}
     context = await browser.new_context(viewport={"width": 1280, "height": 1800})
     page = await context.new_page()
+    # Only the local dev origin is touched, so seeding storage here is safe.
+    await context.add_init_script(
+        f"try {{ window.localStorage.setItem({json.dumps(WELCOME_OFFER_KEY)}, '1'); }} catch (e) {{}}"
+    )
     try:
         await page.goto(
             f"{BASE_URL}/flowers/{fixture['handle']}", wait_until="domcontentloaded"
@@ -162,9 +166,13 @@ async def check_bouquet(browser, fixture):
                 result["problems"].append(
                     f"variant mismatch: cart={got} expected={fixture['variantId']}"
                 )
-            if items[0].get("quantity") != 1:
-                result["problems"].append(f"quantity={items[0].get('quantity')} (want 1)")
-            if items[0].get("mode") not in (None, "buy"):
+            if items[0].get("qty") != 1:
+                result["problems"].append(f"qty={items[0].get('qty')} (want 1)")
+            if items[0].get("slug") != fixture["handle"]:
+                result["problems"].append(
+                    f"slug mismatch: cart={items[0].get('slug')} expected={fixture['handle']}"
+                )
+            if items[0].get("mode") != "buy":
                 result["problems"].append(f"mode={items[0].get('mode')} (want buy)")
             if not cart.get("cartId"):
                 result["problems"].append("cart has no Shopify cartId")
