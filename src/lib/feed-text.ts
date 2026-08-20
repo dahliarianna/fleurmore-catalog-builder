@@ -73,6 +73,13 @@ export function sanitizeFeedDescription(input: string, max = 4900): string {
     .replace(/\s{2,}/g, " ")
     .replace(/\s+—\s+—/g, " —")
     .replace(/!{2,}/g, "!")
+    // Removing a phrase can leave the wrong article ("a artificial"): fix it.
+    .replace(/\b(a|an|A|An) ([A-Za-z]+)/g, (_m, article: string, word: string) => {
+      const needsAn = /^[aeiou]/i.test(word);
+      const fixed = needsAn ? "an" : "a";
+      const cased = /^[A-Z]/.test(article) ? fixed[0].toUpperCase() + fixed.slice(1) : fixed;
+      return `${cased} ${word}`;
+    })
     .trim();
   if (out.length <= max) return out;
   const cut = out.slice(0, max);
