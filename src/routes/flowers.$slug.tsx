@@ -506,6 +506,7 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
             <p className="serif text-sm truncate">{product.name}</p>
             <p className="text-[11px] text-muted-foreground truncate">{cta.urgency ?? cta.line}</p>
           </div>
+          {product.canRent && (
           <button
             disabled={!canOrder}
             onClick={() => {
