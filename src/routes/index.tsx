@@ -65,6 +65,7 @@ function Home() {
     queryFn: () => getAllProducts(),
   });
   const shown = filter === "All" ? products : products.filter((p) => p.cat === filter);
+  const { data: bouquets } = useSuspenseQuery(bouquetQuery);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
