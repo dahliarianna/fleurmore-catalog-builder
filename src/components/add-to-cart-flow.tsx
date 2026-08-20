@@ -110,8 +110,9 @@ export function ProductActionSheet({
   };
   const [busy, setBusy] = useState(false);
 
+  const bouquet = p.giftBouquet;
   const check = validateEventDate(draft || null);
-  const copy = ctaCopy({ shipsInstantly: p.shipsInstantly, eventDate: draft || null });
+  const copy = ctaCopy({ shipsInstantly: p.shipsInstantly, eventDate: draft || null, giftBouquet: bouquet });
   const label = mode === "rent" ? copy.rentLabel : copy.buyLabel;
   const price = mode === "rent" ? p.price : p.buyPrice;
   // A variant Shopify reports as unsold-out is required: adding an unavailable
