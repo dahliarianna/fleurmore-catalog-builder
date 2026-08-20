@@ -77,12 +77,9 @@ export function trackMetaEvent(
   const eventId = explicitEventId || generateEventId(event);
   if (typeof window.fbq === "function") {
     try {
-      window.fbq(
-        "track",
-        event,
-        { ...params, eventID: eventId },
-        { eventID: eventId },
-      );
+      // eventID belongs in the options object only: duplicating it inside custom
+      // data pollutes the event payload Meta stores.
+      window.fbq("track", event, { ...params }, { eventID: eventId });
     } catch (e) {
       console.error("Meta Pixel tracking error:", e);
     }
