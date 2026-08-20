@@ -110,20 +110,23 @@ export function ProductActionSheet({
   };
   const [busy, setBusy] = useState(false);
 
+  const bouquet = p.giftBouquet;
   const check = validateEventDate(draft || null);
-  const copy = ctaCopy({ shipsInstantly: p.shipsInstantly, eventDate: draft || null });
+  const copy = ctaCopy({ shipsInstantly: p.shipsInstantly, eventDate: draft || null, giftBouquet: bouquet });
   const label = mode === "rent" ? copy.rentLabel : copy.buyLabel;
   const price = mode === "rent" ? p.price : p.buyPrice;
   // A variant Shopify reports as unsold-out is required: adding an unavailable
   // one makes Shopify drop the line and the cart would look empty.
   const variantId = mode === "rent" ? p.rentVariantId : p.buyVariantId;
   const unavailable = !p.available || !variantId;
-  const blocked = unavailable || !draft || !check.ok || (check.instantOnly && !p.shipsInstantly);
+  const blocked = bouquet
+    ? unavailable
+    : unavailable || !draft || !check.ok || (check.instantOnly && !p.shipsInstantly);
 
   const confirm = async () => {
     if (blocked || busy) return;
     setBusy(true);
-    setDate(draft);
+    if (draft) setDate(draft);
     const selectedVariantId = mode === "rent" ? p.rentVariantId : p.buyVariantId;
     await addItem({
       variantId: selectedVariantId,
@@ -245,20 +248,24 @@ export function ProductActionSheet({
             </dl>
           </div>
 
-          <p className="mt-4 text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground">
-            Choose your event date
-          </p>
+          {!bouquet && (
+            <p className="mt-4 text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground">
+              Choose your event date
+            </p>
+          )}
         </div>
 
-        <div className="px-5 pt-3 sm:px-7">
-          <EventCalendar value={draft} onChange={pickDate} />
-        </div>
+        {!bouquet && (
+          <div className="px-5 pt-3 sm:px-7">
+            <EventCalendar value={draft} onChange={pickDate} />
+          </div>
+        )}
 
         <div className="sticky bottom-0 mt-5 px-5 sm:px-7 pb-6 pt-4 bg-card border-t border-border">
-          {check.error && <p className="text-center text-[12px] text-bordeaux leading-relaxed">{check.error}</p>}
-          {!check.error && (
+          {!bouquet && check.error && <p className="text-center text-[12px] text-bordeaux leading-relaxed">{check.error}</p>}
+          {(bouquet || !check.error) && (
             <p className="text-center text-[12px] text-muted-foreground leading-relaxed">
-              {draft ? check.note ?? copy.line : copy.line}
+              {!bouquet && draft ? check.note ?? copy.line : copy.line}
             </p>
           )}
           <button
@@ -267,7 +274,7 @@ export function ProductActionSheet({
             onClick={confirm}
             className="mt-3 w-full rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-xs uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] disabled:opacity-40 disabled:shadow-none transition-all duration-300"
           >
-            {busy ? "Adding…" : unavailable ? "Currently unavailable" : !draft ? "Select a date" : label}
+            {busy ? "Adding…" : unavailable ? "Currently unavailable" : !bouquet && !draft ? "Select a date" : label}
           </button>
           <Link
             to="/flowers/$slug"

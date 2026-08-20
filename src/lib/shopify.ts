@@ -66,6 +66,7 @@ export interface MappedProduct {
   available: boolean;
 
   shipsInstantly: boolean;
+  giftBouquet: boolean; // tagged gift-bouquet: stocked, buy-only, no event date needed
   vaseIncluded: boolean; // true when tagged vase_included
   sizeLabel: string; // e.g. 'Approximately 11.5" x 11.5"' derived from size tags
 }
@@ -398,7 +399,10 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
     available:
       (rentVariant?.availableForSale ?? false) || (buyVariant?.availableForSale ?? false),
 
-    shipsInstantly: (node.tags || []).some((t) => AVAILABILITY_TAGS.has(normTag(t))),
+    shipsInstantly:
+      (node.tags || []).some((t) => AVAILABILITY_TAGS.has(normTag(t))) ||
+      hasTag(node.tags || [], GIFT_BOUQUET_TAG),
+    giftBouquet: hasTag(node.tags || [], GIFT_BOUQUET_TAG),
     vaseIncluded: hasTag(node.tags || [], VASE_INCLUDED_TAG),
     sizeLabel: sizeLabelFromTags(node.tags || []),
   };

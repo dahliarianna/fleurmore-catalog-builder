@@ -72,10 +72,25 @@ export type CtaCopy = {
 export function ctaCopy({
   shipsInstantly,
   eventDate,
+  giftBouquet = false,
 }: {
   shipsInstantly: boolean;
   eventDate: string | null | undefined;
+  /** Stocked gift bouquets buy straight through — no event date involved. */
+  giftBouquet?: boolean;
 }): CtaCopy {
+  if (giftBouquet) {
+    return {
+      rentLabel: "Rent Now",
+      buyLabel: "Buy Now",
+      rentShort: "Rent",
+      buyShort: "Buy",
+      line: "In stock — ships within 1-2 business days.",
+      urgency: null,
+      tooSoon: false,
+    };
+  }
+
   if (shipsInstantly) {
     return {
       rentLabel: "Rent Now",

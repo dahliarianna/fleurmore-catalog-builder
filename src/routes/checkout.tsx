@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { getAllProducts } from "@/lib/products.functions";
 import { useAuth } from "@/hooks/useAuth";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExternalLink, Lock, ChevronLeft, CalendarDays, Minus, Plus, Trash2 } from "lucide-react";
@@ -37,6 +39,14 @@ function CheckoutPage() {
   const dateCheck = validateEventDate(eventDate);
   const checkoutUrl = getCheckoutUrl();
   const { user } = useAuth();
+
+  // Stocked gift bouquets ship immediately, so a bouquet-only cart never needs an event date.
+  const { data: allProducts } = useQuery({
+    queryKey: ["shopify-products"],
+    queryFn: () => getAllProducts(),
+  });
+  const bouquetSlugs = new Set((allProducts ?? []).filter((p) => p.giftBouquet).map((p) => p.slug));
+  const bouquetOnly = items.length > 0 && items.every((i) => bouquetSlugs.has(i.slug));
 
   const rentalSubtotal = items.filter((i) => i.mode === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const buySubtotal = items.filter((i) => i.mode !== "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
@@ -174,6 +184,7 @@ function CheckoutPage() {
             </ul>
 
             {/* Event date — placed right under the items so it sits next to the extended-rental option. */}
+            {!bouquetOnly && (
             <div className="px-5 py-3 border-y border-border bg-ivory/50">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 min-w-0">
@@ -192,6 +203,8 @@ function CheckoutPage() {
                 {dateCheck.note ?? `Made-to-order pieces take ${PREORDER_WINDOW} plus shipping. Add your event date to see your order-by deadline.`}
               </p>
             </div>
+            )}
+
 
             <div className="px-5 py-4 space-y-3 border-t border-border text-sm">
               {rentalSubtotal > 0 && (
