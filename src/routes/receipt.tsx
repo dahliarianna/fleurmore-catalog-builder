@@ -10,7 +10,11 @@ import { orderTimeline, formatShort, CANCELLATION_POLICY_FULL } from "@/lib/lead
 import { formatMoney } from "@/lib/utils";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import { gidToNumericId } from "@/lib/shopify";
-import { metaPurchaseEventId, rotatePurchaseEventId } from "@/lib/meta-params";
+import {
+  metaPurchaseEventId,
+  purchaseAlreadyReported,
+  markPurchaseReported,
+} from "@/lib/meta-params";
 import {
   extendedRentalFee,
   EXTENSION_SUMMARY_LABEL,
@@ -49,7 +53,14 @@ function ReceiptPage() {
   const purchaseFired = useRef(false);
   useEffect(() => {
     if (items.length === 0 || purchaseFired.current) return;
+    const eventId = metaPurchaseEventId();
+    // Already reported (receipt reopened or refreshed) — never fire twice.
+    if (purchaseAlreadyReported(eventId)) {
+      purchaseFired.current = true;
+      return;
+    }
     purchaseFired.current = true;
+    markPurchaseReported(eventId);
     trackMetaEvent(
       "Purchase",
       {
@@ -65,10 +76,8 @@ function ReceiptPage() {
         })),
       },
       // Shared with the server Purchase fired from the Shopify order webhook.
-      metaPurchaseEventId(),
+      eventId,
     );
-    // The next order must get a fresh id, or Meta dedupes it against this one.
-    rotatePurchaseEventId();
   }, [items, charged]);
 
   return (

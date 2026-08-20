@@ -131,14 +131,41 @@ export function metaPurchaseEventId(): string | undefined {
 }
 
 /**
- * Clears the stored purchase id once a Purchase has been reported. Without this
- * every later order reuses the same event id and Meta drops it as a duplicate of
- * the first purchase, so repeat orders go unreported.
+ * Records that a Purchase has been reported for this event id. The receipt can
+ * remount (back navigation, refresh, cart edits) while the cart still holds the
+ * order, so the fired id is persisted instead of the id being rotated: rotating
+ * would mint a new id on remount and Meta would count a second Purchase.
  */
-export function rotatePurchaseEventId(): void {
+const PURCHASE_REPORTED_KEY = "fm_meta_purchase_reported";
+
+export function purchaseAlreadyReported(eventId?: string): boolean {
+  if (typeof window === "undefined" || !eventId) return false;
+  try {
+    return window.localStorage.getItem(PURCHASE_REPORTED_KEY) === eventId;
+  } catch {
+    return false;
+  }
+}
+
+export function markPurchaseReported(eventId?: string): void {
+  if (typeof window === "undefined" || !eventId) return;
+  try {
+    window.localStorage.setItem(PURCHASE_REPORTED_KEY, eventId);
+  } catch {
+    // storage unavailable — dedupe falls back to the in-render guard
+  }
+}
+
+/**
+ * Starts a fresh purchase intent. Called when the cart is cleared (a completed
+ * or abandoned order), so the next order gets its own event id and is not
+ * deduplicated against the previous one.
+ */
+export function startNewPurchaseIntent(): void {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.removeItem(PURCHASE_ID_KEY);
+    window.localStorage.removeItem(PURCHASE_REPORTED_KEY);
   } catch {
     // storage unavailable — nothing to clear
   }
