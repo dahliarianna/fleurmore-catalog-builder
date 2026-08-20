@@ -248,20 +248,24 @@ export function ProductActionSheet({
             </dl>
           </div>
 
-          <p className="mt-4 text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground">
-            Choose your event date
-          </p>
+          {!bouquet && (
+            <p className="mt-4 text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground">
+              Choose your event date
+            </p>
+          )}
         </div>
 
-        <div className="px-5 pt-3 sm:px-7">
-          <EventCalendar value={draft} onChange={pickDate} />
-        </div>
+        {!bouquet && (
+          <div className="px-5 pt-3 sm:px-7">
+            <EventCalendar value={draft} onChange={pickDate} />
+          </div>
+        )}
 
         <div className="sticky bottom-0 mt-5 px-5 sm:px-7 pb-6 pt-4 bg-card border-t border-border">
-          {check.error && <p className="text-center text-[12px] text-bordeaux leading-relaxed">{check.error}</p>}
-          {!check.error && (
+          {!bouquet && check.error && <p className="text-center text-[12px] text-bordeaux leading-relaxed">{check.error}</p>}
+          {(bouquet || !check.error) && (
             <p className="text-center text-[12px] text-muted-foreground leading-relaxed">
-              {draft ? check.note ?? copy.line : copy.line}
+              {!bouquet && draft ? check.note ?? copy.line : copy.line}
             </p>
           )}
           <button
