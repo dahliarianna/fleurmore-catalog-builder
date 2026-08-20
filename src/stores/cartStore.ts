@@ -10,7 +10,11 @@ import {
   CART_QUERY,
   CART_DISCOUNT_CODES_UPDATE_MUTATION,
 } from "@/lib/shopify";
-import { captureMetaParams, metaPurchaseEventId } from "@/lib/meta-params";
+import {
+  captureMetaParams,
+  metaPurchaseEventId,
+  startNewPurchaseIntent,
+} from "@/lib/meta-params";
 import {
   EXTENSION_VARIANT_ID,
   EXTENDED_RENTAL_DAYS,
@@ -493,7 +497,10 @@ export const useCartStore = create<CartStore>()(
         }
       },
 
-      clearCart: () =>
+      clearCart: () => {
+        // A cleared cart means that order is done: the next one needs its own
+        // Meta event id so its Purchase is not deduped against the last order.
+        startNewPurchaseIntent();
         set({
           items: [],
           cartId: null,
@@ -502,7 +509,9 @@ export const useCartStore = create<CartStore>()(
           extensionLineId: null,
           extensionQty: 0,
           discountCode: null,
-        }),
+        });
+      },
+
       getCheckoutUrl: () => get().checkoutUrl,
       setOpen: (v) => set({ open: v }),
 

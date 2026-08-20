@@ -4,6 +4,8 @@
  * strongly prefers, so problems surface before an import runs.
  */
 
+import { containsMarkup, containsPromotionalClaims } from "@/lib/feed-text";
+
 export interface FeedItemSummary {
   id: string;
   title: string;
@@ -65,6 +67,13 @@ export function validateFeedXml(xml: string): FeedReport {
   let nonNumericIds = 0;
   let badPrices = 0;
   let badLinks = 0;
+  let idEqualsGroup = 0;
+  let nonNumericGroups = 0;
+  let dirtyDescriptions = 0;
+  let promoDescriptions = 0;
+  let thinDescriptions = 0;
+  let badImages = 0;
+  let ownershipMismatches = 0;
 
   for (const el of itemEls) {
     const problems: string[] = [];
@@ -95,6 +104,47 @@ export function validateFeedXml(xml: string): FeedReport {
       problems.push("link is not an absolute https://fleurmore.com URL");
       badLinks += 1;
     }
+    // ---- variant_id mapping ----
+    const group = text(el, "g:item_group_id");
+    if (group && !/^\d+$/.test(group)) {
+      problems.push("g:item_group_id is not a numeric product id");
+      nonNumericGroups += 1;
+    }
+    if (id && group && id === group) {
+      problems.push("g:id equals g:item_group_id (product id used instead of the variant id)");
+      idEqualsGroup += 1;
+    }
+
+    // ---- description hygiene ----
+    const description = text(el, "g:description");
+    if (containsMarkup(description)) {
+      problems.push("description still contains HTML markup or entities");
+      dirtyDescriptions += 1;
+    }
+    if (containsPromotionalClaims(description)) {
+      problems.push("description contains promotional claims Meta rejects");
+      promoDescriptions += 1;
+    }
+    if (description.length < 30) {
+      problems.push("description is shorter than 30 characters");
+      thinDescriptions += 1;
+    }
+
+    const image = text(el, "g:image_link");
+    if (image && !/^https:\/\//.test(image)) {
+      problems.push("image_link is not an absolute https URL");
+      badImages += 1;
+    }
+
+    // Ownership label must agree with the title suffix the feed generates.
+    const ownership = text(el, "g:custom_label_0");
+    const titleText = text(el, "g:title");
+    const expected = ownership === "rent" ? "Rental" : ownership === "buy" ? "Purchase" : "";
+    if (!expected || !titleText.endsWith(expected)) {
+      problems.push("custom_label_0 does not match the title's ownership suffix");
+      ownershipMismatches += 1;
+    }
+
     if (id) seen.set(id, (seen.get(id) ?? 0) + 1);
 
     items.push({
@@ -158,6 +208,43 @@ export function validateFeedXml(xml: string): FeedReport {
       label: "Price format",
       status: badPrices === 0 ? "pass" : "fail",
       detail: badPrices === 0 ? 'All prices use "12.34 USD".' : `${badPrices} item(s) have a malformed price.`,
+    },
+    {
+      label: "Variant ids mapped, not product ids",
+      status: idEqualsGroup === 0 && nonNumericGroups === 0 ? "pass" : "fail",
+      detail:
+        idEqualsGroup === 0 && nonNumericGroups === 0
+          ? "Every g:id is the variant id and g:item_group_id is its numeric parent product id."
+          : `${idEqualsGroup} item(s) reuse the product id as g:id; ${nonNumericGroups} item(s) have a non-numeric group id.`,
+    },
+    {
+      label: "Descriptions are sanitized plain text",
+      status: dirtyDescriptions === 0 && promoDescriptions === 0 ? "pass" : "fail",
+      detail:
+        dirtyDescriptions === 0 && promoDescriptions === 0
+          ? "No markup, entities or promotional claims in any description."
+          : `${dirtyDescriptions} item(s) contain markup; ${promoDescriptions} item(s) contain promotional claims.`,
+    },
+    {
+      label: "Descriptions long enough to serve",
+      status: thinDescriptions === 0 ? "pass" : "warn",
+      detail:
+        thinDescriptions === 0
+          ? "All descriptions are at least 30 characters."
+          : `${thinDescriptions} item(s) have a very short description.`,
+    },
+    {
+      label: "Images are absolute https URLs",
+      status: badImages === 0 ? "pass" : "fail",
+      detail: badImages === 0 ? "All image links are https." : `${badImages} item(s) have a bad image link.`,
+    },
+    {
+      label: "Ownership label matches title",
+      status: ownershipMismatches === 0 ? "pass" : "warn",
+      detail:
+        ownershipMismatches === 0
+          ? "Every rent/buy label agrees with the item title."
+          : `${ownershipMismatches} item(s) have a mismatched ownership label.`,
     },
     {
       label: "Absolute product links",
