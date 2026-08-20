@@ -26,6 +26,9 @@ COLLECTION_HANDLE = "bouquet"
 CART_STORAGE_KEY = "shopify-cart"
 # Suppressing the welcome-offer modal keeps it from covering the CTA.
 WELCOME_OFFER_KEY = "fleurmore_welcome_offer"
+META_EVENT_LOG_KEY = "fm_meta_event_log"
+# How many times to load /receipt: a Purchase must fire once, not per view.
+RECEIPT_VISITS = 3
 
 COLLECTION_QUERY = """
 query BouquetFixtures($handle: String!) {
@@ -106,6 +109,18 @@ async def dismiss_overlays(page):
         pass
 
 
+async def read_meta_events(page):
+    raw = await page.evaluate(
+        "key => window.localStorage.getItem(key)", META_EVENT_LOG_KEY
+    )
+    if not raw:
+        return []
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        return []
+
+
 async def read_cart(page):
     raw = await page.evaluate(
         "key => window.localStorage.getItem(key)", CART_STORAGE_KEY
@@ -179,6 +194,44 @@ async def check_bouquet(browser, fixture):
             if not cart.get("checkoutUrl"):
                 result["problems"].append("cart has no checkoutUrl")
         result["cart"] = cart
+
+        # --- Purchase event: fires on the receipt, exactly once per order ---
+        numeric_variant = fixture["variantId"].rsplit("/", 1)[-1]
+        for _ in range(RECEIPT_VISITS):
+            await page.goto(f"{BASE_URL}/receipt", wait_until="domcontentloaded")
+            await page.wait_for_timeout(2500)
+        events = await read_meta_events(page)
+        purchases = [e for e in events if e.get("event") == "Purchase"]
+
+        if len(purchases) != 1:
+            result["problems"].append(
+                f"{len(purchases)} Purchase events after {RECEIPT_VISITS} receipt views (want 1)"
+            )
+        if purchases:
+            purchase = purchases[0]
+            if purchase.get("contentIds") != [numeric_variant]:
+                result["problems"].append(
+                    f"Purchase content_ids={purchase.get('contentIds')} expected=[{numeric_variant}]"
+                )
+            if not purchase.get("eventId"):
+                result["problems"].append("Purchase has no eventID for CAPI dedupe")
+            ids = {e.get("eventId") for e in purchases}
+            if len(ids) != len(purchases):
+                result["problems"].append("Purchase eventID reused across events")
+
+        add_to_carts = [e for e in events if e.get("event") == "AddToCart"]
+        if len(add_to_carts) != 1:
+            result["problems"].append(
+                f"{len(add_to_carts)} AddToCart events (want 1)"
+            )
+        for atc in add_to_carts:
+            if atc.get("contentIds") != [numeric_variant]:
+                result["problems"].append(
+                    f"AddToCart content_ids={atc.get('contentIds')} expected=[{numeric_variant}]"
+                )
+        result["events"] = [
+            {"event": e.get("event"), "contentIds": e.get("contentIds")} for e in events
+        ]
     except Exception as exc:  # noqa: BLE001 - report, don't abort the whole suite
         result["problems"].append(f"exception: {type(exc).__name__}: {exc}")
     finally:
