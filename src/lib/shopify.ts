@@ -399,7 +399,10 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
     available:
       (rentVariant?.availableForSale ?? false) || (buyVariant?.availableForSale ?? false),
 
-    shipsInstantly: (node.tags || []).some((t) => AVAILABILITY_TAGS.has(normTag(t))),
+    shipsInstantly:
+      (node.tags || []).some((t) => AVAILABILITY_TAGS.has(normTag(t))) ||
+      hasTag(node.tags || [], GIFT_BOUQUET_TAG),
+    giftBouquet: hasTag(node.tags || [], GIFT_BOUQUET_TAG),
     vaseIncluded: hasTag(node.tags || [], VASE_INCLUDED_TAG),
     sizeLabel: sizeLabelFromTags(node.tags || []),
   };
