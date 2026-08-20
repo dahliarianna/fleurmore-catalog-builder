@@ -530,6 +530,7 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
           >
             <ShoppingBag className="w-3.5 h-3.5" /> {noDate ? "Select date" : cta.rentShort}
           </button>
+          )}
           {product.canBuy && (
             <button
               disabled={!canOrder}
