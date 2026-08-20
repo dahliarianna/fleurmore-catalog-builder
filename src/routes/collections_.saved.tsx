@@ -131,8 +131,9 @@ function CollectionRow({
   const items = c.slugs.map((s) => bySlug.get(s)).filter(Boolean) as MappedProduct[];
   const rentTotal = items.reduce((s, p) => s + priceLow(p.price), 0);
   const buyTotal = items.reduce((s, p) => s + priceLow(p.buyPrice), 0);
-  // Rent-only pieces have no purchase variant, so a whole-set buy can't be offered.
+  // A whole-set action only works when every piece supports that ownership mode.
   const canBuyAll = items.length > 0 && items.every((p) => p.canBuy);
+  const canRentAll = items.length > 0 && items.every((p) => p.canRent);
 
 
   const addAll = async (mode: "rent" | "buy") => {
