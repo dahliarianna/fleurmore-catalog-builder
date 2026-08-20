@@ -359,20 +359,21 @@ function findVariants(
 export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
   const { blurb, details } = parseDescription(node.descriptionHtml || "");
   const { sub, tag, cat } = extractMeta(node.tags || [], node.productType);
-  const { rentVariant, buyVariant } = findVariants(node.variants);
+  const { rentVariant, buyVariant } = findVariants(node.variants, node.tags || []);
 
   const images = node.images.edges.map((e) => e.node.url);
-  const rentAmount = rentVariant ? parseFloat(rentVariant.price.amount) : parseFloat(node.priceRange.minVariantPrice.amount);
-  // No Buy Ownership variant means the product is rent-only: never invent a
-  // purchase price, or the storefront renders a buy button that cannot check out.
+  // A missing Ownership variant means that mode isn't purchasable: never invent a
+  // price for it, or the storefront renders a button that cannot check out.
+  const canRent = Boolean(rentVariant);
   const canBuy = Boolean(buyVariant);
+  const rentAmount = rentVariant ? parseFloat(rentVariant.price.amount) : 0;
   const buyAmount = buyVariant ? parseFloat(buyVariant.price.amount) : 0;
 
   return {
     id: node.id,
     slug: node.handle,
     name: node.title,
-    price: `$${rentAmount}`,
+    price: canRent ? `$${rentAmount}` : "",
     buyPrice: canBuy ? `$${buyAmount}` : "",
     rentAmount,
     buyAmount,
