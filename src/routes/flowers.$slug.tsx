@@ -347,7 +347,7 @@ function ProductPage() {
             </div>
 
 
-            <EventDatePicker />
+            {!bouquet && <EventDatePicker />}
 
             <button
               onClick={() => toggle(product.slug)}
