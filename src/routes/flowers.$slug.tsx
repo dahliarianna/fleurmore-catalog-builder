@@ -130,12 +130,15 @@ function ProductPage() {
 
   const addItem = useCartStore((s) => s.addItem);
   const { date: eventDate } = useEventDate();
-  const cta = ctaCopy({ shipsInstantly: product.shipsInstantly, eventDate });
+  const bouquet = product.giftBouquet;
+  const cta = ctaCopy({ shipsInstantly: product.shipsInstantly, eventDate, giftBouquet: bouquet });
   const check = validateEventDate(eventDate);
   // Buttons are disabled until a date is set and valid for this product type.
   // Made-to-order needs 2 months out; available-now needs 2 weeks out.
-  const noDate = !eventDate;
-  const canOrder = !noDate && check.ok && !(check.instantOnly && !product.shipsInstantly);
+  // Stocked gift bouquets ship immediately, so no date is required at all.
+  const noDate = !bouquet && !eventDate;
+  const canOrder =
+    bouquet || (!noDate && check.ok && !(check.instantOnly && !product.shipsInstantly));
   const { isFav, toggle } = useFavorites();
   const [openSection, setOpenSection] = useState<"details" | "care" | "shipping" | "policy" | "damage" | "purchase-return" | null>("details");
   const fav = isFav(product.slug);
