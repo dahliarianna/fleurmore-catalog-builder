@@ -38,6 +38,7 @@ import { Route as CollectionsHandleRouteImport } from './routes/collections_.$ha
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as FlowersCategorySlugRouteImport } from './routes/flowers.category.$slug'
 import { Route as ApiPublicShopifyOrderRouteImport } from './routes/api/public/shopify-order'
+import { Route as ApiPublicCatalogDotxmlRouteImport } from './routes/api/public/catalog[.]xml'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
@@ -186,6 +187,11 @@ const ApiPublicShopifyOrderRoute = ApiPublicShopifyOrderRouteImport.update({
   path: '/api/public/shopify-order',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCatalogDotxmlRoute = ApiPublicCatalogDotxmlRouteImport.update({
+  id: '/api/public/catalog.xml',
+  path: '/api/public/catalog.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -230,6 +236,7 @@ export interface FileRoutesByFullPath {
   '/products/$slug': typeof ProductsSlugRoute
   '/flowers/': typeof FlowersIndexRoute
   '/journal/': typeof JournalIndexRoute
+  '/api/public/catalog.xml': typeof ApiPublicCatalogDotxmlRoute
   '/api/public/shopify-order': typeof ApiPublicShopifyOrderRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -261,6 +268,7 @@ export interface FileRoutesByTo {
   '/products/$slug': typeof ProductsSlugRoute
   '/flowers': typeof FlowersIndexRoute
   '/journal': typeof JournalIndexRoute
+  '/api/public/catalog.xml': typeof ApiPublicCatalogDotxmlRoute
   '/api/public/shopify-order': typeof ApiPublicShopifyOrderRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -296,6 +304,7 @@ export interface FileRoutesById {
   '/products/$slug': typeof ProductsSlugRoute
   '/flowers/': typeof FlowersIndexRoute
   '/journal/': typeof JournalIndexRoute
+  '/api/public/catalog.xml': typeof ApiPublicCatalogDotxmlRoute
   '/api/public/shopify-order': typeof ApiPublicShopifyOrderRoute
   '/flowers/category/$slug': typeof FlowersCategorySlugRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -331,6 +340,7 @@ export interface FileRouteTypes {
     | '/products/$slug'
     | '/flowers/'
     | '/journal/'
+    | '/api/public/catalog.xml'
     | '/api/public/shopify-order'
     | '/flowers/category/$slug'
     | '/lovable/email/auth/preview'
@@ -362,6 +372,7 @@ export interface FileRouteTypes {
     | '/products/$slug'
     | '/flowers'
     | '/journal'
+    | '/api/public/catalog.xml'
     | '/api/public/shopify-order'
     | '/flowers/category/$slug'
     | '/lovable/email/auth/preview'
@@ -396,6 +407,7 @@ export interface FileRouteTypes {
     | '/products/$slug'
     | '/flowers/'
     | '/journal/'
+    | '/api/public/catalog.xml'
     | '/api/public/shopify-order'
     | '/flowers/category/$slug'
     | '/lovable/email/auth/preview'
@@ -426,6 +438,7 @@ export interface RootRouteChildren {
   CollectionsHandleRoute: typeof CollectionsHandleRoute
   CollectionsSavedRoute: typeof CollectionsSavedRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
+  ApiPublicCatalogDotxmlRoute: typeof ApiPublicCatalogDotxmlRoute
   ApiPublicShopifyOrderRoute: typeof ApiPublicShopifyOrderRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -637,6 +650,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicShopifyOrderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/catalog.xml': {
+      id: '/api/public/catalog.xml'
+      path: '/api/public/catalog.xml'
+      fullPath: '/api/public/catalog.xml'
+      preLoaderRoute: typeof ApiPublicCatalogDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -723,6 +743,7 @@ const rootRouteChildren: RootRouteChildren = {
   CollectionsHandleRoute: CollectionsHandleRoute,
   CollectionsSavedRoute: CollectionsSavedRoute,
   ProductsSlugRoute: ProductsSlugRoute,
+  ApiPublicCatalogDotxmlRoute: ApiPublicCatalogDotxmlRoute,
   ApiPublicShopifyOrderRoute: ApiPublicShopifyOrderRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
