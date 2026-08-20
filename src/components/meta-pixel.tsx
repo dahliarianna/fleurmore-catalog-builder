@@ -95,12 +95,7 @@ export function trackMetaCustomEvent(event: string, params?: MetaPixelEventParam
   if (typeof window.fbq !== "function") return;
   try {
     const eventId = generateEventId(event);
-    window.fbq(
-      "trackCustom",
-      event,
-      { ...params, eventID: eventId },
-      { eventID: eventId },
-    );
+    window.fbq("trackCustom", event, { ...params }, { eventID: eventId });
   } catch (e) {
     console.error("Meta Pixel tracking error:", e);
   }
