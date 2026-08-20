@@ -138,30 +138,42 @@ function Home() {
       </section>
 
       <section id="shop" className="bg-ivory">
-        <div className="max-w-[1440px] mx-auto px-6 py-16">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+        <div className="max-w-[1440px] mx-auto px-6 py-14 lg:py-16">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-6 lg:mb-10">
             <div>
               <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">The Shop</span>
-              <h2 className="serif text-4xl lg:text-5xl mt-3">Our most reserved pieces</h2>
+              <h2 className="serif text-3xl lg:text-5xl mt-2 lg:mt-3">Our most reserved pieces</h2>
             </div>
-            <Link to="/flowers" className="text-sm uppercase tracking-widest border-b border-primary pb-1 self-start lg:self-auto">View all pieces →</Link>
+            {/* On mobile the link lives under the grid so the header stays clean. */}
+            <Link to="/flowers" className="hidden lg:inline-block text-sm uppercase tracking-widest border-b border-primary pb-1 self-start lg:self-auto">View all pieces →</Link>
           </div>
 
-          <div className="flex flex-wrap gap-1 border-b border-border mb-8">
-            {filterTabs.map((t) => (
-              <button key={t} onClick={() => setFilter(t)}
-                className={`px-5 py-3 text-sm tracking-wider uppercase transition-colors border-b-2 -mb-px ${
-                  filter === t ? "border-bordeaux text-bordeaux" : "border-transparent text-muted-foreground hover:text-foreground"
-                }`}>
-                {t}
-              </button>
-            ))}
+          {/* Single scrollable row on mobile instead of three ragged wrapped rows. */}
+          <div className="-mx-6 mb-8 border-b border-border lg:mx-0">
+            <div className="no-scrollbar flex snap-x snap-mandatory gap-1 overflow-x-auto px-6 lg:flex-wrap lg:px-0">
+              {filterTabs.map((t) => (
+                <button key={t} onClick={() => setFilter(t)}
+                  className={`shrink-0 snap-start whitespace-nowrap px-4 py-3 text-[13px] tracking-wider uppercase transition-colors border-b-2 -mb-px lg:px-5 lg:text-sm ${
+                    filter === t ? "border-bordeaux text-bordeaux" : "border-transparent text-muted-foreground hover:text-foreground"
+                  }`}>
+                  {t}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
             {shown.slice(0, 9).map((p) => <ProductCard key={p.slug} p={p} />)}
           </div>
+
+          <Link
+            to="/flowers"
+            className="mt-10 flex h-12 items-center justify-center rounded-full border border-primary text-xs uppercase tracking-[0.18em] lg:hidden"
+          >
+            View all pieces →
+          </Link>
         </div>
+
       </section>
 
       {bouquets && bouquets.products.length > 0 && (
