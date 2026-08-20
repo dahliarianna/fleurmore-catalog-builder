@@ -67,6 +67,8 @@ function ReceiptPage() {
       // Shared with the server Purchase fired from the Shopify order webhook.
       metaPurchaseEventId(),
     );
+    // The next order must get a fresh id, or Meta dedupes it against this one.
+    rotatePurchaseEventId();
   }, [items, charged]);
 
   return (
