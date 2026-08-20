@@ -265,7 +265,8 @@ function ProductPage() {
               </div>
             </div>
 
-            <div ref={ctaRef} className={`grid grid-cols-1 gap-3 ${product.canBuy ? "sm:grid-cols-2" : ""}`}>
+            <div ref={ctaRef} className={`grid grid-cols-1 gap-3 ${product.canBuy && product.canRent ? "sm:grid-cols-2" : ""}`}>
+              {product.canRent && (
               <button
                 disabled={!canOrder}
                 onClick={() => {
