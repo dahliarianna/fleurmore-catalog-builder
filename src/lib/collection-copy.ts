@@ -5,6 +5,11 @@ import { images } from "@/components/shop-data";
 type Fallback = { tagline: string; desc: string; img: string };
 
 const FALLBACKS: Record<string, Fallback> = {
+  bouquet: {
+    tagline: "Hand-tied, ready for any day",
+    desc: "Our newest addition: single hand-tied bouquets for the moments before the big one. Same designer stems as our wedding work, sized for a dinner table, a birthday, a thank you, or a just-because.",
+    img: images.colAtelier,
+  },
   atelier: {
     tagline: "Linen, alabaster, and soft travertine",
     desc: "Cream garden roses, bleached ruscus, and crisp white ranunculus with delicate greenery accents. Designed for timeless black-tie affairs and understated elegance.",

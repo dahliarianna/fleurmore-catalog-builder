@@ -32,6 +32,7 @@ export function SiteFooter() {
   const cols: [string, { label: string; to: string; search?: Record<string, string> }[]][] = [
     ["Shop", [
       { label: "Shop All Florals", to: "/flowers" },
+      { label: "Bouquets (New)", to: "/collections/bouquet" },
       { label: "Centerpieces", to: "/flowers/category/low-centerpieces" },
       { label: "Ceremony", to: "/flowers/category/aisle-arrangements" },
       { label: "Head Table & Stage", to: "/flowers/category/sweetheart-table" },

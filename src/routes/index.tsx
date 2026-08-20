@@ -7,15 +7,23 @@ import {
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { filterTabs, images, ProductCard } from "@/components/shop-data";
-import { getAllProducts } from "@/lib/products.functions";
+import { getAllProducts, getCollectionByHandle } from "@/lib/products.functions";
 import heroBride from "@/assets/collection-noir.jpg"
+
+const bouquetQuery = {
+  queryKey: ["shopify-collection", "bouquet"],
+  queryFn: () => getCollectionByHandle({ data: { handle: "bouquet" } }),
+};
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
-    await context.queryClient.ensureQueryData({
-      queryKey: ["shopify-products"],
-      queryFn: () => getAllProducts(),
-    });
+    await Promise.all([
+      context.queryClient.ensureQueryData({
+        queryKey: ["shopify-products"],
+        queryFn: () => getAllProducts(),
+      }),
+      context.queryClient.ensureQueryData(bouquetQuery),
+    ]);
   },
   head: () => ({
     meta: [
@@ -57,6 +65,7 @@ function Home() {
     queryFn: () => getAllProducts(),
   });
   const shown = filter === "All" ? products : products.filter((p) => p.cat === filter);
+  const { data: bouquets } = useSuspenseQuery(bouquetQuery);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -154,6 +163,32 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {bouquets && bouquets.products.length > 0 && (
+        <section className="max-w-[1440px] mx-auto px-6 py-20">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+            <div className="max-w-2xl">
+              <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">New at Fleurmore</span>
+              <h2 className="serif text-4xl lg:text-5xl mt-3">Bouquets, now available</h2>
+              <p className="text-muted-foreground mt-4 leading-relaxed">
+                Not planning a big event yet? Our new hand-tied bouquets bring the same designer stems to an ordinary
+                Tuesday — birthdays, anniversaries, thank-yous, or just because.
+              </p>
+            </div>
+            <Link
+              to="/collections/$handle"
+              params={{ handle: "bouquet" }}
+              preload="intent"
+              className="text-sm uppercase tracking-widest border-b border-primary pb-1 self-start lg:self-auto whitespace-nowrap"
+            >
+              Shop bouquets →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+            {bouquets.products.slice(0, 4).map((p) => <ProductCard key={p.slug} p={p} />)}
+          </div>
+        </section>
+      )}
 
       <section className="max-w-[1440px] mx-auto px-6 py-20">
         <div className="text-center max-w-2xl mx-auto mb-14">

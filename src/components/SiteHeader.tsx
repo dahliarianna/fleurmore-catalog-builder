@@ -30,6 +30,7 @@ export const primaryNav: { label: string; to: string; children?: NavChild[] }[] 
     label: "Collections",
     to: "/collections",
     children: [
+      { label: "Bouquet", desc: "New — hand-tied bouquets for everyday", to: "/collections/$handle", handle: "bouquet" },
       { label: "Atelier", desc: "Linen, alabaster, and soft travertine", to: "/collections/$handle", handle: "atelier" },
       { label: "Solstice", desc: "Marigold, poppy, and wild citrus", to: "/collections/$handle", handle: "solstice" },
       { label: "Midnight", desc: "Plum, obsidian, and deep espresso", to: "/collections/$handle", handle: "midnight" },
