@@ -179,7 +179,7 @@ export function ProductActionSheet({
 
 
         <div className="px-5 pt-5 sm:px-7">
-          {p.canBuy ? (
+          {p.canBuy && p.canRent ? (
             <div className="grid grid-cols-2 gap-2 rounded-full bg-ivory p-1">
               {(["rent", "buy"] as Mode[]).map((m) => (
                 <button
