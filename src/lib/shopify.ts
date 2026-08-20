@@ -263,9 +263,6 @@ const CATEGORY_NAMES = new Set([
   "Centerpieces", "Aisle & Ceremony", "Sweetheart & Stage", "Bar & Accent", "Entryway",
 ]);
 
-function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, "").trim();
-}
 
 function parseDescription(html: string): { blurb: string; details: string[] } {
   const blurbMatch = html.match(/<p[^>]*>([\s\S]*?)<\/p>/);
