@@ -197,7 +197,7 @@ export function ProductActionSheet({
             </div>
           ) : (
             <p className="rounded-full bg-ivory px-4 py-2.5 text-center text-[11px] uppercase tracking-widest text-foreground/70">
-              Rental only — {p.price}
+              {p.canRent ? `Rental only — ${p.price}` : `Purchase only — ${p.buyPrice}`}
             </p>
           )}
 
