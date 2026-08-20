@@ -65,8 +65,9 @@ export function ProductActionSheet({
   const addItem = useCartStore((s) => s.addItem);
   const setCartOpen = useCartStore((s) => s.setOpen);
   const [mode, setMode] = useState<Mode>(() => {
-    // Rent-only products have no Buy variant, so the choice never applies.
+    // Single-mode products have only one Ownership variant, so no choice applies.
     if (!p.canBuy) return "rent";
+    if (!p.canRent) return "buy";
     if (initialMode) return initialMode;
     try {
       const saved = localStorage.getItem(MODE_KEY);
