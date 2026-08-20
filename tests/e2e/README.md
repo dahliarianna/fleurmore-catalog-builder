@@ -17,6 +17,11 @@ Per bouquet it asserts:
 - exactly one cart line is created, with `variantId` equal to the variant id
   Shopify returns for that handle, `qty: 1`, `mode: "buy"`, matching `slug`
 - the cart has both a Shopify `cartId` and a `checkoutUrl`
+- exactly one `AddToCart` event fires, with `content_ids` equal to the numeric
+  variant id
+- loading `/receipt` three times fires exactly one `Purchase` event, with
+  `content_ids` equal to the same numeric variant id and a non-empty `eventID`
+  for CAPI dedupe
 
 The expected handle -> variant map is fetched live from the Shopify `bouquet`
 collection (products tagged `gift-bouquet`), so adding or removing a bouquet in
