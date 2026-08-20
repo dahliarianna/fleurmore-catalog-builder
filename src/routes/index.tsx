@@ -7,15 +7,23 @@ import {
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { filterTabs, images, ProductCard } from "@/components/shop-data";
-import { getAllProducts } from "@/lib/products.functions";
+import { getAllProducts, getCollectionByHandle } from "@/lib/products.functions";
 import heroBride from "@/assets/collection-noir.jpg"
+
+const bouquetQuery = {
+  queryKey: ["shopify-collection", "bouquet"],
+  queryFn: () => getCollectionByHandle({ data: { handle: "bouquet" } }),
+};
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
-    await context.queryClient.ensureQueryData({
-      queryKey: ["shopify-products"],
-      queryFn: () => getAllProducts(),
-    });
+    await Promise.all([
+      context.queryClient.ensureQueryData({
+        queryKey: ["shopify-products"],
+        queryFn: () => getAllProducts(),
+      }),
+      context.queryClient.ensureQueryData(bouquetQuery),
+    ]);
   },
   head: () => ({
     meta: [
