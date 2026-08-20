@@ -10,7 +10,7 @@ import { orderTimeline, formatShort, CANCELLATION_POLICY_FULL } from "@/lib/lead
 import { formatMoney } from "@/lib/utils";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import { gidToNumericId } from "@/lib/shopify";
-import { metaPurchaseEventId } from "@/lib/meta-params";
+import { metaPurchaseEventId, rotatePurchaseEventId } from "@/lib/meta-params";
 import {
   extendedRentalFee,
   EXTENSION_SUMMARY_LABEL,
