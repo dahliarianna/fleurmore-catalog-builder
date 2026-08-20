@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { sendMetaConversion } from "@/lib/meta-capi.functions";
 import { captureMetaParams } from "@/lib/meta-params";
+import { recordMetaEvent } from "@/lib/meta-event-log";
 import { supabase } from "@/integrations/supabase/client";
 
 export const PIXEL_ID = "2004180390245798";
