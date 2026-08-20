@@ -501,7 +501,6 @@ export const useCartStore = create<CartStore>()(
         // A cleared cart means that order is done: the next one needs its own
         // Meta event id so its Purchase is not deduped against the last order.
         startNewPurchaseIntent();
-        return (
         set({
           items: [],
           cartId: null,
@@ -510,7 +509,9 @@ export const useCartStore = create<CartStore>()(
           extensionLineId: null,
           extensionQty: 0,
           discountCode: null,
-        }),
+        });
+      },
+
       getCheckoutUrl: () => get().checkoutUrl,
       setOpen: (v) => set({ open: v }),
 
