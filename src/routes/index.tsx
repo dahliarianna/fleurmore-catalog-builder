@@ -184,7 +184,7 @@ function Home() {
               <h2 className="serif text-4xl lg:text-5xl mt-3">Bouquets, now available</h2>
               <p className="text-muted-foreground mt-4 leading-relaxed">
                 Not planning a big event yet? Our new hand-tied bouquets bring the same designer stems to an ordinary
-                Tuesday — birthdays, anniversaries, thank-yous, or just because.
+                Tuesday, birthdays, anniversaries, thank-yous, or just because.
               </p>
             </div>
             <Link
