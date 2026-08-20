@@ -274,7 +274,7 @@ export function ProductActionSheet({
             onClick={confirm}
             className="mt-3 w-full rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-xs uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] disabled:opacity-40 disabled:shadow-none transition-all duration-300"
           >
-            {busy ? "Adding…" : unavailable ? "Currently unavailable" : !draft ? "Select a date" : label}
+            {busy ? "Adding…" : unavailable ? "Currently unavailable" : !bouquet && !draft ? "Select a date" : label}
           </button>
           <Link
             to="/flowers/$slug"
