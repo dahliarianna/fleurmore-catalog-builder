@@ -21,6 +21,16 @@ function esc(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
+/** Google taxonomy path Meta expects for artificial floral arrangements. */
+const GOOGLE_CATEGORY = "Home & Garden > Decor > Artificial Flowers";
+
+/** Flat US shipping rate advertised in the feed. */
+const SHIPPING_PRICE = "9.99 USD";
+const SHIPPING_COUNTRY = "US";
+
+/** Stock number reported to Meta for ready-to-ship items (made-to-order is unlimited). */
+const IN_STOCK_QUANTITY = 25;
+
 type FeedItem = {
   id: string;
   title: string;
@@ -33,6 +43,12 @@ type FeedItem = {
   available: boolean;
   category: string;
   group: string;
+  /** rent | buy — used as custom_label_0 so ad sets can split by ownership mode. */
+  ownership: "rent" | "buy";
+  /** Collection handles, so a collection like `bouquet` can be its own ad set. */
+  collections: string;
+  color: string;
+  size: string;
 };
 
 function itemsForProduct(p: MappedProduct): FeedItem[] {
@@ -44,8 +60,11 @@ function itemsForProduct(p: MappedProduct): FeedItem[] {
     additionalImages: p.gallery.filter((g) => g && g !== p.img).slice(0, 10),
     currency: p.currencyCode || "USD",
     available: p.available,
-    category: p.cat || "Home & Garden > Decor > Artificial Flowers",
+    category: p.cat || GOOGLE_CATEGORY,
     group: gidToNumericId(p.id),
+    collections: (p.collections || []).map((c) => c.handle).join(","),
+    color: p.tag || "",
+    size: p.sizeLabel || "",
   };
 
   const items: FeedItem[] = [];
@@ -55,6 +74,7 @@ function itemsForProduct(p: MappedProduct): FeedItem[] {
       id: gidToNumericId(p.rentVariantId),
       title: `${p.name} — Rental`,
       price: p.rentAmount,
+      ownership: "rent",
     });
   }
   if (p.canBuy && p.buyVariantId) {
@@ -63,6 +83,7 @@ function itemsForProduct(p: MappedProduct): FeedItem[] {
       id: gidToNumericId(p.buyVariantId),
       title: `${p.name} — Purchase`,
       price: p.buyAmount,
+      ownership: "buy",
     });
   }
   return items.filter((i) => i.id && i.image && i.price > 0);
@@ -71,6 +92,14 @@ function itemsForProduct(p: MappedProduct): FeedItem[] {
 function renderItem(i: FeedItem): string {
   const extra = i.additionalImages
     .map((url) => `      <g:additional_image_link>${esc(url)}</g:additional_image_link>`)
+    .join("\n");
+  const optional = [
+    i.color ? `      <g:color>${esc(i.color)}</g:color>` : "",
+    i.size ? `      <g:custom_label_2>${esc(i.size)}</g:custom_label_2>` : "",
+    i.collections ? `      <g:custom_label_1>${esc(i.collections)}</g:custom_label_1>` : "",
+    i.available ? `      <g:quantity_to_sell_on_facebook>${IN_STOCK_QUANTITY}</g:quantity_to_sell_on_facebook>` : "",
+  ]
+    .filter(Boolean)
     .join("\n");
   return `    <item>
       <g:id>${esc(i.id)}</g:id>
@@ -85,6 +114,17 @@ ${extra}
       <g:price>${i.price.toFixed(2)} ${esc(i.currency)}</g:price>
       <g:brand>Fleurmore</g:brand>
       <g:product_type>${esc(i.category)}</g:product_type>
+      <g:google_product_category>${esc(GOOGLE_CATEGORY)}</g:google_product_category>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:material>Artificial florals</g:material>
+      <g:visibility>published</g:visibility>
+      <g:custom_label_0>${i.ownership}</g:custom_label_0>
+${optional}
+      <g:shipping>
+        <g:country>${SHIPPING_COUNTRY}</g:country>
+        <g:service>Standard</g:service>
+        <g:price>${SHIPPING_PRICE}</g:price>
+      </g:shipping>
     </item>`;
 }
 
