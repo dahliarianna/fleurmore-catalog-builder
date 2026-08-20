@@ -30,6 +30,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as FlowersIndexRouteImport } from './routes/flowers.index'
+import { Route as ToolsCatalogSyncRouteImport } from './routes/tools.catalog-sync'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as FlowersSlugRouteImport } from './routes/flowers.$slug'
@@ -147,6 +148,11 @@ const FlowersIndexRoute = FlowersIndexRouteImport.update({
   path: '/',
   getParentRoute: () => FlowersRoute,
 } as any)
+const ToolsCatalogSyncRoute = ToolsCatalogSyncRouteImport.update({
+  id: '/tools/catalog-sync',
+  path: '/tools/catalog-sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsSlugRoute = ProductsSlugRouteImport.update({
   id: '/products/$slug',
   path: '/products/$slug',
@@ -234,6 +240,7 @@ export interface FileRoutesByFullPath {
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/tools/catalog-sync': typeof ToolsCatalogSyncRoute
   '/flowers/': typeof FlowersIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/api/public/catalog.xml': typeof ApiPublicCatalogDotxmlRoute
@@ -266,6 +273,7 @@ export interface FileRoutesByTo {
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/tools/catalog-sync': typeof ToolsCatalogSyncRoute
   '/flowers': typeof FlowersIndexRoute
   '/journal': typeof JournalIndexRoute
   '/api/public/catalog.xml': typeof ApiPublicCatalogDotxmlRoute
@@ -302,6 +310,7 @@ export interface FileRoutesById {
   '/flowers/$slug': typeof FlowersSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/tools/catalog-sync': typeof ToolsCatalogSyncRoute
   '/flowers/': typeof FlowersIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/api/public/catalog.xml': typeof ApiPublicCatalogDotxmlRoute
@@ -338,6 +347,7 @@ export interface FileRouteTypes {
     | '/flowers/$slug'
     | '/journal/$slug'
     | '/products/$slug'
+    | '/tools/catalog-sync'
     | '/flowers/'
     | '/journal/'
     | '/api/public/catalog.xml'
@@ -370,6 +380,7 @@ export interface FileRouteTypes {
     | '/flowers/$slug'
     | '/journal/$slug'
     | '/products/$slug'
+    | '/tools/catalog-sync'
     | '/flowers'
     | '/journal'
     | '/api/public/catalog.xml'
@@ -405,6 +416,7 @@ export interface FileRouteTypes {
     | '/flowers/$slug'
     | '/journal/$slug'
     | '/products/$slug'
+    | '/tools/catalog-sync'
     | '/flowers/'
     | '/journal/'
     | '/api/public/catalog.xml'
@@ -438,6 +450,7 @@ export interface RootRouteChildren {
   CollectionsHandleRoute: typeof CollectionsHandleRoute
   CollectionsSavedRoute: typeof CollectionsSavedRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
+  ToolsCatalogSyncRoute: typeof ToolsCatalogSyncRoute
   ApiPublicCatalogDotxmlRoute: typeof ApiPublicCatalogDotxmlRoute
   ApiPublicShopifyOrderRoute: typeof ApiPublicShopifyOrderRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -594,6 +607,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FlowersIndexRouteImport
       parentRoute: typeof FlowersRoute
     }
+    '/tools/catalog-sync': {
+      id: '/tools/catalog-sync'
+      path: '/tools/catalog-sync'
+      fullPath: '/tools/catalog-sync'
+      preLoaderRoute: typeof ToolsCatalogSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/$slug': {
       id: '/products/$slug'
       path: '/products/$slug'
@@ -743,6 +763,7 @@ const rootRouteChildren: RootRouteChildren = {
   CollectionsHandleRoute: CollectionsHandleRoute,
   CollectionsSavedRoute: CollectionsSavedRoute,
   ProductsSlugRoute: ProductsSlugRoute,
+  ToolsCatalogSyncRoute: ToolsCatalogSyncRoute,
   ApiPublicCatalogDotxmlRoute: ApiPublicCatalogDotxmlRoute,
   ApiPublicShopifyOrderRoute: ApiPublicShopifyOrderRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
