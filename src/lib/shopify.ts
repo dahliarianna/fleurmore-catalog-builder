@@ -393,7 +393,7 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
     details,
     rentVariantId: rentVariant?.id ?? "",
     buyVariantId: buyVariant?.id ?? "",
-    canRent: Boolean(rentVariant),
+    canRent,
     canBuy,
     available:
       (rentVariant?.availableForSale ?? false) || (buyVariant?.availableForSale ?? false),
