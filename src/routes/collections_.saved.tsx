@@ -237,12 +237,14 @@ function CollectionRow({
             ))}
           </div>
           <div className="mt-5 flex flex-wrap gap-3">
-            <button
-              onClick={() => addAll("rent")}
-              className="inline-flex items-center gap-2 rounded-full border border-primary/60 px-6 py-2.5 text-[11px] uppercase tracking-[0.16em] hover:bg-primary hover:text-primary-foreground transition-colors"
-            >
-              <ShoppingBag className="h-3.5 w-3.5" /> Rent this set · ${rentTotal}
-            </button>
+            {canRentAll && (
+              <button
+                onClick={() => addAll("rent")}
+                className="inline-flex items-center gap-2 rounded-full border border-primary/60 px-6 py-2.5 text-[11px] uppercase tracking-[0.16em] hover:bg-primary hover:text-primary-foreground transition-colors"
+              >
+                <ShoppingBag className="h-3.5 w-3.5" /> Rent this set · ${rentTotal}
+              </button>
+            )}
             {canBuyAll && (
               <button
                 onClick={() => addAll("buy")}
