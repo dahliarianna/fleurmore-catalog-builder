@@ -291,6 +291,7 @@ function ProductPage() {
                 <span className="inline-flex items-center gap-2"><ShoppingBag className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" /> {cta.rentLabel}</span>
                 <span className={`text-[10px] tracking-wider normal-case ${product.canBuy ? "opacity-70" : "opacity-80"}`}>{product.price} rental</span>
               </button>
+              )}
               {product.canBuy && (
                 <button
                   disabled={!canOrder}
