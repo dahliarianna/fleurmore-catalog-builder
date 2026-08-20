@@ -7,6 +7,7 @@ import {
   type ShopifyProductNode,
   type MappedProduct,
 } from "@/lib/shopify";
+import { sanitizeFeedDescription } from "@/lib/feed-text";
 
 const BASE_URL = "https://fleurmore.com";
 
@@ -53,8 +54,10 @@ type FeedItem = {
 
 function itemsForProduct(p: MappedProduct): FeedItem[] {
   const base = {
+    // Shopify copy is sanitized here: Meta rejects markup and promotional claims.
     description:
-      (p.blurb || `${p.name} by Fleurmore — designer event florals delivered nationwide.`).slice(0, 4900),
+      sanitizeFeedDescription(p.blurb) ||
+      `${p.name} by Fleurmore — designer event florals delivered nationwide.`,
     link: `${BASE_URL}/flowers/${p.slug}`,
     image: p.img,
     additionalImages: p.gallery.filter((g) => g && g !== p.img).slice(0, 10),
