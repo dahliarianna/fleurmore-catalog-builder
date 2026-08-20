@@ -45,8 +45,11 @@ function ReceiptPage() {
   const extension = extendedRental ? extendedRentalFee(rentalSubtotal) : 0;
   const charged = rentalSubtotal + buySubtotal + extension;
 
+  // One Purchase per order: cart edits or revisiting the receipt must not re-fire.
+  const purchaseFired = useRef(false);
   useEffect(() => {
-    if (items.length === 0) return;
+    if (items.length === 0 || purchaseFired.current) return;
+    purchaseFired.current = true;
     trackMetaEvent(
       "Purchase",
       {
