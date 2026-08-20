@@ -331,7 +331,13 @@ function extractMeta(tags: string[], productType: string): { sub: string; tag: s
   return { sub, tag, cat: productType || "Reception" };
 }
 
-function findVariants(variants: { edges: Array<{ node: ShopifyVariant }> }) {
+/** Gift bouquets sell outright, so a single-variant bouquet is purchase-only. */
+export const GIFT_BOUQUET_TAG = "gift-bouquet";
+
+function findVariants(
+  variants: { edges: Array<{ node: ShopifyVariant }> },
+  tags: string[] = [],
+) {
   let rentVariant: ShopifyVariant | null = null;
   let buyVariant: ShopifyVariant | null = null;
   for (const edge of variants.edges) {
@@ -340,9 +346,12 @@ function findVariants(variants: { edges: Array<{ node: ShopifyVariant }> }) {
     if (ownership?.value === "Rent") rentVariant = v;
     if (ownership?.value === "Buy") buyVariant = v;
   }
-  // Fallback: if no Ownership option, treat first as rent
+  // Fallback: no Ownership option at all. Gift bouquets are bought outright;
+  // everything else in the catalog defaults to the rental variant.
   if (!rentVariant && !buyVariant) {
-    rentVariant = variants.edges[0]?.node ?? null;
+    const only = variants.edges[0]?.node ?? null;
+    if (only && hasTag(tags, GIFT_BOUQUET_TAG)) buyVariant = only;
+    else rentVariant = only;
   }
   return { rentVariant, buyVariant };
 }
@@ -350,20 +359,21 @@ function findVariants(variants: { edges: Array<{ node: ShopifyVariant }> }) {
 export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
   const { blurb, details } = parseDescription(node.descriptionHtml || "");
   const { sub, tag, cat } = extractMeta(node.tags || [], node.productType);
-  const { rentVariant, buyVariant } = findVariants(node.variants);
+  const { rentVariant, buyVariant } = findVariants(node.variants, node.tags || []);
 
   const images = node.images.edges.map((e) => e.node.url);
-  const rentAmount = rentVariant ? parseFloat(rentVariant.price.amount) : parseFloat(node.priceRange.minVariantPrice.amount);
-  // No Buy Ownership variant means the product is rent-only: never invent a
-  // purchase price, or the storefront renders a buy button that cannot check out.
+  // A missing Ownership variant means that mode isn't purchasable: never invent a
+  // price for it, or the storefront renders a button that cannot check out.
+  const canRent = Boolean(rentVariant);
   const canBuy = Boolean(buyVariant);
+  const rentAmount = rentVariant ? parseFloat(rentVariant.price.amount) : 0;
   const buyAmount = buyVariant ? parseFloat(buyVariant.price.amount) : 0;
 
   return {
     id: node.id,
     slug: node.handle,
     name: node.title,
-    price: `$${rentAmount}`,
+    price: canRent ? `$${rentAmount}` : "",
     buyPrice: canBuy ? `$${buyAmount}` : "",
     rentAmount,
     buyAmount,
@@ -383,7 +393,7 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
     details,
     rentVariantId: rentVariant?.id ?? "",
     buyVariantId: buyVariant?.id ?? "",
-    canRent: Boolean(rentVariant),
+    canRent,
     canBuy,
     available:
       (rentVariant?.availableForSale ?? false) || (buyVariant?.availableForSale ?? false),

@@ -131,8 +131,9 @@ function CollectionRow({
   const items = c.slugs.map((s) => bySlug.get(s)).filter(Boolean) as MappedProduct[];
   const rentTotal = items.reduce((s, p) => s + priceLow(p.price), 0);
   const buyTotal = items.reduce((s, p) => s + priceLow(p.buyPrice), 0);
-  // Rent-only pieces have no purchase variant, so a whole-set buy can't be offered.
+  // A whole-set action only works when every piece supports that ownership mode.
   const canBuyAll = items.length > 0 && items.every((p) => p.canBuy);
+  const canRentAll = items.length > 0 && items.every((p) => p.canRent);
 
 
   const addAll = async (mode: "rent" | "buy") => {
@@ -181,7 +182,8 @@ function CollectionRow({
           )}
           <p className="mt-1 text-[12px] text-muted-foreground">
             {items.length} {items.length === 1 ? "piece" : "pieces"}
-            {items.length > 0 && ` · $${rentTotal} to rent${canBuyAll ? ` · $${buyTotal} to keep` : ""}`}
+            {items.length > 0 &&
+              `${canRentAll ? ` · $${rentTotal} to rent` : ""}${canBuyAll ? ` · $${buyTotal} to keep` : ""}`}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -235,12 +237,14 @@ function CollectionRow({
             ))}
           </div>
           <div className="mt-5 flex flex-wrap gap-3">
-            <button
-              onClick={() => addAll("rent")}
-              className="inline-flex items-center gap-2 rounded-full border border-primary/60 px-6 py-2.5 text-[11px] uppercase tracking-[0.16em] hover:bg-primary hover:text-primary-foreground transition-colors"
-            >
-              <ShoppingBag className="h-3.5 w-3.5" /> Rent this set · ${rentTotal}
-            </button>
+            {canRentAll && (
+              <button
+                onClick={() => addAll("rent")}
+                className="inline-flex items-center gap-2 rounded-full border border-primary/60 px-6 py-2.5 text-[11px] uppercase tracking-[0.16em] hover:bg-primary hover:text-primary-foreground transition-colors"
+              >
+                <ShoppingBag className="h-3.5 w-3.5" /> Rent this set · ${rentTotal}
+              </button>
+            )}
             {canBuyAll && (
               <button
                 onClick={() => addAll("buy")}

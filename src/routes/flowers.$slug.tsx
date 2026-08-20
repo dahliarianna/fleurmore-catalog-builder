@@ -265,7 +265,8 @@ function ProductPage() {
               </div>
             </div>
 
-            <div ref={ctaRef} className={`grid grid-cols-1 gap-3 ${product.canBuy ? "sm:grid-cols-2" : ""}`}>
+            <div ref={ctaRef} className={`grid grid-cols-1 gap-3 ${product.canBuy && product.canRent ? "sm:grid-cols-2" : ""}`}>
+              {product.canRent && (
               <button
                 disabled={!canOrder}
                 onClick={() => {
@@ -290,6 +291,7 @@ function ProductPage() {
                 <span className="inline-flex items-center gap-2"><ShoppingBag className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" /> {cta.rentLabel}</span>
                 <span className={`text-[10px] tracking-wider normal-case ${product.canBuy ? "opacity-70" : "opacity-80"}`}>{product.price} rental</span>
               </button>
+              )}
               {product.canBuy && (
                 <button
                   disabled={!canOrder}
@@ -428,14 +430,17 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
                 body: (
                   <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
                     <p>
-                      Rentals arrive three days before your event date. Purchases ship within 5–7 business days and
-                      arrive in a lined keepsake box about a week before your date.
+                      {product.canRent
+                        ? "Rentals arrive three days before your event date. Purchases ship within 5–7 business days and arrive in a lined keepsake box about a week before your date."
+                        : "This piece is yours to keep. It ships within 5–7 business days and arrives in a lined keepsake box about a week before your date."}
                     </p>
-                    <p>
-                      Renting? Your order ships with a prepaid return label. Put everything back in the same crate and
-                      drop it at any FedEx location on the next business day after your event. A $25 per day late fee
-                      applies to orders not initiated on the return date.
-                    </p>
+                    {product.canRent && (
+                      <p>
+                        Renting? Your order ships with a prepaid return label. Put everything back in the same crate and
+                        drop it at any FedEx location on the next business day after your event. A $25 per day late fee
+                        applies to orders not initiated on the return date.
+                      </p>
+                    )}
                   </div>
                 ),
               },
@@ -504,6 +509,7 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
             <p className="serif text-sm truncate">{product.name}</p>
             <p className="text-[11px] text-muted-foreground truncate">{cta.urgency ?? cta.line}</p>
           </div>
+          {product.canRent && (
           <button
             disabled={!canOrder}
             onClick={() => {
@@ -527,6 +533,7 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
           >
             <ShoppingBag className="w-3.5 h-3.5" /> {noDate ? "Select date" : cta.rentShort}
           </button>
+          )}
           {product.canBuy && (
             <button
               disabled={!canOrder}

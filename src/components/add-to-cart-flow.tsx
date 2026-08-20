@@ -65,8 +65,9 @@ export function ProductActionSheet({
   const addItem = useCartStore((s) => s.addItem);
   const setCartOpen = useCartStore((s) => s.setOpen);
   const [mode, setMode] = useState<Mode>(() => {
-    // Rent-only products have no Buy variant, so the choice never applies.
+    // Single-mode products have only one Ownership variant, so no choice applies.
     if (!p.canBuy) return "rent";
+    if (!p.canRent) return "buy";
     if (initialMode) return initialMode;
     try {
       const saved = localStorage.getItem(MODE_KEY);
@@ -178,7 +179,7 @@ export function ProductActionSheet({
 
 
         <div className="px-5 pt-5 sm:px-7">
-          {p.canBuy ? (
+          {p.canBuy && p.canRent ? (
             <div className="grid grid-cols-2 gap-2 rounded-full bg-ivory p-1">
               {(["rent", "buy"] as Mode[]).map((m) => (
                 <button
@@ -196,7 +197,7 @@ export function ProductActionSheet({
             </div>
           ) : (
             <p className="rounded-full bg-ivory px-4 py-2.5 text-center text-[11px] uppercase tracking-widest text-foreground/70">
-              Rental only — {p.price}
+              {p.canRent ? `Rental only — ${p.price}` : `Purchase only — ${p.buyPrice}`}
             </p>
           )}
 

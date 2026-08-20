@@ -129,3 +129,17 @@ export function metaPurchaseEventId(): string | undefined {
     return undefined;
   }
 }
+
+/**
+ * Clears the stored purchase id once a Purchase has been reported. Without this
+ * every later order reuses the same event id and Meta drops it as a duplicate of
+ * the first purchase, so repeat orders go unreported.
+ */
+export function rotatePurchaseEventId(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(PURCHASE_ID_KEY);
+  } catch {
+    // storage unavailable — nothing to clear
+  }
+}

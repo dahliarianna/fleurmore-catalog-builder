@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Printer, ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -10,7 +10,7 @@ import { orderTimeline, formatShort, CANCELLATION_POLICY_FULL } from "@/lib/lead
 import { formatMoney } from "@/lib/utils";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import { gidToNumericId } from "@/lib/shopify";
-import { metaPurchaseEventId } from "@/lib/meta-params";
+import { metaPurchaseEventId, rotatePurchaseEventId } from "@/lib/meta-params";
 import {
   extendedRentalFee,
   EXTENSION_SUMMARY_LABEL,
@@ -45,8 +45,11 @@ function ReceiptPage() {
   const extension = extendedRental ? extendedRentalFee(rentalSubtotal) : 0;
   const charged = rentalSubtotal + buySubtotal + extension;
 
+  // One Purchase per order: cart edits or revisiting the receipt must not re-fire.
+  const purchaseFired = useRef(false);
   useEffect(() => {
-    if (items.length === 0) return;
+    if (items.length === 0 || purchaseFired.current) return;
+    purchaseFired.current = true;
     trackMetaEvent(
       "Purchase",
       {
@@ -64,6 +67,8 @@ function ReceiptPage() {
       // Shared with the server Purchase fired from the Shopify order webhook.
       metaPurchaseEventId(),
     );
+    // The next order must get a fresh id, or Meta dedupes it against this one.
+    rotatePurchaseEventId();
   }, [items, charged]);
 
   return (

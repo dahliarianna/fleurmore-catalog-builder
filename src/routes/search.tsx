@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Search as SearchIcon, X } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -96,15 +96,15 @@ function SearchPage() {
   // keep the input in sync when the URL changes (back/forward, header search)
   useEffect(() => setQ(urlQ), [urlQ]);
 
-  // Track search events for the Meta Pixel once the term is finalized.
+  // Track Search once per committed term. Keying off the URL term (not the raw
+  // input) keeps partial words like "ros" then "rose" from firing twice.
+  const searchedTerms = useRef<Set<string>>(new Set());
   useEffect(() => {
-    const trimmed = q.trim();
-    if (!trimmed) return;
-    const t = setTimeout(() => {
-      trackMetaEvent("Search", { search_string: trimmed });
-    }, 600);
-    return () => clearTimeout(t);
-  }, [q]);
+    const trimmed = (urlQ || "").trim();
+    if (!trimmed || searchedTerms.current.has(trimmed)) return;
+    searchedTerms.current.add(trimmed);
+    trackMetaEvent("Search", { search_string: trimmed });
+  }, [urlQ]);
 
   // push the typed term into the URL (debounced) so results are shareable
   useEffect(() => {
