@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { getAllProducts } from "@/lib/products.functions";
 import { useAuth } from "@/hooks/useAuth";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExternalLink, Lock, ChevronLeft, CalendarDays, Minus, Plus, Trash2 } from "lucide-react";
