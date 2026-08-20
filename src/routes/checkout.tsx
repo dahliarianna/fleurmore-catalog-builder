@@ -38,6 +38,14 @@ function CheckoutPage() {
   const checkoutUrl = getCheckoutUrl();
   const { user } = useAuth();
 
+  // Stocked gift bouquets ship immediately, so a bouquet-only cart never needs an event date.
+  const { data: allProducts } = useQuery({
+    queryKey: ["shopify-products"],
+    queryFn: () => getAllProducts(),
+  });
+  const bouquetSlugs = new Set((allProducts ?? []).filter((p) => p.giftBouquet).map((p) => p.slug));
+  const bouquetOnly = items.length > 0 && items.every((i) => bouquetSlugs.has(i.slug));
+
   const rentalSubtotal = items.filter((i) => i.mode === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const buySubtotal = items.filter((i) => i.mode !== "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const subtotal = rentalSubtotal + buySubtotal;
