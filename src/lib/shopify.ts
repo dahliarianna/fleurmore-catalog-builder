@@ -1,5 +1,7 @@
 // Shopify Storefront API integration for Fleurmore
 // The Storefront Access Token is publishable and safe for client-side use.
+import { stripHtml } from "@/lib/feed-text";
+
 
 export const SHOPIFY_API_VERSION = "2025-07";
 export const SHOPIFY_STORE_PERMANENT_DOMAIN =
