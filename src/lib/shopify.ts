@@ -331,7 +331,13 @@ function extractMeta(tags: string[], productType: string): { sub: string; tag: s
   return { sub, tag, cat: productType || "Reception" };
 }
 
-function findVariants(variants: { edges: Array<{ node: ShopifyVariant }> }) {
+/** Gift bouquets sell outright, so a single-variant bouquet is purchase-only. */
+export const GIFT_BOUQUET_TAG = "gift-bouquet";
+
+function findVariants(
+  variants: { edges: Array<{ node: ShopifyVariant }> },
+  tags: string[] = [],
+) {
   let rentVariant: ShopifyVariant | null = null;
   let buyVariant: ShopifyVariant | null = null;
   for (const edge of variants.edges) {
@@ -340,9 +346,12 @@ function findVariants(variants: { edges: Array<{ node: ShopifyVariant }> }) {
     if (ownership?.value === "Rent") rentVariant = v;
     if (ownership?.value === "Buy") buyVariant = v;
   }
-  // Fallback: if no Ownership option, treat first as rent
+  // Fallback: no Ownership option at all. Gift bouquets are bought outright;
+  // everything else in the catalog defaults to the rental variant.
   if (!rentVariant && !buyVariant) {
-    rentVariant = variants.edges[0]?.node ?? null;
+    const only = variants.edges[0]?.node ?? null;
+    if (only && hasTag(tags, GIFT_BOUQUET_TAG)) buyVariant = only;
+    else rentVariant = only;
   }
   return { rentVariant, buyVariant };
 }
