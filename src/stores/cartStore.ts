@@ -33,6 +33,8 @@ export interface CartItem {
   img: string; // image URL
   qty: number;
   mode: PurchaseMode;
+  sellingPlanId?: string; // Shopify selling plan ID for split payment (Downpay)
+  checkoutChargeAmount?: number; // deposit amount for split payment
   selectedOptions: Array<{ name: string; value: string }>;
 }
 
@@ -49,8 +51,8 @@ interface CartStore {
   addItems: (items: Array<Omit<CartItem, "lineId">>, discountCode?: string) => Promise<void>;
   applyDiscountCode: (code: string) => Promise<boolean>;
   discountCode: string | null;
-  updateQuantity: (variantId: string, quantity: number) => Promise<void>;
-  removeItem: (variantId: string) => Promise<void>;
+  updateQuantity: (variantId: string, quantity: number, sellingPlanId?: string) => Promise<void>;
+  removeItem: (variantId: string, sellingPlanId?: string) => Promise<void>;
   clearCart: () => void;
   syncCart: () => Promise<void>;
   setExtendedRental: (v: boolean) => Promise<void>;
@@ -153,9 +155,8 @@ async function createShopifyCart(item: CartItem): Promise<{
     input: {
       attributes: cartAttributes(),
       lines: [
-        { quantity: item.qty, merchandiseId: item.variantId, attributes: lineAttributes(item) },
+        { quantity: item.qty, merchandiseId: item.variantId, sellingPlanId: item.sellingPlanId, attributes: lineAttributes(item) },
       ],
-
     },
   });
 
@@ -198,9 +199,8 @@ async function addLineToShopifyCart(
   }>(CART_LINES_ADD_MUTATION, {
     cartId,
     lines: [
-      { quantity: item.qty, merchandiseId: item.variantId, attributes: lineAttributes(item) },
+      { quantity: item.qty, merchandiseId: item.variantId, sellingPlanId: item.sellingPlanId, attributes: lineAttributes(item) },
     ],
-
   });
 
   const userErrors = data?.data?.cartLinesAdd?.userErrors || [];
@@ -305,9 +305,8 @@ export const useCartStore = create<CartStore>()(
       addItem: async (item) => {
         const { items, cartId, clearCart } = get();
         const existingItem = items.find(
-          (i) => i.variantId === item.variantId,
+          (i) => i.variantId === item.variantId && i.sellingPlanId === item.sellingPlanId,
         );
-
         set({ isLoading: true, open: true });
         try {
           if (!cartId) {
@@ -344,7 +343,7 @@ export const useCartStore = create<CartStore>()(
               const currentItems = get().items;
               set({
                 items: currentItems.map((i) =>
-                  i.variantId === item.variantId
+                  i.variantId === item.variantId && i.sellingPlanId === item.sellingPlanId
                     ? { ...i, qty: newQuantity }
                     : i,
                 ),
@@ -436,14 +435,14 @@ export const useCartStore = create<CartStore>()(
         }
       },
 
-      updateQuantity: async (variantId, quantity) => {
+      updateQuantity: async (variantId, quantity, sellingPlanId) => {
         if (quantity <= 0) {
-          await get().removeItem(variantId);
+          await get().removeItem(variantId, sellingPlanId);
           return;
         }
 
         const { items, cartId, clearCart } = get();
-        const item = items.find((i) => i.variantId === variantId);
+        const item = items.find((i) => i.variantId === variantId && i.sellingPlanId === sellingPlanId);
         if (!item?.lineId || !cartId) return;
 
         set({ isLoading: true });
@@ -457,7 +456,7 @@ export const useCartStore = create<CartStore>()(
             const currentItems = get().items;
             set({
               items: currentItems.map((i) =>
-                i.variantId === variantId ? { ...i, qty: quantity } : i,
+                i.variantId === variantId && i.sellingPlanId === sellingPlanId ? { ...i, qty: quantity } : i,
               ),
             });
           } else if (result.cartNotFound) {
@@ -471,9 +470,9 @@ export const useCartStore = create<CartStore>()(
         }
       },
 
-      removeItem: async (variantId) => {
+      removeItem: async (variantId, sellingPlanId) => {
         const { items, cartId, clearCart } = get();
-        const item = items.find((i) => i.variantId === variantId);
+        const item = items.find((i) => i.variantId === variantId && i.sellingPlanId === sellingPlanId);
         if (!item?.lineId || !cartId) return;
 
         set({ isLoading: true });
@@ -482,7 +481,7 @@ export const useCartStore = create<CartStore>()(
           if (result.success) {
             const currentItems = get().items;
             const newItems = currentItems.filter(
-              (i) => i.variantId !== variantId,
+              (i) => !(i.variantId === variantId && i.sellingPlanId === sellingPlanId),
             );
             if (newItems.length === 0) clearCart();
             else set({ items: newItems });

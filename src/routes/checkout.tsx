@@ -53,6 +53,9 @@ function CheckoutPage() {
   const subtotal = rentalSubtotal + buySubtotal;
   const extension = extendedRental ? extendedRentalFee(rentalSubtotal) : 0;
   const total = subtotal + extension;
+  const dueToday = items.reduce((s, i) => s + (i.sellingPlanId ? (i.checkoutChargeAmount || 0) * i.qty : priceLow(i.price) * i.qty), 0) + extension;
+  const remainingBalance = items.reduce((s, i) => s + (priceLow(i.price) * i.qty - (i.checkoutChargeAmount || 0) * i.qty), 0);
+  const hasSplitPayment = items.some((i) => i.sellingPlanId && i.checkoutChargeAmount !== undefined);
   const [promoInput, setPromoInput] = useState("");
   const [promoError, setPromoError] = useState<string | null>(null);
   const [promoApplying, setPromoApplying] = useState(false);
@@ -81,7 +84,7 @@ function CheckoutPage() {
       }
     }
     trackMetaEvent("InitiateCheckout", {
-      value: subtotal + (extendedRental ? extendedRentalFee(rentalSubtotal) : 0),
+      value: dueToday,
       currency: "USD",
       num_items: items.reduce((n, i) => n + i.qty, 0),
       content_ids: items.map((i) => gidToNumericId(i.variantId)),
@@ -144,11 +147,12 @@ function CheckoutPage() {
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-2">
                       <span className="text-base text-muted-foreground leading-relaxed">
                         {i.mode === "buy" ? "Purchase" : "Rental"}
+                        {i.sellingPlanId ? " · Split payment" : ""}
                       </span>
                       <div className="flex items-center gap-1.5" aria-label="Quantity">
                         <button
                           type="button"
-                          onClick={() => updateQuantity(i.variantId, i.qty - 1)}
+                          onClick={() => updateQuantity(i.variantId, i.qty - 1, i.sellingPlanId)}
                           disabled={isLoading || i.qty <= 1}
                           className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border bg-background text-foreground hover:bg-muted disabled:opacity-40 transition-colors"
                           aria-label="Decrease quantity"
@@ -158,7 +162,7 @@ function CheckoutPage() {
                         <span className="text-base font-medium w-5 text-center">{i.qty}</span>
                         <button
                           type="button"
-                          onClick={() => updateQuantity(i.variantId, i.qty + 1)}
+                          onClick={() => updateQuantity(i.variantId, i.qty + 1, i.sellingPlanId)}
                           disabled={isLoading}
                           className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border bg-background text-foreground hover:bg-muted disabled:opacity-40 transition-colors"
                           aria-label="Increase quantity"
@@ -168,7 +172,7 @@ function CheckoutPage() {
                         <span className="mx-1 h-4 w-px bg-border" />
                         <button
                           type="button"
-                          onClick={() => removeItem(i.variantId)}
+                          onClick={() => removeItem(i.variantId, i.sellingPlanId)}
                           disabled={isLoading}
                           className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border bg-background text-muted-foreground hover:text-bordeaux hover:bg-muted disabled:opacity-40 transition-colors"
                           aria-label="Remove item"
@@ -271,9 +275,15 @@ function CheckoutPage() {
               {promoError && (
                 <p className="text-xs text-bordeaux">{promoError}</p>
               )}
+              {hasSplitPayment && remainingBalance > 0 && (
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-muted-foreground">Remaining balance to be collected</span>
+                  <span>${remainingBalance.toFixed(2)}</span>
+                </div>
+              )}
               <div className="border-t border-border pt-3 flex items-center justify-between">
-                <span className="text-foreground">Total</span>
-                <span className="serif text-2xl">${total.toFixed(2)}</span>
+                <span className="text-foreground">{hasSplitPayment ? "Total due today" : "Total"}</span>
+                <span className="serif text-2xl">${hasSplitPayment ? dueToday.toFixed(2) : total.toFixed(2)}</span>
               </div>
               <p className="text-xs leading-relaxed text-muted-foreground">
                 Tax and shipping are calculated at checkout.
