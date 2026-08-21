@@ -112,10 +112,10 @@ function Home() {
       </section>
 
       <section className="border-y border-border bg-card">
-        <div className="max-w-[1440px] mx-auto px-6 py-4 flex items-center gap-2 overflow-x-auto">
+        <div className="max-w-[1440px] mx-auto px-6 py-4 flex items-center gap-2 overflow-x-auto overflow-y-hidden no-scrollbar snap-x snap-mandatory [touch-action:pan-x] [overscroll-behavior-x:contain] [overscroll-behavior-y:none]">
           <span className="text-xs uppercase tracking-widest text-muted-foreground shrink-0 mr-4">Shop by piece</span>
           {categoryStrip.map((c) => (
-            <Link key={c} to="/flowers" className="shrink-0 text-xs tracking-wider uppercase px-4 py-2 border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors">
+            <Link key={c} to="/flowers" className="shrink-0 snap-start text-xs tracking-wider uppercase px-4 py-2 border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors">
               {c}
             </Link>
           ))}
