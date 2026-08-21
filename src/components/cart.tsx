@@ -12,6 +12,9 @@ export function CartDrawer() {
   const { items, open, setOpen, isLoading, isSyncing, updateQuantity, removeItem, getCheckoutUrl, syncCart } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = items.reduce((sum, item) => sum + priceLow(item.price) * item.qty, 0);
+  const dueToday = items.reduce((sum, item) => sum + (item.sellingPlanId && item.checkoutChargeAmount !== undefined ? item.checkoutChargeAmount * item.qty : priceLow(item.price) * item.qty), 0);
+  const remainingBalance = totalPrice - dueToday;
+  const hasSplitPayment = items.some((i) => i.sellingPlanId && i.checkoutChargeAmount !== undefined);
   const currencyLabel = items[0]?.price?.match(/^\$/)?.[0] ?? "$";
 
 
