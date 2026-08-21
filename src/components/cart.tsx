@@ -127,12 +127,18 @@ export function CartDrawer() {
                 <span className="text-muted-foreground">
                   {totalItems} {totalItems === 1 ? "item" : "items"}
                 </span>
-                <span className="tabular-nums">{currencyLabel}{totalPrice.toFixed(2)}</span>
+                <span className="tabular-nums">{currencyLabel}{hasSplitPayment ? dueToday.toFixed(2) : totalPrice.toFixed(2)}</span>
               </div>
+              {hasSplitPayment && remainingBalance > 0 && (
+                <div className="flex items-baseline justify-between text-xs text-muted-foreground">
+                  <span>Remaining balance collected later</span>
+                  <span className="tabular-nums">{currencyLabel}{remainingBalance.toFixed(2)}</span>
+                </div>
+              )}
               <div className="border-t border-border pt-2 flex items-baseline justify-between">
-                <span className="text-xs uppercase tracking-widest">Subtotal</span>
+                <span className="text-xs uppercase tracking-widest">{hasSplitPayment ? "Due today" : "Subtotal"}</span>
                 <span className="serif text-2xl">
-                  {currencyLabel}{totalPrice.toFixed(2)}
+                  {currencyLabel}{hasSplitPayment ? dueToday.toFixed(2) : totalPrice.toFixed(2)}
                 </span>
               </div>
             </div>
