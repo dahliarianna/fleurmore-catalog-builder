@@ -11,12 +11,27 @@ export const SHOPIFY_STOREFRONT_TOKEN = "1dc052d896d79e80a27a2dd4e8d9098e";
 
 // ---- Types ----
 
+export interface ShopifySellingPlan {
+  id: string;
+  name: string;
+  description: string | null;
+  options: Array<{ name: string; value: string }>;
+}
+
+export interface ShopifySellingPlanAllocation {
+  sellingPlan: ShopifySellingPlan;
+  checkoutChargeAmount: { amount: string };
+}
+
 export interface ShopifyVariant {
   id: string;
   title: string;
   price: { amount: string; currencyCode: string };
   availableForSale: boolean;
   selectedOptions: Array<{ name: string; value: string }>;
+  sellingPlanAllocations: {
+    edges: Array<{ node: ShopifySellingPlanAllocation }>;
+  };
 }
 
 export interface ShopifyProductNode {
@@ -43,6 +58,14 @@ export interface ShopifyProductNode {
   };
 }
 
+export interface MappedSellingPlan {
+  id: string;
+  name: string;
+  description: string | null;
+  checkoutChargeAmount: number;
+  options: Array<{ name: string; value: string }>;
+}
+
 export interface MappedProduct {
   id: string;
   slug: string; // = Shopify handle, used for routing
@@ -66,11 +89,12 @@ export interface MappedProduct {
   canRent: boolean; // a Rent Ownership variant exists
   canBuy: boolean; // a Buy Ownership variant exists
   available: boolean;
-
   shipsInstantly: boolean;
   giftBouquet: boolean; // tagged gift-bouquet: stocked, buy-only, no event date needed
   vaseIncluded: boolean; // true when tagged vase_included
   sizeLabel: string; // e.g. 'Approximately 11.5" x 11.5"' derived from size tags
+  rentSellingPlans: MappedSellingPlan[]; // Downpay/split-payment plans for the rent variant
+  buySellingPlans: MappedSellingPlan[]; // Downpay/split-payment plans for the buy variant
 }
 
 
@@ -125,6 +149,19 @@ export const PRODUCTS_QUERY = `
                 price { amount currencyCode }
                 availableForSale
                 selectedOptions { name value }
+                sellingPlanAllocations(first: 5) {
+                  edges {
+                    node {
+                      sellingPlan {
+                        id
+                        name
+                        description
+                        options { name value }
+                      }
+                      checkoutChargeAmount { amount }
+                    }
+                  }
+                }
               }
             }
           }
@@ -155,6 +192,19 @@ export const PRODUCT_BY_HANDLE_QUERY = `
             price { amount currencyCode }
             availableForSale
             selectedOptions { name value }
+            sellingPlanAllocations(first: 5) {
+              edges {
+                node {
+                  sellingPlan {
+                    id
+                    name
+                    description
+                    options { name value }
+                  }
+                  checkoutChargeAmount { amount }
+                }
+              }
+            }
           }
         }
       }
@@ -227,6 +277,19 @@ export const PRODUCT_RECOMMENDATIONS_QUERY = `
             price { amount currencyCode }
             availableForSale
             selectedOptions { name value }
+            sellingPlanAllocations(first: 5) {
+              edges {
+                node {
+                  sellingPlan {
+                    id
+                    name
+                    description
+                    options { name value }
+                  }
+                  checkoutChargeAmount { amount }
+                }
+              }
+            }
           }
         }
       }
@@ -356,6 +419,20 @@ function findVariants(
   return { rentVariant, buyVariant };
 }
 
+function mapSellingPlans(variant: ShopifyVariant | null): MappedSellingPlan[] {
+  if (!variant) return [];
+  return variant.sellingPlanAllocations.edges.map((edge) => {
+    const plan = edge.node.sellingPlan;
+    return {
+      id: plan.id,
+      name: plan.name,
+      description: plan.description,
+      checkoutChargeAmount: parseFloat(edge.node.checkoutChargeAmount?.amount || "0"),
+      options: plan.options || [],
+    };
+  });
+}
+
 export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
   const { blurb, details } = parseDescription(node.descriptionHtml || "");
   const { sub, tag, cat } = extractMeta(node.tags || [], node.productType);
@@ -404,6 +481,8 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
     giftBouquet: hasTag(node.tags || [], GIFT_BOUQUET_TAG),
     vaseIncluded: hasTag(node.tags || [], VASE_INCLUDED_TAG),
     sizeLabel: sizeLabelFromTags(node.tags || []),
+    rentSellingPlans: mapSellingPlans(rentVariant),
+    buySellingPlans: mapSellingPlans(buyVariant),
   };
 }
 
@@ -450,6 +529,19 @@ const PRODUCT_NODE_FIELDS = `
         price { amount currencyCode }
         availableForSale
         selectedOptions { name value }
+        sellingPlanAllocations(first: 5) {
+          edges {
+            node {
+              sellingPlan {
+                id
+                name
+                description
+                options { name value }
+              }
+              checkoutChargeAmount { amount }
+            }
+          }
+        }
       }
     }
   }

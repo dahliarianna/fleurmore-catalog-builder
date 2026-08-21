@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Minus, Plus, ShoppingBag, Heart, Truck, RotateCcw, Flower2, Star, ArrowLeft, ChevronDown } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Heart, Truck, RotateCcw, Flower2, Star, ArrowLeft, ChevronDown, CreditCard } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ProductCard, priceLow, StockBadge, formatPriceRange } from "@/components/shop-data";
@@ -17,8 +17,15 @@ import { CompleteTheLook } from "@/components/complete-the-look";
 import { ReserveFullSet } from "@/components/full-set-bundle";
 import { getProductByHandle, getAllProducts } from "@/lib/products.functions";
 import { trackMetaEvent } from "@/components/meta-pixel";
-import type { MappedProduct } from "@/lib/shopify";
+import type { MappedProduct, MappedSellingPlan } from "@/lib/shopify";
 import { gidToNumericId } from "@/lib/shopify";
+
+function money(amount: number | undefined, currency = "USD") {
+  if (amount === undefined || Number.isNaN(amount)) return "$0.00";
+  return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(amount);
+}
+
+
 
 
 export const Route = createFileRoute("/flowers/$slug")({
@@ -128,6 +135,15 @@ function ProductPage() {
   const router = useRouter();
   const [qty, setQty] = useState(1);
 
+  const rentPlans = product.rentSellingPlans ?? [];
+  const buyPlans = product.buySellingPlans ?? [];
+  const [selectedRentPlanId, setSelectedRentPlanId] = useState<string | undefined>(
+    rentPlans.length === 1 ? rentPlans[0].id : undefined
+  );
+  const [selectedBuyPlanId, setSelectedBuyPlanId] = useState<string | undefined>(
+    buyPlans.length === 1 ? buyPlans[0].id : undefined
+  );
+
   const addItem = useCartStore((s) => s.addItem);
   const { date: eventDate } = useEventDate();
   const bouquet = product.giftBouquet;
@@ -148,6 +164,7 @@ function ProductPage() {
     queryKey: ["shopify-products"],
     queryFn: () => getAllProducts(),
   });
+
   const related = allProducts.filter((p) => p.cat === product.cat && p.slug !== product.slug).slice(0, 4);
 
   const ctaRef = useRef<HTMLDivElement>(null);
@@ -282,7 +299,7 @@ function ProductPage() {
                     currency: "USD",
                     quantity: qty,
                   });
-                  addItem({ variantId: product.rentVariantId, productId: product.rentVariantId, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] });
+                  addItem({ variantId: product.rentVariantId, productId: product.rentVariantId, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", sellingPlanId: selectedRentPlanId, checkoutChargeAmount: rentPlans.find(p => p.id === selectedRentPlanId)?.checkoutChargeAmount, selectedOptions: [] });
                 }}
                 title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "rent")}
                 className={`group inline-flex flex-col items-center justify-center gap-0.5 rounded-full px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm active:scale-[0.98] transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none ${
@@ -308,7 +325,7 @@ function ProductPage() {
                       currency: "USD",
                       quantity: qty,
                     });
-                    addItem({ variantId: product.buyVariantId, productId: product.buyVariantId, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] });
+                    addItem({ variantId: product.buyVariantId, productId: product.buyVariantId, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", sellingPlanId: selectedBuyPlanId, checkoutChargeAmount: buyPlans.find(p => p.id === selectedBuyPlanId)?.checkoutChargeAmount, selectedOptions: [] });
                   }}
                   title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "buy")}
                   className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
@@ -318,6 +335,72 @@ function ProductPage() {
                 </button>
               )}
             </div>
+
+            {(rentPlans.length > 0 || buyPlans.length > 0) && (
+              <div className="rounded-2xl border border-border bg-ivory/60 px-4 py-3.5">
+                <div className="flex items-center gap-2 mb-3">
+                  <CreditCard className="w-3.5 h-3.5 text-bordeaux" strokeWidth={1.8} />
+                  <span className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Payment option</span>
+                </div>
+                {rentPlans.length > 0 && product.canRent && (
+                  <div className="mb-3">
+                    <div className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">{product.canBuy ? "Rental payment" : "Payment option"}</div>
+                    <div className="grid grid-cols-2 gap-2 rounded-full bg-background p-1 ring-1 ring-border">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedRentPlanId(undefined)}
+                        aria-pressed={!selectedRentPlanId}
+                        className={`rounded-full px-3 py-2 text-[11px] uppercase tracking-widest transition-all ${!selectedRentPlanId ? "bg-bordeaux text-primary-foreground shadow-sm" : "text-foreground/70 hover:text-bordeaux"}`}
+                      >
+                        Pay in full
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedRentPlanId(rentPlans[0].id)}
+                        aria-pressed={Boolean(selectedRentPlanId)}
+                        className={`rounded-full px-3 py-2 text-[11px] uppercase tracking-widest transition-all ${selectedRentPlanId ? "bg-bordeaux text-primary-foreground shadow-sm" : "text-foreground/70 hover:text-bordeaux"}`}
+                      >
+                        Split payment
+                      </button>
+                    </div>
+                    {selectedRentPlanId && (
+                      <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+                        Pay {money(rentPlans.find(p => p.id === selectedRentPlanId)?.checkoutChargeAmount, product.currencyCode)} today. Remaining balance collected automatically.
+                      </p>
+                    )}
+                  </div>
+                )}
+                {buyPlans.length > 0 && product.canBuy && (
+                  <div>
+                    <div className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">{product.canRent ? "Purchase payment" : "Payment option"}</div>
+                    <div className="grid grid-cols-2 gap-2 rounded-full bg-background p-1 ring-1 ring-border">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedBuyPlanId(undefined)}
+                        aria-pressed={!selectedBuyPlanId}
+                        className={`rounded-full px-3 py-2 text-[11px] uppercase tracking-widest transition-all ${!selectedBuyPlanId ? "bg-bordeaux text-primary-foreground shadow-sm" : "text-foreground/70 hover:text-bordeaux"}`}
+                      >
+                        Pay in full
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedBuyPlanId(buyPlans[0].id)}
+                        aria-pressed={Boolean(selectedBuyPlanId)}
+                        className={`rounded-full px-3 py-2 text-[11px] uppercase tracking-widest transition-all ${selectedBuyPlanId ? "bg-bordeaux text-primary-foreground shadow-sm" : "text-foreground/70 hover:text-bordeaux"}`}
+                      >
+                        Split payment
+                      </button>
+                    </div>
+                    {selectedBuyPlanId && (
+                      <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+                        Pay {money(buyPlans.find(p => p.id === selectedBuyPlanId)?.checkoutChargeAmount, product.currencyCode)} today. Remaining balance collected automatically.
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
 
 
 

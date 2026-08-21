@@ -12,6 +12,9 @@ export function CartDrawer() {
   const { items, open, setOpen, isLoading, isSyncing, updateQuantity, removeItem, getCheckoutUrl, syncCart } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = items.reduce((sum, item) => sum + priceLow(item.price) * item.qty, 0);
+  const dueToday = items.reduce((sum, item) => sum + (item.sellingPlanId && item.checkoutChargeAmount !== undefined ? item.checkoutChargeAmount * item.qty : priceLow(item.price) * item.qty), 0);
+  const remainingBalance = totalPrice - dueToday;
+  const hasSplitPayment = items.some((i) => i.sellingPlanId && i.checkoutChargeAmount !== undefined);
   const currencyLabel = items[0]?.price?.match(/^\$/)?.[0] ?? "$";
 
 
@@ -69,7 +72,7 @@ export function CartDrawer() {
           ) : (
             <div className="space-y-5">
               {items.map((item) => (
-                <div key={item.variantId} className="flex gap-4">
+                <div key={`${item.variantId}:${item.sellingPlanId || "full"}`} className="flex gap-4">
                   <div className="w-16 h-20 bg-ivory overflow-hidden flex-shrink-0 ring-1 ring-border">
                     <img src={item.img} alt={item.name} className="w-full h-full object-cover" />
                   </div>
@@ -77,11 +80,12 @@ export function CartDrawer() {
                     <h3 className="serif text-sm leading-snug truncate">{item.name}</h3>
                     <p className="text-xs text-muted-foreground mt-0.5">
                       {item.mode === "buy" ? "Purchase" : "Rental"}
+                      {item.sellingPlanId ? " · Split payment" : ""}
                     </p>
                     <p className="text-sm font-medium mt-1">{item.price}</p>
                     <div className="flex items-center gap-2 mt-2">
                       <button
-                        onClick={() => updateQuantity(item.variantId, item.qty - 1)}
+                        onClick={() => updateQuantity(item.variantId, item.qty - 1, item.sellingPlanId)}
                         className="w-6 h-6 grid place-items-center border border-border rounded-full hover:bg-muted transition-colors"
                         aria-label="Decrease quantity"
                         disabled={isLoading}
@@ -90,7 +94,7 @@ export function CartDrawer() {
                       </button>
                       <span className="text-sm w-8 text-center tabular-nums">{item.qty}</span>
                       <button
-                        onClick={() => updateQuantity(item.variantId, item.qty + 1)}
+                        onClick={() => updateQuantity(item.variantId, item.qty + 1, item.sellingPlanId)}
                         className="w-6 h-6 grid place-items-center border border-border rounded-full hover:bg-muted transition-colors"
                         aria-label="Increase quantity"
                         disabled={isLoading}
@@ -98,7 +102,7 @@ export function CartDrawer() {
                         <Plus className="w-3 h-3" />
                       </button>
                       <button
-                        onClick={() => removeItem(item.variantId)}
+                        onClick={() => removeItem(item.variantId, item.sellingPlanId)}
                         className="ml-auto p-1 text-muted-foreground hover:text-bordeaux transition-colors"
                         aria-label="Remove item"
                         disabled={isLoading}
@@ -123,12 +127,18 @@ export function CartDrawer() {
                 <span className="text-muted-foreground">
                   {totalItems} {totalItems === 1 ? "item" : "items"}
                 </span>
-                <span className="tabular-nums">{currencyLabel}{totalPrice.toFixed(2)}</span>
+                <span className="tabular-nums">{currencyLabel}{hasSplitPayment ? dueToday.toFixed(2) : totalPrice.toFixed(2)}</span>
               </div>
+              {hasSplitPayment && remainingBalance > 0 && (
+                <div className="flex items-baseline justify-between text-xs text-muted-foreground">
+                  <span>Remaining balance collected later</span>
+                  <span className="tabular-nums">{currencyLabel}{remainingBalance.toFixed(2)}</span>
+                </div>
+              )}
               <div className="border-t border-border pt-2 flex items-baseline justify-between">
-                <span className="text-xs uppercase tracking-widest">Subtotal</span>
+                <span className="text-xs uppercase tracking-widest">{hasSplitPayment ? "Due today" : "Subtotal"}</span>
                 <span className="serif text-2xl">
-                  {currencyLabel}{totalPrice.toFixed(2)}
+                  {currencyLabel}{hasSplitPayment ? dueToday.toFixed(2) : totalPrice.toFixed(2)}
                 </span>
               </div>
             </div>
