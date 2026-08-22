@@ -134,6 +134,7 @@ export function ctaCopy({
     return {
       ...base,
       line: `This item needs 2 months to prepare — your ${formatShort(ev)} date is too soon for made-to-order. Contact us to check availability.`,
+      secondaryLine: null,
       urgency: null,
       tooSoon: true,
     };
@@ -142,6 +143,7 @@ export function ctaCopy({
   return {
     ...base,
     line: `Order by ${formatShort(by)} to arrive in time for your ${formatShort(ev)} event.`,
+    secondaryLine: null,
     urgency:
       left <= 21
         ? `Only ${left} ${left === 1 ? "day" : "days"} left to reserve for a ${formatMonth(ev)} date.`
