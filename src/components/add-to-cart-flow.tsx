@@ -98,8 +98,8 @@ export function ProductActionSheet({
   const currency = p.currencyCode || "USD";
   const unit = mode === "rent" ? p.rentAmount : p.buyAmount;
   const subtotal = unit * qty;
-  const deposit = selectedPlan ? selectedPlan.checkoutChargeAmount * qty : 0;
-  const dueToday = subtotal + deposit;
+  const dueToday = selectedPlan ? selectedPlan.checkoutChargeAmount * qty : subtotal;
+  const remainingBalance = selectedPlan ? Math.max(0, subtotal - dueToday) : 0;
 
 
   useEffect(() => {
@@ -287,8 +287,8 @@ export function ProductActionSheet({
               </div>
               {selectedPlan && (
                 <div className="flex items-center justify-between">
-                  <dt className="text-muted-foreground">Deposit today × {qty}</dt>
-                  <dd className="tabular-nums">{money(deposit, currency)}</dd>
+                  <dt className="text-muted-foreground">Remaining balance</dt>
+                  <dd className="tabular-nums">{money(remainingBalance, currency)}</dd>
                 </div>
               )}
               <div className="flex items-center justify-between border-t border-border pt-1.5">

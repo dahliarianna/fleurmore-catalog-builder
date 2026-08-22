@@ -2,31 +2,34 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import {
   storefrontApiRequest,
+  storefrontApiRequestWithSellingPlanFallback,
   PRODUCTS_QUERY,
+  PRODUCTS_QUERY_FALLBACK,
   PRODUCT_BY_HANDLE_QUERY,
+  PRODUCT_BY_HANDLE_QUERY_FALLBACK,
   PRODUCT_RECOMMENDATIONS_QUERY,
+  PRODUCT_RECOMMENDATIONS_QUERY_FALLBACK,
   COLLECTIONS_QUERY,
   COLLECTION_BY_HANDLE_QUERY,
+  COLLECTION_BY_HANDLE_QUERY_FALLBACK,
   mapShopifyProduct,
   mapShopifyCollection,
   type MappedProduct,
   type ShopifyProductNode,
   type ShopifyCollectionNode,
+  isHiddenShopifyProduct,
 } from "./shopify";
-
-/** Service SKUs that must never appear in the shoppable catalog. */
-const HIDDEN_HANDLES = new Set(["refundable-damage-deposit", "extended-rental-5-days"]);
 
 
 // Fetch all products from Shopify Storefront API (server-side)
 export const getAllProducts = createServerFn({ method: "GET" }).handler(
   async () => {
-    const data = await storefrontApiRequest<{
+    const data = await storefrontApiRequestWithSellingPlanFallback<{
       data: { products: { edges: Array<{ node: ShopifyProductNode }> } };
-    }>(PRODUCTS_QUERY, { first: 100 });
+    }>(PRODUCTS_QUERY, PRODUCTS_QUERY_FALLBACK, { first: 100 });
 
     return data.data.products.edges
-      .filter((e) => !HIDDEN_HANDLES.has(e.node.handle))
+      .filter((e) => !isHiddenShopifyProduct(e.node.handle))
       .map((e) => mapShopifyProduct(e.node));
   },
 );
@@ -37,9 +40,9 @@ export const getProductByHandle = createServerFn({ method: "GET" })
     z.object({ handle: z.string() }).parse(data),
   )
   .handler(async ({ data }) => {
-    const result = await storefrontApiRequest<{
+    const result = await storefrontApiRequestWithSellingPlanFallback<{
       data: { productByHandle: ShopifyProductNode | null };
-    }>(PRODUCT_BY_HANDLE_QUERY, { handle: data.handle });
+    }>(PRODUCT_BY_HANDLE_QUERY, PRODUCT_BY_HANDLE_QUERY_FALLBACK, { handle: data.handle });
 
     return result.data.productByHandle
       ? mapShopifyProduct(result.data.productByHandle)
@@ -61,7 +64,7 @@ export const getCollections = createServerFn({ method: "GET" }).handler(
 export const getCollectionByHandle = createServerFn({ method: "GET" })
   .validator((data) => z.object({ handle: z.string() }).parse(data))
   .handler(async ({ data }) => {
-    const result = await storefrontApiRequest<{
+    const result = await storefrontApiRequestWithSellingPlanFallback<{
       data: {
         collection:
           | (Omit<ShopifyCollectionNode, "products"> & {
@@ -69,7 +72,7 @@ export const getCollectionByHandle = createServerFn({ method: "GET" })
             })
           | null;
       };
-    }>(COLLECTION_BY_HANDLE_QUERY, { handle: data.handle, first: 100 });
+    }>(COLLECTION_BY_HANDLE_QUERY, COLLECTION_BY_HANDLE_QUERY_FALLBACK, { handle: data.handle, first: 100 });
 
     const node = result.data.collection;
     if (!node) return null;
@@ -95,9 +98,9 @@ export const getCollectionByHandle = createServerFn({ method: "GET" })
 export const getProductRecommendations = createServerFn({ method: "GET" })
   .validator((data) => z.object({ productId: z.string() }).parse(data))
   .handler(async ({ data }) => {
-    const result = await storefrontApiRequest<{
+    const result = await storefrontApiRequestWithSellingPlanFallback<{
       data: { productRecommendations: ShopifyProductNode[] | null };
-    }>(PRODUCT_RECOMMENDATIONS_QUERY, { productId: data.productId });
+    }>(PRODUCT_RECOMMENDATIONS_QUERY, PRODUCT_RECOMMENDATIONS_QUERY_FALLBACK, { productId: data.productId });
 
     return (result.data.productRecommendations ?? []).map(mapShopifyProduct);
   }) as (opts: { data: { productId: string } }) => Promise<MappedProduct[]>;
