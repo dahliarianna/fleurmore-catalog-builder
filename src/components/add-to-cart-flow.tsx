@@ -7,7 +7,7 @@ import { EventCalendar } from "@/components/event-date";
 import { ctaCopy, validateEventDate } from "@/lib/lead-time";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import type { MappedProduct } from "@/lib/shopify";
-import { gidToNumericId } from "@/lib/shopify";
+import { defaultSellingPlanId, gidToNumericId } from "@/lib/shopify";
 
 
 type Mode = "rent" | "buy";
@@ -140,6 +140,7 @@ export function ProductActionSheet({
       qty,
       mode,
       selectedOptions: [],
+      sellingPlanId: defaultSellingPlanId(p, mode),
     });
     const numericPrice = parseFloat(
       (mode === "rent" ? p.price : p.buyPrice).replace(/[^0-9.]/g, ""),

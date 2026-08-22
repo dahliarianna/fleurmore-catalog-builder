@@ -9,7 +9,7 @@ import { useCollections, type SavedCollection } from "@/components/collections-s
 import { useCartStore } from "@/stores/cartStore";
 import { getAllProducts } from "@/lib/products.functions";
 import { priceLow } from "@/components/shop-data";
-import type { MappedProduct } from "@/lib/shopify";
+import { defaultSellingPlanId, type MappedProduct } from "@/lib/shopify";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/collections_/saved")({
@@ -148,6 +148,7 @@ function CollectionRow({
         qty: 1,
         mode,
         selectedOptions: [],
+        sellingPlanId: defaultSellingPlanId(p, mode),
       });
     }
     toast.success(`${items.length} ${items.length === 1 ? "piece" : "pieces"} added to cart`);
