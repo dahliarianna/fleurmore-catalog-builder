@@ -411,18 +411,32 @@ function ProductPage() {
                 </p>
               )}
               {!noDate && (
-                <p className="text-[13px] leading-relaxed text-muted-foreground">
-                  {cta.line}
-                  {cta.tooSoon && (
-                    <>
-                      {" "}
-                      <Link to="/contact" className="text-bordeaux underline underline-offset-2">
-                        Ask us about rush production
-                      </Link>
-                      .
-                    </>
+                <div className="space-y-1">
+                  <p className="text-[13px] leading-relaxed text-muted-foreground">
+                    {cta.line}
+                    {cta.tooSoon && (
+                      <>
+                        {" "}
+                        <Link to="/contact" className="text-bordeaux underline underline-offset-2">
+                          Ask us about rush production
+                        </Link>
+                        .
+                      </>
+                    )}
+                  </p>
+                  {cta.secondaryLine && (
+                    <p className="text-[13px] leading-relaxed text-bordeaux">
+                      {cta.secondaryLine}
+                      <>
+                        {" "}
+                        <Link to="/contact" className="underline underline-offset-2">
+                          Contact our florist to check rush options
+                        </Link>
+                        .
+                      </>
+                    </p>
                   )}
-                </p>
+                </div>
               )}
               {cta.urgency && (
                 <p className="text-[11px] tracking-[0.14em] uppercase text-bordeaux">{cta.urgency}</p>

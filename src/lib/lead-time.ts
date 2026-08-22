@@ -63,6 +63,8 @@ export type CtaCopy = {
   buyShort: string;
   /** Supporting line rendered under the buttons. */
   line: string;
+  /** Optional extra supporting line, used for bouquet rush-contact prompts. */
+  secondaryLine: string | null;
   /** Optional gentle urgency note. */
   urgency: string | null;
   /** True when the saved event date falls inside the production window. */
@@ -85,7 +87,8 @@ export function ctaCopy({
       buyLabel: "Buy Now",
       rentShort: "Rent",
       buyShort: "Buy",
-      line: "In stock — ships within 1-2 business days.",
+      line: "Ships within 12-15 business days.",
+      secondaryLine: "Need it sooner?",
       urgency: null,
       tooSoon: false,
     };
@@ -99,7 +102,8 @@ export function ctaCopy({
       buyShort: "Buy",
       line: eventDate
         ? "In stock — arrives 2-5 days before your event date."
-        : "In stock and ready to ship — arrives 2-5 days before your event date.",
+        : "In stock — arrives 2-5 days before your event date.",
+      secondaryLine: null,
       urgency: null,
       tooSoon: false,
     };
@@ -117,6 +121,7 @@ export function ctaCopy({
     return {
       ...base,
       line: "Made to order — select your event date to see your order deadline.",
+      secondaryLine: null,
       urgency: null,
       tooSoon: false,
     };
@@ -129,6 +134,7 @@ export function ctaCopy({
     return {
       ...base,
       line: `This item needs 2 months to prepare — your ${formatShort(ev)} date is too soon for made-to-order. Contact us to check availability.`,
+      secondaryLine: null,
       urgency: null,
       tooSoon: true,
     };
@@ -137,6 +143,7 @@ export function ctaCopy({
   return {
     ...base,
     line: `Order by ${formatShort(by)} to arrive in time for your ${formatShort(ev)} event.`,
+    secondaryLine: null,
     urgency:
       left <= 21
         ? `Only ${left} ${left === 1 ? "day" : "days"} left to reserve for a ${formatMonth(ev)} date.`
