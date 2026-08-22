@@ -8,7 +8,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { filterTabs, images, ProductCard } from "@/components/shop-data";
 import { getAllProducts, getCollectionByHandle } from "@/lib/products.functions";
-import heroBride from "@/assets/collection-noir.jpg"
+import heroAsset from "@/assets/hero-fleurmore.jpg.asset.json";
+
+const heroBride = heroAsset.url;
 
 const bouquetQuery = {
   queryKey: ["shopify-collection", "bouquet"],
@@ -77,12 +79,12 @@ function Home() {
           <div className="relative h-[42vh] min-h-[260px] sm:h-[52vh] lg:h-auto lg:min-h-[560px] bg-muted overflow-hidden">
             <img
               src={heroBride}
-              alt="Bride in an ivory silk gown holding a blush and ivory Fleurmore garden bouquet"
-              width={1408}
-              height={1760}
+              alt="Model in a sage-green lace gown reclining among white and green hydrangea and orchid arrangements, holding a wrapped Fleurmore bouquet"
+              width={1920}
+              height={1072}
               fetchPriority="high"
               decoding="async"
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover object-[40%_center]"
             />
           </div>
 
