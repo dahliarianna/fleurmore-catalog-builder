@@ -121,6 +121,7 @@ export function ctaCopy({
     return {
       ...base,
       line: "Made to order — select your event date to see your order deadline.",
+      secondaryLine: null,
       urgency: null,
       tooSoon: false,
     };
