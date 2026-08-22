@@ -430,7 +430,7 @@ function ProductPage() {
                       <>
                         {" "}
                         <Link to="/contact" className="underline underline-offset-2">
-                          Contact us
+                          Contact our florist to check rush options
                         </Link>
                         .
                       </>
