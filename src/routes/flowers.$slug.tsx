@@ -18,7 +18,7 @@ import { ReserveFullSet } from "@/components/full-set-bundle";
 import { getProductByHandle, getAllProducts } from "@/lib/products.functions";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import type { MappedProduct } from "@/lib/shopify";
-import { gidToNumericId } from "@/lib/shopify";
+import { defaultSellingPlanId, gidToNumericId } from "@/lib/shopify";
 
 
 
@@ -285,7 +285,7 @@ function ProductPage() {
                     currency: "USD",
                     quantity: qty,
                   });
-                  addItem({ variantId: product.rentVariantId, productId: product.rentVariantId, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] });
+                  addItem({ variantId: product.rentVariantId, productId: product.rentVariantId, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [], sellingPlanId: defaultSellingPlanId(product, "rent") });
                 }}
                 title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "rent")}
                 className={`group inline-flex flex-col items-center justify-center gap-0.5 rounded-full px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm active:scale-[0.98] transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none ${
@@ -311,7 +311,7 @@ function ProductPage() {
                       currency: "USD",
                       quantity: qty,
                     });
-                    addItem({ variantId: product.buyVariantId, productId: product.buyVariantId, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] });
+                    addItem({ variantId: product.buyVariantId, productId: product.buyVariantId, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [], sellingPlanId: defaultSellingPlanId(product, "buy") });
                   }}
                   title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "buy")}
                   className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
@@ -542,7 +542,7 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
                 currency: "USD",
                 quantity: qty,
               });
-              addItem({ variantId: product.rentVariantId, productId: product.rentVariantId, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [] });
+              addItem({ variantId: product.rentVariantId, productId: product.rentVariantId, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [], sellingPlanId: defaultSellingPlanId(product, "rent") });
             }}
             title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "rent")}
             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[11px] uppercase tracking-widest active:scale-[0.97] transition-transform disabled:opacity-40 disabled:cursor-not-allowed ${
@@ -567,7 +567,7 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
                   currency: "USD",
                   quantity: qty,
                 });
-                addItem({ variantId: product.buyVariantId, productId: product.buyVariantId, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [] });
+                addItem({ variantId: product.buyVariantId, productId: product.buyVariantId, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [], sellingPlanId: defaultSellingPlanId(product, "buy") });
               }}
               title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "buy")}
               className="rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-4 py-2.5 text-[11px] uppercase tracking-widest shadow-sm active:scale-[0.97] transition-transform disabled:opacity-40 disabled:cursor-not-allowed"
