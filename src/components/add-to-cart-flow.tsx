@@ -317,9 +317,25 @@ export function ProductActionSheet({
         <div className="sticky bottom-0 mt-5 px-5 sm:px-7 pb-6 pt-4 bg-card border-t border-border">
           {!bouquet && check.error && <p className="text-center text-[12px] text-bordeaux leading-relaxed">{check.error}</p>}
           {(bouquet || !check.error) && (
-            <p className="text-center text-[12px] text-muted-foreground leading-relaxed">
-              {!bouquet && draft ? check.note ?? copy.line : copy.line}
-            </p>
+            <div className="space-y-1">
+              <p className="text-center text-[12px] text-muted-foreground leading-relaxed">
+                {!bouquet && draft ? check.note ?? copy.line : copy.line}
+              </p>
+              {copy.secondaryLine && (
+                <p className="text-center text-[12px] text-bordeaux leading-relaxed">
+                  {copy.secondaryLine}
+                  {bouquet && (
+                    <>
+                      {" "}
+                      <Link to="/contact" className="underline underline-offset-2" onClick={onClose}>
+                        Contact us
+                      </Link>
+                      .
+                    </>
+                  )}
+                </p>
+              )}
+            </div>
           )}
           <button
             type="button"
