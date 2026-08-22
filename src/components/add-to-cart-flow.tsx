@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { X, CreditCard } from "lucide-react";
+import { X } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { useEventDate } from "@/components/event-date";
 import { EventCalendar } from "@/components/event-date";
 import { ctaCopy, validateEventDate } from "@/lib/lead-time";
 import { trackMetaEvent } from "@/components/meta-pixel";
-import type { MappedProduct, MappedSellingPlan } from "@/lib/shopify";
+import type { MappedProduct } from "@/lib/shopify";
 import { gidToNumericId } from "@/lib/shopify";
 
 
@@ -80,11 +80,6 @@ export function ProductActionSheet({
   // Prefilled from the shopper's saved event date so the step opens ready.
   const [draft, setDraft] = useState(date ?? "");
   const [qty, setQty] = useState(1);
-  const [selectedSellingPlanId, setSelectedSellingPlanId] = useState<string | undefined>(undefined);
-
-  // Selling plans (Downpay split payments) available for the active mode.
-  const sellingPlans: MappedSellingPlan[] = mode === "rent" ? p.rentSellingPlans : p.buySellingPlans;
-  const selectedPlan = sellingPlans.find((plan) => plan.id === selectedSellingPlanId);
 
   // Restore this product's saved pricing inputs for the active mode.
   useEffect(() => {
@@ -98,8 +93,6 @@ export function ProductActionSheet({
   const currency = p.currencyCode || "USD";
   const unit = mode === "rent" ? p.rentAmount : p.buyAmount;
   const subtotal = unit * qty;
-  const dueToday = selectedPlan ? selectedPlan.checkoutChargeAmount * qty : subtotal;
-  const remainingBalance = selectedPlan ? Math.max(0, subtotal - dueToday) : 0;
 
 
   useEffect(() => {
@@ -146,8 +139,6 @@ export function ProductActionSheet({
       img: p.img,
       qty,
       mode,
-      sellingPlanId: selectedPlan?.id,
-      checkoutChargeAmount: selectedPlan?.checkoutChargeAmount,
       selectedOptions: [],
     });
     const numericPrice = parseFloat(
