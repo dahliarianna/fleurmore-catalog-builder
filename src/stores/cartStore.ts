@@ -229,6 +229,7 @@ async function updateShopifyCartLine(
   cartId: string,
   lineId: string,
   quantity: number,
+  sellingPlanId?: string,
 ): Promise<{ success: boolean; cartNotFound?: boolean }> {
   const data = await storefrontApiRequest<{
     data: {
@@ -239,7 +240,8 @@ async function updateShopifyCartLine(
     };
   }>(CART_LINES_UPDATE_MUTATION, {
     cartId,
-    lines: [{ id: lineId, quantity }],
+    // Passing the plan back keeps the Downpay split attached on quantity edits.
+    lines: [{ id: lineId, quantity, ...(sellingPlanId ? { sellingPlanId } : {}) }],
   });
 
   const userErrors = data?.data?.cartLinesUpdate?.userErrors || [];
