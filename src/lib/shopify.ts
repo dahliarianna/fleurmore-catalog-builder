@@ -29,7 +29,9 @@ export interface ShopifyVariant {
   price: { amount: string; currencyCode: string };
   availableForSale: boolean;
   selectedOptions: Array<{ name: string; value: string }>;
-  sellingPlanAllocations: {
+  // Requires the unauthenticated_read_selling_plans Storefront API scope.
+  // Not granted on the current token, so it is never requested and stays undefined.
+  sellingPlanAllocations?: {
     edges: Array<{ node: ShopifySellingPlanAllocation }>;
   };
 }
@@ -421,7 +423,7 @@ function findVariants(
 
 function mapSellingPlans(variant: ShopifyVariant | null): MappedSellingPlan[] {
   if (!variant) return [];
-  return variant.sellingPlanAllocations.edges.map((edge) => {
+  return (variant.sellingPlanAllocations?.edges ?? []).map((edge) => {
     const plan = edge.node.sellingPlan;
     return {
       id: plan.id,
