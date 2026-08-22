@@ -87,7 +87,8 @@ export function ctaCopy({
       buyLabel: "Buy Now",
       rentShort: "Rent",
       buyShort: "Buy",
-      line: "In stock — ships within 1-2 business days.",
+      line: "Ships within 12-15 business days.",
+      secondaryLine: "Need it sooner? Contact our florist to check rush options.",
       urgency: null,
       tooSoon: false,
     };
@@ -101,7 +102,8 @@ export function ctaCopy({
       buyShort: "Buy",
       line: eventDate
         ? "In stock — arrives 2-5 days before your event date."
-        : "In stock and ready to ship — arrives 2-5 days before your event date.",
+        : "In stock — arrives 2-5 days before your event date.",
+      secondaryLine: null,
       urgency: null,
       tooSoon: false,
     };
