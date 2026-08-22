@@ -151,19 +151,6 @@ export const PRODUCTS_QUERY = `
                 price { amount currencyCode }
                 availableForSale
                 selectedOptions { name value }
-                sellingPlanAllocations(first: 5) {
-                  edges {
-                    node {
-                      sellingPlan {
-                        id
-                        name
-                        description
-                        options { name value }
-                      }
-                      checkoutChargeAmount { amount }
-                    }
-                  }
-                }
               }
             }
           }
@@ -194,19 +181,6 @@ export const PRODUCT_BY_HANDLE_QUERY = `
             price { amount currencyCode }
             availableForSale
             selectedOptions { name value }
-            sellingPlanAllocations(first: 5) {
-              edges {
-                node {
-                  sellingPlan {
-                    id
-                    name
-                    description
-                    options { name value }
-                  }
-                  checkoutChargeAmount { amount }
-                }
-              }
-            }
           }
         }
       }
@@ -279,19 +253,6 @@ export const PRODUCT_RECOMMENDATIONS_QUERY = `
             price { amount currencyCode }
             availableForSale
             selectedOptions { name value }
-            sellingPlanAllocations(first: 5) {
-              edges {
-                node {
-                  sellingPlan {
-                    id
-                    name
-                    description
-                    options { name value }
-                  }
-                  checkoutChargeAmount { amount }
-                }
-              }
-            }
           }
         }
       }
@@ -531,19 +492,6 @@ const PRODUCT_NODE_FIELDS = `
         price { amount currencyCode }
         availableForSale
         selectedOptions { name value }
-        sellingPlanAllocations(first: 5) {
-          edges {
-            node {
-              sellingPlan {
-                id
-                name
-                description
-                options { name value }
-              }
-              checkoutChargeAmount { amount }
-            }
-          }
-        }
       }
     }
   }
