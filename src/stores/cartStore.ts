@@ -347,6 +347,7 @@ export const useCartStore = create<CartStore>()(
               cartId,
               existingItem.lineId,
               newQuantity,
+              existingItem.sellingPlanId,
             );
             if (result.success) {
               const currentItems = get().items;
@@ -460,6 +461,7 @@ export const useCartStore = create<CartStore>()(
             cartId,
             item.lineId,
             quantity,
+            item.sellingPlanId,
           );
           if (result.success) {
             const currentItems = get().items;
@@ -601,6 +603,9 @@ export const useCartStore = create<CartStore>()(
     }),
     {
       name: "shopify-cart",
+      // v2: carts saved before Downpay auto-attach have no selling plans and
+      // would check out at full price, so they are reset once.
+      version: 2,
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         items: state.items,
