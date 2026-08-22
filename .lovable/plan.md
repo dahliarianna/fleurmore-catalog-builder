@@ -1,6 +1,9 @@
 # Next Shopify Steps — Enable Split Payments (Downpay)
 
-## What you need to do in Shopify Admin
+## Who does what
+
+- **You (store owner) need to do Steps 1-3 manually in Shopify Admin.** Shopify does not let third-party tools grant Storefront API scopes; it must be done inside your Shopify app configuration.
+- **I can do Step 4 and the post-scope verification** once the scope is granted.
 
 The storefront code is ready for Downpay split payments, but your Storefront API token does not yet have the required scope. Until this scope is granted, the site will safely fall back to full-payment checkout.
 
