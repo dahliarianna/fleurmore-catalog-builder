@@ -157,7 +157,7 @@ export function ProductCard({
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">{formatPriceRange(p.price, p.buyPrice)}</p>
           <p className="mt-1 text-[10px] tracking-[0.16em] uppercase text-muted-foreground/80">
-            {p.shipsInstantly ? "Ready to ship" : "Made to order"}
+            {p.shipsInstantly ? "Available now" : "Made to order"}
           </p>
           {matchNote && (
             <p className="mt-1 text-[10px] tracking-[0.12em] uppercase text-bordeaux/70">{matchNote}</p>
