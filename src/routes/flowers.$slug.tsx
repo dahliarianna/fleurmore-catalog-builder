@@ -344,7 +344,9 @@ function ProductPage() {
                 </div>
                 {rentPlans.length > 0 && product.canRent && (
                   <div className="mb-3">
-                    <div className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">{product.canBuy ? "Rental payment" : "Payment option"}</div>
+                    {product.canBuy && (
+                      <div className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">Rental payment</div>
+                    )}
                     <div className="grid grid-cols-2 gap-2 rounded-full bg-background p-1 ring-1 ring-border">
                       <button
                         type="button"
@@ -372,7 +374,9 @@ function ProductPage() {
                 )}
                 {buyPlans.length > 0 && product.canBuy && (
                   <div>
-                    <div className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">{product.canRent ? "Purchase payment" : "Payment option"}</div>
+                    {product.canRent && (
+                      <div className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">Purchase payment</div>
+                    )}
                     <div className="grid grid-cols-2 gap-2 rounded-full bg-background p-1 ring-1 ring-border">
                       <button
                         type="button"
