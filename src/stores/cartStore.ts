@@ -165,9 +165,7 @@ async function createShopifyCart(item: CartItem): Promise<{
   }>(CART_CREATE_MUTATION, {
     input: {
       attributes: cartAttributes(),
-      lines: [
-        { quantity: item.qty, merchandiseId: item.variantId, attributes: lineAttributes(item) },
-      ],
+      lines: [cartLineInput(item)],
     },
   });
 
@@ -209,9 +207,7 @@ async function addLineToShopifyCart(
     };
   }>(CART_LINES_ADD_MUTATION, {
     cartId,
-    lines: [
-      { quantity: item.qty, merchandiseId: item.variantId, attributes: lineAttributes(item) },
-    ],
+    lines: [cartLineInput(item)],
   });
 
   const userErrors = data?.data?.cartLinesAdd?.userErrors || [];
