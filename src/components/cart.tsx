@@ -4,6 +4,7 @@ import { X, Minus, Plus, Trash2, ArrowRight, Loader2, ShoppingBag } from "lucide
 import { useCartStore } from "@/stores/cartStore";
 import { priceLow } from "@/components/shop-data";
 import { CartAddOn } from "@/components/cart-addon";
+import { cartHasSplitPayment, cartLineDueToday, cartLineRemainingBalance } from "@/lib/cart-pricing";
 
 
 
@@ -12,9 +13,9 @@ export function CartDrawer() {
   const { items, open, setOpen, isLoading, isSyncing, updateQuantity, removeItem, getCheckoutUrl, syncCart } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = items.reduce((sum, item) => sum + priceLow(item.price) * item.qty, 0);
-  const dueToday = items.reduce((sum, item) => sum + (item.sellingPlanId && item.checkoutChargeAmount !== undefined ? item.checkoutChargeAmount * item.qty : priceLow(item.price) * item.qty), 0);
-  const remainingBalance = totalPrice - dueToday;
-  const hasSplitPayment = items.some((i) => i.sellingPlanId && i.checkoutChargeAmount !== undefined);
+  const dueToday = items.reduce((sum, item) => sum + cartLineDueToday(item), 0);
+  const remainingBalance = items.reduce((sum, item) => sum + cartLineRemainingBalance(item), 0);
+  const hasSplitPayment = cartHasSplitPayment(items);
   const currencyLabel = items[0]?.price?.match(/^\$/)?.[0] ?? "$";
 
 

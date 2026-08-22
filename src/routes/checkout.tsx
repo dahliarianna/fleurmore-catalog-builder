@@ -14,6 +14,7 @@ import { goToCheckout } from "@/lib/checkout-nav";
 import { RentalTermsBand } from "@/components/rental-terms-band";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import { gidToNumericId } from "@/lib/shopify";
+import { cartHasSplitPayment, cartLineDueToday, cartLineRemainingBalance } from "@/lib/cart-pricing";
 import {
   extendedRentalFee,
   EXTENSION_LABEL,
@@ -53,9 +54,9 @@ function CheckoutPage() {
   const subtotal = rentalSubtotal + buySubtotal;
   const extension = extendedRental ? extendedRentalFee(rentalSubtotal) : 0;
   const total = subtotal + extension;
-  const dueToday = items.reduce((s, i) => s + (i.sellingPlanId ? (i.checkoutChargeAmount || 0) * i.qty : priceLow(i.price) * i.qty), 0) + extension;
-  const remainingBalance = items.reduce((s, i) => s + (priceLow(i.price) * i.qty - (i.checkoutChargeAmount || 0) * i.qty), 0);
-  const hasSplitPayment = items.some((i) => i.sellingPlanId && i.checkoutChargeAmount !== undefined);
+  const dueToday = items.reduce((sum, item) => sum + cartLineDueToday(item), 0) + extension;
+  const remainingBalance = items.reduce((sum, item) => sum + cartLineRemainingBalance(item), 0);
+  const hasSplitPayment = cartHasSplitPayment(items);
   const [promoInput, setPromoInput] = useState("");
   const [promoError, setPromoError] = useState<string | null>(null);
   const [promoApplying, setPromoApplying] = useState(false);

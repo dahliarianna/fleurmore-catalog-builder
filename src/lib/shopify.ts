@@ -128,9 +128,43 @@ export async function storefrontApiRequest<T = any>(
   return data as T;
 }
 
+/**
+ * Selling-plan reads require an extra Shopify Storefront scope. Try the richer
+ * query first, but keep the catalog available while Shopify is issuing a token
+ * without that scope. Once the scope is present, no code change is required.
+ */
+export async function storefrontApiRequestWithSellingPlanFallback<T>(
+  queryWithSellingPlans: string,
+  fallbackQuery: string,
+  variables: Record<string, unknown> = {},
+): Promise<T> {
+  try {
+    return await storefrontApiRequest<T>(queryWithSellingPlans, variables);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (!message.includes("unauthenticated_read_selling_plans")) throw error;
+    return storefrontApiRequest<T>(fallbackQuery, variables);
+  }
+}
+
 // ---- GraphQL queries ----
 
-export const PRODUCTS_QUERY = `
+const SELLING_PLAN_ALLOCATION_FIELDS = `
+  sellingPlanAllocations(first: 10) {
+    edges {
+      node {
+        sellingPlan { id name description options { name value } }
+        checkoutChargeAmount { amount currencyCode }
+      }
+    }
+  }
+`;
+
+function addSellingPlans(query: string): string {
+  return query.replaceAll("# SELLING_PLAN_ALLOCATIONS", SELLING_PLAN_ALLOCATION_FIELDS);
+}
+
+export const PRODUCTS_QUERY_FALLBACK = `
   query GetProducts($first: Int!) {
     products(first: $first) {
       edges {
@@ -151,6 +185,7 @@ export const PRODUCTS_QUERY = `
                 price { amount currencyCode }
                 availableForSale
                 selectedOptions { name value }
+                # SELLING_PLAN_ALLOCATIONS
               }
             }
           }
@@ -161,8 +196,9 @@ export const PRODUCTS_QUERY = `
     }
   }
 `;
+export const PRODUCTS_QUERY = addSellingPlans(PRODUCTS_QUERY_FALLBACK);
 
-export const PRODUCT_BY_HANDLE_QUERY = `
+export const PRODUCT_BY_HANDLE_QUERY_FALLBACK = `
   query GetProductByHandle($handle: String!) {
     productByHandle(handle: $handle) {
       id
@@ -181,6 +217,7 @@ export const PRODUCT_BY_HANDLE_QUERY = `
             price { amount currencyCode }
             availableForSale
             selectedOptions { name value }
+            # SELLING_PLAN_ALLOCATIONS
           }
         }
       }
@@ -189,6 +226,7 @@ export const PRODUCT_BY_HANDLE_QUERY = `
     }
   }
 `;
+export const PRODUCT_BY_HANDLE_QUERY = addSellingPlans(PRODUCT_BY_HANDLE_QUERY_FALLBACK);
 
 // Cart mutations
 export const CART_CREATE_MUTATION = `
@@ -234,7 +272,7 @@ export const CART_LINES_REMOVE_MUTATION = `
   }
 `;
 
-export const PRODUCT_RECOMMENDATIONS_QUERY = `
+export const PRODUCT_RECOMMENDATIONS_QUERY_FALLBACK = `
   query GetRecommendations($productId: ID!) {
     productRecommendations(productId: $productId) {
       id
@@ -253,6 +291,7 @@ export const PRODUCT_RECOMMENDATIONS_QUERY = `
             price { amount currencyCode }
             availableForSale
             selectedOptions { name value }
+            # SELLING_PLAN_ALLOCATIONS
           }
         }
       }
@@ -261,6 +300,7 @@ export const PRODUCT_RECOMMENDATIONS_QUERY = `
     }
   }
 `;
+export const PRODUCT_RECOMMENDATIONS_QUERY = addSellingPlans(PRODUCT_RECOMMENDATIONS_QUERY_FALLBACK);
 
 export const CART_DISCOUNT_CODES_UPDATE_MUTATION = `
   mutation cartDiscountCodesUpdate($cartId: ID!, $discountCodes: [String!]) {
@@ -475,7 +515,7 @@ export interface MappedCollection {
   productCount: number;
 }
 
-const PRODUCT_NODE_FIELDS = `
+const PRODUCT_NODE_FIELDS_FALLBACK = `
   id
   title
   descriptionHtml
@@ -492,12 +532,14 @@ const PRODUCT_NODE_FIELDS = `
         price { amount currencyCode }
         availableForSale
         selectedOptions { name value }
+        # SELLING_PLAN_ALLOCATIONS
       }
     }
   }
   options { name values }
   collections(first: 5) { edges { node { handle title } } }
 `;
+const PRODUCT_NODE_FIELDS = addSellingPlans(PRODUCT_NODE_FIELDS_FALLBACK);
 
 export const COLLECTIONS_QUERY = `
   query GetCollections($first: Int!) {
@@ -534,6 +576,30 @@ export const COLLECTION_BY_HANDLE_QUERY = `
     }
   }
 `;
+
+export const COLLECTION_BY_HANDLE_QUERY_FALLBACK = `
+  query GetCollectionByHandle($handle: String!, $first: Int!) {
+    collection(handle: $handle) {
+      id
+      handle
+      title
+      description
+      image { url }
+      products(first: $first) {
+        edges {
+          node {
+            ${PRODUCT_NODE_FIELDS_FALLBACK}
+          }
+        }
+      }
+    }
+  }
+`;
+
+/** Service SKUs that must never appear in the shoppable catalog. */
+export function isHiddenShopifyProduct(handle: string): boolean {
+  return handle === "refundable-damage-deposit" || handle === "extended-rental-5-days";
+}
 
 export interface ShopifyCollectionNode {
   id: string;
