@@ -34,6 +34,9 @@ export interface CartItem {
   qty: number;
   mode: PurchaseMode;
   selectedOptions: Array<{ name: string; value: string }>;
+  // Downpay selling plan attached silently so Shopify checkout applies the
+  // deposit split. Never shown on the storefront; absent for gift bouquets.
+  sellingPlanId?: string;
 }
 
 interface CartStore {
@@ -92,6 +95,16 @@ function lineAttributes(item: CartItem) {
   const attrs = [{ key: "Purchase type", value: item.mode === "rent" ? "Rental" : "Purchase" }];
   if (eventDate) attrs.push({ key: "Event date", value: eventDate });
   return attrs;
+}
+
+/** CartLineInput for create/add mutations, including any Downpay plan. */
+function cartLineInput(item: CartItem) {
+  return {
+    quantity: item.qty,
+    merchandiseId: item.variantId,
+    attributes: lineAttributes(item),
+    ...(item.sellingPlanId ? { sellingPlanId: item.sellingPlanId } : {}),
+  };
 }
 
 /** Cart-level attributes (order note fields in Shopify). */
