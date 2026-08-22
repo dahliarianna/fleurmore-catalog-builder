@@ -7,15 +7,17 @@
 
 The storefront code is ready for Downpay split payments, but your Storefront API token does not yet have the required scope. Until this scope is granted, the site will safely fall back to full-payment checkout.
 
-### Step 1: Open your Shopify private/custom app settings
+### Step 1: Open the Lovable app's API settings
 1. Log in to Shopify Admin: https://admin.shopify.com
-2. Go to **Settings** (bottom-left gear icon)
-3. Click **Apps and sales channels**
-4. Click **Develop apps** (top-right)
-5. Select the app that holds your Storefront Access Token (the one Lovable is using)
+2. Click **Settings** (bottom-left gear icon)
+3. Click **Apps and sales channels** (in some admin views this appears as just **Apps** in the left sidebar, then **Apps and sales channels** as the page title)
+4. Click **Develop apps** (top-right of that page)
+5. Look for the app named **Lovable** or **Fleurmore** and open it
+
+   - The **Lovable** item you see under Sales channels is the integration, but the Storefront API token/scopes are managed in the **Develop apps** section, not in that sales-channel list.
 
 ### Step 2: Add the required Storefront API scope
-1. Inside the app, go to **Configuration**
+1. Inside the Lovable app, go to **Configuration**
 2. Scroll to **Storefront API integration**
 3. Click **Configure**
 4. Find and check the box for:
@@ -26,7 +28,7 @@ The storefront code is ready for Downpay split payments, but your Storefront API
 1. Go to the **API credentials** tab
 2. Under **Storefront API access tokens**, confirm the active token is the one in the codebase
 3. If Shopify prompts you to re-issue or update the token after adding the scope, do so
-4. Copy the token and share it if it changed
+4. Copy the token and share it with me if it changed
 
 ### Step 4: Verify Downpay is active on the product side
 1. In Shopify Admin, go to **Products**
