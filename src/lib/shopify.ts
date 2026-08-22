@@ -235,7 +235,7 @@ export const CART_CREATE_MUTATION = `
       cart {
         id
         checkoutUrl
-        lines(first: 100) { edges { node { id merchandise { ... on ProductVariant { id } } sellingPlanAllocation { sellingPlan { id name } checkoutChargeAmount { amount currencyCode } } } } }
+        lines(first: 100) { edges { node { id merchandise { ... on ProductVariant { id } } } } }
       }
       userErrors { field message }
     }
@@ -247,7 +247,7 @@ export const CART_LINES_ADD_MUTATION = `
     cartLinesAdd(cartId: $cartId, lines: $lines) {
       cart {
         id
-        lines(first: 100) { edges { node { id merchandise { ... on ProductVariant { id } } sellingPlanAllocation { sellingPlan { id name } checkoutChargeAmount { amount currencyCode } } } } }
+        lines(first: 100) { edges { node { id merchandise { ... on ProductVariant { id } } } } }
       }
       userErrors { field message }
     }
