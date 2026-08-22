@@ -29,7 +29,9 @@ export interface ShopifyVariant {
   price: { amount: string; currencyCode: string };
   availableForSale: boolean;
   selectedOptions: Array<{ name: string; value: string }>;
-  sellingPlanAllocations: {
+  // Requires the unauthenticated_read_selling_plans Storefront API scope.
+  // Not granted on the current token, so it is never requested and stays undefined.
+  sellingPlanAllocations?: {
     edges: Array<{ node: ShopifySellingPlanAllocation }>;
   };
 }
@@ -149,19 +151,6 @@ export const PRODUCTS_QUERY = `
                 price { amount currencyCode }
                 availableForSale
                 selectedOptions { name value }
-                sellingPlanAllocations(first: 5) {
-                  edges {
-                    node {
-                      sellingPlan {
-                        id
-                        name
-                        description
-                        options { name value }
-                      }
-                      checkoutChargeAmount { amount }
-                    }
-                  }
-                }
               }
             }
           }
@@ -192,19 +181,6 @@ export const PRODUCT_BY_HANDLE_QUERY = `
             price { amount currencyCode }
             availableForSale
             selectedOptions { name value }
-            sellingPlanAllocations(first: 5) {
-              edges {
-                node {
-                  sellingPlan {
-                    id
-                    name
-                    description
-                    options { name value }
-                  }
-                  checkoutChargeAmount { amount }
-                }
-              }
-            }
           }
         }
       }
@@ -277,19 +253,6 @@ export const PRODUCT_RECOMMENDATIONS_QUERY = `
             price { amount currencyCode }
             availableForSale
             selectedOptions { name value }
-            sellingPlanAllocations(first: 5) {
-              edges {
-                node {
-                  sellingPlan {
-                    id
-                    name
-                    description
-                    options { name value }
-                  }
-                  checkoutChargeAmount { amount }
-                }
-              }
-            }
           }
         }
       }
@@ -421,7 +384,7 @@ function findVariants(
 
 function mapSellingPlans(variant: ShopifyVariant | null): MappedSellingPlan[] {
   if (!variant) return [];
-  return variant.sellingPlanAllocations.edges.map((edge) => {
+  return (variant.sellingPlanAllocations?.edges ?? []).map((edge) => {
     const plan = edge.node.sellingPlan;
     return {
       id: plan.id,
@@ -529,19 +492,6 @@ const PRODUCT_NODE_FIELDS = `
         price { amount currencyCode }
         availableForSale
         selectedOptions { name value }
-        sellingPlanAllocations(first: 5) {
-          edges {
-            node {
-              sellingPlan {
-                id
-                name
-                description
-                options { name value }
-              }
-              checkoutChargeAmount { amount }
-            }
-          }
-        }
       }
     }
   }
