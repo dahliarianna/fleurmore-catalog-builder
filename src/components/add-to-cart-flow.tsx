@@ -206,42 +206,6 @@ export function ProductActionSheet({
             </p>
           )}
 
-          {sellingPlans.length > 0 && !bouquet && (
-            <div className="mt-4 rounded-2xl border border-border bg-ivory/60 px-4 py-3">
-              <div className="flex items-center gap-2 mb-2">
-                <CreditCard className="w-3.5 h-3.5 text-bordeaux" strokeWidth={1.8} />
-                <span className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Payment option</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2 rounded-full bg-background p-1 ring-1 ring-border">
-                <button
-                  type="button"
-                  onClick={() => setSelectedSellingPlanId(undefined)}
-                  aria-pressed={!selectedSellingPlanId}
-                  className={`rounded-full px-3 py-2 text-[11px] uppercase tracking-widest transition-all ${
-                    !selectedSellingPlanId ? "bg-bordeaux text-primary-foreground shadow-sm" : "text-foreground/70 hover:text-bordeaux"
-                  }`}
-                >
-                  Pay in full
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSelectedSellingPlanId(sellingPlans[0]?.id)}
-                  aria-pressed={Boolean(selectedSellingPlanId)}
-                  className={`rounded-full px-3 py-2 text-[11px] uppercase tracking-widest transition-all ${
-                    selectedSellingPlanId ? "bg-bordeaux text-primary-foreground shadow-sm" : "text-foreground/70 hover:text-bordeaux"
-                  }`}
-                >
-                  Split payment
-                </button>
-              </div>
-              {selectedPlan && (
-                <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-                  Pay {money(selectedPlan.checkoutChargeAmount, currency)} today. Remaining balance collected automatically.
-                </p>
-              )}
-            </div>
-          )}
-
           <div className="mt-4 rounded-2xl border border-border bg-ivory/60 px-4 py-3">
             <div className="flex items-center justify-between">
               <span className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
@@ -276,16 +240,10 @@ export function ProductActionSheet({
                 </dt>
                 <dd className="tabular-nums">{money(subtotal, currency)}</dd>
               </div>
-              {selectedPlan && (
-                <div className="flex items-center justify-between">
-                  <dt className="text-muted-foreground">Remaining balance</dt>
-                  <dd className="tabular-nums">{money(remainingBalance, currency)}</dd>
-                </div>
-              )}
               <div className="flex items-center justify-between border-t border-border pt-1.5">
-                <dt className="text-[11px] uppercase tracking-[0.16em]">Due today</dt>
+                <dt className="text-[11px] uppercase tracking-[0.16em]">Total</dt>
                 <dd className="tabular-nums">
-                  {money(dueToday, currency)}{" "}
+                  {money(subtotal, currency)}{" "}
                   <span className="text-[11px] text-muted-foreground">{currency}</span>
                 </dd>
               </div>
