@@ -9,6 +9,7 @@ import { useFavorites } from "@/components/favorites";
 import { AddToCollectionMenu } from "@/components/collections-store";
 import { useCartStore } from "@/stores/cartStore";
 import { getAllProducts } from "@/lib/products.functions";
+import { defaultSellingPlanId } from "@/lib/shopify";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/favorites")({
@@ -83,6 +84,7 @@ function FavoritesPage() {
         qty: 1,
         mode: "rent",
         selectedOptions: [],
+        sellingPlanId: defaultSellingPlanId(p, "rent"),
       });
     }
     toast.success(`${chosen.length} ${chosen.length === 1 ? "piece" : "pieces"} added to cart`);

@@ -490,6 +490,21 @@ export function mapShopifyProduct(node: ShopifyProductNode): MappedProduct {
 }
 
 /**
+ * Downpay split payment is automatic: every non-bouquet line silently carries
+ * its variant's first selling plan so Shopify checkout applies the deposit
+ * split. Shoppers never see or choose a plan on the storefront. Gift bouquets
+ * are excluded — they always check out at full price.
+ */
+export function defaultSellingPlanId(
+  product: MappedProduct,
+  mode: "rent" | "buy",
+): string | undefined {
+  if (product.giftBouquet) return undefined;
+  const plans = mode === "rent" ? product.rentSellingPlans : product.buySellingPlans;
+  return plans[0]?.id;
+}
+
+/**
  * Extracts the numeric ID from a Shopify GID.
  * e.g. "gid://shopify/ProductVariant/49971307512058" → "49971307512058"
  * Meta's catalog feed uses numeric variant IDs as content_id, so pixel events

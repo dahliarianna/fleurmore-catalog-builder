@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Loader2, Plus } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { getAllProducts } from "@/lib/products.functions";
+import { defaultSellingPlanId } from "@/lib/shopify";
 import { barAccentFor, money } from "@/lib/merchandising";
 
 /**
@@ -39,6 +40,7 @@ export function CartAddOn() {
       qty: 1,
       mode: "rent",
       selectedOptions: [],
+      sellingPlanId: defaultSellingPlanId(pick, "rent"),
     });
     setBusy(false);
   };

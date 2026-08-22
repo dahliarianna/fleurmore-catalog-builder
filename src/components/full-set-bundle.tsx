@@ -11,7 +11,7 @@ import {
   isCenterpiece,
   money,
 } from "@/lib/merchandising";
-import type { MappedProduct } from "@/lib/shopify";
+import { defaultSellingPlanId, type MappedProduct } from "@/lib/shopify";
 
 /**
  * Bundle offer shown on centerpiece pages: the centerpiece plus a matching
@@ -49,6 +49,7 @@ export function ReserveFullSet({
         qty: 1,
         mode: "rent" as const,
         selectedOptions: [],
+        sellingPlanId: defaultSellingPlanId(p, "rent"),
       })),
       FULL_SET_DISCOUNT_CODE,
     );

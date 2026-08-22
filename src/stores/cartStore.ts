@@ -34,6 +34,9 @@ export interface CartItem {
   qty: number;
   mode: PurchaseMode;
   selectedOptions: Array<{ name: string; value: string }>;
+  // Downpay selling plan attached silently so Shopify checkout applies the
+  // deposit split. Never shown on the storefront; absent for gift bouquets.
+  sellingPlanId?: string;
 }
 
 interface CartStore {
@@ -94,6 +97,16 @@ function lineAttributes(item: CartItem) {
   return attrs;
 }
 
+/** CartLineInput for create/add mutations, including any Downpay plan. */
+function cartLineInput(item: CartItem) {
+  return {
+    quantity: item.qty,
+    merchandiseId: item.variantId,
+    attributes: lineAttributes(item),
+    ...(item.sellingPlanId ? { sellingPlanId: item.sellingPlanId } : {}),
+  };
+}
+
 /** Cart-level attributes (order note fields in Shopify). */
 function cartAttributes() {
   const eventDate = storedEventDate();
@@ -152,9 +165,7 @@ async function createShopifyCart(item: CartItem): Promise<{
   }>(CART_CREATE_MUTATION, {
     input: {
       attributes: cartAttributes(),
-      lines: [
-        { quantity: item.qty, merchandiseId: item.variantId, attributes: lineAttributes(item) },
-      ],
+      lines: [cartLineInput(item)],
     },
   });
 
@@ -196,9 +207,7 @@ async function addLineToShopifyCart(
     };
   }>(CART_LINES_ADD_MUTATION, {
     cartId,
-    lines: [
-      { quantity: item.qty, merchandiseId: item.variantId, attributes: lineAttributes(item) },
-    ],
+    lines: [cartLineInput(item)],
   });
 
   const userErrors = data?.data?.cartLinesAdd?.userErrors || [];
@@ -220,6 +229,7 @@ async function updateShopifyCartLine(
   cartId: string,
   lineId: string,
   quantity: number,
+  sellingPlanId?: string,
 ): Promise<{ success: boolean; cartNotFound?: boolean }> {
   const data = await storefrontApiRequest<{
     data: {
@@ -230,7 +240,8 @@ async function updateShopifyCartLine(
     };
   }>(CART_LINES_UPDATE_MUTATION, {
     cartId,
-    lines: [{ id: lineId, quantity }],
+    // Passing the plan back keeps the Downpay split attached on quantity edits.
+    lines: [{ id: lineId, quantity, ...(sellingPlanId ? { sellingPlanId } : {}) }],
   });
 
   const userErrors = data?.data?.cartLinesUpdate?.userErrors || [];
@@ -336,6 +347,7 @@ export const useCartStore = create<CartStore>()(
               cartId,
               existingItem.lineId,
               newQuantity,
+              existingItem.sellingPlanId,
             );
             if (result.success) {
               const currentItems = get().items;
@@ -449,6 +461,7 @@ export const useCartStore = create<CartStore>()(
             cartId,
             item.lineId,
             quantity,
+            item.sellingPlanId,
           );
           if (result.success) {
             const currentItems = get().items;
@@ -590,6 +603,9 @@ export const useCartStore = create<CartStore>()(
     }),
     {
       name: "shopify-cart",
+      // v2: carts saved before Downpay auto-attach have no selling plans and
+      // would check out at full price, so they are reset once.
+      version: 2,
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         items: state.items,
