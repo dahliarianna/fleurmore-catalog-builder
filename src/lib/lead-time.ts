@@ -88,7 +88,7 @@ export function ctaCopy({
       rentShort: "Rent",
       buyShort: "Buy",
       line: "Ships within 12-15 business days.",
-      secondaryLine: "Need it sooner? Contact our florist to check rush options.",
+      secondaryLine: "Need it sooner?",
       urgency: null,
       tooSoon: false,
     };
