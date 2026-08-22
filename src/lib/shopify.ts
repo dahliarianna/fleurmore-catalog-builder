@@ -7,7 +7,7 @@ export const SHOPIFY_API_VERSION = "2025-07";
 export const SHOPIFY_STORE_PERMANENT_DOMAIN =
   "fleurmore-catalog-builder-kw5ji-s9dc6dhh.myshopify.com";
 export const SHOPIFY_STOREFRONT_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`;
-export const SHOPIFY_STOREFRONT_TOKEN = "1dc052d896d79e80a27a2dd4e8d9098e";
+export const SHOPIFY_STOREFRONT_TOKEN = "06be02910ae401021ba8d8b24222ce06";
 
 // ---- Types ----
 
