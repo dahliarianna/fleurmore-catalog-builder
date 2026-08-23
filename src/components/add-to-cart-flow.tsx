@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { useEventDate } from "@/components/event-date";
 import { EventCalendar } from "@/components/event-date";
-import { ctaCopy, validateEventDate } from "@/lib/lead-time";
+import { ctaCopy, leadDaysFor, validateEventDate } from "@/lib/lead-time";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import type { MappedProduct } from "@/lib/shopify";
 import { defaultSellingPlanId, gidToNumericId } from "@/lib/shopify";
@@ -113,7 +113,8 @@ export function ProductActionSheet({
   const [busy, setBusy] = useState(false);
 
   const bouquet = p.giftBouquet;
-  const check = validateEventDate(draft || null);
+  // Product-aware validation: made-to-order floors at 60 days, available-now at 14.
+  const check = validateEventDate(draft || null, bouquet ? undefined : { shipsInstantly: p.shipsInstantly });
   const copy = ctaCopy({ shipsInstantly: p.shipsInstantly, eventDate: draft || null, giftBouquet: bouquet });
   const label = mode === "rent" ? copy.rentLabel : copy.buyLabel;
   const price = mode === "rent" ? p.price : p.buyPrice;
@@ -123,7 +124,7 @@ export function ProductActionSheet({
   const unavailable = !p.available || !variantId;
   const blocked = bouquet
     ? unavailable
-    : unavailable || !draft || !check.ok || (check.instantOnly && !p.shipsInstantly);
+    : unavailable || !draft || !check.ok;
 
     const confirm = async () => {
     if (blocked || busy) return;
@@ -141,6 +142,7 @@ export function ProductActionSheet({
       mode,
       selectedOptions: [],
       sellingPlanId: defaultSellingPlanId(p, mode),
+      shipsInstantly: p.shipsInstantly,
     });
     const numericPrice = parseFloat(
       (mode === "rent" ? p.price : p.buyPrice).replace(/[^0-9.]/g, ""),
@@ -260,7 +262,7 @@ export function ProductActionSheet({
 
         {!bouquet && (
           <div className="px-5 pt-3 sm:px-7">
-            <EventCalendar value={draft} onChange={pickDate} />
+            <EventCalendar value={draft} onChange={pickDate} minDays={leadDaysFor(p.shipsInstantly)} />
           </div>
         )}
 

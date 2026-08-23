@@ -162,10 +162,15 @@ export function ctaTooltip(shipsInstantly: boolean, kind: "rent" | "buy"): strin
 
 export type DateWindow = { min: Date; max: Date };
 
-/** Selectable event-date window: earliest realistic ship-and-arrive date onward. */
-export function eventDateWindow(): DateWindow {
+/** Lead-time floor by product type: 60 days made-to-order, 14 days available-now. */
+export function leadDaysFor(shipsInstantly: boolean): number {
+  return shipsInstantly ? INSTANT_LEAD_DAYS : PREORDER_LEAD_DAYS;
+}
+
+/** Selectable event-date window. Pass minDays to tighten the floor per product type. */
+export function eventDateWindow(minDays: number = INSTANT_LEAD_DAYS): DateWindow {
   const t = startOfToday();
-  const min = new Date(t.getTime() + INSTANT_LEAD_DAYS * DAY);
+  const min = new Date(t.getTime() + minDays * DAY);
   const max = new Date(t.getFullYear(), t.getMonth() + MAX_MONTHS_AHEAD, t.getDate());
   return { min, max };
 }
@@ -180,14 +185,25 @@ export type DateValidation = {
   note: string | null;
 };
 
-export function validateEventDate(d: string | null | undefined): DateValidation {
+export function validateEventDate(
+  d: string | null | undefined,
+  opts?: { shipsInstantly?: boolean },
+): DateValidation {
   const ev = parseEventDate(d);
   if (!ev) return { ok: false, error: null, instantOnly: false, orderBy: null, note: null };
-  const { min, max } = eventDateWindow();
+  // A product context tightens the floor: made-to-order pieces need 60 days,
+  // available-now pieces keep the 2-week minimum. No context = 2-week floor.
+  const contextual = opts?.shipsInstantly !== undefined;
+  const madeToOrder = contextual && !opts!.shipsInstantly;
+  const { min, max } = eventDateWindow(
+    contextual ? leadDaysFor(opts!.shipsInstantly!) : INSTANT_LEAD_DAYS,
+  );
   if (ev < min) {
     return {
       ok: false,
-      error: `We need at least 2 weeks to get flowers to you — choose ${formatShort(min)} or later.`,
+      error: madeToOrder
+        ? `This piece is made to order — choose ${formatShort(min)} or later so it arrives in time.`
+        : `We need at least 2 weeks to get flowers to you — choose ${formatShort(min)} or later.`,
       instantOnly: false,
       orderBy: null,
       note: null,

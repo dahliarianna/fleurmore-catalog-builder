@@ -149,6 +149,7 @@ function CollectionRow({
         mode,
         selectedOptions: [],
         sellingPlanId: defaultSellingPlanId(p, mode),
+        shipsInstantly: p.shipsInstantly,
       });
     }
     toast.success(`${items.length} ${items.length === 1 ? "piece" : "pieces"} added to cart`);

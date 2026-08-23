@@ -131,16 +131,16 @@ function ProductPage() {
   const [qty, setQty] = useState(1);
 
   const addItem = useCartStore((s) => s.addItem);
-  const { date: eventDate } = useEventDate();
+  const { date: eventDate, setOpen: setDateOpen } = useEventDate();
   const bouquet = product.giftBouquet;
   const cta = ctaCopy({ shipsInstantly: product.shipsInstantly, eventDate, giftBouquet: bouquet });
-  const check = validateEventDate(eventDate);
+  // Product-aware validation: made-to-order floors at 60 days, available-now at 14.
+  const check = validateEventDate(eventDate, bouquet ? undefined : { shipsInstantly: product.shipsInstantly });
   // Buttons are disabled until a date is set and valid for this product type.
   // Made-to-order needs 2 months out; available-now needs 2 weeks out.
   // Stocked gift bouquets ship immediately, so no date is required at all.
   const noDate = !bouquet && !eventDate;
-  const canOrder =
-    bouquet || (!noDate && check.ok && !(check.instantOnly && !product.shipsInstantly));
+  const canOrder = bouquet || (!noDate && check.ok);
   const { isFav, toggle } = useFavorites();
   const [openSection, setOpenSection] = useState<"details" | "care" | "shipping" | "policy" | "damage" | "purchase-return" | null>("details");
   const fav = isFav(product.slug);
@@ -328,6 +328,18 @@ function ProductPage() {
                   Select your event date below to unlock ordering.
                 </p>
               )}
+              {!noDate && check.error && (
+                <p className="text-[13px] leading-relaxed text-bordeaux font-medium">
+                  {check.error}{" "}
+                  <button
+                    type="button"
+                    onClick={() => setDateOpen(true, { shipsInstantly: product.shipsInstantly })}
+                    className="underline underline-offset-2 hover:opacity-70 transition-opacity"
+                  >
+                    Pick a later date
+                  </button>
+                </p>
+              )}
               {!noDate && (
                 <div className="space-y-1">
                   <p className="text-[13px] leading-relaxed text-muted-foreground">
@@ -362,7 +374,7 @@ function ProductPage() {
             </div>
 
 
-            {!bouquet && <EventDatePicker />}
+            {!bouquet && <EventDatePicker shipsInstantly={product.shipsInstantly} />}
 
             <button
               onClick={() => toggle(product.slug)}

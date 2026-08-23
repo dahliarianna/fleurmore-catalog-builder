@@ -41,6 +41,7 @@ export function CartAddOn() {
       mode: "rent",
       selectedOptions: [],
       sellingPlanId: defaultSellingPlanId(pick, "rent"),
+      shipsInstantly: pick.shipsInstantly,
     });
     setBusy(false);
   };

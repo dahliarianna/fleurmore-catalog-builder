@@ -36,7 +36,6 @@ export const Route = createFileRoute("/checkout")({
 function CheckoutPage() {
   const { items, getCheckoutUrl, isLoading, extendedRental, setExtendedRental, updateQuantity, removeItem, applyDiscountCode, discountCode } = useCartStore();
   const { date: eventDate, setOpen: setDateOpen, label: eventLabel } = useEventDate();
-  const dateCheck = validateEventDate(eventDate);
   const checkoutUrl = getCheckoutUrl();
   const { user } = useAuth();
 
@@ -47,6 +46,25 @@ function CheckoutPage() {
   });
   const bouquetSlugs = new Set((allProducts ?? []).filter((p) => p.giftBouquet).map((p) => p.slug));
   const bouquetOnly = items.length > 0 && items.every((i) => bouquetSlugs.has(i.slug));
+
+  // Strictest lead-time floor across the cart: any made-to-order line requires
+  // a date 60+ days out; available-now-only carts keep the 14-day floor.
+  const productBySlug = new Map((allProducts ?? []).map((p) => [p.slug, p]));
+  const needsPreorderLead =
+    !bouquetOnly &&
+    items.some((i) => {
+      const p = productBySlug.get(i.slug);
+      if (p) return !p.giftBouquet && !p.shipsInstantly;
+      // Catalog not loaded yet — fall back to the flag captured at add time;
+      // unknown lines default to the stricter made-to-order floor.
+      return i.shipsInstantly !== true;
+    });
+  const dateCheck = validateEventDate(
+    eventDate,
+    bouquetOnly ? undefined : { shipsInstantly: !needsPreorderLead },
+  );
+  // A saved date that violates the cart's floor blocks checkout until fixed.
+  const dateInvalid = !bouquetOnly && !!eventDate && !dateCheck.ok;
 
   const rentalSubtotal = items.filter((i) => i.mode === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const buySubtotal = items.filter((i) => i.mode !== "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
@@ -69,7 +87,7 @@ function CheckoutPage() {
 
 
   const openCheckout = () => {
-    if (!checkoutUrl) return;
+    if (!checkoutUrl || dateInvalid) return;
     let url = checkoutUrl;
     if (user?.email) {
       try {
@@ -193,14 +211,14 @@ function CheckoutPage() {
                   <span className="serif text-sm truncate">{eventLabel || "Not set yet"}</span>
                 </div>
                 <button
-                  onClick={() => setDateOpen(true)}
+                  onClick={() => setDateOpen(true, { shipsInstantly: !needsPreorderLead })}
                   className="shrink-0 text-[11px] uppercase tracking-[0.16em] text-bordeaux hover:opacity-70 transition-opacity"
                 >
                   {eventLabel ? "Change" : "Add date"}
                 </button>
               </div>
-              <p className={`mt-1.5 text-[11px] leading-relaxed ${dateCheck.instantOnly ? "text-bordeaux" : "text-muted-foreground"}`}>
-                {dateCheck.note ?? `Made-to-order pieces take ${PREORDER_WINDOW} plus shipping. Add your event date to see your order-by deadline.`}
+              <p className={`mt-1.5 text-[11px] leading-relaxed ${dateCheck.error || dateCheck.instantOnly ? "text-bordeaux" : "text-muted-foreground"}`}>
+                {dateCheck.error ?? dateCheck.note ?? `Made-to-order pieces take ${PREORDER_WINDOW} plus shipping. Add your event date to see your order-by deadline.`}
               </p>
             </div>
             )}
@@ -281,12 +299,24 @@ function CheckoutPage() {
 
               <button
                 onClick={openCheckout}
-                disabled={isLoading || !checkoutUrl}
+                disabled={isLoading || !checkoutUrl || dateInvalid}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-4 text-sm uppercase tracking-widest shadow-md hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50"
               >
                 <ExternalLink className="w-4 h-4" />
-                {isLoading ? "Loading…" : "Checkout"}
+                {isLoading ? "Loading…" : dateInvalid ? "Update your event date" : "Checkout"}
               </button>
+              {dateInvalid && (
+                <p className="text-center text-xs leading-relaxed text-bordeaux">
+                  Your saved event date is too soon for a made-to-order piece in your cart.{" "}
+                  <button
+                    type="button"
+                    onClick={() => setDateOpen(true, { shipsInstantly: false })}
+                    className="underline underline-offset-2 hover:opacity-70 transition-opacity"
+                  >
+                    Pick a later date
+                  </button>
+                </p>
+              )}
               <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-xs text-muted-foreground">
                 <Lock className="w-3 h-3" /> Secure checkout
                 {user ? (

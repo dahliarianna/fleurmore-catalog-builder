@@ -50,6 +50,7 @@ export function ReserveFullSet({
         mode: "rent" as const,
         selectedOptions: [],
         sellingPlanId: defaultSellingPlanId(p, "rent"),
+          shipsInstantly: p.shipsInstantly,
       })),
       FULL_SET_DISCOUNT_CODE,
     );
