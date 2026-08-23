@@ -1,14 +1,19 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { eventDateWindow, validateEventDate, PREORDER_WINDOW } from "@/lib/lead-time";
+import { eventDateWindow, formatShort, leadDaysFor, validateEventDate, PREORDER_LEAD_DAYS, PREORDER_WINDOW } from "@/lib/lead-time";
 
 const KEY = "fleurmore-event-date";
+
+/** Product context the dialog was opened with; null = global 2-week floor. */
+type DateDialogContext = { shipsInstantly?: boolean };
 
 type Ctx = {
   date: string | null;
   setDate: (d: string | null) => void;
   open: boolean;
-  setOpen: (o: boolean) => void;
+  /** Open the dialog; pass the viewing product's type to enforce its lead-time floor. */
+  setOpen: (o: boolean, context?: DateDialogContext) => void;
+  openContext: DateDialogContext | null;
   label: string;
 };
 
@@ -23,7 +28,8 @@ export function formatEventDate(d: string | null): string {
 
 export function EventDateProvider({ children }: { children: ReactNode }) {
   const [date, setDateState] = useState<string | null>(null);
-  const [open, setOpen] = useState(false);
+  const [open, setOpenState] = useState(false);
+  const [openContext, setOpenContext] = useState<DateDialogContext | null>(null);
 
   useEffect(() => {
     try {
@@ -44,8 +50,13 @@ export function EventDateProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const setOpen = useCallback((o: boolean, context?: DateDialogContext) => {
+    setOpenState(o);
+    if (o) setOpenContext(context ?? null);
+  }, []);
+
   return (
-    <EventDateContext.Provider value={{ date, setDate, open, setOpen, label: formatEventDate(date) }}>
+    <EventDateContext.Provider value={{ date, setDate, open, setOpen, openContext, label: formatEventDate(date) }}>
       {children}
       <EventDateDialog />
     </EventDateContext.Provider>
@@ -93,9 +104,14 @@ const iso = (y: number, m: number, d: number) =>
   `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
 /** Reusable month grid used by the date dialog and the add-to-cart flow. */
-export function EventCalendar({ value, onChange }: { value: string; onChange: (d: string) => void }) {
+export function EventCalendar({ value, onChange, minDays }: {
+  value: string;
+  onChange: (d: string) => void;
+  /** Lead-time floor: dates within this many days of today are disabled. */
+  minDays?: number;
+}) {
   const today = new Date();
-  const { min, max } = eventDateWindow();
+  const { min, max } = eventDateWindow(minDays);
   const minIso = iso(min.getFullYear(), min.getMonth(), min.getDate());
   const maxIso = iso(max.getFullYear(), max.getMonth(), max.getDate());
   const todayIso = iso(today.getFullYear(), today.getMonth(), today.getDate());
@@ -164,7 +180,7 @@ export function EventCalendar({ value, onChange }: { value: string; onChange: (d
 
 function EventDateDialog() {
   const ctx = useContext(EventDateContext)!;
-  const { open, setOpen, date, setDate } = ctx;
+  const { open, setOpen, date, setDate, openContext } = ctx;
   const [draft, setDraft] = useState(date ?? "");
 
   useEffect(() => {
@@ -172,7 +188,12 @@ function EventDateDialog() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, date]);
 
-  const draftCheck = validateEventDate(draft || null);
+  // Opened from a product context → enforce that product's lead-time floor.
+  const minDays = openContext ? leadDaysFor(openContext.shipsInstantly ?? false) : undefined;
+  const draftCheck = validateEventDate(
+    draft || null,
+    openContext ? { shipsInstantly: openContext.shipsInstantly ?? false } : undefined,
+  );
 
   if (!open) return null;
 
@@ -188,12 +209,14 @@ function EventDateDialog() {
           <span className="text-[10px] tracking-[0.28em] uppercase text-bordeaux">Your wedding</span>
           <h2 className="serif text-3xl mt-2 leading-tight">Choose your date</h2>
           <p className="text-[13px] text-muted-foreground mt-2 leading-relaxed pr-6">
-            Rentals arrive a few days early and return the week after. Buying? We ship as soon as production is completed.
+            {openContext && !openContext.shipsInstantly
+              ? `This piece is made to order — dates before ${formatShort(eventDateWindow(PREORDER_LEAD_DAYS).min)} are unavailable.`
+              : "Rentals arrive a few days early and return the week after. Buying? We ship as soon as production is completed."}
           </p>
         </div>
 
         <div className="px-5 pt-5 sm:px-8">
-          <EventCalendar value={draft} onChange={setDraft} />
+          <EventCalendar value={draft} onChange={setDraft} minDays={minDays} />
         </div>
 
 
@@ -201,11 +224,13 @@ function EventDateDialog() {
           <p className="text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground min-h-[1rem]">
             {draft ? formatEventDate(draft) : "No date selected"}
           </p>
-          {draftCheck.note && (
+          {draftCheck.error ? (
+            <p className="mt-2 text-center text-[12px] leading-relaxed text-bordeaux">{draftCheck.error}</p>
+          ) : draftCheck.note ? (
             <p className={`mt-2 text-center text-[12px] leading-relaxed ${draftCheck.instantOnly ? "text-bordeaux" : "text-muted-foreground"}`}>
               {draftCheck.note}
             </p>
-          )}
+          ) : null}
           {!draft && (
             <p className="mt-2 text-center text-[12px] text-muted-foreground">
               Made-to-order pieces need {PREORDER_WINDOW} to prepare.
@@ -235,11 +260,11 @@ function EventDateDialog() {
 }
 
 /** Product-page block: shows the chosen date or prompts for one before rent/buy. */
-export function EventDatePicker() {
+export function EventDatePicker({ shipsInstantly }: { shipsInstantly?: boolean }) {
   const { label, setOpen } = useEventDate();
   return (
     <button
-      onClick={() => setOpen(true)}
+      onClick={() => setOpen(true, shipsInstantly === undefined ? undefined : { shipsInstantly })}
       className="w-full rounded-lg border border-border bg-ivory/60 px-4 py-3 flex items-center justify-between gap-3 text-left hover:border-bordeaux transition-colors"
     >
       <span className="flex items-center gap-3 min-w-0">

@@ -85,6 +85,7 @@ function FavoritesPage() {
         mode: "rent",
         selectedOptions: [],
         sellingPlanId: defaultSellingPlanId(p, "rent"),
+        shipsInstantly: p.shipsInstantly,
       });
     }
     toast.success(`${chosen.length} ${chosen.length === 1 ? "piece" : "pieces"} added to cart`);

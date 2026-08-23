@@ -37,6 +37,9 @@ export interface CartItem {
   // Downpay selling plan attached silently so Shopify checkout applies the
   // deposit split. Never shown on the storefront; absent for gift bouquets.
   sellingPlanId?: string;
+  // Lead-time type captured at add time, so checkout can re-validate the saved
+  // event date against the strictest item in the cart (60d vs 14d floor).
+  shipsInstantly?: boolean;
 }
 
 interface CartStore {
