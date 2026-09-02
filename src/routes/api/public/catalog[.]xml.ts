@@ -72,6 +72,7 @@ function itemsForProduct(p: MappedProduct): FeedItem[] {
     collections: (p.collections || []).map((c) => c.handle).join(","),
     color: p.tag || "",
     size: p.sizeLabel || "",
+    shippingPrice: p.giftBouquet ? BOUQUET_SHIPPING_PRICE : SHIPPING_PRICE,
   };
 
   const items: FeedItem[] = [];
