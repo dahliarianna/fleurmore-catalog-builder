@@ -148,7 +148,9 @@ export async function reportShopifyAddToCart(input: {
       payload: {
         ...(await basePayload()),
         shopifySalesChannel: ShopifySalesChannel.headless,
-        cartId: input.cartId,
+        // Shopify's analytics cart_token is the cart id without the ?key= part,
+        // so events line up with the cart that checkout receives.
+        cartId: input.cartId.split("?")[0],
         products: input.products,
         totalValue: input.totalValue,
       } as never,
