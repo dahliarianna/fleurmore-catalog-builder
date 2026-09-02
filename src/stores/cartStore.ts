@@ -20,6 +20,7 @@ import {
   EXTENDED_RENTAL_DAYS,
   extensionLineQuantity,
 } from "@/lib/rental-terms";
+import { reportShopifyAddToCart } from "@/lib/shopify-analytics";
 
 export type PurchaseMode = "rent" | "buy";
 
@@ -80,6 +81,28 @@ export function rentalSubtotalOf(items: CartItem[]): number {
     .filter((i) => i.mode === "rent")
     .reduce((sum, i) => sum + priceValue(i.price) * i.qty, 0);
 }
+
+/**
+ * Mirror the add to Shopify's own analytics so Shopify Analytics/Live View sees
+ * the activity, not just the final checkout. Silent and non-blocking.
+ */
+function reportAddToShopify(cartId: string | null, added: Array<Omit<CartItem, "lineId">>) {
+  if (!cartId || !added.length) return;
+  void reportShopifyAddToCart({
+    cartId,
+    products: added.map((i) => ({
+      productGid: "",
+      variantGid: i.variantId,
+      name: i.name,
+      brand: "Fleurmore",
+      price: String(priceValue(i.price)),
+      quantity: i.qty,
+      variantName: i.mode === "rent" ? "Rental" : "Purchase",
+    })),
+    totalValue: added.reduce((sum, i) => sum + priceValue(i.price) * i.qty, 0),
+  });
+}
+
 
 
 /** Event date the shopper picked, so Shopify orders (and emails) carry it. */
@@ -329,6 +352,7 @@ export const useCartStore = create<CartStore>()(
                 checkoutUrl: result.checkoutUrl,
                 items: [{ ...item, lineId: result.lineId }],
               });
+              reportAddToShopify(result.cartId, [item]);
             } else {
               // Shopify refused or silently dropped the line — never leave a
               // phantom item in the local cart.
@@ -361,6 +385,7 @@ export const useCartStore = create<CartStore>()(
                     : i,
                 ),
               });
+              reportAddToShopify(cartId, [item]);
             } else if (result.cartNotFound) {
               clearCart();
               toast.error("Your cart expired", {
@@ -384,6 +409,7 @@ export const useCartStore = create<CartStore>()(
                   { ...item, lineId: result.lineId },
                 ],
               });
+              reportAddToShopify(cartId, [item]);
             } else if (result.cartNotFound) {
               clearCart();
               toast.error("Your cart expired", {
