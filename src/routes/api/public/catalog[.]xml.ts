@@ -27,6 +27,8 @@ const GOOGLE_CATEGORY = "Home & Garden > Decor > Artificial Flowers";
 
 /** Flat US shipping rate advertised in the feed. */
 const SHIPPING_PRICE = "9.99 USD";
+/** Stocked gift bouquets ship cheaper than made-to-order event pieces. */
+const BOUQUET_SHIPPING_PRICE = "4.99 USD";
 const SHIPPING_COUNTRY = "US";
 
 /** Stock number reported to Meta for ready-to-ship items (made-to-order is unlimited). */
