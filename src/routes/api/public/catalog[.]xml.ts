@@ -27,6 +27,8 @@ const GOOGLE_CATEGORY = "Home & Garden > Decor > Artificial Flowers";
 
 /** Flat US shipping rate advertised in the feed. */
 const SHIPPING_PRICE = "9.99 USD";
+/** Stocked gift bouquets ship cheaper than made-to-order event pieces. */
+const BOUQUET_SHIPPING_PRICE = "4.99 USD";
 const SHIPPING_COUNTRY = "US";
 
 /** Stock number reported to Meta for ready-to-ship items (made-to-order is unlimited). */
@@ -50,6 +52,8 @@ type FeedItem = {
   collections: string;
   color: string;
   size: string;
+  /** Advertised US shipping rate for this item. */
+  shippingPrice: string;
 };
 
 function itemsForProduct(p: MappedProduct): FeedItem[] {
@@ -68,6 +72,7 @@ function itemsForProduct(p: MappedProduct): FeedItem[] {
     collections: (p.collections || []).map((c) => c.handle).join(","),
     color: p.tag || "",
     size: p.sizeLabel || "",
+    shippingPrice: p.giftBouquet ? BOUQUET_SHIPPING_PRICE : SHIPPING_PRICE,
   };
 
   const items: FeedItem[] = [];
@@ -126,7 +131,7 @@ ${optional}
       <g:shipping>
         <g:country>${SHIPPING_COUNTRY}</g:country>
         <g:service>Standard</g:service>
-        <g:price>${SHIPPING_PRICE}</g:price>
+        <g:price>${i.shippingPrice}</g:price>
       </g:shipping>
     </item>`;
 }

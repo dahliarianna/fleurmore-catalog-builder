@@ -56,7 +56,7 @@ const RULES: Rule[] = [
     title: "Missing or invalid shipping",
     test: /shipping/i,
     severity: "warning",
-    fix: "Feed sends a flat US rate of 9.99 USD. Add extra <g:shipping> blocks per country/region in catalog.xml if you ship outside the US.",
+    fix: "Feed sends a flat US rate of 9.99 USD (4.99 USD for gift bouquets). Add extra <g:shipping> blocks per country/region in catalog.xml if you ship outside the US.",
   },
   {
     title: "Image could not be fetched or is too small",
