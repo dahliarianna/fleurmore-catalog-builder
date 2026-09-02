@@ -131,7 +131,7 @@ ${optional}
       <g:shipping>
         <g:country>${SHIPPING_COUNTRY}</g:country>
         <g:service>Standard</g:service>
-        <g:price>${SHIPPING_PRICE}</g:price>
+        <g:price>${i.shippingPrice}</g:price>
       </g:shipping>
     </item>`;
 }
