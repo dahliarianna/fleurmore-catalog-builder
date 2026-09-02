@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-export const CLARITY_PROJECT_ID = "xyfc2zls3j";
+export const CLARITY_PROJECT_ID = "y20s06j7ig";
 
 declare global {
   interface Window {
