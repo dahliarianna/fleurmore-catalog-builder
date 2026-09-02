@@ -52,6 +52,8 @@ type FeedItem = {
   collections: string;
   color: string;
   size: string;
+  /** Advertised US shipping rate for this item. */
+  shippingPrice: string;
 };
 
 function itemsForProduct(p: MappedProduct): FeedItem[] {
