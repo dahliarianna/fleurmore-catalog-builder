@@ -239,13 +239,13 @@ export function validateEventDate(
 }
 
 export const CANCELLATION_POLICY =
-  "Rental orders canceled more than 100 days before the event date receive a full refund; orders canceled within 100 days forfeit any amount paid toward the order. Purchase orders ship within 5–7 business days and cannot be canceled once shipped.";
+  "Rental orders canceled more than 100 days before the event date receive a full refund; orders canceled within 100 days forfeit any amount paid toward the order. Purchase orders ship within 12–15 business days and cannot be canceled once shipped.";
 
 /** Full Changes & Cancellations policy — single source of truth. */
 export const CANCELLATION_POLICY_FULL: string[] = [
   "Rental orders canceled more than 100 days before the event date will receive a full refund of monies paid.",
   "Rental orders canceled within 100 days of the event date will forfeit any amount paid toward the order. To cancel within this window, contact us by phone or email.",
-  "Purchase orders ship within 5–7 business days and cannot be canceled once shipped.",
+  "Purchase orders ship within 12–15 business days and cannot be canceled once shipped.",
   "Once an order has shipped, it cannot be canceled or refunded, but rental returns follow the standard return process outlined at checkout.",
 ];
 

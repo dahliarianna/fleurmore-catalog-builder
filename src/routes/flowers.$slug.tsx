@@ -463,8 +463,8 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
                   <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
                     <p>
                       {product.canRent
-                        ? "Rentals arrive three days before your event date. Purchases ship within 5–7 business days and arrive in a lined keepsake box about a week before your date."
-                        : "This piece is yours to keep. It ships within 5–7 business days and arrives in a lined keepsake box about a week before your date."}
+                        ? "Rentals arrive three days before your event date. Purchases ship within 12–15 business days and arrive in a lined keepsake box about a week before your date."
+                        : "This piece is yours to keep. It ships within 12–15 business days and arrives in a lined keepsake box about a week before your date."}
                     </p>
                     {product.canRent && (
                       <p>
