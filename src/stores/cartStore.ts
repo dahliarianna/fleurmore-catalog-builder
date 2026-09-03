@@ -537,10 +537,12 @@ export const useCartStore = create<CartStore>()(
       },
 
       clearCart: () => {
-        // A cleared cart means that order is done: the next one needs its own
-        // Meta event id so its Purchase is not deduped against the last order.
-        startNewPurchaseIntent();
+        // The Meta purchase event id is deliberately NOT rotated here: the cart
+        // is cleared right after checkout, and the Shopify webhook still has to
+        // send its Purchase under the same event id for Meta to deduplicate.
+        // Rotation happens when the next cart is created instead.
         set({
+
           items: [],
           cartId: null,
           checkoutUrl: null,
