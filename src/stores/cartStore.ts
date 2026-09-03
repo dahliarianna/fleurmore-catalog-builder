@@ -306,21 +306,68 @@ async function removeLineFromShopifyCart(
 
 /**
  * Carts saved before the damage deposit was retired may still carry the old
- * deposit line in Shopify. Remove it once, then forget the legacy keys.
+ * deposit line in Shopify — a $1.00 variant stacked to the deposit amount, so a
+ * $34 deposit reads as "34 x $1.00" and inflates the checkout item count.
+ * Nothing adds it any more, so any surviving line is removed outright.
+ * Matching on the live Shopify line (SKU / product handle) rather than a
+ * remembered line id catches carts whose local state no longer has the id.
  */
-const LEGACY_DEPOSIT_KEY = "fleurmore-legacy-deposit-cleared";
+const DEPOSIT_SKU = "FM-DEPOSIT-1";
+const DEPOSIT_HANDLE = "refundable-damage-deposit";
+
+const CART_LINES_QUERY = `
+  query cartLines($id: ID!) {
+    cart(id: $id) {
+      id
+      lines(first: 100) {
+        edges {
+          node {
+            id
+            merchandise { ... on ProductVariant { sku product { handle } } }
+          }
+        }
+      }
+    }
+  }
+`;
+
+/** Cart ids already checked in this page session — keeps sync cheap. */
+const depositCheckedCarts = new Set<string>();
+
 async function purgeLegacyDepositLine(cartId: string) {
   if (typeof window === "undefined") return;
+  if (depositCheckedCarts.has(cartId)) return;
   try {
-    if (localStorage.getItem(LEGACY_DEPOSIT_KEY)) return;
-    const raw = localStorage.getItem("shopify-cart");
-    const lineId = raw ? JSON.parse(raw)?.state?.depositLineId : null;
-    if (lineId) await removeLineFromShopifyCart(cartId, lineId);
-    localStorage.setItem(LEGACY_DEPOSIT_KEY, "1");
+    const data = await storefrontApiRequest<{
+      data: {
+        cart: {
+          lines: {
+            edges: Array<{
+              node: { id: string; merchandise: { sku: string | null; product: { handle: string } } };
+            }>;
+          };
+        } | null;
+      };
+    }>(CART_LINES_QUERY, { id: cartId });
+
+    const edges = data?.data?.cart?.lines?.edges ?? [];
+    const depositLineIds = edges
+      .filter(
+        (e) =>
+          e.node.merchandise?.sku === DEPOSIT_SKU ||
+          e.node.merchandise?.product?.handle === DEPOSIT_HANDLE,
+      )
+      .map((e) => e.node.id);
+
+    for (const lineId of depositLineIds) {
+      await removeLineFromShopifyCart(cartId, lineId);
+    }
+    depositCheckedCarts.add(cartId);
   } catch {
     // Non-critical cleanup — never block the cart on it.
   }
 }
+
 
 export const useCartStore = create<CartStore>()(
   persist(
