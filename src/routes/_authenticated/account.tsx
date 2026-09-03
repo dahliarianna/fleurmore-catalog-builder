@@ -322,6 +322,7 @@ function AccountPage() {
           <div className="mt-4">
             <Link
               to="/receipt"
+              search={{ order: undefined }}
               className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] hover:border-bordeaux hover:text-bordeaux transition-colors"
             >
               Printable receipt
@@ -403,6 +404,7 @@ function OrderCard({ order }: { order: OrderRow }) {
         )}
         <Link
           to="/receipt"
+          search={{ order: undefined }}
           className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] hover:border-bordeaux hover:text-bordeaux transition-colors"
         >
           Receipt
