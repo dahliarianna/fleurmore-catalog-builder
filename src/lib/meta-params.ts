@@ -157,9 +157,11 @@ export function markPurchaseReported(eventId?: string): void {
 }
 
 /**
- * Starts a fresh purchase intent. Called when the cart is cleared (a completed
- * or abandoned order), so the next order gets its own event id and is not
- * deduplicated against the previous one.
+ * Starts a fresh purchase intent. Called only when a brand-new Shopify cart is
+ * created, never when the cart is cleared: clearing happens right after a
+ * completed checkout, and rotating the id there would leave the browser
+ * Purchase and the webhook's Conversions API Purchase with different event ids,
+ * so Meta would count the same order twice.
  */
 export function startNewPurchaseIntent(): void {
   if (typeof window === "undefined") return;
@@ -170,3 +172,4 @@ export function startNewPurchaseIntent(): void {
     // storage unavailable — nothing to clear
   }
 }
+

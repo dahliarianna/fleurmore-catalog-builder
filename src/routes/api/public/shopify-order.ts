@@ -306,7 +306,10 @@ export const Route = createFileRoute('/api/public/shopify-order')({
           console.error(`${tag} order=${orderRef} portal record failed:`, error)
         }
 
-        if (topic === 'orders/create' || topic === 'orders/paid') {
+        // Purchase is reported on orders/paid only. Sending it on orders/create
+        // as well doubled the CAPI volume for a single order.
+        if (topic === 'orders/paid') {
+
           try {
             const capi = await sendMetaPurchase(order)
             console.log(`${tag} order=${orderRef} meta-capi=${capi}`)

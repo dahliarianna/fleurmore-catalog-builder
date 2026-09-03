@@ -246,6 +246,7 @@ function OrderStatusPage() {
           <div className="mt-10 flex justify-end">
             <Link
               to="/receipt"
+              search={{ order: undefined }}
               className="rounded-full border border-border px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] hover:border-bordeaux hover:text-bordeaux transition-colors"
             >
               View printable receipt
