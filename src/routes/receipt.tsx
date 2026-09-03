@@ -60,9 +60,11 @@ function ReceiptPage() {
   const extension = extendedRental ? extendedRentalFee(rentalSubtotal) : 0;
   const charged = rentalSubtotal + buySubtotal + extension;
 
-  // One Purchase per order: cart edits or revisiting the receipt must not re-fire.
+  // One Purchase per order, and only for a confirmed order: browsing /receipt,
+  // /order-status or /account with a non-empty cart must never report one.
   const purchaseFired = useRef(false);
   useEffect(() => {
+    if (!confirmedOrder) return;
     if (items.length === 0 || purchaseFired.current) return;
     const eventId = metaPurchaseEventId();
     // Already reported (receipt reopened or refreshed) — never fire twice.
@@ -89,7 +91,8 @@ function ReceiptPage() {
       // Shared with the server Purchase fired from the Shopify order webhook.
       eventId,
     );
-  }, [items, charged]);
+  }, [items, charged, confirmedOrder]);
+
 
   return (
     <div className="min-h-screen bg-background text-foreground">
