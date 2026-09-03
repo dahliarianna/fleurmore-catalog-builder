@@ -22,7 +22,7 @@ export function WelcomeOffer() {
     } catch {
       return;
     }
-    const t = window.setTimeout(() => setOpen(true), 3000);
+    const t = window.setTimeout(() => setOpen(true), 7000);
     return () => window.clearTimeout(t);
   }, []);
 
@@ -105,16 +105,19 @@ export function WelcomeOffer() {
           <div className="mt-10">
             <h2 className="serif text-3xl text-foreground sm:text-4xl">You're on the list</h2>
             <p className="mt-4 text-sm text-muted-foreground">
-              Your $50 off $500+ welcome offer is on its way to {email.trim()}.
+              Your 10% off welcome code is on its way to {email.trim()}.
             </p>
           </div>
         ) : (
           <>
             <h2 className="serif mt-10 text-4xl leading-tight text-foreground sm:text-5xl">
-              Spend $500+
+              Get 10% Off
               <br />
-              Get $50 Off
+              Your First Order
             </h2>
+            <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Real-touch florals that never fade. Sign up and save on your first reservation or purchase.
+            </p>
 
             <form onSubmit={handleSubmit} className="mt-10 text-left">
               <label htmlFor="welcome-offer-email" className="sr-only">
@@ -139,7 +142,7 @@ export function WelcomeOffer() {
                 disabled={submitting}
                 className="mt-3 w-full bg-primary px-5 py-4 text-base font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
               >
-                {submitting ? "Sending..." : "Continue"}
+                {submitting ? "Sending..." : "Get My 10% Off"}
               </button>
             </form>
 
@@ -148,7 +151,7 @@ export function WelcomeOffer() {
               onClick={dismiss}
               className="mt-8 text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
             >
-              No, I'll Pay Full Price
+              No thanks
             </button>
           </>
         )}
