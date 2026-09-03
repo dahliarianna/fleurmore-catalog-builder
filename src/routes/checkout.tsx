@@ -145,8 +145,8 @@ function CheckoutPage() {
 
           <h1 className="serif text-4xl mt-4 mb-6">Checkout</h1>
 
-          {/* Rental terms — placed at the top for reassurance before the order summary. */}
-          <RentalTermsBand className="mb-6" />
+          {/* Rental terms — only shown for carts that include a rental line. */}
+          {hasRental && <RentalTermsBand className="mb-6" />}
 
           {/* Order summary — placed after the rental terms so shoppers still see it first on mobile. */}
           <section className="rounded-2xl border border-border bg-card overflow-hidden mb-6" aria-label="Order summary">

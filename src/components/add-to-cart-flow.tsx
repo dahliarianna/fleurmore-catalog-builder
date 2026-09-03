@@ -116,7 +116,6 @@ export function ProductActionSheet({
   // Product-aware validation: made-to-order floors at 60 days, available-now at 14.
   const check = validateEventDate(draft || null, bouquet ? undefined : { shipsInstantly: p.shipsInstantly });
   const copy = ctaCopy({ shipsInstantly: p.shipsInstantly, eventDate: draft || null, giftBouquet: bouquet });
-  const label = mode === "rent" ? copy.rentLabel : copy.buyLabel;
   const price = mode === "rent" ? p.price : p.buyPrice;
   // A variant Shopify reports as unsold-out is required: adding an unavailable
   // one makes Shopify drop the line and the cart would look empty.
@@ -295,7 +294,7 @@ export function ProductActionSheet({
             onClick={confirm}
             className="mt-3 w-full rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-xs uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] disabled:opacity-40 disabled:shadow-none transition-all duration-300"
           >
-            {busy ? "Adding…" : unavailable ? "Currently unavailable" : !bouquet && !draft ? "Select a date" : label}
+            {busy ? "Adding…" : unavailable ? "Currently unavailable" : !bouquet && !draft ? "Select a date" : "Add to cart"}
           </button>
           <Link
             to="/flowers/$slug"
