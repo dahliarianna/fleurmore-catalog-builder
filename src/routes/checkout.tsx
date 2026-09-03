@@ -111,6 +111,9 @@ function CheckoutPage() {
       content_ids: items.map((i) => gidToNumericId(i.variantId)),
       content_type: "product",
     });
+    // Remember the handoff so the shopper can be returned to /receipt with the
+    // real order number once Shopify's order webhook lands.
+    markPendingCheckout(metaPurchaseEventId());
     goToCheckout(url);
   };
 
