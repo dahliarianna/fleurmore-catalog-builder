@@ -41,6 +41,8 @@ export interface MetaRequestInfo {
   remoteAddress?: string;
   userAgent?: string;
   referer?: string;
+  /** Landing/current page URL; used to recover `fbclid` when no cookie exists. */
+  eventSourceUrl?: string;
   /** Raw cookie values when they don't arrive on the request (e.g. webhooks). */
   fbp?: string;
   fbc?: string;
@@ -91,9 +93,27 @@ export function buildUserData(
   const builder = new ParamBuilder(["fleurmore.com", "www.fleurmore.com", host]);
   const xff = firstIp(request.xForwardedFor);
 
+  // Pass the landing URL's query string so the builder can rebuild `fbc` from a
+  // raw `fbclid` when the browser cookie was never stored (ITP, first hit).
+  const query: Record<string, string> = {};
+  for (const candidate of [request.eventSourceUrl, request.referer]) {
+    if (!candidate) continue;
+    try {
+      const params = new URL(candidate).searchParams;
+      const fbclid = params.get("fbclid");
+      if (fbclid) {
+        query["fbclid"] = fbclid;
+        break;
+      }
+    } catch {
+      // not an absolute URL — ignore
+    }
+  }
+
   const userData: Record<string, unknown> = {};
   try {
-    builder.processRequest(host, {}, cookies, request.referer ?? null, xff ?? null, request.remoteAddress ?? null);
+    builder.processRequest(host, query, cookies, request.referer ?? null, xff ?? null, request.remoteAddress ?? null);
+
     const fbc = builder.getFbc();
     const fbp = builder.getFbp();
     const ip = builder.getClientIpAddress();
@@ -156,7 +176,10 @@ export async function sendMetaEvent(
         event_id: event.eventId,
         event_source_url: event.eventSourceUrl ?? request.referer,
         action_source: "website",
-        user_data: buildUserData(request, event.customer),
+        user_data: buildUserData(
+          { ...request, ...(event.eventSourceUrl ? { eventSourceUrl: event.eventSourceUrl } : {}) },
+          event.customer,
+        ),
         ...(event.customData ? { custom_data: event.customData } : {}),
       },
     ],
