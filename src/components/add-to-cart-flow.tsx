@@ -116,7 +116,6 @@ export function ProductActionSheet({
   // Product-aware validation: made-to-order floors at 60 days, available-now at 14.
   const check = validateEventDate(draft || null, bouquet ? undefined : { shipsInstantly: p.shipsInstantly });
   const copy = ctaCopy({ shipsInstantly: p.shipsInstantly, eventDate: draft || null, giftBouquet: bouquet });
-  const label = mode === "rent" ? copy.rentLabel : copy.buyLabel;
   const price = mode === "rent" ? p.price : p.buyPrice;
   // A variant Shopify reports as unsold-out is required: adding an unavailable
   // one makes Shopify drop the line and the cart would look empty.
