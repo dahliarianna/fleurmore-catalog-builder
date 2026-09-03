@@ -14,6 +14,8 @@ import { goToCheckout } from "@/lib/checkout-nav";
 import { RentalTermsBand } from "@/components/rental-terms-band";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import { gidToNumericId } from "@/lib/shopify";
+import { metaPurchaseEventId } from "@/lib/meta-params";
+import { markPendingCheckout } from "@/lib/pending-checkout";
 import {
   extendedRentalFee,
   EXTENSION_LABEL,
@@ -109,6 +111,9 @@ function CheckoutPage() {
       content_ids: items.map((i) => gidToNumericId(i.variantId)),
       content_type: "product",
     });
+    // Remember the handoff so the shopper can be returned to /receipt with the
+    // real order number once Shopify's order webhook lands.
+    markPendingCheckout(metaPurchaseEventId());
     goToCheckout(url);
   };
 

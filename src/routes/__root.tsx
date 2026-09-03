@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartDrawer } from "@/components/cart";
 import { Toaster } from "@/components/ui/sonner";
 import { useCartSync } from "@/hooks/useCartSync";
+import { usePostCheckoutRedirect } from "@/hooks/usePostCheckoutRedirect";
 import { FavoritesProvider } from "@/components/favorites";
 import { CollectionsProvider } from "@/components/collections-store";
 import { EventDateProvider } from "@/components/event-date";
@@ -169,6 +170,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useCartSync();
+  usePostCheckoutRedirect();
 
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {

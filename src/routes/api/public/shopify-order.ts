@@ -156,6 +156,7 @@ async function recordOrder(topic: string, order: ShopifyOrder, ctx: ReturnType<t
       tracking_number: ctx.trackingNumber ?? null,
       carrier: ctx.carrier ?? null,
       order_status_url: order.order_status_url ?? null,
+      meta_event_id: attr(order, '_meta_event_id') ?? null,
       currency: order.currency ?? 'USD',
       total: parseMoney(order.total_price),
       event_date: attr(order, 'Event date') ?? null,

@@ -80,6 +80,7 @@ export type Database = {
           fulfillment_status: string | null
           id: string
           items: Json
+          meta_event_id: string | null
           order_number: string | null
           order_status_url: string | null
           placed_at: string
@@ -101,6 +102,7 @@ export type Database = {
           fulfillment_status?: string | null
           id?: string
           items?: Json
+          meta_event_id?: string | null
           order_number?: string | null
           order_status_url?: string | null
           placed_at?: string
@@ -122,6 +124,7 @@ export type Database = {
           fulfillment_status?: string | null
           id?: string
           items?: Json
+          meta_event_id?: string | null
           order_number?: string | null
           order_status_url?: string | null
           placed_at?: string
