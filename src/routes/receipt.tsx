@@ -22,6 +22,15 @@ import {
 } from "@/lib/rental-terms";
 
 export const Route = createFileRoute("/receipt")({
+  // `order` (Shopify order name/id from the post-checkout redirect) is what
+  // marks this view as a real, just-completed order. Without it the receipt is
+  // only a printable mirror of the cart and must never report a Purchase.
+  validateSearch: (search: Record<string, unknown>) => ({
+    order:
+      typeof search["order"] === "string" && search["order"].trim()
+        ? search["order"].trim().slice(0, 64)
+        : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Order Receipt | Fleurmore" },
@@ -36,7 +45,9 @@ export const Route = createFileRoute("/receipt")({
 });
 
 function ReceiptPage() {
+  const { order: confirmedOrder } = Route.useSearch();
   const { items, extendedRental } = useCartStore();
+
   const { date, label: eventLabel } = useEventDate();
   const timeline = orderTimeline(date);
 
