@@ -53,7 +53,7 @@ export const Route = createFileRoute("/how-it-works")({
 });
 
 const steps = [
-  ["Reserve your date", "Book up to 18 months out. Your rental fee is charged in full at checkout, plus tax and shipping — no deposit required."],
+  ["Reserve your date", "Book up to 18 months out. You pay a 50% deposit today, plus tax and shipping; the remaining 50% is charged when your order ships. We never hold a separate damage deposit."],
   ["Confirm your palette", "Work with a stylist to swap stems, add boutonnieres, or resize centerpieces until the set is exactly yours."],
   ["Made to order for your date", "Unless the piece is marked Available now, your rental is produced in our studio after you order — a 6-8 week window. Nothing is pulled off a shelf."],
   ["Delivered to your door", "Arrives three days before your event, styled and stem-perfect, in reusable Fleurmore crates."],
@@ -62,7 +62,7 @@ const steps = [
 ];
 
 const timeline = [
-  ["12–18 months out", "Reserve your date. Your rental fee is charged in full at checkout."],
+  ["12–18 months out", "Reserve your date with a 50% deposit. The balance is charged when your order ships."],
   ["6–12 months out", "Explore lookbooks and start pinning your bouquet."],
   ["3–6 months out", "Book a virtual design call with a Fleurmore stylist."],
   ["Order-by date", "Your set enters the 6-8 week production window. Every product page shows this deadline once your event date is saved."],
@@ -74,7 +74,7 @@ const buySteps = [
   ["Choose Buy at checkout", "Every Fleurmore piece can be purchased outright - the buy price appears next to the rental price on each product."],
   ["Made to order, same as a rental", "Purchased pieces are built in the same studio, to the same spec, by the same designers. Both paths are a preorder."],
   ["Production window: 6-8 weeks", "Standard lead time from the day your order is confirmed, plus a shipping buffer before your event."],
-  ["Paid in full, no deposit", "Purchases are charged once at checkout. Fleurmore never holds a damage deposit — on purchases or rentals."],
+  ["50% today, 50% on shipping", "Made-to-order purchases split the same way as rentals: half at checkout, half when your piece ships. In-stock gift bouquets are charged in full at checkout. Fleurmore never holds a damage deposit — on purchases or rentals."],
   ["Ships once, keeps forever", "Your piece arrives in a lined keepsake box roughly a week before your date. No return crate, no return label, no drop-off deadline."],
   ["7-day return window", "Purchased goods may be returned within 7 days of delivery, in original packaging and new, unused condition. Refunds go back to the original payment method, less the original shipping cost. Toss bouquets are not eligible."],
 ];
@@ -82,7 +82,7 @@ const buySteps = [
 const buyNotes = [
   { icon: Clock, t: "Order 8+ weeks out", d: "Standard preorder needs 6-8 weeks in the studio plus shipping. Order earlier for peak season." },
   { icon: Gift, t: "Arrives as a keepsake", d: "Packed in a lined presentation box, ready to display or preserve." },
-  { icon: ShieldCheck, t: "No damage deposit", d: "Paid in full at checkout, with tax and shipping. Nothing is held on your card." },
+  { icon: ShieldCheck, t: "Split into two payments", d: "50% at checkout with tax and shipping, 50% when your order ships. No damage deposit is ever held." },
   { icon: PackageCheck, t: "No return step", d: "Nothing to repack and no drop-off deadline - the piece is yours." },
 ];
 
@@ -113,14 +113,14 @@ const faqs: [string, string][] = [
   ["Are rentals made to order too?", "Yes. Unless a piece is marked Available now, both rentals and purchases are preorders produced after you order, in the same 6-8 week window. Renting versus buying only changes whether the piece comes back to us."],  ["What does Available now mean?", "Available now pieces are already built and in the studio, so they ship within a few days instead of entering the 6-8 week production window. They are the option to shop if your date is close."],
   ["How long does a preorder take?", "Plan on 6-8 weeks of production from order confirmation, plus a few days in transit so the piece lands three days before your event."],
   ["How do I know my order-by date?", "Save your event date anywhere on the site and every product shows its own order-by deadline - production time plus a shipping buffer worked backwards from your date. If your date falls inside the window, we show you Available now pieces instead."],
-  ["Is there a deposit?", "No. Rentals and purchases are both charged in full at checkout, with tax and shipping calculated there. We never hold a damage deposit."],
+  ["How am I charged?", "Made-to-order rentals and purchases are split into two payments: 50% at checkout (with tax and shipping) and the remaining 50% when your order ships. In-stock gift bouquets are charged in full at checkout. We never hold a separate damage deposit."],
   ["What is the difference between renting and buying?", "Renting is the flexible, lower-cost option: you get the full set for the event and ship it back in the prepaid crate. Buying costs more but the piece is yours to keep, arrives in a keepsake box, and has no return step."],
   ["Can I return something I purchased?", "Yes. Purchased goods may be returned within 7 days of delivery, in original packaging and new, unused condition. Email support@fleurmore.com to start a return. Refunds go back to the original payment method, less the original shipping cost. Toss bouquets are not eligible for return."],
   ["Can I customize a set?", "Yes. Every collection is a starting point. Add, remove, resize — our stylists build the final set with you."],
 ];
 
 const rentalPolicy: string[] = [
-  "The full rental fee is charged at checkout, with tax and shipping calculated there. We never hold a damage deposit.",
+  "A 50% deposit is charged at checkout, with tax and shipping calculated there. The remaining 50% is charged when your order ships. We never hold a separate damage deposit.",
   "Rented pieces remain the property of Fleurmore for the whole rental period.",
   "Your rental begins three days before your event date and ends the next business day after your event. Return the crate with the prepaid label at any FedEx location on that next business day.",
   "A $25 per day late fee applies to orders not initiated on the return date. Any unreturned item is charged at 150% of its retail value.",

@@ -46,6 +46,8 @@ function CheckoutPage() {
   });
   const bouquetSlugs = new Set((allProducts ?? []).filter((p) => p.giftBouquet).map((p) => p.slug));
   const bouquetOnly = items.length > 0 && items.every((i) => bouquetSlugs.has(i.slug));
+  // The event date is a rental-scheduling step: purchase-only carts skip it.
+  const hasRental = items.some((i) => i.mode === "rent");
 
   // Strictest lead-time floor across the cart: any made-to-order line requires
   // a date 60+ days out; available-now-only carts keep the 14-day floor.
@@ -63,8 +65,10 @@ function CheckoutPage() {
     eventDate,
     bouquetOnly ? undefined : { shipsInstantly: !needsPreorderLead },
   );
+  // Only rental carts see (and are blocked by) the event date.
+  const showEventDate = hasRental && !bouquetOnly;
   // A saved date that violates the cart's floor blocks checkout until fixed.
-  const dateInvalid = !bouquetOnly && !!eventDate && !dateCheck.ok;
+  const dateInvalid = showEventDate && !!eventDate && !dateCheck.ok;
 
   const rentalSubtotal = items.filter((i) => i.mode === "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
   const buySubtotal = items.filter((i) => i.mode !== "rent").reduce((s, i) => s + priceLow(i.price) * i.qty, 0);
@@ -202,7 +206,7 @@ function CheckoutPage() {
             </ul>
 
             {/* Event date — placed right under the items so it sits next to the extended-rental option. */}
-            {!bouquetOnly && (
+            {showEventDate && (
             <div className="px-5 py-3 border-y border-border bg-ivory/50">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 min-w-0">
