@@ -129,7 +129,7 @@ const rentalPolicy: string[] = [
 ];
 
 const purchasePolicy: string[] = [
-  "Purchased pieces are made to order for your date and ship within 5–7 business days.",
+  "Purchased pieces are made to order for your date and ship within 12–15 business days.",
   "Purchased goods may be returned within 7 days of delivery, in original packaging and new, unused condition. Email support@fleurmore.com to start a return.",
   "Refunds are issued to the original payment method, less the original shipping cost. The customer is responsible for the $15 return shipping cost.",
   "Toss bouquets are not eligible for return.",

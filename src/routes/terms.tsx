@@ -117,7 +117,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          Purchased designs are yours to keep. They are made to order and ship within 5–7 business days. Purchased goods
+          Purchased designs are yours to keep. They are made to order and ship within 12–15 business days. Purchased goods
           may be returned within 7 days of delivery, in original packaging and new, unused condition, for a refund to
           the original payment method less the original shipping cost. Contact{" "}
           <a href="mailto:support@fleurmore.com" className="text-bordeaux underline underline-offset-4">
