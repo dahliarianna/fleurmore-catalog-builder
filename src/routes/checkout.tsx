@@ -14,6 +14,8 @@ import { goToCheckout } from "@/lib/checkout-nav";
 import { RentalTermsBand } from "@/components/rental-terms-band";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import { gidToNumericId } from "@/lib/shopify";
+import { metaPurchaseEventId } from "@/lib/meta-params";
+import { markPendingCheckout } from "@/lib/pending-checkout";
 import {
   extendedRentalFee,
   EXTENSION_LABEL,
