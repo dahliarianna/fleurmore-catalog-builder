@@ -176,7 +176,10 @@ export async function sendMetaEvent(
         event_id: event.eventId,
         event_source_url: event.eventSourceUrl ?? request.referer,
         action_source: "website",
-        user_data: buildUserData(request, event.customer),
+        user_data: buildUserData(
+          { ...request, ...(event.eventSourceUrl ? { eventSourceUrl: event.eventSourceUrl } : {}) },
+          event.customer,
+        ),
         ...(event.customData ? { custom_data: event.customData } : {}),
       },
     ],
