@@ -342,7 +342,11 @@ export const useCartStore = create<CartStore>()(
         const existingItem = items.find(
           (i) => i.variantId === item.variantId,
         );
+        // A brand-new cart is a new order: give it its own Meta event id so its
+        // Purchase is never deduplicated against the previous order.
+        if (!cartId) startNewPurchaseIntent();
         set({ isLoading: true, open: true });
+
         try {
           if (!cartId) {
             const result = await createShopifyCart({ ...item, lineId: null });
