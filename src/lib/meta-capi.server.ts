@@ -41,6 +41,8 @@ export interface MetaRequestInfo {
   remoteAddress?: string;
   userAgent?: string;
   referer?: string;
+  /** Landing/current page URL; used to recover `fbclid` when no cookie exists. */
+  eventSourceUrl?: string;
   /** Raw cookie values when they don't arrive on the request (e.g. webhooks). */
   fbp?: string;
   fbc?: string;
