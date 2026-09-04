@@ -705,7 +705,9 @@ export const useCartStore = create<CartStore>()(
           set({ isSyncing: false });
         }
         if (get().cartId) {
-          await purgeLegacyDepositLine(get().cartId!);
+          await purgeLegacyHelperLines(get().cartId!, () =>
+            set({ extensionLineId: null, extensionQty: 0, extensionVariantId: null }),
+          );
           await get().syncExtensionLine();
         }
       },
