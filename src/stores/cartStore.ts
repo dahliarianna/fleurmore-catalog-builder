@@ -15,11 +15,7 @@ import {
   metaPurchaseEventId,
   startNewPurchaseIntent,
 } from "@/lib/meta-params";
-import {
-  EXTENSION_VARIANT_ID,
-  EXTENDED_RENTAL_DAYS,
-  extensionLineQuantity,
-} from "@/lib/rental-terms";
+import { EXTENDED_RENTAL_DAYS, extensionLine } from "@/lib/rental-terms";
 import { reportShopifyAddToCart } from "@/lib/shopify-analytics";
 
 export type PurchaseMode = "rent" | "buy";
@@ -50,6 +46,8 @@ interface CartStore {
   extendedRental: boolean;
   extensionLineId: string | null;
   extensionQty: number;
+  /** Which fixed-price extension variant the current line uses. */
+  extensionVariantId: string | null;
   isLoading: boolean;
   isSyncing: boolean;
   addItem: (item: Omit<CartItem, "lineId">) => Promise<void>;
@@ -378,6 +376,7 @@ export const useCartStore = create<CartStore>()(
       extendedRental: false,
       extensionLineId: null,
       extensionQty: 0,
+      extensionVariantId: null,
       discountCode: null,
       isLoading: false,
       isSyncing: false,
@@ -618,43 +617,64 @@ export const useCartStore = create<CartStore>()(
        * toggle and the rental subtotal: quantity = fee in whole dollars.
        */
       syncExtensionLine: async () => {
-        const { cartId, items, extendedRental, extensionLineId, extensionQty } = get();
+        const { cartId, items, extendedRental, extensionLineId, extensionQty, extensionVariantId } =
+          get();
         if (!cartId) return;
 
-        const wanted = extendedRental ? extensionLineQuantity(rentalSubtotalOf(items)) : 0;
-        if (wanted === extensionQty && (wanted === 0) === (extensionLineId === null)) return;
+        const wanted = extendedRental ? extensionLine(rentalSubtotalOf(items)) : null;
+        const wantedVariant = wanted?.variantId ?? null;
+        const wantedQty = wanted?.quantity ?? 0;
+        // Already in the desired shape (same variant, same quantity, same presence).
+        if (
+          wantedQty === extensionQty &&
+          wantedVariant === extensionVariantId &&
+          (wantedQty === 0) === (extensionLineId === null)
+        ) {
+          return;
+        }
+
+        const clear = () =>
+          set({ extensionLineId: null, extensionQty: 0, extensionVariantId: null });
 
         try {
-          if (wanted === 0) {
-            if (!extensionLineId) return;
+          // Drop the existing line whenever it is no longer wanted, or when the
+          // fee moved to a different fixed-price variant (a line's variant
+          // cannot be swapped in place).
+          if (extensionLineId && (!wanted || wantedVariant !== extensionVariantId)) {
             const result = await removeLineFromShopifyCart(cartId, extensionLineId);
-            if (result.success || result.cartNotFound) {
-              set({ extensionLineId: null, extensionQty: 0 });
-            }
-            return;
+            if (!result.success && !result.cartNotFound) return;
+            clear();
           }
 
-          if (extensionLineId) {
-            const result = await updateShopifyCartLine(cartId, extensionLineId, wanted);
-            if (result.success) set({ extensionQty: wanted });
-            else if (result.cartNotFound) set({ extensionLineId: null, extensionQty: 0 });
+          if (!wanted) return;
+
+          const lineId = get().extensionLineId;
+          if (lineId) {
+            // Same variant, quantity changed (only possible on the $1 fallback).
+            const result = await updateShopifyCartLine(cartId, lineId, wantedQty);
+            if (result.success) set({ extensionQty: wantedQty });
+            else if (result.cartNotFound) clear();
             return;
           }
 
           const result = await addLineToShopifyCart(cartId, {
             lineId: null,
-            variantId: EXTENSION_VARIANT_ID,
+            variantId: wanted.variantId,
             productId: "extended-rental",
             slug: "extended-rental-5-days",
             name: `Extended Rental (${EXTENDED_RENTAL_DAYS} days)`,
-            price: "$1",
+            price: `$${wanted.amount}`,
             img: "",
-            qty: wanted,
+            qty: wanted.quantity,
             mode: "rent",
             selectedOptions: [],
           });
           if (result.success && result.lineId) {
-            set({ extensionLineId: result.lineId, extensionQty: wanted });
+            set({
+              extensionLineId: result.lineId,
+              extensionQty: wanted.quantity,
+              extensionVariantId: wanted.variantId,
+            });
           }
         } catch (error) {
           console.error("Failed to sync extended rental line:", error);
@@ -696,6 +716,7 @@ export const useCartStore = create<CartStore>()(
         extendedRental: state.extendedRental,
         extensionLineId: state.extensionLineId,
         extensionQty: state.extensionQty,
+        extensionVariantId: state.extensionVariantId,
         discountCode: state.discountCode,
       }),
 
