@@ -4,6 +4,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import {
   Truck, Recycle, Sparkles, CalendarDays, Star, ArrowRight,
 } from "lucide-react";
+import { SmartImage } from "@/components/smart-image";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { filterTabs, images, ProductCard } from "@/components/shop-data";
@@ -44,6 +45,7 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: "https://fleurmore.com/" },
+      { rel: "preload", as: "image", href: heroAsset.url, fetchPriority: "high" },
     ],
   }),
   component: Home,
@@ -82,8 +84,10 @@ function Home() {
               alt="Model in a sage-green lace gown reclining among white and green hydrangea and orchid arrangements, holding a wrapped Fleurmore bouquet"
               width={1920}
               height={1072}
+              loading="eager"
               fetchPriority="high"
-              decoding="async"
+              decoding="sync"
+              style={{ aspectRatio: "1920 / 1072" }}
               className="absolute inset-0 w-full h-full object-cover object-[40%_center]"
             />
           </div>
@@ -214,7 +218,7 @@ function Home() {
           {collections.map((c) => (
             <Link key={c.name} to="/collections" className="group block">
               <div className="relative aspect-[3/4] overflow-hidden bg-muted">
-                <img src={c.img} alt={`${c.name} collection wedding florals`} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <SmartImage src={c.img} alt={`${c.name} collection wedding florals`} width={900} sizes="(max-width: 768px) 100vw, 33vw" wrapperClassName="w-full h-full" className="group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 text-primary-foreground">
                   <h3 className="serif text-3xl">{c.name}</h3>

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { SmartImage } from "@/components/smart-image";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PageHeader } from "@/components/shop-data";
@@ -69,11 +70,14 @@ function Collections() {
                     className="group block"
                     preload="intent"
                   >
-                    <div className="aspect-[4/5] bg-muted overflow-hidden mb-5">
-                      {img && (
-                        <img src={img} alt={c.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                      )}
-                    </div>
+                    <SmartImage
+                      src={img}
+                      alt={c.title}
+                      width={900}
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      wrapperClassName="aspect-[4/5] mb-5"
+                      className="group-hover:scale-105 transition-transform duration-700"
+                    />
                     <h2 className="serif text-3xl group-hover:text-bordeaux transition-colors">{c.title}</h2>
                     {fb.tagline && <p className="serif text-lg text-muted-foreground mt-1">{fb.tagline}</p>}
                     {desc && <p className="text-sm text-muted-foreground mt-3 leading-relaxed">{desc}</p>}
