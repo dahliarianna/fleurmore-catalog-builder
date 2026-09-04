@@ -395,12 +395,13 @@ function ProductPage() {
           <div className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-6 text-xs">
             <div className="flex flex-col items-start gap-2">
               <Truck className="w-4 h-4 text-bordeaux" />
-              <div><div className="serif text-base">Ships nationwide</div><span className="text-muted-foreground">Arrive before event</span></div>
+              <div><div className="serif text-base">Ships nationwide</div><span className="text-muted-foreground">{bouquet ? "Arrives in 12-15 days" : "Arrive before event"}</span></div>
             </div>
             <div className="flex flex-col items-start gap-2">
               <RotateCcw className="w-4 h-4 text-bordeaux" />
-              <div><div className="serif text-base">One box return</div><span className="text-muted-foreground">Prepaid label</span></div>
+              <div><div className="serif text-base">{bouquet ? "Yours to keep" : "One box return"}</div><span className="text-muted-foreground">{bouquet ? "No return needed" : "Prepaid label"}</span></div>
             </div>
+
             <div className="flex flex-col items-start gap-2">
               <Flower2 className="w-4 h-4 text-bordeaux" />
               <div><div className="serif text-base">Faux florals</div><span className="text-muted-foreground">Rebloomed after</span></div>
