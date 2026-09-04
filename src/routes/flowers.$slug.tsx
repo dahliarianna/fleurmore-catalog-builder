@@ -135,7 +135,7 @@ function ProductPage() {
   const bouquet = product.giftBouquet;
   const cta = ctaCopy({ shipsInstantly: product.shipsInstantly, eventDate, giftBouquet: bouquet });
   // Product-aware validation: made-to-order floors at 60 days, available-now at 14.
-  const check = validateEventDate(eventDate, bouquet ? undefined : { shipsInstantly: product.shipsInstantly });
+  const check = validateEventDate(bouquet ? null : eventDate, bouquet ? undefined : { shipsInstantly: product.shipsInstantly });
   // Buttons are disabled until a date is set and valid for this product type.
   // Made-to-order needs 2 months out; available-now needs 2 weeks out.
   // Stocked gift bouquets ship immediately, so no date is required at all.
@@ -226,7 +226,7 @@ function ProductPage() {
         <div className="lg:pt-4">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">{product.cat}</span>
-            <StockBadge shipsInstantly={product.shipsInstantly} />
+            <StockBadge shipsInstantly={product.shipsInstantly} giftBouquet={bouquet} />
           </div>
           <h1 className="serif text-4xl lg:text-5xl mt-3">{product.name}</h1>
           <div className="flex items-center gap-3 mt-3 text-sm text-muted-foreground">
@@ -287,7 +287,7 @@ function ProductPage() {
                   });
                   addItem({ variantId: product.rentVariantId, productId: product.rentVariantId, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [], sellingPlanId: defaultSellingPlanId(product, "rent") });
                 }}
-                title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "rent")}
+                title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "rent", bouquet)}
                 className={`group inline-flex flex-col items-center justify-center gap-0.5 rounded-full px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm active:scale-[0.98] transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none ${
                   product.canBuy
                     ? "border border-primary/60 bg-background hover:bg-primary hover:text-primary-foreground hover:shadow-md"
@@ -313,7 +313,7 @@ function ProductPage() {
                     });
                     addItem({ variantId: product.buyVariantId, productId: product.buyVariantId, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [], sellingPlanId: defaultSellingPlanId(product, "buy") });
                   }}
-                  title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "buy")}
+                  title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "buy", bouquet)}
                   className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
                 >
                   <span>{cta.buyLabel}</span>
@@ -395,12 +395,13 @@ function ProductPage() {
           <div className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-6 text-xs">
             <div className="flex flex-col items-start gap-2">
               <Truck className="w-4 h-4 text-bordeaux" />
-              <div><div className="serif text-base">Ships nationwide</div><span className="text-muted-foreground">Arrive before event</span></div>
+              <div><div className="serif text-base">Ships nationwide</div><span className="text-muted-foreground">{bouquet ? "Arrives in 12-15 days" : "Arrive before event"}</span></div>
             </div>
             <div className="flex flex-col items-start gap-2">
               <RotateCcw className="w-4 h-4 text-bordeaux" />
-              <div><div className="serif text-base">One box return</div><span className="text-muted-foreground">Prepaid label</span></div>
+              <div><div className="serif text-base">{bouquet ? "Yours to keep" : "One box return"}</div><span className="text-muted-foreground">{bouquet ? "No return needed" : "Prepaid label"}</span></div>
             </div>
+
             <div className="flex flex-col items-start gap-2">
               <Flower2 className="w-4 h-4 text-bordeaux" />
               <div><div className="serif text-base">Faux florals</div><span className="text-muted-foreground">Rebloomed after</span></div>
@@ -556,7 +557,7 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
               });
               addItem({ variantId: product.rentVariantId, productId: product.rentVariantId, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [], sellingPlanId: defaultSellingPlanId(product, "rent") });
             }}
-            title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "rent")}
+            title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "rent", bouquet)}
             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[11px] uppercase tracking-widest active:scale-[0.97] transition-transform disabled:opacity-40 disabled:cursor-not-allowed ${
               product.canBuy
                 ? "border border-primary/60"
@@ -581,7 +582,7 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
                 });
                 addItem({ variantId: product.buyVariantId, productId: product.buyVariantId, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [], sellingPlanId: defaultSellingPlanId(product, "buy") });
               }}
-              title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "buy")}
+              title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "buy", bouquet)}
               className="rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-4 py-2.5 text-[11px] uppercase tracking-widest shadow-sm active:scale-[0.97] transition-transform disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {noDate ? "Select date" : cta.buyShort}

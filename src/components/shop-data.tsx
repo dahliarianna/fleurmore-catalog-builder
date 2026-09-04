@@ -7,6 +7,7 @@ import { QuickViewSheet } from "@/components/quick-view";
 import { Highlight } from "@/components/search-highlight";
 
 import type { MappedProduct } from "@/lib/shopify";
+import { stockLabel } from "@/lib/lead-time";
 
 import hero from "@/assets/collection-noir.jpg";
 import prodBridal from "@/assets/prod-bridal.jpg";
@@ -99,20 +100,32 @@ export function formatPriceRange(rentPrice?: string, buyPrice?: string): string 
   return low === high ? money(low) : `${money(low)} – ${money(high)}`;
 }
 
-export function StockBadge({ shipsInstantly, className = "" }: { shipsInstantly: boolean; className?: string }) {
+export function StockBadge({
+  shipsInstantly,
+  giftBouquet = false,
+  className = "",
+}: {
+  shipsInstantly: boolean;
+  giftBouquet?: boolean;
+  className?: string;
+}) {
+  // Bouquets are stocked but ship in 12-15 business days, so they get the
+  // neutral treatment rather than the "Available now" green-light styling.
+  const instantLook = shipsInstantly && !giftBouquet;
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] tracking-[0.14em] uppercase backdrop-blur ${
-        shipsInstantly
+        instantLook
           ? "bg-bordeaux/90 text-primary-foreground"
           : "bg-ivory/90 text-foreground/70 ring-1 ring-border"
       } ${className}`}
     >
-      <span className={`w-1.5 h-1.5 rounded-full ${shipsInstantly ? "bg-primary-foreground" : "bg-bordeaux/60"}`} />
-      {shipsInstantly ? "Available now" : "Made to order"}
+      <span className={`w-1.5 h-1.5 rounded-full ${instantLook ? "bg-primary-foreground" : "bg-bordeaux/60"}`} />
+      {stockLabel({ shipsInstantly, giftBouquet })}
     </span>
   );
 }
+
 
 export function ProductCard({
   p,
@@ -157,7 +170,7 @@ export function ProductCard({
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">{formatPriceRange(p.price, p.buyPrice)}</p>
           <p className="mt-1 text-[10px] tracking-[0.16em] uppercase text-muted-foreground/80">
-            {p.shipsInstantly ? "Available now" : "Made to order"}
+            {stockLabel({ shipsInstantly: p.shipsInstantly, giftBouquet: p.giftBouquet })}
           </p>
           {matchNote && (
             <p className="mt-1 text-[10px] tracking-[0.12em] uppercase text-bordeaux/70">{matchNote}</p>
