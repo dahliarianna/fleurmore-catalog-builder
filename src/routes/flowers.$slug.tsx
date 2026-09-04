@@ -287,7 +287,7 @@ function ProductPage() {
                   });
                   addItem({ variantId: product.rentVariantId, productId: product.rentVariantId, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [], sellingPlanId: defaultSellingPlanId(product, "rent") });
                 }}
-                title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "rent")}
+                title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "rent", bouquet)}
                 className={`group inline-flex flex-col items-center justify-center gap-0.5 rounded-full px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm active:scale-[0.98] transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none ${
                   product.canBuy
                     ? "border border-primary/60 bg-background hover:bg-primary hover:text-primary-foreground hover:shadow-md"
@@ -313,7 +313,7 @@ function ProductPage() {
                     });
                     addItem({ variantId: product.buyVariantId, productId: product.buyVariantId, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [], sellingPlanId: defaultSellingPlanId(product, "buy") });
                   }}
-                  title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "buy")}
+                  title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "buy", bouquet)}
                   className="group inline-flex flex-col items-center justify-center gap-0.5 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-sm uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
                 >
                   <span>{cta.buyLabel}</span>
@@ -556,7 +556,7 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
               });
               addItem({ variantId: product.rentVariantId, productId: product.rentVariantId, slug: product.slug, name: product.name, price: product.price, img: product.img, qty, mode: "rent", selectedOptions: [], sellingPlanId: defaultSellingPlanId(product, "rent") });
             }}
-            title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "rent")}
+            title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "rent", bouquet)}
             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[11px] uppercase tracking-widest active:scale-[0.97] transition-transform disabled:opacity-40 disabled:cursor-not-allowed ${
               product.canBuy
                 ? "border border-primary/60"
@@ -581,7 +581,7 @@ Disclaimer: All of our arrangements are carefully hand-arranged. As a result, ex
                 });
                 addItem({ variantId: product.buyVariantId, productId: product.buyVariantId, slug: product.slug, name: product.name, price: product.buyPrice, img: product.img, qty, mode: "buy", selectedOptions: [], sellingPlanId: defaultSellingPlanId(product, "buy") });
               }}
-              title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "buy")}
+              title={noDate ? "Select your event date first" : ctaTooltip(product.shipsInstantly, "buy", bouquet)}
               className="rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-4 py-2.5 text-[11px] uppercase tracking-widest shadow-sm active:scale-[0.97] transition-transform disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {noDate ? "Select date" : cta.buyShort}

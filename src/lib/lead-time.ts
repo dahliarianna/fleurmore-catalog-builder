@@ -153,8 +153,13 @@ export function ctaCopy({
 }
 
 /** Tooltip copy for the rent / buy CTAs — keeps lead time off the imagery. */
-export function ctaTooltip(shipsInstantly: boolean, kind: "rent" | "buy"): string {
+export function ctaTooltip(
+  shipsInstantly: boolean,
+  kind: "rent" | "buy",
+  giftBouquet = false,
+): string {
   const verb = kind === "rent" ? "rental" : "purchase";
+  if (giftBouquet) return `In stock — your ${verb} ships within 12-15 business days.`;
   return shipsInstantly
     ? `In stock — your ${verb} ships within 1-2 business days.`
     : `Made to order — ${PREORDER_WINDOW} lead time before your ${verb} ships.`;
