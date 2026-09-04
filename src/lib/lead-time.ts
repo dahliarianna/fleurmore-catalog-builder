@@ -95,19 +95,23 @@ export function ctaCopy({
   }
 
   if (shipsInstantly) {
+    const instantBy = instantOrderByDate(eventDate);
+    const instantEv = parseEventDate(eventDate);
     return {
       rentLabel: "Rent Now",
       buyLabel: "Buy Now",
       rentShort: "Rent",
       buyShort: "Buy",
-      line: eventDate
-        ? "In stock — arrives 2-5 days before your event date."
-        : "In stock — arrives 2-5 days before your event date.",
+      line:
+        instantBy && instantEv
+          ? `Order by ${formatShort(instantBy)} to arrive in time for your ${formatShort(instantEv)} event.`
+          : "In stock — arrives 2-5 days before your event date.",
       secondaryLine: null,
       urgency: null,
       tooSoon: false,
     };
   }
+
 
   const base = {
     rentLabel: "Reserve to Rent",
