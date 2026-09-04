@@ -99,20 +99,32 @@ export function formatPriceRange(rentPrice?: string, buyPrice?: string): string 
   return low === high ? money(low) : `${money(low)} – ${money(high)}`;
 }
 
-export function StockBadge({ shipsInstantly, className = "" }: { shipsInstantly: boolean; className?: string }) {
+export function StockBadge({
+  shipsInstantly,
+  giftBouquet = false,
+  className = "",
+}: {
+  shipsInstantly: boolean;
+  giftBouquet?: boolean;
+  className?: string;
+}) {
+  // Bouquets are stocked but ship in 12-15 business days, so they get the
+  // neutral treatment rather than the "Available now" green-light styling.
+  const instantLook = shipsInstantly && !giftBouquet;
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] tracking-[0.14em] uppercase backdrop-blur ${
-        shipsInstantly
+        instantLook
           ? "bg-bordeaux/90 text-primary-foreground"
           : "bg-ivory/90 text-foreground/70 ring-1 ring-border"
       } ${className}`}
     >
-      <span className={`w-1.5 h-1.5 rounded-full ${shipsInstantly ? "bg-primary-foreground" : "bg-bordeaux/60"}`} />
-      {shipsInstantly ? "Available now" : "Made to order"}
+      <span className={`w-1.5 h-1.5 rounded-full ${instantLook ? "bg-primary-foreground" : "bg-bordeaux/60"}`} />
+      {stockLabel({ shipsInstantly, giftBouquet })}
     </span>
   );
 }
+
 
 export function ProductCard({
   p,
