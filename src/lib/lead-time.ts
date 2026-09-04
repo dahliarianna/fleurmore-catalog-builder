@@ -160,6 +160,23 @@ export function ctaTooltip(shipsInstantly: boolean, kind: "rent" | "buy"): strin
     : `Made to order — ${PREORDER_WINDOW} lead time before your ${verb} ships.`;
 }
 
+/**
+ * Availability label shown on cards, badges and sheets. It must always agree
+ * with the shipping copy from ctaCopy(): stocked gift bouquets are in stock but
+ * ship in 12-15 business days, so they never claim "Available now".
+ */
+export function stockLabel({
+  shipsInstantly,
+  giftBouquet = false,
+}: {
+  shipsInstantly: boolean;
+  giftBouquet?: boolean;
+}): string {
+  if (giftBouquet) return "In stock, ships in 12-15 days";
+  return shipsInstantly ? "Available now" : "Made to order";
+}
+
+
 export type DateWindow = { min: Date; max: Date };
 
 /** Lead-time floor by product type: 60 days made-to-order, 14 days available-now. */
