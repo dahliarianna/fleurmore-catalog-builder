@@ -374,6 +374,21 @@ function ProductPage() {
             </div>
 
 
+            <div className="grid grid-cols-3 gap-3 border-y border-border py-4 text-[11px] sm:text-xs">
+              <div className="flex flex-col items-start gap-1.5">
+                <Truck className="w-4 h-4 text-bordeaux" />
+                <div><div className="serif text-sm sm:text-base leading-tight">Ships nationwide</div><span className="text-muted-foreground">{bouquet ? "Arrives in 12-15 days" : "Arrive before event"}</span></div>
+              </div>
+              <div className="flex flex-col items-start gap-1.5">
+                <RotateCcw className="w-4 h-4 text-bordeaux" />
+                <div><div className="serif text-sm sm:text-base leading-tight">{bouquet ? "Yours to keep" : "One box return"}</div><span className="text-muted-foreground">{bouquet ? "No return needed" : "Prepaid label"}</span></div>
+              </div>
+              <div className="flex flex-col items-start gap-1.5">
+                <Flower2 className="w-4 h-4 text-bordeaux" />
+                <div><div className="serif text-sm sm:text-base leading-tight">Faux florals</div><span className="text-muted-foreground">Rebloomed after</span></div>
+              </div>
+            </div>
+
             {!bouquet && <EventDatePicker shipsInstantly={product.shipsInstantly} />}
 
             <button
@@ -390,22 +405,6 @@ function ProductPage() {
 
             <AddToCollectionMenu slugs={[product.slug]} className="w-full" />
 
-          </div>
-
-          <div className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-6 text-xs">
-            <div className="flex flex-col items-start gap-2">
-              <Truck className="w-4 h-4 text-bordeaux" />
-              <div><div className="serif text-base">Ships nationwide</div><span className="text-muted-foreground">{bouquet ? "Arrives in 12-15 days" : "Arrive before event"}</span></div>
-            </div>
-            <div className="flex flex-col items-start gap-2">
-              <RotateCcw className="w-4 h-4 text-bordeaux" />
-              <div><div className="serif text-base">{bouquet ? "Yours to keep" : "One box return"}</div><span className="text-muted-foreground">{bouquet ? "No return needed" : "Prepaid label"}</span></div>
-            </div>
-
-            <div className="flex flex-col items-start gap-2">
-              <Flower2 className="w-4 h-4 text-bordeaux" />
-              <div><div className="serif text-base">Faux florals</div><span className="text-muted-foreground">Rebloomed after</span></div>
-            </div>
           </div>
 
           <div className="mt-10 border-t border-border">
