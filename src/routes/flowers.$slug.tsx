@@ -135,7 +135,7 @@ function ProductPage() {
   const bouquet = product.giftBouquet;
   const cta = ctaCopy({ shipsInstantly: product.shipsInstantly, eventDate, giftBouquet: bouquet });
   // Product-aware validation: made-to-order floors at 60 days, available-now at 14.
-  const check = validateEventDate(eventDate, bouquet ? undefined : { shipsInstantly: product.shipsInstantly });
+  const check = validateEventDate(bouquet ? null : eventDate, bouquet ? undefined : { shipsInstantly: product.shipsInstantly });
   // Buttons are disabled until a date is set and valid for this product type.
   // Made-to-order needs 2 months out; available-now needs 2 weeks out.
   // Stocked gift bouquets ship immediately, so no date is required at all.
@@ -226,7 +226,7 @@ function ProductPage() {
         <div className="lg:pt-4">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="text-[11px] tracking-[0.24em] uppercase text-bordeaux">{product.cat}</span>
-            <StockBadge shipsInstantly={product.shipsInstantly} />
+            <StockBadge shipsInstantly={product.shipsInstantly} giftBouquet={bouquet} />
           </div>
           <h1 className="serif text-4xl lg:text-5xl mt-3">{product.name}</h1>
           <div className="flex items-center gap-3 mt-3 text-sm text-muted-foreground">

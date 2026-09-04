@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { useEventDate } from "@/components/event-date";
 import { EventCalendar } from "@/components/event-date";
-import { ctaCopy, leadDaysFor, validateEventDate } from "@/lib/lead-time";
+import { ctaCopy, leadDaysFor, stockLabel, validateEventDate } from "@/lib/lead-time";
 import { trackMetaEvent } from "@/components/meta-pixel";
 import type { MappedProduct } from "@/lib/shopify";
 import { defaultSellingPlanId, gidToNumericId } from "@/lib/shopify";
@@ -114,7 +114,7 @@ export function ProductActionSheet({
 
   const bouquet = p.giftBouquet;
   // Product-aware validation: made-to-order floors at 60 days, available-now at 14.
-  const check = validateEventDate(draft || null, bouquet ? undefined : { shipsInstantly: p.shipsInstantly });
+  const check = validateEventDate(bouquet ? null : draft || null, bouquet ? undefined : { shipsInstantly: p.shipsInstantly });
   const copy = ctaCopy({ shipsInstantly: p.shipsInstantly, eventDate: draft || null, giftBouquet: bouquet });
   const price = mode === "rent" ? p.price : p.buyPrice;
   // A variant Shopify reports as unsold-out is required: adding an unavailable
@@ -179,7 +179,7 @@ export function ProductActionSheet({
             <h3 className="serif text-xl leading-snug">{p.name}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{price} {mode === "rent" ? "rental" : "purchase"}</p>
             <p className="mt-1 text-[11px] tracking-[0.14em] uppercase text-bordeaux">
-              {p.shipsInstantly ? "Available now" : "Made to order"}
+              {stockLabel({ shipsInstantly: p.shipsInstantly, giftBouquet: p.giftBouquet })}
             </p>
           </div>
         </div>

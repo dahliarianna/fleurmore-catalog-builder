@@ -7,6 +7,7 @@ import { QuickViewSheet } from "@/components/quick-view";
 import { Highlight } from "@/components/search-highlight";
 
 import type { MappedProduct } from "@/lib/shopify";
+import { stockLabel } from "@/lib/lead-time";
 
 import hero from "@/assets/collection-noir.jpg";
 import prodBridal from "@/assets/prod-bridal.jpg";
@@ -169,7 +170,7 @@ export function ProductCard({
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">{formatPriceRange(p.price, p.buyPrice)}</p>
           <p className="mt-1 text-[10px] tracking-[0.16em] uppercase text-muted-foreground/80">
-            {p.shipsInstantly ? "Available now" : "Made to order"}
+            {stockLabel({ shipsInstantly: p.shipsInstantly, giftBouquet: p.giftBouquet })}
           </p>
           {matchNote && (
             <p className="mt-1 text-[10px] tracking-[0.12em] uppercase text-bordeaux/70">{matchNote}</p>

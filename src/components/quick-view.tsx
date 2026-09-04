@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ShoppingCart, X } from "lucide-react";
 import type { MappedProduct } from "@/lib/shopify";
+import { stockLabel } from "@/lib/lead-time";
 
 /** Photo-first popup: scroll the shots, then hand off to the rent/buy step. */
 export function QuickViewSheet({
@@ -97,7 +98,7 @@ export function QuickViewSheet({
           <h3 className="serif text-2xl leading-snug pr-10">{p.name}</h3>
           <p className="mt-1 text-sm text-muted-foreground">{priceLabel}</p>
           <p className="mt-1 text-[10px] tracking-[0.16em] uppercase text-bordeaux">
-            {p.shipsInstantly ? "Available now" : "Made to order"}
+            {stockLabel({ shipsInstantly: p.shipsInstantly, giftBouquet: p.giftBouquet })}
           </p>
           {p.blurb && (
             <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground line-clamp-4">{p.blurb}</p>
