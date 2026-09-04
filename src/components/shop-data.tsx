@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/smart-image";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Eye, Heart, ShoppingCart } from "lucide-react";
@@ -153,9 +154,13 @@ export function ProductCard({
     <div className="group relative flex h-full flex-col">
       <Link to="/flowers/$slug" params={{ slug: p.slug }} className="flex h-full flex-1 flex-col" preload="intent">
         <div className="relative aspect-[4/5] bg-ivory overflow-hidden mb-4 ring-1 ring-border transition-all duration-500 group-hover:ring-bordeaux/60 group-hover:shadow-[0_18px_40px_-24px_color-mix(in_oklab,var(--bordeaux)_45%,transparent)]">
-          <div className="relative w-full h-full overflow-hidden bg-muted">
-            <img src={p.img} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-          </div>
+          <SmartImage
+            src={p.img}
+            alt={p.name}
+            width={640}
+            wrapperClassName="w-full h-full"
+            className="group-hover:scale-105 transition-transform duration-700"
+          />
           <span className="pointer-events-none absolute top-0 left-0 w-4 h-4 border-t border-l border-bordeaux/50" />
           <span className="pointer-events-none absolute top-0 right-0 w-4 h-4 border-t border-r border-bordeaux/50" />
           <span className="pointer-events-none absolute bottom-0 left-0 w-4 h-4 border-b border-l border-bordeaux/50" />
