@@ -303,15 +303,16 @@ async function removeLineFromShopifyCart(
 }
 
 /**
- * Carts saved before the damage deposit was retired may still carry the old
- * deposit line in Shopify — a $1.00 variant stacked to the deposit amount, so a
- * $34 deposit reads as "34 x $1.00" and inflates the checkout item count.
- * Nothing adds it any more, so any surviving line is removed outright.
+ * Cleanup for stacked $1.00 helper lines saved in Shopify by older carts:
+ *  - the retired damage deposit (nothing adds it any more, so it is removed),
+ *  - the old $1-per-dollar extended-rental line (now a fixed-price variant, so
+ *    the stale line is removed and the toggle re-adds it as one clean line).
  * Matching on the live Shopify line (SKU / product handle) rather than a
  * remembered line id catches carts whose local state no longer has the id.
  */
 const DEPOSIT_SKU = "FM-DEPOSIT-1";
 const DEPOSIT_HANDLE = "refundable-damage-deposit";
+const LEGACY_EXTENSION_SKU = "EXTENDED-RENTAL-5D";
 
 const CART_LINES_QUERY = `
   query cartLines($id: ID!) {
@@ -332,7 +333,10 @@ const CART_LINES_QUERY = `
 /** Cart ids already checked in this page session — keeps sync cheap. */
 const depositCheckedCarts = new Set<string>();
 
-async function purgeLegacyDepositLine(cartId: string) {
+async function purgeLegacyHelperLines(
+  cartId: string,
+  onExtensionRemoved: () => void,
+) {
   if (typeof window === "undefined") return;
   if (depositCheckedCarts.has(cartId)) return;
   try {
@@ -349,22 +353,25 @@ async function purgeLegacyDepositLine(cartId: string) {
     }>(CART_LINES_QUERY, { id: cartId });
 
     const edges = data?.data?.cart?.lines?.edges ?? [];
-    const depositLineIds = edges
-      .filter(
-        (e) =>
-          e.node.merchandise?.sku === DEPOSIT_SKU ||
-          e.node.merchandise?.product?.handle === DEPOSIT_HANDLE,
-      )
-      .map((e) => e.node.id);
+    const stale = edges.filter(
+      (e) =>
+        e.node.merchandise?.sku === DEPOSIT_SKU ||
+        e.node.merchandise?.product?.handle === DEPOSIT_HANDLE ||
+        e.node.merchandise?.sku === LEGACY_EXTENSION_SKU,
+    );
 
-    for (const lineId of depositLineIds) {
-      await removeLineFromShopifyCart(cartId, lineId);
+    for (const edge of stale) {
+      const removed = await removeLineFromShopifyCart(cartId, edge.node.id);
+      if (removed.success && edge.node.merchandise?.sku === LEGACY_EXTENSION_SKU) {
+        onExtensionRemoved();
+      }
     }
     depositCheckedCarts.add(cartId);
   } catch {
     // Non-critical cleanup — never block the cart on it.
   }
 }
+
 
 
 export const useCartStore = create<CartStore>()(
