@@ -95,10 +95,11 @@ function CheckoutPage() {
   const openCheckout = () => {
     if (!checkoutUrl || dateInvalid) return;
     let url = checkoutUrl;
-    if (user?.email) {
+    if (user?.email || discountCode) {
       try {
         const parsed = new URL(checkoutUrl);
-        parsed.searchParams.set("checkout[email]", user.email);
+        if (user?.email) parsed.searchParams.set("checkout[email]", user.email);
+        if (discountCode) parsed.searchParams.set("discount", discountCode);
         url = parsed.toString();
       } catch {
         /* keep the original url */
