@@ -6,9 +6,11 @@ import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
 
 export default defineConfig({
   base: "/fleurmore-catalog-builder/",
+  resolve: {
+    tsconfigPaths: true,
+  },
   plugins: [
     TanStackRouterVite(),
-    viteTsConfigPaths(),
     tailwindcss(),
     react(),
   ],
