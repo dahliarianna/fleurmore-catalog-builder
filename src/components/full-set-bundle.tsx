@@ -1,11 +1,6 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Sparkles, Loader2 } from "lucide-react";
-import { toast } from "sonner";
-import { useCartStore } from "@/stores/cartStore";
+import { Sparkles, Mail } from "lucide-react";
 import {
-  FULL_SET_DISCOUNT_CODE,
-  FULL_SET_DISCOUNT_PERCENT,
   bundleTotals,
   fullSetPartners,
   isCenterpiece,
@@ -14,8 +9,9 @@ import {
 import type { MappedProduct } from "@/lib/shopify";
 
 /**
- * Bundle offer shown on centerpiece pages: the centerpiece plus a matching
- * aisle arrangement and entryway piece from the same collection, 10% off.
+ * Full-set bundle teaser on centerpiece pages.
+ * Formerly added all three pieces to the Shopify cart; now directs the
+ * visitor to enquire via the contact page.
  */
 export function ReserveFullSet({
   product,
@@ -24,9 +20,6 @@ export function ReserveFullSet({
   product: MappedProduct;
   allProducts: MappedProduct[];
 }) {
-  const addItems = useCartStore((s) => s.addItems);
-  const [busy, setBusy] = useState(false);
-
   if (!isCenterpiece(product)) return null;
   const { aisle, entry } = fullSetPartners(product, allProducts);
   if (!aisle || !entry) return null;
@@ -35,44 +28,16 @@ export function ReserveFullSet({
   const { full, discounted, saving } = bundleTotals(set);
   const currency = product.currencyCode || "USD";
 
-  const addSet = async () => {
-    if (busy) return;
-    setBusy(true);
-    await addItems(
-      set.map((p) => ({
-        variantId: p.rentVariantId,
-        productId: p.rentVariantId,
-        slug: p.slug,
-        name: p.name,
-        price: p.price,
-        img: p.img,
-        qty: 1,
-        mode: "rent" as const,
-        selectedOptions: [],
-      })),
-      FULL_SET_DISCOUNT_CODE,
-    );
-    const applied = useCartStore.getState().discountCode === FULL_SET_DISCOUNT_CODE;
-    setBusy(false);
-    toast.success("Full set added to your reservation", {
-      description: applied
-        ? `${FULL_SET_DISCOUNT_PERCENT}% off applied — you save ${money(saving, currency)}.`
-        : "Add your event date at checkout to finalise the reservation.",
-      position: "top-center",
-    });
-  };
-
   return (
     <section className="max-w-[1440px] mx-auto px-6 pb-4">
       <div className="rounded-3xl border border-border bg-ivory/70 px-6 py-7 sm:px-8">
         <div className="flex items-center gap-2 text-bordeaux">
           <Sparkles className="w-4 h-4" strokeWidth={1.5} />
-          <h2 className="serif text-2xl text-foreground">Reserve the Full Set</h2>
+          <h2 className="serif text-2xl text-foreground">Complete the Full Set</h2>
         </div>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Centerpieces alone rarely tell the whole story. Add a matching aisle arrangement and
-          entryway piece from the same collection, and save {FULL_SET_DISCOUNT_PERCENT}% when you
-          reserve all three together.
+          Centerpieces alone rarely tell the whole story. Pair yours with a matching aisle
+          arrangement and entryway piece from the same collection. Enquire for bundle pricing.
         </p>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -110,14 +75,12 @@ export function ReserveFullSet({
               Save {money(saving, currency)}
             </span>
           </div>
-          <button
-            type="button"
-            onClick={addSet}
-            disabled={busy}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-7 py-3.5 text-xs uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] disabled:opacity-40 transition-all"
+          <Link
+            to="/contact"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-7 py-3.5 text-xs uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all"
           >
-            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : "Add the Full Set"}
-          </button>
+            <Mail className="w-4 h-4" strokeWidth={1.5} /> Enquire about the Full Set
+          </Link>
         </div>
       </div>
     </section>

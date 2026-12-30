@@ -7,7 +7,7 @@ import { getCollectionByHandle } from "@/lib/products.functions";
 import { collectionFallback } from "@/lib/collection-copy";
 
 const collectionQuery = (handle: string) => ({
-  queryKey: ["shopify-collection", handle],
+  queryKey: ["static-collection", handle],
   queryFn: () => getCollectionByHandle({ data: { handle } }),
 });
 

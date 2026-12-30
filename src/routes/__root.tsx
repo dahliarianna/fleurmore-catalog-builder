@@ -11,13 +11,10 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { CartDrawer } from "@/components/cart";
 import { Toaster } from "@/components/ui/sonner";
-import { useCartSync } from "@/hooks/useCartSync";
 import { FavoritesProvider } from "@/components/favorites";
 import { CollectionsProvider } from "@/components/collections-store";
 import { EventDateProvider } from "@/components/event-date";
-import { WelcomeOffer } from "@/components/welcome-offer";
 import { MetaPixel, PIXEL_ID } from "@/components/meta-pixel";
 import { Clarity } from "@/components/clarity";
 import { supabase } from "@/integrations/supabase/client";
@@ -182,7 +179,6 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
-  useCartSync();
 
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {
@@ -193,20 +189,16 @@ function RootComponent() {
     return () => sub.subscription.unsubscribe();
   }, [router, queryClient]);
 
-
   return (
     <QueryClientProvider client={queryClient}>
       <FavoritesProvider>
         <CollectionsProvider>
-        <EventDateProvider>
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
-          <CartDrawer />
-          <WelcomeOffer />
-          <MetaPixel />
-          <Clarity />
-          <Toaster position="top-center" />
-        </EventDateProvider>
+          <EventDateProvider>
+            <Outlet />
+            <MetaPixel />
+            <Clarity />
+            <Toaster position="top-center" />
+          </EventDateProvider>
         </CollectionsProvider>
       </FavoritesProvider>
     </QueryClientProvider>

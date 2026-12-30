@@ -9,7 +9,7 @@ import { collectionFallback } from "@/lib/collection-copy";
 export const Route = createFileRoute("/collections")({
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData({
-      queryKey: ["shopify-collections"],
+      queryKey: ["static-collections"],
       queryFn: () => getCollections(),
     });
   },
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/collections")({
 
 function Collections() {
   const { data: collections } = useSuspenseQuery({
-    queryKey: ["shopify-collections"],
+    queryKey: ["static-collections"],
     queryFn: () => getCollections(),
   });
 

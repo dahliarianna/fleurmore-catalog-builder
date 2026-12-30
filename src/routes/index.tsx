@@ -6,14 +6,17 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { filterTabs, images, ProductCard } from "@/components/shop-data";
+import { filterTabs, ProductCard } from "@/components/shop-data";
 import { getAllProducts } from "@/lib/products.functions";
-import heroBride from "@/assets/collection-noir.jpg"
+import heroBride from "@/assets/collection-noir.jpg";
+import ps002 from "@/assets/productshot_002.jpg";
+import ps003 from "@/assets/productshot_003.jpg";
+import ps008 from "@/assets/productshot_008.jpg";
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData({
-      queryKey: ["shopify-products"],
+      queryKey: ["static-products"],
       queryFn: () => getAllProducts(),
     });
   },
@@ -45,15 +48,15 @@ const categoryStrip = [
 ];
 
 const collections = [
-  { name: "Atelier", tagline: "Linen, alabaster, and soft travertine", img: images.colAtelier },
-  { name: "Solstice", tagline: "Marigold, poppy, and wild citrus", img: images.colAiry },
-  { name: "Midnight", tagline: "Plum, obsidian, and deep espresso", img: images.colTerra },
+  { name: "Atelier", tagline: "Linen, alabaster, and soft travertine", img: ps002 },
+  { name: "Solstice", tagline: "Marigold, poppy, and wild citrus", img: ps003 },
+  { name: "Midnight", tagline: "Plum, obsidian, and deep espresso", img: ps008 },
 ];
 
 function Home() {
   const [filter, setFilter] = useState("All");
   const { data: products } = useSuspenseQuery({
-    queryKey: ["shopify-products"],
+    queryKey: ["static-products"],
     queryFn: () => getAllProducts(),
   });
   const shown = filter === "All" ? products : products.filter((p) => p.cat === filter);

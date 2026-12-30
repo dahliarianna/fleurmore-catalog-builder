@@ -14,7 +14,7 @@ export const Route = createFileRoute("/flowers/category/$slug")({
     const meta = subcatMeta[params.slug];
     if (!meta) throw notFound();
     const allProducts = await context.queryClient.ensureQueryData({
-      queryKey: ["shopify-products"],
+      queryKey: ["static-products"],
       queryFn: () => getAllProducts(),
     });
     return { meta, slug: params.slug, items: allProducts.filter((p) => p.sub === params.slug) };
@@ -107,7 +107,7 @@ function CategoryNotFound() {
 function CategoryPage() {
   const { meta, slug } = Route.useLoaderData();
   const { data: allProducts } = useSuspenseQuery({
-    queryKey: ["shopify-products"],
+    queryKey: ["static-products"],
     queryFn: () => getAllProducts(),
   });
   const inCategory = allProducts.filter((p) => p.sub === slug);

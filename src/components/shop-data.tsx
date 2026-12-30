@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Eye, Heart, ShoppingCart } from "lucide-react";
+import { Eye, Heart, Mail } from "lucide-react";
 import { useFavorites } from "@/components/favorites";
 import { ProductActionSheet } from "@/components/add-to-cart-flow";
 import { QuickViewSheet } from "@/components/quick-view";
@@ -131,7 +131,7 @@ export function ProductCard({
   const stop = (e: React.MouseEvent) => { e.preventDefault(); e.stopPropagation(); };
 
   const actions = [
-    { key: "cart", icon: ShoppingCart, label: `Add ${p.name} to cart`, run: () => setSheet("cart"), active: false },
+    { key: "enquire", icon: Mail, label: `Enquire about ${p.name}`, run: () => setSheet("cart"), active: false },
     { key: "fav", icon: Heart, label: fav ? "Remove from favorites" : "Add to favorites", run: () => toggle(p.slug), active: fav },
     { key: "quick", icon: Eye, label: `Quick look at ${p.name}`, run: () => setSheet("quick"), active: false },
   ] as const;

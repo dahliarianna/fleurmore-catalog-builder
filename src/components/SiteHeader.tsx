@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Search, ShoppingBag, User, Heart, ChevronDown, MapPin, Menu, X, LogOut, Package, Palette } from "lucide-react";
-import { useCartStore } from "@/stores/cartStore";
+import { Search, User, Heart, ChevronDown, Menu, X, LogOut, Palette } from "lucide-react";
 import { useFavorites } from "@/components/favorites";
 import { EventDateButton } from "@/components/event-date";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -78,9 +77,6 @@ export function SiteHeader() {
   const [mobile, setMobile] = useState(false);
   const [q, setQ] = useState("");
   const navigate = useNavigate();
-  const items = useCartStore((s) => s.items);
-  const setOpen = useCartStore((s) => s.setOpen);
-  const count = items.reduce((n, i) => n + i.qty, 0);
   const { count: favCount } = useFavorites();
   const { user } = useAuth();
   return (
@@ -120,18 +116,6 @@ export function SiteHeader() {
               >
                 <Search className="w-4 h-4" />
               </Link>
-              <button
-                onClick={() => setOpen(true)}
-                className="relative grid h-11 w-11 place-items-center hover:opacity-70"
-                aria-label="Open cart"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                {count > 0 && (
-                  <span className="absolute top-1.5 right-1 grid h-4 min-w-4 place-items-center rounded-full bg-bordeaux text-[9px] text-white px-1">
-                    {count}
-                  </span>
-                )}
-              </button>
             </div>
           </div>
 
@@ -168,18 +152,6 @@ export function SiteHeader() {
                   </span>
                 )}
               </Link>
-              <button
-                onClick={() => setOpen(true)}
-                className="relative grid h-11 w-11 place-items-center hover:opacity-70"
-                aria-label="Open cart"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                {count > 0 && (
-                  <span className="absolute top-1.5 right-1 grid h-4 min-w-4 place-items-center rounded-full bg-bordeaux text-[9px] text-white px-1">
-                    {count}
-                  </span>
-                )}
-              </button>
             </div>
           </div>
           <nav className="hidden lg:flex items-center justify-center gap-8 h-11 border-t border-border/60 text-[13px] tracking-[0.14em] uppercase">
@@ -293,7 +265,6 @@ function AccountLink() {
       <PopoverContent align="end" className="w-60 p-2">
         <p className="truncate px-3 pb-2 pt-1 text-[11px] text-muted-foreground">{user.email}</p>
         <MenuLink to="/account" icon={User} label="My account" onDone={() => setOpen(false)} />
-        <MenuLink to="/order-status" icon={Package} label="Order status" onDone={() => setOpen(false)} />
         <MenuLink to="/favorites" icon={Heart} label="Favorites" onDone={() => setOpen(false)} />
         <MenuLink to="/collections/saved" icon={Palette} label="Collections" onDone={() => setOpen(false)} />
         <button

@@ -19,7 +19,7 @@ export const Route = createFileRoute("/flowers/")({
   }),
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData({
-      queryKey: ["shopify-products"],
+      queryKey: ["static-products"],
       queryFn: () => getAllProducts(),
     });
   },
@@ -132,7 +132,7 @@ function FlowersIndex() {
   const [visibleCount, setVisibleCount] = useState(16);
 
   const { data: products } = useSuspenseQuery({
-    queryKey: ["shopify-products"],
+    queryKey: ["static-products"],
     queryFn: () => getAllProducts(),
   });
 

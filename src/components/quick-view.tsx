@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ShoppingCart, X } from "lucide-react";
+import { Mail, X } from "lucide-react";
 import type { MappedProduct } from "@/lib/shopify";
 
-/** Photo-first popup: scroll the shots, then hand off to the rent/buy step. */
+/** Photo-first popup: scroll the shots, then link to enquire or view the full page. */
 export function QuickViewSheet({
   p,
   priceLabel,
-  onAddToCart,
   onClose,
+  // onAddToCart kept in signature for call-site compatibility — no longer used
+  onAddToCart: _onAddToCart,
 }: {
   p: MappedProduct;
   priceLabel: string;
-  onAddToCart: () => void;
+  onAddToCart?: () => void;
   onClose: () => void;
 }) {
   const shots = (p.gallery?.length ? p.gallery : [p.img]).filter(Boolean);
@@ -53,7 +54,6 @@ export function QuickViewSheet({
         >
           <X className="w-4 h-4" strokeWidth={1.5} />
         </button>
-
 
         <div className="flex gap-2 p-2 pb-0 min-h-0">
           <div
@@ -104,19 +104,19 @@ export function QuickViewSheet({
           )}
         </div>
 
-        <div className="mt-4 px-5 sm:px-6 pb-6 pt-4 bg-card border-t border-border">
-          <button
-            type="button"
-            onClick={onAddToCart}
+        <div className="mt-4 px-5 sm:px-6 pb-6 pt-4 bg-card border-t border-border space-y-3">
+          <Link
+            to="/contact"
+            onClick={onClose}
             className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-bordeaux to-primary text-primary-foreground px-6 py-3.5 text-xs uppercase tracking-widest shadow-sm hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300"
           >
-            <ShoppingCart className="w-4 h-4" strokeWidth={1.5} /> Add to cart
-          </button>
+            <Mail className="w-4 h-4" strokeWidth={1.5} /> Enquire about this piece
+          </Link>
           <Link
             to="/flowers/$slug"
             params={{ slug: p.slug }}
             onClick={onClose}
-            className="mt-3 block text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground hover:text-bordeaux transition-colors"
+            className="block text-center text-[11px] tracking-[0.16em] uppercase text-muted-foreground hover:text-bordeaux transition-colors"
           >
             View full details
           </Link>

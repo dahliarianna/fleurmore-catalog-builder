@@ -1,16 +1,11 @@
-import { useQuery } from "@tanstack/react-query";
 import { ProductCard } from "@/components/shop-data";
-import { getProductRecommendations } from "@/lib/products.functions";
-import {
-  collectionOf,
-  completeTheLook,
-  isCatalogProduct,
-} from "@/lib/merchandising";
+import { collectionOf, completeTheLook, isCatalogProduct } from "@/lib/merchandising";
 import type { MappedProduct } from "@/lib/shopify";
 
 /**
- * Cross-sell grid below the product details, powered by Shopify's native
- * Product Recommendations and narrowed to the product's own collection.
+ * Cross-sell grid below the product details.
+ * Formerly powered by Shopify's native Product Recommendations API; now uses
+ * the static catalog with same-collection / same-category logic.
  */
 export function CompleteTheLook({
   product,
@@ -19,18 +14,13 @@ export function CompleteTheLook({
   product: MappedProduct;
   allProducts: MappedProduct[];
 }) {
-  const { data: recommendations = [] } = useQuery({
-    queryKey: ["shopify-recommendations", product.id],
-    queryFn: () => getProductRecommendations({ data: { productId: product.id } }),
-    staleTime: 5 * 60 * 1000,
-  });
-
-  const collection = collectionOf(product);
   const fallback = allProducts.filter(
     (p) => isCatalogProduct(p) && p.cat === product.cat,
   );
-  const picks = completeTheLook(product, recommendations, fallback, 4);
+  const picks = completeTheLook(product, [], fallback, 4);
   if (picks.length === 0) return null;
+
+  const collection = collectionOf(product);
 
   return (
     <section className="max-w-[1440px] mx-auto px-6 py-20 border-t border-border">

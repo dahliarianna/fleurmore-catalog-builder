@@ -5,22 +5,19 @@ import {
   Heart,
   Package,
   CalendarDays,
-  ShoppingBag,
   Palette,
   LogOut,
   ExternalLink,
   Loader2,
   Truck,
+  Mail,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PageHeader } from "@/components/shop-data";
 import { useFavorites } from "@/components/favorites";
-import { useCartStore } from "@/stores/cartStore";
 import { useEventDate } from "@/components/event-date";
-import { rentalSubtotalOf } from "@/stores/cartStore";
-import { orderTimeline } from "@/lib/lead-time";
 import { supabase } from "@/integrations/supabase/client";
 import { displayName, useAuth } from "@/hooks/useAuth";
 
@@ -74,11 +71,7 @@ function AccountPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { favs } = useFavorites();
-  const { items } = useCartStore();
   const { date: eventDate, label: eventLabel, setOpen, setDate } = useEventDate();
-  const timeline = orderTimeline(eventDate);
-  const cartItems = useCartStore((s) => s.items);
-  const cartCount = items.reduce((s, i) => s + i.qty, 0);
 
   const profileQuery = useQuery({
     queryKey: ["profile", user?.id],
@@ -185,21 +178,21 @@ function AccountPage() {
           ) : orders.length === 0 ? (
             <div className="mt-5 rounded-2xl border border-border bg-ivory/50 p-6 sm:p-7">
               <p className="text-[13.5px] leading-relaxed text-muted-foreground">
-                No orders on <span className="text-foreground">{user?.email}</span> yet. Orders you place with
-                this email appear here automatically, with production and shipping updates as they happen.
+                No orders on <span className="text-foreground">{user?.email}</span> yet. Browse the
+                catalog and reach out to reserve pieces for your event.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
                   to="/flowers"
                   className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-bordeaux to-primary px-6 py-3 text-[11px] uppercase tracking-[0.18em] text-primary-foreground hover:brightness-110 transition-all"
                 >
-                  Start browsing
+                  Browse florals
                 </Link>
                 <Link
-                  to="/order-status"
+                  to="/contact"
                   className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-[11px] uppercase tracking-[0.18em] hover:border-bordeaux hover:text-bordeaux transition-colors"
                 >
-                  Look up an older order
+                  <Mail className="h-3.5 w-3.5" /> Contact us
                 </Link>
               </div>
             </div>
@@ -279,7 +272,7 @@ function AccountPage() {
 
         {/* Tiles */}
         <section className="max-w-[1100px] mx-auto px-6 py-8">
-          <h2 className="serif text-3xl">Saved & in progress</h2>
+          <h2 className="serif text-3xl">Saved & curated</h2>
           <div className="mt-6 grid sm:grid-cols-2 gap-4">
             <Tile
               icon={Heart}
@@ -300,32 +293,19 @@ function AccountPage() {
               label="Open collections"
             />
             <Tile
-              icon={ShoppingBag}
-              title="Cart & reservations"
-              body={
-                cartCount
-                  ? `${cartCount} ${cartCount === 1 ? "item" : "items"} waiting in your cart.`
-                  : "Rentals and purchases you add stay in your cart, ready for checkout."
-              }
-              to="/checkout"
-              label="Go to checkout"
+              icon={Package}
+              title="Browse the catalog"
+              body="Explore every arrangement by category, color, and size. Filter by what's ready to ship."
+              to="/flowers"
+              label="Shop florals"
             />
             <Tile
-              icon={Package}
-              title="Order status & timeline"
-              body="See the full production and shipping timeline, with dated estimates from your event date."
-              to="/order-status"
-              label="View timeline"
+              icon={Mail}
+              title="Reserve or enquire"
+              body="Ready to lock in your palette? Our design team will confirm availability, pricing, and your production slot."
+              to="/contact"
+              label="Get in touch"
             />
-          </div>
-
-          <div className="mt-4">
-            <Link
-              to="/receipt"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] hover:border-bordeaux hover:text-bordeaux transition-colors"
-            >
-              Printable receipt
-            </Link>
           </div>
         </section>
       </main>
@@ -401,12 +381,6 @@ function OrderCard({ order }: { order: OrderRow }) {
             Order details <ExternalLink className="h-3.5 w-3.5" />
           </a>
         )}
-        <Link
-          to="/receipt"
-          className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] hover:border-bordeaux hover:text-bordeaux transition-colors"
-        >
-          Receipt
-        </Link>
       </div>
     </div>
   );

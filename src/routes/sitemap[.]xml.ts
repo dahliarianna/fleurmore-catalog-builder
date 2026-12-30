@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { storefrontApiRequest, PRODUCTS_QUERY, mapShopifyProduct } from "@/lib/shopify";
+import { getAllStaticProducts } from "@/lib/static-products";
 import { categoryGroups } from "@/components/shop-data";
 import { journalPosts } from "@/lib/journal-data";
 
@@ -15,21 +15,13 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        // Fetch live product slugs from Shopify
-        let productPaths: SitemapEntry[] = [];
-        try {
-          const data = await storefrontApiRequest<{
-            data: { products: { edges: Array<{ node: any }> } };
-          }>(PRODUCTS_QUERY, { first: 100 });
-          const products = data.data.products.edges.map((e) => mapShopifyProduct(e.node));
-          productPaths = products.map((p) => ({
-            path: `/flowers/${p.slug}`,
-            changefreq: "weekly" as const,
-            priority: "0.6",
-          }));
-        } catch (e) {
-          console.error("Sitemap: failed to fetch products", e);
-        }
+        // Build product slugs from static catalog
+        const products = getAllStaticProducts();
+        const productPaths: SitemapEntry[] = products.map((p) => ({
+          path: `/flowers/${p.slug}`,
+          changefreq: "weekly" as const,
+          priority: "0.6",
+        }));
 
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
