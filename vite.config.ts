@@ -8,10 +8,10 @@ const serverEnv = loadEnv(process.env["NODE_ENV"] ?? "development", process.cwd(
 Object.assign(process.env, serverEnv);
 
 export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
+tanstackStart: {
+    spa: {
+      enabled: true,
+    },
   },
   vite: {
       base: '/fleurmore-catalog-builder/',
