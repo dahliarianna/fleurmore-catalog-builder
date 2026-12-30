@@ -8,13 +8,13 @@ const serverEnv = loadEnv(process.env["NODE_ENV"] ?? "development", process.cwd(
 Object.assign(process.env, serverEnv);
 
 export default defineConfig({
-  base: '/fleurmore-catalog-builder/',
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
   },
   vite: {
+      base: '/fleurmore-catalog-builder/',
     resolve: {
       alias: {
         // React Email's htmlparser2 path needs entities v4.5.0; pin every import
