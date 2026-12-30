@@ -7,6 +7,7 @@ export const getRouter = () => {
 
   const router = createRouter({
     routeTree,
+    basepath: "/fleurmore-catalog-builder",
     context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
